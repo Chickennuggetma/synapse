@@ -1,0 +1,15 @@
+{
+ "name": "Huge Vehicle Engine",
+ "description": "Makes 15 power a second per tile while the vehicle is out, for the moving parts and for every block on board. Standing still on the ground it idles and gives [accent]48[] power a second to whatever it is wired to, like a solar panel, with no fuel. [scarlet]Explodes when it is destroyed.[]",
+ "size": 4,
+ "requirements": [
+  "copper/320",
+  "titanium/208",
+  "silicon/208",
+  "metaglass/80",
+  "thorium/96"
+ ],
+ "health": 2080,
+ "category": "units",
+ "research": "synapse-vehicle-engine-3"
+}

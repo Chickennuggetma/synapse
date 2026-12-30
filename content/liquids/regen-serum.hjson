@@ -1,0 +1,12 @@
+{
+  "name": "Regen Serum",
+  "research": "cryofluid",
+  "color": "5ee8b0",
+  "lightColor": "5ee8b044",
+  "temperature": 0.25,
+  "heatCapacity": 0.95,
+  "viscosity": 0.55,
+  "effect": "overclock",
+  "coolant": true,
+  "description": "A glowing green serum brewed from ichor and hemocrystal. The best turret coolant there is, fuel for the Serum Mender, and Stormsurge ammo that heals your own units it splashes."
+}

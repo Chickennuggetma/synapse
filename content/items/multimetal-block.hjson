@@ -1,0 +1,8 @@
+{
+ "name": "Multimetal Block",
+ "color": "b48f9c",
+ "cost": 4.5,
+ "hardness": 2,
+ "description": "Five Multimetal pressed into one strapped cube by a Multimetal Packer.\n\n[accent]Feeds basic factories:[] a crafter, separator, unit factory or reconstructor takes it off a conveyor and uses it in place of whatever it is short of, liquids included, but not Industrial machines or anything above them. Loose Multimetal no longer goes in. One block is worth 8.5 points of materials (an OmniMetal 7.5).",
+ "research": "synapse-multimetal"
+}

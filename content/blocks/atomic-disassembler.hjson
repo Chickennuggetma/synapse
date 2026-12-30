@@ -1,0 +1,71 @@
+{
+  "type": "Separator",
+  "name": "Atomic Disassembler",
+  "size": 9,
+  "category": "crafting",
+  "research": "disassembler",
+  "requirements": [
+    "plastanium/1350",
+    "titanium/2700",
+    "silicon/2880",
+    "thorium/2250",
+    "phase-fabric/630",
+    "surge-alloy/630",
+    "blastanium/180"
+  ],
+  "results": [
+    "sand/4",
+    "copper/4",
+    "lead/4",
+    "coal/3",
+    "graphite/3",
+    "titanium/3",
+    "thorium/3",
+    "silicon/3",
+    "metaglass/3",
+    "spore-pod/2",
+    "pyratite/2",
+    "plastanium/2",
+    "phase-fabric/1",
+    "surge-alloy/1",
+    "blast-compound/1",
+    "blastanium/1"
+  ],
+  "craftTime": 0.6,
+  "hasPower": true,
+  "itemCapacity": 160,
+  "liquidCapacity": 360,
+  "consumes": {
+    "power": 54.0,
+    "item": "scrap",
+    "liquid": {
+      "liquid": "slag",
+      "amount": 1.8
+    }
+  },
+  "scaledHealth": 145,
+  "armor": 6,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawRegion",
+        "suffix": "-bottom"
+      },
+      {
+        "type": "DrawLiquidTile",
+        "drawLiquid": "slag"
+      },
+      {
+        "type": "DrawRegion",
+        "suffix": "-spinner",
+        "rotateSpeed": 6,
+        "spinSprite": true
+      },
+      {
+        "type": "DrawDefault"
+      }
+    ]
+  },
+  "description": "A bigger, faster Disassembler. Breaks scrap and slag down into 16 kinds of material at 100 items per second: every material Serpulo has, from sand to surge alloy and Blastanium. The only upgraded tier of this factory, built to be far more efficient than anything before it."
+}

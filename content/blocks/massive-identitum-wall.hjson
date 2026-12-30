@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Massive Identitum Wall",
+  "size": 4,
+  "category": "defense",
+  "research": "synapse-huge-identitum-wall",
+  "requirements": [
+    "identitum/117"
+  ],
+  "health": 23552,
+  "armor": 19,
+  "buildCostMultiplier": 0.667,
+  "insulated": true,
+  "absorbLasers": true,
+  "chanceDeflect": 12,
+  "flashHit": true,
+  "description": "A 4\u00d74 identitum wall. Lines up with two 2\u00d72-size walls of the same material. Absorbs lasers and blocks power links. Deflects some bullets."
+}

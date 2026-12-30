@@ -1,0 +1,17 @@
+{
+  "type": "Wall",
+  "name": "Huge Plastanium Wall",
+  "size": 3,
+  "category": "defense",
+  "research": "plastanium-wall-large",
+  "requirements": [
+    "plastanium/50",
+    "metaglass/20"
+  ],
+  "health": 4950,
+  "armor": 5,
+  "buildCostMultiplier": 0.8,
+  "description": "A 3\u00d73 plastanium wall, between the Large and Colossal sizes. A little tougher per tile than smaller walls.",
+  "insulated": true,
+  "absorbLasers": true
+}

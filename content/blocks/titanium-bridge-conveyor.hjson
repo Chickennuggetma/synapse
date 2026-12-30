@@ -1,0 +1,19 @@
+{
+  "type": "ItemBridge",
+  "name": "Titanium Bridge Conveyor",
+  "size": 1,
+  "category": "distribution",
+  "research": "bridge-conveyor",
+  "requirements": [
+    "lead/7",
+    "titanium/7",
+    "graphite/4"
+  ],
+  "range": 4,
+  "transportTime": 2.7,
+  "itemCapacity": 10,
+  "fadeIn": false,
+  "moveArrows": false,
+  "arrowSpacing": 6,
+  "description": "A titanium-framed bridge conveyor. Carries items over 3 tiles of terrain or buildings at 22 items/s, twice the speed of the bridge conveyor."
+}

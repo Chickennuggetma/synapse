@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Huge Thorium Wall",
+  "size": 3,
+  "category": "defense",
+  "research": "thorium-wall-large",
+  "requirements": [
+    "thorium/59"
+  ],
+  "health": 7920,
+  "armor": 6,
+  "buildCostMultiplier": 0.8,
+  "description": "A 3\u00d73 thorium wall, between the Large and Colossal sizes. A little tougher per tile than smaller walls."
+}

@@ -1,0 +1,904 @@
+{
+ "type": "naval",
+ "drag": 0.17,
+ "accel": 0.18,
+ "faceTarget": false,
+ "moveSoundVolume": 1.2,
+ "moveSound": "shipMoveBig",
+ "trailScl": 4.5,
+ "health": 1472000,
+ "speed": 0.435,
+ "hitSize": 273.6,
+ "armor": 66,
+ "rotateSpeed": 0.784,
+ "trailLength": 100,
+ "waveTrailX": 74.82,
+ "waveTrailY": -189.54,
+ "abilities": [
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "antumbra",
+   "spawnTime": 2400,
+   "spawnX": 0,
+   "spawnY": -186.6
+  },
+  {
+   "type": "ShieldRegenFieldAbility",
+   "amount": 153.6,
+   "max": 1920.0,
+   "reload": 60,
+   "range": 286.4,
+   "sound": "none"
+  }
+ ],
+ "weapons": [
+  {
+   "name": "tiamat-silo",
+   "x": 0.0,
+   "y": 23.2,
+   "mirror": false,
+   "rotate": false,
+   "shootCone": 360,
+   "reload": 1920,
+   "shootY": 0,
+   "shake": 26,
+   "recoil": 0,
+   "shadow": 0,
+   "cooldownTime": 300,
+   "shootSound": "shootMissileLarge",
+   "chargeSound": "chargeVela",
+   "soundPitchMin": 0.5,
+   "soundPitchMax": 0.6,
+   "linearWarmup": true,
+   "shootWarmupSpeed": 0.0125,
+   "minWarmup": 0.97,
+   "heatColor": "ff5a3a",
+   "shoot": {
+    "firstShotDelay": 110
+   },
+   "parentizeEffects": true,
+   "ignoreRotation": true,
+   "parts": [
+    {
+     "type": "RegionPart",
+     "suffix": "-warhead",
+     "outline": false,
+     "progress": "reload",
+     "growX": -1,
+     "growY": -1,
+     "growProgress": {
+      "type": "reload",
+      "ops": [
+       {
+        "op": "mul",
+        "other": {
+         "type": "charge",
+         "ops": [
+          {
+           "op": "curve",
+           "offset": 0,
+           "duration": 0.01
+          },
+          {
+           "op": "inv"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "moves": [
+      {
+       "progress": "charge",
+       "gx": 0.14,
+       "gy": 0.14,
+       "y": 4
+      }
+     ],
+     "x": 0,
+     "y": 0
+    },
+    {
+     "type": "RegionPart",
+     "suffix": "-door",
+     "mirror": true,
+     "outline": false,
+     "moveX": 20.9,
+     "moveRot": -3,
+     "progress": {
+      "type": "warmup",
+      "ops": [
+       {
+        "op": "min",
+        "other": {
+         "type": "reload",
+         "ops": [
+          {
+           "op": "inv"
+          },
+          {
+           "op": "compress",
+           "start": 0.9,
+           "end": 1
+          }
+         ]
+        }
+       },
+       {
+        "op": "add",
+        "other": {
+         "type": "charge",
+         "ops": [
+          {
+           "op": "curve",
+           "offset": 0,
+           "duration": 0.01
+          }
+         ]
+        }
+       },
+       {
+        "op": "add",
+        "other": {
+         "type": "reload",
+         "ops": [
+          {
+           "op": "compress",
+           "start": 0.8854,
+           "end": 0.9427
+          }
+         ]
+        }
+       },
+       {
+        "op": "clamp"
+       },
+       {
+        "op": "curve",
+        "interp": "smoother"
+       }
+      ],
+      "v48": true
+     },
+     "x": 14.25,
+     "y": 0
+    },
+    {
+     "type": "HaloPart",
+     "shapes": 4,
+     "tri": true,
+     "radius": 7,
+     "radiusTo": 7,
+     "triLength": 0,
+     "triLengthTo": 22,
+     "haloRadius": 104,
+     "haloRadiusTo": 92,
+     "haloRotateSpeed": 1.2,
+     "color": "ff5a3a",
+     "progress": "warmup",
+     "layer": 110
+    },
+    {
+     "type": "ShapePart",
+     "circle": true,
+     "y": 42,
+     "radius": 0,
+     "radiusTo": 7,
+     "color": "ffd37f",
+     "colorTo": "ffffff",
+     "progress": {
+      "type": "charge",
+      "op": "curve",
+      "interp": "pow3In"
+     },
+     "layer": 110
+    },
+    {
+     "type": "ShapePart",
+     "circle": true,
+     "hollow": true,
+     "radius": 120,
+     "radiusTo": 44,
+     "stroke": 0,
+     "strokeTo": 5,
+     "color": "ff5a3a",
+     "progress": "charge",
+     "layer": 110
+    },
+    {
+     "type": "HaloPart",
+     "shapes": 6,
+     "tri": true,
+     "radius": 4,
+     "radiusTo": 4,
+     "triLength": 0,
+     "triLengthTo": 14,
+     "haloRadius": 58,
+     "haloRadiusTo": 50,
+     "haloRotateSpeed": -4,
+     "color": "ffd37f",
+     "progress": "charge",
+     "layer": 110
+    }
+   ],
+   "bullet": {
+    "type": "BulletType",
+    "speed": 0,
+    "damage": 0,
+    "keepVelocity": false,
+    "collidesAir": false,
+    "spawnUnit": "tiamat-warhead",
+    "rangeOverride": 4800,
+    "chargeEffect": [
+     {
+      "type": "ParticleEffect",
+      "particles": 40,
+      "baseLength": 150,
+      "length": -150,
+      "lifetime": 110,
+      "sizeFrom": 0,
+      "sizeTo": 7,
+      "colorFrom": "ff5a3a",
+      "colorTo": "fff6cc",
+      "cone": 360,
+      "interp": "pow2In"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 170,
+      "sizeTo": 0,
+      "strokeFrom": 0,
+      "strokeTo": 6,
+      "colorFrom": "ff5a3a",
+      "colorTo": "fff6cc",
+      "lifetime": 110,
+      "interp": "pow2In"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 110,
+      "sizeTo": 0,
+      "strokeFrom": 0,
+      "strokeTo": 4,
+      "colorFrom": "ffd37f",
+      "colorTo": "ffffff",
+      "lifetime": 100,
+      "startDelay": 10,
+      "sides": 6,
+      "rotation": 30,
+      "interp": "pow2In"
+     }
+    ],
+    "shootEffect": [
+     {
+      "type": "ParticleEffect",
+      "particles": 46,
+      "length": 170,
+      "lifetime": 160,
+      "sizeFrom": 22,
+      "sizeTo": 0,
+      "colorFrom": "6e7080cc",
+      "colorTo": "3f414c00",
+      "cone": 360,
+      "interp": "pow2Out",
+      "layer": 99
+     },
+     {
+      "type": "ParticleEffect",
+      "particles": 20,
+      "length": 90,
+      "lifetime": 200,
+      "sizeFrom": 30,
+      "sizeTo": 0,
+      "colorFrom": "989aa4cc",
+      "colorTo": "3f414c00",
+      "cone": 360,
+      "interp": "pow2Out",
+      "layer": 99
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 190,
+      "strokeFrom": 8,
+      "strokeTo": 0,
+      "colorFrom": "fff6cc",
+      "colorTo": "ffd37f",
+      "lifetime": 40,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 120,
+      "strokeFrom": 5,
+      "strokeTo": 0,
+      "colorFrom": "fff6cc",
+      "colorTo": "ffd37f",
+      "lifetime": 60,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6,
+      "startDelay": 6
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 30,
+      "length": 160,
+      "lifetime": 40,
+      "strokeFrom": 3,
+      "strokeTo": 0,
+      "lenFrom": 18,
+      "lenTo": 0,
+      "colorFrom": "fff6cc",
+      "colorTo": "ffd37f",
+      "cone": 360,
+      "interp": "pow5Out"
+     },
+     "massiveExplosion"
+    ],
+    "smokeEffect": "none"
+   }
+  },
+  {
+   "name": "tiamat-abyssal",
+   "x": 0.0,
+   "y": 122.0,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 1,
+   "reload": 210,
+   "shootY": 31.65,
+   "shake": 14,
+   "recoil": 10,
+   "shadow": 60,
+   "shootSound": "arc-zap",
+   "cooldownTime": 200,
+   "shoot": {
+    "type": "ShootAlternate",
+    "spread": 11,
+    "barrels": 3,
+    "shots": 3,
+    "shotDelay": 8
+   },
+   "parts": [
+    {
+     "type": "HaloPart",
+     "y": 19.95,
+     "shapes": 3,
+     "tri": true,
+     "radius": 9.98,
+     "radiusTo": 9.98,
+     "triLength": 0,
+     "triLengthTo": 12,
+     "haloRadius": 49.88,
+     "haloRadiusTo": 49.88,
+     "haloRotateSpeed": -3,
+     "color": "ffd37f",
+     "progress": "reload",
+     "layer": 110
+    }
+   ],
+   "bullet": {
+    "type": "ArtilleryBulletType",
+    "speed": 4.554,
+    "damage": 2770.0,
+    "lifetime": 151.8,
+    "width": 30,
+    "height": 30,
+    "collidesTiles": true,
+    "collides": true,
+    "splashDamage": 6728.0,
+    "splashDamageRadius": 186.0,
+    "hitEffect": [
+     "reactorExplosion",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 204.60000000000002,
+      "strokeFrom": 5.0,
+      "strokeTo": 0,
+      "colorFrom": "fff6cc",
+      "colorTo": "ffd37f",
+      "lifetime": 28,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 15,
+      "length": 223.2,
+      "lifetime": 32,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 10.0,
+      "lenTo": 0,
+      "colorFrom": "fff6cc",
+      "colorTo": "ffd37f",
+      "cone": 360,
+      "interp": "pow5Out"
+     },
+     {
+      "type": "ExplosionEffect",
+      "waveColor": "ffd37f",
+      "sparkColor": "d08a3a",
+      "smokeColor": "6e7080",
+      "waveRad": 111.6,
+      "waveStroke": 4,
+      "sparkRad": 204.60000000000002,
+      "sparkLen": 18.6,
+      "sparkStroke": 2,
+      "smokeRad": 148.8,
+      "smokeSize": 13.285714285714286,
+      "smokes": 3,
+      "sparks": 10,
+      "lifetime": 60
+     },
+     {
+      "type": "ParticleEffect",
+      "particles": 20,
+      "length": 167.4,
+      "lifetime": 50,
+      "sizeFrom": 7.0,
+      "sizeTo": 0,
+      "colorFrom": "ffd37f",
+      "colorTo": "d08a3a",
+      "cone": 360,
+      "interp": "pow3Out"
+     }
+    ],
+    "despawnEffect": [
+     "bigShockwave",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 148.8,
+      "strokeFrom": 3.0,
+      "strokeTo": 0,
+      "colorFrom": "fff6cc",
+      "colorTo": "ffd37f",
+      "lifetime": 16,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     }
+    ],
+    "hitShake": 17.5,
+    "backColor": "d08a3a",
+    "frontColor": "ffffff",
+    "trailEffect": "artilleryTrail",
+    "status": "blasted",
+    "lightning": 6,
+    "lightningLength": 16,
+    "lightningColor": "ffd37f",
+    "fragBullets": 8,
+    "fragLifeMin": 0.2,
+    "fragBullet": {
+     "type": "ArtilleryBulletType",
+     "speed": 2.6,
+     "damage": 197.9,
+     "lifetime": 60,
+     "width": 15,
+     "height": 15,
+     "splashDamage": 1029.0,
+     "splashDamageRadius": 80.6,
+     "hitEffect": [
+      "blastExplosion",
+      {
+       "type": "WaveEffect",
+       "sizeFrom": 0,
+       "sizeTo": 88.66,
+       "strokeFrom": 5.0,
+       "strokeTo": 0,
+       "colorFrom": "fff6cc",
+       "colorTo": "ffd37f",
+       "lifetime": 28,
+       "interp": "pow3Out",
+       "lightOpacity": 0.6
+      },
+      {
+       "type": "ParticleEffect",
+       "line": true,
+       "particles": 15,
+       "length": 96.71999999999998,
+       "lifetime": 32,
+       "strokeFrom": 2.0,
+       "strokeTo": 0,
+       "lenFrom": 10.0,
+       "lenTo": 0,
+       "colorFrom": "fff6cc",
+       "colorTo": "ffd37f",
+       "cone": 360,
+       "interp": "pow5Out"
+      },
+      {
+       "type": "ExplosionEffect",
+       "waveColor": "ffd37f",
+       "sparkColor": "d08a3a",
+       "smokeColor": "6e7080",
+       "waveRad": 48.35999999999999,
+       "waveStroke": 4,
+       "sparkRad": 88.66,
+       "sparkLen": 8.059999999999999,
+       "sparkStroke": 2,
+       "smokeRad": 64.48,
+       "smokeSize": 5.757142857142857,
+       "smokes": 3,
+       "sparks": 10,
+       "lifetime": 60
+      },
+      {
+       "type": "ParticleEffect",
+       "particles": 20,
+       "length": 72.53999999999999,
+       "lifetime": 50,
+       "sizeFrom": 7.0,
+       "sizeTo": 0,
+       "colorFrom": "ffd37f",
+       "colorTo": "d08a3a",
+       "cone": 360,
+       "interp": "pow3Out"
+      }
+     ],
+     "collidesTiles": false,
+     "backColor": "d08a3a",
+     "frontColor": "fff6cc",
+     "hitShake": 8.716666666666665,
+     "trailLength": 20,
+     "trailWidth": 3.33,
+     "trailColor": "ffd37f",
+     "lightColor": "ffd37f",
+     "lightRadius": 58,
+     "lightOpacity": 0.7,
+     "sprite": "synapse-proj-torpedo"
+    },
+    "trailLength": 20,
+    "trailWidth": 6.67,
+    "trailColor": "ffd37f",
+    "lightColor": "ffd37f",
+    "lightRadius": 58,
+    "lightOpacity": 0.7,
+    "shootEffect": [
+     "shootBig",
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 10,
+      "length": 31.6,
+      "lifetime": 18,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 8.0,
+      "lenTo": 0,
+      "colorFrom": "fff6cc",
+      "colorTo": "ffd37f",
+      "cone": 22,
+      "interp": "pow5Out"
+     }
+    ],
+    "sprite": "synapse-proj-torpedo",
+    "lightningDamage": 400
+   },
+   "heatColor": "ffd37f"
+  },
+  {
+   "name": "tiamat-maelstrom",
+   "x": 45.6,
+   "y": -79.4,
+   "rotate": true,
+   "rotateSpeed": 2.2,
+   "reload": 110,
+   "shootY": 12.45,
+   "shootSound": "shootMissileLarge",
+   "shoot": {
+    "shots": 4,
+    "shotDelay": 7
+   },
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "shootBig",
+    "smokeEffect": "shootBigSmoke2",
+    "speed": 0,
+    "keepVelocity": false,
+    "collidesAir": false,
+    "spawnUnit": "maelstrom-missile"
+   },
+   "shootWarmupSpeed": 0.06,
+   "minWarmup": 0.8
+  },
+  {
+   "name": "tiamat-pd",
+   "x": 38.0,
+   "y": 80.2,
+   "type": "PointDefenseWeapon",
+   "reload": 4,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 160,
+    "damage": 243.2,
+    "status": "synapse-waterlogged",
+    "statusDuration": 300
+   },
+   "shootY": 9.1
+  },
+  {
+   "name": "tiamat-primordial",
+   "x": 0.0,
+   "y": -87.0,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 0.8,
+   "reload": 420,
+   "shootY": 51.65,
+   "shake": 30,
+   "recoil": 14,
+   "cooldownTime": 380,
+   "shootSound": "small-railgun-crack",
+   "chargeSound": "chargeCorvus",
+   "shoot": {
+    "firstShotDelay": 120
+   },
+   "parentizeEffects": true,
+   "parts": [
+    {
+     "type": "HaloPart",
+     "y": 150,
+     "shapes": 6,
+     "tri": true,
+     "radius": 6,
+     "radiusTo": 6,
+     "triLength": 0,
+     "triLengthTo": 18,
+     "haloRadius": 36,
+     "haloRadiusTo": 36,
+     "haloRotateSpeed": 5,
+     "color": "ffd75e",
+     "progress": "charge",
+     "layer": 110
+    },
+    {
+     "type": "ShapePart",
+     "circle": true,
+     "y": 150,
+     "radius": 0,
+     "radiusTo": 10,
+     "color": "ffffff",
+     "progress": "charge",
+     "layer": 110
+    }
+   ],
+   "bullet": {
+    "type": "RailBulletType",
+    "length": 1800.0,
+    "damage": 32155.0,
+    "pierceDamageFactor": 0.2,
+    "shootEffect": [
+     "instShoot",
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 10,
+      "length": 31.6,
+      "lifetime": 18,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 8.0,
+      "lenTo": 0,
+      "colorFrom": "fff6cc",
+      "colorTo": "ffd37f",
+      "cone": 22,
+      "interp": "pow5Out"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 19.200000000000003,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "colorFrom": "fff6cc",
+      "colorTo": "ffd37f",
+      "lifetime": 14,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6,
+      "sides": 4
+     }
+    ],
+    "pierceEffect": "railHit",
+    "pointEffect": "instTrail",
+    "pointEffectSpace": 20,
+    "hitEffect": [
+     "reactorExplosion",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 58.300000000000004,
+      "strokeFrom": 5.0,
+      "strokeTo": 0,
+      "colorFrom": "fff6cc",
+      "colorTo": "ffd37f",
+      "lifetime": 28,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 15,
+      "length": 63.599999999999994,
+      "lifetime": 32,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 10.0,
+      "lenTo": 0,
+      "colorFrom": "fff6cc",
+      "colorTo": "ffd37f",
+      "cone": 360,
+      "interp": "pow5Out"
+     }
+    ],
+    "chargeEffect": {
+     "type": "ParticleEffect",
+     "particles": 18,
+     "baseLength": 60,
+     "length": -60,
+     "lifetime": 40,
+     "sizeFrom": 0,
+     "sizeTo": 5,
+     "colorFrom": "ffd37f",
+     "colorTo": "fff6cc",
+     "cone": 360,
+     "interp": "pow2In"
+    },
+    "hitShake": 30,
+    "buildingDamageMultiplier": 1.25,
+    "status": "synapse-waterlogged",
+    "statusDuration": 300,
+    "shieldDamageMultiplier": 3
+   },
+   "heatColor": "ffd37f"
+  },
+  {
+   "name": "tiamat-harpoon",
+   "x": 0.0,
+   "y": 247.4,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 1.8,
+   "rotationLimit": 90,
+   "shootY": 0,
+   "recoil": 6,
+   "shootCone": 4,
+   "heatColor": "ffd37f",
+   "layerOffset": 0.001,
+   "reload": 65,
+   "shoot": {
+    "shots": 2,
+    "shotDelay": 4
+   },
+   "shootSound": "harpoon-fire",
+   "bullet": {
+    "type": "BasicBulletType",
+    "speed": 2.4,
+    "lifetime": 450.0,
+    "damage": 12.1,
+    "splashDamage": 45.2,
+    "splashDamageRadius": 47.4,
+    "collidesAir": false,
+    "status": "unmoving",
+    "statusDuration": 75,
+    "sprite": "mine-bullet",
+    "width": 19.2,
+    "height": 19.2,
+    "frontColor": "ffd8b0",
+    "backColor": "d06b53",
+    "shrinkY": 0,
+    "spin": 3,
+    "hitEffect": "blastExplosion",
+    "despawnEffect": "blastExplosion",
+    "despawnHit": true,
+    "hitColor": "9ad8ff"
+   }
+  },
+  {
+   "name": "tiamat-sig",
+   "x": 115.9,
+   "y": 160.0,
+   "mirror": true,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 60,
+   "recoil": 2,
+   "shootY": 0,
+   "shake": 1,
+   "shootSound": "needle-gun-shot",
+   "bullet": {
+    "type": "BasicBulletType",
+    "speed": 3.4,
+    "lifetime": 301.3,
+    "damage": 221.14,
+    "width": 72.0,
+    "height": 72.0,
+    "backColor": "d06b53",
+    "frontColor": "ffa665",
+    "sprite": "large-orb",
+    "shrinkY": 0,
+    "pierce": true,
+    "pierceCap": 3,
+    "splashDamage": 221.14,
+    "splashDamageRadius": 120.0,
+    "trailColor": "d06b53",
+    "trailLength": 10,
+    "trailWidth": 16.0,
+    "status": "melting",
+    "statusDuration": 120,
+    "puddles": 3,
+    "puddleRange": 16,
+    "puddleAmount": 8,
+    "puddleLiquid": "slag"
+   },
+   "shoot": {
+    "type": "ShootSummon",
+    "shots": 4,
+    "x": 0,
+    "y": 0,
+    "radius": 56.0,
+    "spread": 30
+   },
+   "alternate": true,
+   "shootSoundVolume": 0.45
+  }
+ ],
+ "name": "Tiamat",
+ "description": "[lightgray]Role:[] [#ffa665]Naval artillery[] - long-range shells and missiles from the water. [lightgray]Weak:[] aircraft; cannot leave the water.\n\nThe primordial sea. Its spinal silo opens its blast doors, raises and charges an Abyssal Warhead and launches it at targets up to 600 blocks away, where it detonates in a 40-block fireball, a ring of burst lasers and a lightning storm. Its triple-barrelled Primordial cannon lands 26,000-damage rail shots in the meantime. Its bow launcher fires a four-clawed grapple on a giant chain: it bites into its prey and the winch drags it back to the bow, thrashing, where it is pulled under and drowned. Fast prey can pull against the winch.\n\n[accent]Signature:[] Tidal Surge - a rolling wave that shoves and drenches enemies.\n[green]Strength:[] Drenched targets are easy prey for shock weapons.\n[scarlet]Weakness:[] Keel blind spot: +35% damage from air units.",
+ "research": "synapse-kraken",
+ "deathExplosionEffect": [
+  {
+   "type": "ExplosionEffect",
+   "waveColor": "6fd8ff",
+   "sparkColor": "3a92b8",
+   "smokeColor": "6e7080",
+   "waveRad": 158.496,
+   "waveStroke": 4,
+   "sparkRad": 290.5760000000001,
+   "sparkLen": 26.416000000000004,
+   "sparkStroke": 2,
+   "smokeRad": 211.32800000000003,
+   "smokeSize": 18.868571428571432,
+   "smokes": 3,
+   "sparks": 10,
+   "lifetime": 90
+  },
+  {
+   "type": "WaveEffect",
+   "sizeFrom": 0,
+   "sizeTo": 330.2,
+   "strokeFrom": 8,
+   "strokeTo": 0,
+   "colorFrom": "e2fbff",
+   "colorTo": "6fd8ff",
+   "lifetime": 40,
+   "interp": "pow3Out",
+   "lightOpacity": 0.6
+  },
+  {
+   "type": "ParticleEffect",
+   "particles": 30,
+   "length": 264.16,
+   "lifetime": 90,
+   "sizeFrom": 10,
+   "sizeTo": 0,
+   "colorFrom": "6fd8ff",
+   "colorTo": "3a92b8",
+   "cone": 360,
+   "interp": "pow3Out"
+  },
+  "dynamicExplosion"
+ ],
+ "range": 2080.0,
+ "deathSound": "explosion-medium"
+}

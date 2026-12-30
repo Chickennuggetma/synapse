@@ -1,0 +1,49 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Wreck Recaster",
+  "category": "crafting",
+  "research": "synapse-wreck-recaster",
+  "requirements": [
+    "copper/6000",
+    "lead/5000",
+    "graphite/3200",
+    "titanium/2800",
+    "silicon/2400",
+    "surge-alloy/1280"
+  ],
+  "craftTime": 150,
+  "outputItem": "warscrap/56",
+  "itemCapacity": 196,
+  "hasPower": true,
+  "craftEffect": "pulverizeMedium",
+  "updateEffect": "pulverizeSmall",
+  "consumes": {
+    "power": 36.0,
+    "items": {
+      "items": [
+        "scrap/96",
+        "thorium/16"
+      ]
+    }
+  },
+  "description": "Titanic Wreck Recaster: 12×12. 56× output for 16× the input, at a quarter less power per input. Shreds scrap and casts it round a thorium spine: a poor copy of real Warscrap, and slow. The battlefield pays far better - every enemy machine you destroy sends its wreckage straight to your core.",
+  "size": 12,
+  "scaledHealth": 150,
+  "armor": 6,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "ffb070",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+ "name": "Sprat",
+ "description": "A tender for small boats. Mends everything around it, and [accent]its wake[] leaves a mine behind every 6 seconds in a fight.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Naval Reconstructor.[]",
+ "type": "naval",
+ "health": 120,
+ "speed": 0.95,
+ "accel": 0.2,
+ "drag": 0.14,
+ "hitSize": 7,
+ "rotateSpeed": 4,
+ "buildSpeed": 0.3,
+ "trailLength": 10,
+ "trailScl": 0.9,
+ "waveTrailX": 1.8,
+ "waveTrailY": -3,
+ "weapons": [
+  {
+   "name": "micro-heal",
+   "x": 0,
+   "y": 1.5,
+   "reload": 30,
+   "mirror": false,
+   "top": false,
+   "shootY": 2,
+   "recoil": 0.6,
+   "shootSound": "shootLaser",
+   "shootSoundVolume": 0.5,
+   "ejectEffect": "none",
+   "bullet": {
+    "type": "BasicBulletType",
+    "damage": 8,
+    "speed": 3.2,
+    "lifetime": 22,
+    "width": 5,
+    "height": 7,
+    "hitEffect": "hitBulletColor",
+    "shootEffect": "shootSmall",
+    "smokeEffect": "shootSmallSmoke",
+    "healPercent": 2.5,
+    "backColor": "62ae7f",
+    "frontColor": "84f491",
+    "hitColor": "84f491",
+    "collidesTeam": true
+   },
+   "rotate": true
+  }
+ ],
+ "abilities": [
+  {
+   "type": "RepairFieldAbility",
+   "amount": 6,
+   "reload": 160,
+   "range": 48
+  }
+ ],
+ "outlineColor": "565666",
+ "research": "synapse-micro-fabricator",
+ "researchCostMultiplier": 0.5,
+ "outlineRadius": 2,
+ "deathSound": "explosion-small",
+ "softShadowScl": 0.45,
+ "itemCapacity": 0
+}

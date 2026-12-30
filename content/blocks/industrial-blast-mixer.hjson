@@ -1,0 +1,39 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Blast Mixer",
+  "size": 4,
+  "category": "crafting",
+  "research": "blast-mixer",
+  "requirements": [
+    "lead/180",
+    "titanium/120",
+    "multimetal/100"
+  ],
+  "craftTime": 80,
+  "consumes": {
+    "items": {
+      "items": [
+        "pyratite/4",
+        "spore-pod/4"
+      ]
+    },
+    "power": 1.152
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 12,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      }
+    ]
+  },
+  "scaledHealth": 85,
+  "armor": 2,
+  "outputItem": "blast-compound/5",
+  "ambientSound": "loopMachineSpin",
+  "ambientSoundVolume": 0.12,
+  "description": "Four Blast Mixers in one 4x4 housing: four times the input per cycle for 1.25x their output. The affordable step between the vanilla machine and its Titanic version. Built from the same materials as the vanilla Blast Mixer, plus Multimetal."
+}

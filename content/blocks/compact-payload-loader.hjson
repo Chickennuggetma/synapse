@@ -1,0 +1,26 @@
+{
+  "type": "PayloadLoader",
+  "name": "Compact Payload Loader",
+  "size": 3,
+  "category": "units",
+  "research": "synapse-light-payload-loader",
+  "requirements": [
+    "copper/43",
+    "graphite/32",
+    "silicon/32",
+    "titanium/22"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 1.2
+  },
+  "scaledHealth": 50,
+  "itemCapacity": 40,
+  "liquidCapacity": 100,
+  "maxBlockSize": 3,
+  "itemsLoaded": 8,
+  "liquidsLoaded": 40,
+  "loadTime": 2,
+  "maxPowerConsumption": 24.0,
+  "description": "Loads items and liquids into blocks up to 3\u00d73 brought in as payloads, then sends them on."
+}

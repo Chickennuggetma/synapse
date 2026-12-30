@@ -1,0 +1,9 @@
+{
+  "name": "Slimed",
+  "color": "9be870",
+  "speedMultiplier": 0.5,
+  "reloadMultiplier": 0.8,
+  "damage": 0.1,
+  "description": "Coated in caustic sea-slug slime: slowed, sluggish and stinging.",
+  "effect": "none"
+}

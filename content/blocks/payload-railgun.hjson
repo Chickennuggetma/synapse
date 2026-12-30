@@ -1,0 +1,31 @@
+{
+  "type": "PayloadMassDriver",
+  "name": "Payload Railgun",
+  "size": 8,
+  "category": "units",
+  "research": "synapse-payload-catapult",
+  "requirements": [
+    "silicon/360",
+    "titanium/360",
+    "thorium/270",
+    "plastanium/135"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 8.0
+  },
+  "range": 4000,
+  "maxPayloadSize": 7.5,
+  "reload": 160,
+  "chargeTime": 120,
+  "length": 29.67,
+  "grabWidth": 21.33,
+  "grabHeight": 7.33,
+  "rotateSpeed": 2.27,
+  "knockback": 13.333333333333334,
+  "shake": 9,
+  "scaledHealth": 160,
+  "armor": 6,
+  "fogRadius": 6,
+  "description": "Launches payloads up to 7.5\u00d77.5 (blocks or whole units) to another Payload Railgun up to 500 blocks away. Link two by tapping one and then the other."
+}

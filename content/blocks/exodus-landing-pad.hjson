@@ -1,0 +1,19 @@
+{
+ "name": "Exodus Landing Pad",
+ "size": 12,
+ "category": "effect",
+ "health": 24000,
+ "itemCapacity": 6000,
+ "liquidCapacity": 60000,
+ "description": "Receives what an Exodus Launch Pad sends. Items and liquids flow out on every side, units step off, and power goes into the network. Shipments from other sectors wait in orbit until there is room.",
+ "requirements": [
+  "copper/5000",
+  "lead/3500",
+  "titanium/3000",
+  "silicon/2000",
+  "graphite/2500",
+  "thorium/1000",
+  "plastanium/500"
+ ],
+ "research": "synapse-exodus-launch-pad"
+}

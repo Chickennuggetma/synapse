@@ -1,0 +1,6 @@
+{
+  "name": "Flooded",
+  "color": "4a7ab8",
+  "description": "Building status. Water in the works: runs at 60% speed. Dealt by the Bowhead line.",
+  "effect": "none"
+}

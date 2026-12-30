@@ -1,0 +1,101 @@
+{
+ "type": "legs",
+ "name": "Spar Behemoth",
+ "speed": 0.28,
+ "hitSize": 100,
+ "health": 91000,
+ "armor": 40,
+ "rotateSpeed": 3,
+ "legCount": 8,
+ "legLength": 91.2,
+ "legBaseOffset": 14.4,
+ "legMoveSpace": 1.2,
+ "legSpeed": 0.3,
+ "legExtension": -4.8,
+ "legPairOffset": 2,
+ "hovering": true,
+ "allowLegStep": true,
+ "drag": 0.1,
+ "groundLayer": 75,
+ "stepSound": "spar-step",
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "explosionCrawler",
+ "description": "Hunts like a pistol shrimp: its great claw snaps so fast that the air itself boils and hits what is far away. Nearly nothing gets through its plates.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 170,
+   "rotate": true,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 395.0,
+    "damage": 8835.8,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  },
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 58,
+   "rotate": false,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 149.0,
+    "damage": 2466.5,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 91.2,
+   "lifetime": 50,
+   "sizeFrom": 12.16,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "legSplashDamage": 1400,
+ "legSplashRange": 80,
+ "stepShake": 3,
+ "stepSoundVolume": 0.45,
+ "stepSoundPitch": 0.7,
+ "stepSoundPitchRange": 0.2,
+ "engineSize": 0
+}

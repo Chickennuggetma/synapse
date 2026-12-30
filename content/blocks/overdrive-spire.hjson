@@ -1,0 +1,31 @@
+{
+  "type": "OverdriveProjector",
+  "name": "Overdrive Spire",
+  "size": 4,
+  "category": "effect",
+  "research": "overdrive-dome",
+  "description": "Overdrives every block within 40 blocks to 350% speed. Consumes phase fabric and silicon.",
+  "requirements": [
+    "lead/450",
+    "titanium/288",
+    "silicon/315",
+    "plastanium/180",
+    "surge-alloy/234"
+  ],
+  "range": 320,
+  "speedBoost": 3.5,
+  "useTime": 300,
+  "hasBoost": false,
+  "ambientSoundVolume": 0.05,
+  "scaledHealth": 100,
+  "consumes": {
+    "power": 16.0,
+    "items": {
+      "items": [
+        "phase-fabric/1",
+        "silicon/2"
+      ]
+    }
+  },
+  "ambientSound": "overdrive-hum"
+}

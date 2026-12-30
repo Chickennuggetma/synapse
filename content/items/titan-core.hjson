@@ -1,0 +1,9 @@
+{
+  "name": "Titan Core",
+  "color": "ffd37f",
+  "cost": 6.0,
+  "hardness": 8,
+  "charge": 2.5,
+  "research": "synapse-singularium",
+  "description": "The still-beating reactor heart of a boss. Bosses drop several when they fall, and a tier-10 wreck sometimes holds one. A Titan Core Synthesiser can build one from Identitum, Singularium and Warscrap, at ruinous cost.\n\n[accent]Earned by:[] killing giants. Needed for tier 10."
+}

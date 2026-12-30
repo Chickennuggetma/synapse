@@ -1,0 +1,66 @@
+{
+ "type": "mech",
+ "name": "Lasher",
+ "description": "[lightgray]Role:[] [#ffb44d]Warrior[] - melee, mechanical arms carrying shields that turn bullets aside and stop lasers for the allies behind them; cannot heal. [accent]Shift[] (or Block on mobile) raises the shield.\n\nA long whip - the end of it bites hardest - that also lashes allies into firing faster, an aura that cooks enemies near it, and two small shields on its shoulders.\n\n[accent]Kindled:[] fighting up close heats it until a ring of embers burns everything around it. Water puts it out.",
+ "health": 30000,
+ "armor": 20,
+ "speed": 0.4,
+ "hitSize": 33.1,
+ "rotateSpeed": 2.846,
+ "mechFrontSway": 1.08,
+ "mechSideSway": 0.42,
+ "mechStepParticles": true,
+ "stepShake": 0.8,
+ "stepSound": "step-servo",
+ "canDrown": true,
+ "drownTimeMultiplier": 2.4,
+ "outlineColor": "565666",
+ "research": "synapse-clinker",
+ "immunities": [
+  "burning",
+  "melting",
+  "synapse-chilled",
+  "synapse-frozen"
+ ],
+ "weapons": [
+  {
+   "name": "smelter-aim",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 20,
+   "reload": 90,
+   "shootCone": 30,
+   "shootSound": "none",
+   "display": false,
+   "bullet": {
+    "type": "BulletType",
+    "speed": 0.1,
+    "lifetime": 2,
+    "damage": 0,
+    "rangeOverride": 130,
+    "collides": false,
+    "collidesTiles": false,
+    "collidesGround": false,
+    "hittable": false,
+    "absorbable": false,
+    "keepVelocity": false,
+    "shootEffect": "none",
+    "smokeEffect": "none",
+    "hitEffect": "none",
+    "despawnEffect": "none"
+   }
+  }
+ ],
+ "itemCapacity": 0,
+ "mechStride": 21.6,
+ "requirements": {
+  "block": "tetrative-reconstructor",
+  "previous": "clinker"
+ },
+ "deathSound": "explosion-medium",
+ "stepSoundVolume": 0.6,
+ "range": 130,
+ "abilities": []
+}

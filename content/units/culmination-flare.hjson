@@ -1,0 +1,53 @@
+{
+  "name": "Culmination Flare",
+  "hidden": true,
+  "flying": true,
+  "speed": 4.2,
+  "accel": 0.08,
+  "drag": 0.03,
+  "health": 30000,
+  "armor": 40,
+  "hitSize": 18,
+  "rotateSpeed": 9,
+  "engineOffset": 13,
+  "engineSize": 3,
+  "engineColor": "ffa665",
+  "circleTarget": true,
+  "useUnitCap": false,
+  "createWreck": false,
+  "targetAir": true,
+  "targetGround": true,
+  "outlineColor": "565666",
+  "itemCapacity": 0,
+  "range": 220,
+  "fogRadius": 10,
+  "deathSound": "explosion",
+  "description": "A hunter drone launched from the Culmination's segments. It seeks out enemies on its own.",
+  "weapons": [
+    {
+      "name": "",
+      "x": 6,
+      "y": 4,
+      "mirror": true,
+      "reload": 14,
+      "shootCone": 20,
+      "shootSound": "heavy-cannon-boom",
+      "soundPitchMin": 1.3,
+      "soundPitchMax": 1.5,
+      "bullet": {
+        "type": "BasicBulletType",
+        "speed": 9,
+        "lifetime": 26,
+        "damage": 240.0,
+        "width": 7,
+        "height": 14,
+        "sprite": "synapse-proj-dart",
+        "backColor": "d06b53",
+        "frontColor": "ffd8a6",
+        "collidesAir": true,
+        "hitEffect": "hitBulletColor",
+        "hitColor": "ffa665"
+      }
+    }
+  ]
+}

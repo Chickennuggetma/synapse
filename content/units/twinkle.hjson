@@ -1,0 +1,48 @@
+{
+ "name": "Twinkle",
+ "description": "A little repair mech that can hover over walls. [accent]Blink:[] the first time it drops below half health it vanishes, appears 6 blocks away and heals 40%.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Ground Reconstructor.[]",
+ "type": "mech",
+ "canBoost": true,
+ "health": 58,
+ "speed": 0.62,
+ "hitSize": 6,
+ "buildSpeed": 0.25,
+ "weapons": [
+  {
+   "name": "micro-heal",
+   "x": 3.6,
+   "y": 0.6,
+   "reload": 26,
+   "mirror": true,
+   "top": false,
+   "shootY": 2,
+   "recoil": 0.6,
+   "shootSound": "shootLaser",
+   "shootSoundVolume": 0.5,
+   "ejectEffect": "none",
+   "bullet": {
+    "type": "BasicBulletType",
+    "damage": 7,
+    "speed": 3.4,
+    "lifetime": 19,
+    "width": 5,
+    "height": 7,
+    "hitEffect": "hitBulletColor",
+    "shootEffect": "shootSmall",
+    "smokeEffect": "shootSmallSmoke",
+    "healPercent": 2,
+    "backColor": "62ae7f",
+    "frontColor": "84f491",
+    "hitColor": "84f491",
+    "collidesTeam": true
+   }
+  }
+ ],
+ "outlineColor": "565666",
+ "research": "synapse-micro-fabricator",
+ "researchCostMultiplier": 0.5,
+ "outlineRadius": 2,
+ "deathSound": "explosion-small",
+ "softShadowScl": 0.45,
+ "itemCapacity": 0
+}

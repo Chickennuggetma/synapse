@@ -1,0 +1,17 @@
+{
+  "type": "Wall",
+  "name": "Massive Plastanium Wall",
+  "size": 4,
+  "category": "defense",
+  "research": "synapse-huge-plastanium-wall",
+  "requirements": [
+    "plastanium/98",
+    "metaglass/39"
+  ],
+  "health": 13866,
+  "armor": 11,
+  "buildCostMultiplier": 0.667,
+  "insulated": true,
+  "absorbLasers": true,
+  "description": "A 4\u00d74 plastanium wall. Lines up with two 2\u00d72-size walls of the same material. Absorbs lasers and blocks power links."
+}

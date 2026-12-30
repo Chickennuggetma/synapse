@@ -1,0 +1,17 @@
+{
+  "type": "Wall",
+  "name": "Huge Surge Wall",
+  "size": 3,
+  "category": "defense",
+  "research": "surge-wall-large",
+  "requirements": [
+    "surge-alloy/59"
+  ],
+  "health": 9108,
+  "armor": 7,
+  "buildCostMultiplier": 0.8,
+  "description": "A 3\u00d73 surge wall, between the Large and Colossal sizes. A little tougher per tile than smaller walls.",
+  "lightningChance": 0.05,
+  "lightningDamage": 30,
+  "lightningLength": 20
+}

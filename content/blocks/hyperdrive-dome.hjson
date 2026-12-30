@@ -1,0 +1,32 @@
+{
+  "type": "OverdriveProjector",
+  "name": "Hyperdrive Dome",
+  "size": 5,
+  "category": "effect",
+  "research": "synapse-overdrive-spire",
+  "description": "Pushes every block within 56 blocks to 450% speed.",
+  "requirements": [
+    "lead/990",
+    "titanium/630",
+    "silicon/720",
+    "plastanium/405",
+    "surge-alloy/540",
+    "phase-fabric/135"
+  ],
+  "range": 450,
+  "speedBoost": 4.5,
+  "useTime": 300,
+  "hasBoost": false,
+  "ambientSoundVolume": 0.05,
+  "scaledHealth": 120,
+  "consumes": {
+    "power": 28.8,
+    "items": {
+      "items": [
+        "phase-fabric/1",
+        "silicon/3"
+      ]
+    }
+  },
+  "ambientSound": "overdrive-hum"
+}

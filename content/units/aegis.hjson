@@ -1,0 +1,107 @@
+{
+ "type": "flying",
+ "name": "Aegis",
+ "description": "[lightgray]Role:[] [#84f491]Medic[] - unarmed: heals units and blocks, carries shields. [lightgray]Weak:[] cannot fight at all.\n\nA mobile shield generator: a broad bubble, big shield recharges and quick repairs.\n\n[accent]Support only:[] it has no weapons and never attacks.\n\n[accent]Flies and builds:[] it can construct and rebuild blocks like a Poly or a Mega.",
+ "health": 112000,
+ "armor": 28,
+ "speed": 1.39,
+ "hitSize": 44,
+ "rotateSpeed": 2.102,
+ "outlineColor": "565666",
+ "research": "synapse-panacea",
+ "weapons": [
+  {
+   "name": "aegis-sig",
+   "x": 0.0,
+   "y": 8.94,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 14,
+   "recoil": 1.6,
+   "shootY": 13.52,
+   "shake": 1,
+   "shootSound": "shotgun-blast",
+   "bullet": {
+    "type": "FlakBulletType",
+    "speed": 7,
+    "lifetime": 28.6,
+    "damage": 0.89,
+    "width": 11.733333333333333,
+    "height": 17.599999999999998,
+    "backColor": "62ae7f",
+    "frontColor": "84f491",
+    "splashDamage": 0.89,
+    "splashDamageRadius": 32.266666666666666,
+    "explodeRange": 18,
+    "collidesGround": true,
+    "intervalBullet": {
+     "type": "MissileBulletType",
+     "speed": 3.6,
+     "lifetime": 40,
+     "damage": 0.13,
+     "homingPower": 0.2,
+     "homingRange": 120,
+     "width": 5.866666666666666,
+     "height": 8.799999999999999,
+     "backColor": "62ae7f",
+     "frontColor": "84f491",
+     "sprite": "synapse-proj-hornet"
+    },
+    "bulletInterval": 8,
+    "intervalBullets": 1,
+    "intervalRandomSpread": 50,
+    "sprite": "synapse-proj-burst"
+   },
+   "shoot": {
+    "type": "ShootAlternate",
+    "shots": 2,
+    "barrels": 2,
+    "spread": 5.866666666666666
+   }
+  }
+ ],
+ "targetAir": true,
+ "targetGround": true,
+ "itemCapacity": 0,
+ "abilities": [
+  {
+   "type": "RepairFieldAbility",
+   "amount": 344.7,
+   "reload": 150,
+   "range": 158.4
+  },
+  {
+   "type": "ShieldRegenFieldAbility",
+   "amount": 346.7,
+   "max": 3467,
+   "reload": 90,
+   "range": 158.4,
+   "sound": "none"
+  },
+  {
+   "type": "ForceFieldAbility",
+   "radius": 127.6,
+   "regen": 1.02,
+   "max": 2268,
+   "cooldown": 360
+  },
+  {
+   "type": "StatusFieldAbility",
+   "effect": "overclock",
+   "duration": 360,
+   "reload": 420,
+   "range": 158.4
+  }
+ ],
+ "healColor": "84f491",
+ "range": 253.4,
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.08,
+ "drag": 0.04,
+ "engineOffset": 20.07,
+ "engineSize": 4.8,
+ "buildSpeed": 2.84,
+ "deathSound": "explosion-medium"
+}

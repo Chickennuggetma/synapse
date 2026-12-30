@@ -1,0 +1,13 @@
+{
+ "name": "Small Gyroscope",
+ "description": "Fights every lean with a spinning mass. Works on wheels and in the air. Needs energy. [lightgray]Uses up to 4 power a second.[]",
+ "size": 1,
+ "requirements": [
+  "titanium/30",
+  "silicon/30",
+  "lead/20"
+ ],
+ "health": 140,
+ "category": "units",
+ "research": "synapse-vehicle-ballast"
+}

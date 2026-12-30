@@ -1,0 +1,17 @@
+{
+  "type": "Junction",
+  "name": "Arc Junction",
+  "category": "distribution",
+  "research": "synapse-hyper-junction",
+  "requirements": [
+    "titanium/2",
+    "plastanium/1",
+    "surge-alloy/1"
+  ],
+  "speed": 11,
+  "capacity": 6,
+  "displayedSpeed": 32,
+  "health": 200,
+  "description": "A junction for the Arc Conveyor: items cross at 32 per second on each side, so it never slows the line down.",
+  "armor": 5
+}

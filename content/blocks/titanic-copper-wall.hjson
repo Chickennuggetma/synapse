@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Titanic Copper Wall",
+  "description": "A 12\u00d712 copper rampart. Holds 3\u00d7 the health of the same area of vanilla walls, with heavy armour. At this size and height it also stops anti-air fire: bullets that can only hit air units are absorbed when they pass over it.",
+  "size": 12,
+  "category": "defense",
+  "research": "synapse-gargantuan-copper-wall",
+  "requirements": [
+    "copper/1555",
+    "identitum/108"
+  ],
+  "health": 138240,
+  "armor": 22,
+  "buildCostMultiplier": 0.35
+}

@@ -1,0 +1,32 @@
+{
+  "type": "ForceProjector",
+  "name": "Aegis Projector",
+  "size": 4,
+  "category": "effect",
+  "research": "force-projector",
+  "description": "A shield generator for an outpost: a 25-block force field that soaks 6,000 damage. Phase fabric boosts it.",
+  "requirements": [
+    "lead/360",
+    "titanium/270",
+    "silicon/405",
+    "plastanium/135",
+    "thorium/180"
+  ],
+  "radius": 200,
+  "shieldHealth": 6000,
+  "cooldownNormal": 6.0,
+  "cooldownLiquid": 1.2,
+  "cooldownBrokenBase": 0.7,
+  "phaseRadiusBoost": 140,
+  "phaseShieldBoost": 3000,
+  "scaledHealth": 85,
+  "armor": 3,
+  "consumes": {
+    "power": 6.4,
+    "itemsBoost": {
+      "items": [
+        "phase-fabric/1"
+      ]
+    }
+  }
+}

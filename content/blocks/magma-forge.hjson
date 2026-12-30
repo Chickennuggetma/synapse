@@ -1,0 +1,38 @@
+{
+  "type": "AttributeCrafter",
+  "name": "Magma Forge",
+  "category": "crafting",
+  "research": "kiln",
+  "requirements": [
+    "titanium/220",
+    "graphite/150",
+    "silicon/180",
+    "thorium/90",
+    "metaglass/80"
+  ],
+  "craftTime": 60,
+  "outputItem": "magmatite/1",
+  "itemCapacity": 20,
+  "hasPower": true,
+  "attribute": "heat",
+  "baseEfficiency": 0.6,
+  "boostScale": 0.37,
+  "maxBoost": 2.5,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "fireballsmoke",
+  "updateEffectChance": 0.03,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.07,
+  "consumes": {
+    "power": 4.0,
+    "items": {
+      "items": [
+        "titanium/1",
+        "sand/2"
+      ]
+    }
+  },
+  "description": "Melts titanium and sand into Magmatite: 0.6 a second on cold ground, up to 3.1 a second when the whole block sits on magma rock (hot rock and heat vents help too). One titanium and two sand per Magmatite.",
+  "size": 3,
+  "scaledHealth": 90
+}

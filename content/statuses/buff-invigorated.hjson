@@ -1,0 +1,10 @@
+{
+  "name": "Invigorated",
+  "color": "a8f0d0",
+  "permanent": false,
+  "effect": "overclocked",
+  "effectChance": 0.08,
+  "description": "[#a8f0d0]Support buff, tier 2.[] +4% speed, +2% fire rate. Only allies smaller than the support unit receive it, and a unit keeps only its strongest buff.",
+  "speedMultiplier": 1.038,
+  "reloadMultiplier": 1.025
+}

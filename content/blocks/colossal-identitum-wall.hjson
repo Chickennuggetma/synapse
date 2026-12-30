@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Colossal Identitum Wall",
+  "size": 6,
+  "category": "defense",
+  "research": "synapse-giant-identitum-wall",
+  "requirements": [
+    "identitum/311"
+  ],
+  "health": 57600,
+  "armor": 30,
+  "buildCostMultiplier": 0.4,
+  "insulated": true,
+  "absorbLasers": true,
+  "chanceDeflect": 12,
+  "flashHit": true,
+  "description": "An Identitum wall. Absorbs lasers, blocks power links and deflects some bullets."
+}

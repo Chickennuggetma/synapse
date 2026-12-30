@@ -1,0 +1,7 @@
+{
+  "name": "Whipped",
+  "color": "ffb44d",
+  "reloadMultiplier": 1.6,
+  "effect": "none",
+  "description": "Lashed by a Smelter's whip: it fires faster for a while."
+}

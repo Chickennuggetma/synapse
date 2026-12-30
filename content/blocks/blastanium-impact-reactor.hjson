@@ -1,0 +1,56 @@
+{
+  "type": "ImpactReactor",
+  "name": "Blastanium Impact Reactor",
+  "size": 6,
+  "category": "power",
+  "buildVisibility": "shown",
+  "research": "impact-reactor",
+  "requirements": [
+    "lead/2600",
+    "silicon/2000",
+    "graphite/1600",
+    "metaglass/800",
+    "thorium/1600",
+    "plastanium/900",
+    "phase-fabric/800",
+    "surge-alloy/1100"
+  ],
+  "powerProduction": 600,
+  "itemDuration": 120,
+  "warmupSpeed": 0.0006,
+  "itemCapacity": 30,
+  "liquidCapacity": 120,
+  "explosionRadius": 34,
+  "explosionDamage": 30000,
+  "scaledHealth": 160,
+  "armor": 12,
+  "ambientSound": "loopPulse",
+  "ambientSoundVolume": 0.1,
+  "lightColor": "ff7a3a",
+  "consumes": {
+    "item": "synapse-blastanium",
+    "liquid": {
+      "liquid": "cryofluid",
+      "amount": 0.6
+    },
+    "power": 50
+  },
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawRegion",
+        "suffix": "-bottom"
+      },
+      {
+        "type": "DrawPlasma",
+        "plasma1": "ff7a3a",
+        "plasma2": "ffd06b"
+      },
+      {
+        "type": "DrawDefault"
+      }
+    ]
+  },
+  "description": "Detonates blastanium inside a cryofluid-cooled plasma chamber: 36,000 power a second once warmed up. Needs 3,000 power a second to ignite and keep the chamber stable. If it is destroyed while running, it takes a huge area with it."
+}

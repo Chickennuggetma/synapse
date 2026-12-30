@@ -1,0 +1,26 @@
+{
+  "size": 1,
+  "category": "units",
+  "hasPower": false,
+  "scaledHealth": 30,
+  "type": "PayloadMassDriver",
+  "name": "Payload Flinger",
+  "research": "synapse-payload-sling",
+  "requirements": [
+    "copper/18",
+    "graphite/14",
+    "lead/9"
+  ],
+  "range": 320,
+  "maxPayloadSize": 1,
+  "reload": 100,
+  "chargeTime": 60,
+  "length": 3.71,
+  "grabWidth": 2.67,
+  "grabHeight": 0.92,
+  "rotateSpeed": 3,
+  "knockback": 2,
+  "shake": 1,
+  "fogRadius": 3,
+  "description": "A tiny payload launcher for 1\u00d71 payloads (one-tile blocks and the smallest units), thrown to another Payload Flinger up to 40 blocks away. Link two by tapping one and then the other. Needs no power."
+}

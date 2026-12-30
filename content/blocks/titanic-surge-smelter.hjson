@@ -1,0 +1,93 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Surge Smelter",
+  "size": 12,
+  "category": "crafting",
+  "research": "surge-smelter",
+  "requirements": [
+    "silicon/1728",
+    "lead/1728",
+    "thorium/2412",
+    "plastanium/900",
+    "phase-fabric/540",
+    "surge-alloy/540"
+  ],
+  "craftTime": 75,
+  "consumes": {
+    "items": {
+      "items": [
+        "copper/48",
+        "lead/64",
+        "titanium/32",
+        "silicon/48"
+      ]
+    },
+    "power": 34.56
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 128,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffc999",
+        "flameX": 0,
+        "flameY": 0,
+        "lightRadius": 48.0,
+        "flameRadius": 10.5,
+        "flameRadiusIn": 6.8,
+        "flameRadiusMag": 2.0
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffc999",
+        "flameX": 29.76,
+        "flameY": 29.76,
+        "lightRadius": 8,
+        "flameRadius": 5.6,
+        "flameRadiusIn": 3.4,
+        "flameRadiusMag": 1.1
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffc999",
+        "flameX": 29.76,
+        "flameY": -29.76,
+        "lightRadius": 8,
+        "flameRadius": 5.6,
+        "flameRadiusIn": 3.4,
+        "flameRadiusMag": 1.1
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffc999",
+        "flameX": -29.76,
+        "flameY": 29.76,
+        "lightRadius": 8,
+        "flameRadius": 5.6,
+        "flameRadiusIn": 3.4,
+        "flameRadiusMag": 1.1
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffc999",
+        "flameX": -29.76,
+        "flameY": -29.76,
+        "lightRadius": 8,
+        "flameRadius": 5.6,
+        "flameRadiusIn": 3.4,
+        "flameRadiusMag": 1.1
+      }
+    ]
+  },
+  "scaledHealth": 135,
+  "armor": 6,
+  "outputItem": "surge-alloy/56",
+  "craftEffect": "smeltsmoke",
+  "description": "The largest surge alloy works there is. Its arcs light up the whole base. Consumes 48 copper, 64 lead, 32 titanium, 48 silicon per cycle and produces 56 surge alloy: 3.50× the output of 16 surge smelters. The only upgraded tier of this factory, built to be far more efficient than anything before it."
+}

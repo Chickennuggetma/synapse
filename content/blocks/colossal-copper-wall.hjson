@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Colossal Copper Wall",
+  "size": 6,
+  "category": "defense",
+  "research": "synapse-giant-copper-wall",
+  "requirements": [
+    "copper/311"
+  ],
+  "health": 34560,
+  "armor": 15,
+  "buildCostMultiplier": 0.4,
+  "description": "A 6\u00d76 copper wall, half the side of a Titanic wall: two of them line up with one."
+}

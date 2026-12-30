@@ -1,0 +1,36 @@
+{
+  "type": "UnitFactory",
+  "name": "Fortress Forge",
+  "size": 7,
+  "category": "units",
+  "requirements": [
+    "silicon/3000",
+    "thorium/2000",
+    "plastanium/1200",
+    "surge-alloy/800",
+    "synapse-duranium/600",
+    "synapse-quadanium/200"
+  ],
+  "plans": [
+    {
+      "unit": "synapse-redoubt",
+      "time": 3600,
+      "requirements": [
+        "silicon/1200",
+        "plastanium/300",
+        "surge-alloy/200",
+        "synapse-duranium/300",
+        "synapse-quadanium/60"
+      ]
+    }
+  ],
+  "consumes": {
+    "power": 20
+  },
+  "scaledHealth": 200,
+  "armor": 10,
+  "ambientSound": "loopUnitBuilding",
+  "ambientSoundVolume": 0.1,
+  "description": "Casts the Redoubt, tier 1 of the Fortress line - a walking star fort bigger than most tier 5 units - from Duranium and Quadanium. Upgrade it in the Duranium and Quadanium Reconstructors.",
+  "buildVisibility": "hidden"
+}

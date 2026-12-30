@@ -1,0 +1,72 @@
+{
+  "name": "Eschaton",
+  "size": 8,
+  "category": "turret",
+  "research": "foreshadow",
+  "requirements": [
+    "thorium/6000",
+    "plastanium/4000",
+    "phase-fabric/3000",
+    "surge-alloy/4000",
+    "synapse-blastanium/2000",
+    "synapse-neutronium/1500",
+    "synapse-singularium/600",
+    "synapse-identitum/1200",
+    "synapse-magmatite/1500",
+    "synapse-hemocrystal/800",
+    "synapse-warscrap/2000",
+    "synapse-titan-core/12",
+    "synapse-duranium/4000",
+    "synapse-quadanium/2500"
+  ],
+  "health": 900000,
+  "armor": 40,
+  "range": 8000,
+  "reload": 150,
+  "rotateSpeed": 1.1,
+  "shootY": 33.5,
+  "recoil": 2,
+  "shake": 6,
+  "targetAir": true,
+  "targetGround": true,
+  "shootCone": 6,
+  "outlineColor": "2a2a32",
+  "heatColor": "ff4a5a",
+  "shoot": {
+    "firstShotDelay": 50
+  },
+  "chargeSound": "chargeCorvus",
+  "shootSound": "shootCorvus",
+  "configurable": true,
+  "consumes": {
+    "power": 9
+  },
+  "shootType": {
+    "type": "LaserBulletType",
+    "damage": 1600000,
+    "length": 8000,
+    "width": 80,
+    "lifetime": 24,
+    "sideAngle": 35,
+    "sideWidth": 2.2,
+    "sideLength": 160,
+    "colors": [
+      "a0183088",
+      "ff4a5a",
+      "ffe6e0"
+    ],
+    "hitColor": "ff4a5a",
+    "lightColor": "ff4a5a",
+    "shootEffect": "none",
+    "smokeEffect": "none",
+    "hitEffect": "hitMeltdown",
+    "buildingDamageMultiplier": 0.6,
+    "pierceCap": -1,
+    "status": "melting",
+    "statusDuration": 240,
+    "hitShake": 6
+  },
+  "coolantMultiplier": 0,
+  "description": "The last turret. Built from every expensive material there is, it fires everything at once: a crimson lance, missile salvos, gatling slugs, pulse lasers and fire grenades. [accent]Rise[] (in its menu) and it stands up on six legs as the Eschaton Walker and walks wherever it is sent, firing as it goes, with no power at all. Order the walker to [accent]Root[] (or press Root while you control it) and it settles back into the turret where it stands. [lightgray]Reaches 1000 blocks as a turret; the Walker has a quarter of the range and damage.[]",
+  "shootSoundVolume": 0.3
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Blastanium",
+  "color": "e23b3b",
+  "explosiveness": 2.6,
+  "flammability": 0.7,
+  "radioactivity": 0.1,
+  "charge": 0.2,
+  "cost": 1.8,
+  "research": "blast-compound",
+  "description": "An unstable compound far more explosive than blast compound, bound with phase fabric. Used as ammunition by the heaviest turrets. Do not store it next to anything you like."
+}

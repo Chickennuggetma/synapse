@@ -1,0 +1,175 @@
+{
+ "type": "naval",
+ "drag": 0.16,
+ "accel": 0.2,
+ "faceTarget": false,
+ "moveSoundVolume": 1.1,
+ "moveSound": "shipMoveBig",
+ "trailScl": 4,
+ "controller": "DefenderAI",
+ "buildSpeed": 4,
+ "health": 240000,
+ "speed": 0.55,
+ "hitSize": 138.6,
+ "armor": 38,
+ "rotateSpeed": 1.028,
+ "trailLength": 90,
+ "waveTrailX": 44,
+ "waveTrailY": -104,
+ "abilities": [
+  {
+   "type": "ShieldRegenFieldAbility",
+   "amount": 61.6,
+   "max": 2400.0,
+   "reload": 60,
+   "range": 320,
+   "sound": "none"
+  },
+  {
+   "type": "StatusFieldAbility",
+   "effect": "overclock",
+   "duration": 400,
+   "reload": 300,
+   "range": 320
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "oxynoe",
+   "spawnTime": 1500,
+   "spawnX": 0,
+   "spawnY": -62.5
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "flare",
+   "spawnTime": 540,
+   "spawnX": -26,
+   "spawnY": -40
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "flare",
+   "spawnTime": 540,
+   "spawnX": 26,
+   "spawnY": -40
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "flare",
+   "spawnTime": 540,
+   "spawnX": 0,
+   "spawnY": -62
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 108.1,
+   "angle": 360,
+   "width": 9,
+   "max": 30000,
+   "regen": 4,
+   "cooldown": 420,
+   "whenShooting": false,
+   "pushUnits": false
+  }
+ ],
+ "weapons": [
+  {
+   "name": "hexabranch-repair",
+   "x": 23.8,
+   "y": -3.55,
+   "type": "RepairBeamWeapon",
+   "rotate": true,
+   "reload": 1,
+   "repairSpeed": 2.4,
+   "fractionRepairSpeed": 0.04,
+   "beamWidth": 1.2,
+   "laserColor": "84f491",
+   "healColor": "84f491",
+   "targetBuildings": true,
+   "shootY": 6.75,
+   "bullet": {
+    "type": "BulletType",
+    "maxRange": 220
+   }
+  },
+  {
+   "name": "hexabranch-sig",
+   "x": 23.1,
+   "y": 116.85,
+   "mirror": true,
+   "rotate": true,
+   "rotateSpeed": 6,
+   "reload": 30,
+   "recoil": 0,
+   "shootY": 0,
+   "shootSound": "none",
+   "bullet": {
+    "type": "PointLaserBulletType",
+    "damage": 260,
+    "damageInterval": 5,
+    "maxRange": 300,
+    "lifetime": 40,
+    "color": "84f491",
+    "hitColor": "84f491",
+    "status": "electrified",
+    "statusDuration": 60,
+    "hitEffect": "hitLaserBlast",
+    "beamEffect": "hitLaser",
+    "oscMag": 0.25
+   },
+   "continuous": true,
+   "alwaysContinuous": true,
+   "aimChangeSpeed": 3.2,
+   "activeSound": "beamLustre",
+   "activeSoundVolume": 0.6,
+   "alternate": false
+  }
+ ],
+ "name": "Hexabranch",
+ "description": "[lightgray]Role:[] [#84f491]Naval support[] - repair beams and healing missiles. [lightgray]Weak:[] fire; almost no guns of its own.\n\nA gentle giant. It has no guns: its trailing tendrils spear any enemy that comes close and latch onto damaged allies to pump healing into them, and Flares lift off its deck around the Oxynoe it carries.\n\n[accent]Signature:[] Biolume Cloud - glowing ink that disarms enemies and heals allies inside.\n[green]Strength:[] Shuts enemy weapons down.\n[scarlet]Weakness:[] Soft-bodied: +60% damage while burning.",
+ "research": "synapse-tethys",
+ "deathExplosionEffect": [
+  {
+   "type": "ExplosionEffect",
+   "waveColor": "84f491",
+   "sparkColor": "62ae7f",
+   "smokeColor": "6e7080",
+   "waveRad": 92.16000000000001,
+   "waveStroke": 4,
+   "sparkRad": 168.96000000000004,
+   "sparkLen": 15.360000000000003,
+   "sparkStroke": 2,
+   "smokeRad": 122.88000000000002,
+   "smokeSize": 10.971428571428573,
+   "smokes": 3,
+   "sparks": 10,
+   "lifetime": 90
+  },
+  {
+   "type": "WaveEffect",
+   "sizeFrom": 0,
+   "sizeTo": 192,
+   "strokeFrom": 8,
+   "strokeTo": 0,
+   "colorFrom": "efffd8",
+   "colorTo": "84f491",
+   "lifetime": 40,
+   "interp": "pow3Out",
+   "lightOpacity": 0.6
+  },
+  {
+   "type": "ParticleEffect",
+   "particles": 30,
+   "length": 153.60000000000002,
+   "lifetime": 90,
+   "sizeFrom": 10,
+   "sizeTo": 0,
+   "colorFrom": "84f491",
+   "colorTo": "62ae7f",
+   "cone": 360,
+   "interp": "pow3Out"
+  },
+  "dynamicExplosion"
+ ],
+ "deathSound": "explosion-medium"
+}

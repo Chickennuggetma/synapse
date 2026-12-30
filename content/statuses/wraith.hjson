@@ -1,0 +1,10 @@
+{
+  "name": "Wraith",
+  "color": "b48cff",
+  "damageMultiplier": 0.8,
+  "healthMultiplier": 0.85,
+  "speedMultiplier": 1.15,
+  "permanent": false,
+  "effect": "none",
+  "description": "Raised by the Paragrim from its own wreck. It fights for the Paragrim's side, and fades in half a minute."
+}

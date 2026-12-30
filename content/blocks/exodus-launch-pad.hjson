@@ -1,0 +1,19 @@
+{
+ "name": "Exodus Launch Pad",
+ "size": 12,
+ "category": "effect",
+ "health": 24000,
+ "itemCapacity": 2000,
+ "liquidCapacity": 20000,
+ "description": "Launches everything at once: [accent]all kinds of items and liquids together, units and power[]. Lands at an Exodus Landing Pad, in the sector you choose or on this map.\n\nTap it to choose what goes, where to, and whether it launches by itself. Units: order them onto the pad, or send them in on payload conveyors.",
+ "requirements": [
+  "copper/6000",
+  "lead/4500",
+  "titanium/4000",
+  "silicon/3500",
+  "thorium/2000",
+  "plastanium/900",
+  "surge-alloy/400"
+ ],
+ "research": "advanced-launch-pad"
+}

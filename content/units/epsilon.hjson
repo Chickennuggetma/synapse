@@ -1,0 +1,132 @@
+{
+ "type": "flying",
+ "flying": true,
+ "controller": "BuilderAI",
+ "isEnemy": false,
+ "targetBuildingsMobile": false,
+ "lowAltitude": true,
+ "drag": 0.05,
+ "accel": 0.11,
+ "fogRadius": 0,
+ "outlineColor": "565666",
+ "engineColor": "ffd37f",
+ "name": "Epsilon",
+ "health": 650,
+ "armor": 3,
+ "hitSize": 16.1,
+ "speed": 3.6,
+ "rotateSpeed": 17,
+ "mineTier": 3,
+ "mineSpeed": 10,
+ "buildSpeed": 1.6,
+ "itemCapacity": 110,
+ "engineOffset": 7.83,
+ "weapons": [
+  {
+   "name": "epsilon-blaster",
+   "x": 3.75,
+   "y": 8,
+   "reload": 12,
+   "top": false,
+   "inaccuracy": 3,
+   "shootSound": "shootAlpha-q17",
+   "bullet": {
+    "type": "LaserBoltBulletType",
+    "speed": 4,
+    "damage": 20.9,
+    "width": 2,
+    "height": 6,
+    "lifetime": 70,
+    "backColor": "ffd37f",
+    "frontColor": "ffffff",
+    "hitColor": "ffd37f",
+    "trailColor": "ffd37f",
+    "trailWidth": 1.4,
+    "trailLength": 5,
+    "homingPower": 0.04,
+    "buildingDamageMultiplier": 0.01,
+    "hitEffect": [
+     "hitBulletColor",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 20.55166666666667,
+      "strokeFrom": 4.1,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 25,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 12,
+      "length": 22.419999999999998,
+      "lifetime": 29,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "lenFrom": 8.2,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 360,
+      "interp": "pow5Out"
+     }
+    ],
+    "despawnEffect": [
+     "hitBulletColor",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 14.946666666666667,
+      "strokeFrom": 3,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 16,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     }
+    ],
+    "shootEffect": [
+     "shootBig",
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 8,
+      "length": 24.4,
+      "lifetime": 18,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "lenFrom": 5.75,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 22,
+      "interp": "pow5Out"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 13.799999999999999,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 14,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6,
+      "sides": 4
+     }
+    ]
+   },
+   "shootY": 2.35,
+   "shootSoundVolume": 0.36
+  }
+ ],
+ "description": "The Vanguard core's builder. Tougher and faster at building than the Gamma, and it can mine titanium.\n\n[accent]Basic move:[] Patch - mends itself a little every few seconds.\n[green]Strength:[] Keeps the base standing.\n[scarlet]Weakness:[] Light frame: +20% damage taken.",
+ "hidden": false,
+ "engineSize": 1.4
+}

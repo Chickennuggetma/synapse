@@ -1,0 +1,7 @@
+{
+ "name": "Loose Earth",
+ "description": "Wading through ground that a burrower has torn up.",
+ "color": "908680",
+ "speedMultiplier": 0.5,
+ "dragMultiplier": 1.2
+}

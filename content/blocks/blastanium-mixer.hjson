@@ -1,0 +1,72 @@
+{
+  "type": "GenericCrafter",
+  "name": "Blastanium Mixer",
+  "size": 3,
+  "category": "crafting",
+  "research": "blast-mixer",
+  "description": "Binds blast compound, sand and coal with oil and phase fabric into Blastanium. ",
+  "requirements": [
+    "lead/270",
+    "titanium/180",
+    "silicon/225",
+    "plastanium/108",
+    "thorium/135",
+    "phase-fabric/54"
+  ],
+  "craftTime": 90,
+  "outputItem": "blastanium/1",
+  "hasPower": true,
+  "hasItems": true,
+  "hasLiquids": true,
+  "itemCapacity": 20,
+  "liquidCapacity": 30,
+  "craftEffect": {
+    "type": "ExplosionEffect",
+    "waveColor": "e23b3b",
+    "sparkColor": "ff9a6a",
+    "smokeColor": "6e7080",
+    "waveRad": 15,
+    "sparkRad": 22,
+    "smokes": 2,
+    "sparks": 6,
+    "lifetime": 30
+  },
+  "updateEffect": "fireSmoke",
+  "updateEffectChance": 0.04,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.1,
+  "scaledHealth": 50,
+  "armor": 0,
+  "baseExplosiveness": 2,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "ff5a3a",
+        "alpha": 0.85,
+        "glowScale": 5,
+        "glowIntensity": 0.6
+      }
+    ]
+  },
+  "consumes": {
+    "power": 3.6,
+    "items": {
+      "items": [
+        "blast-compound/4",
+        "sand/3",
+        "coal/3",
+        "phase-fabric/1"
+      ]
+    },
+    "liquid": {
+      "liquid": "oil",
+      "amount": 0.25
+    }
+  }
+}

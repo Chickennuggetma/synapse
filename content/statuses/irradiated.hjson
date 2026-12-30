@@ -1,0 +1,7 @@
+{
+  "name": "Irradiated",
+  "color": "b8ff5a",
+  "damage": 0.3,
+  "description": "Bathed in orbital radiation: loses health, and bursts with radiation that hurts its allies when it dies. Buildings: lose 1% of their health a second, and it spreads to neighbouring blocks.",
+  "effect": "none"
+}

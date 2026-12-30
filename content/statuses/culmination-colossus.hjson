@@ -1,0 +1,8 @@
+{
+  "name": "Colossus",
+  "color": "ff7a3c",
+  "permanent": true,
+  "show": false,
+  "healthMultiplier": 4,
+  "description": "The Culmination's mass: every kind of damage (percentage-based included) is divided by four."
+}

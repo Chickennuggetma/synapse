@@ -1,0 +1,9 @@
+{
+  "name": "Identitum",
+  "color": "b98af0",
+  "cost": 2.2,
+  "charge": 0.3,
+  "hardness": 4,
+  "research": "surge-alloy",
+  "description": "A dense, self-similar crystal forged from surge alloy, plastanium and thorium in water. Every fragment repeats the lattice of the whole. Used in the top tier of walls, drills, healing, shields and unit production."
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Elite",
+  "description": "A hardened killer. +16% damage, +16% toughness, +10% fire rate.",
+  "color": "ffb84d",
+  "damageMultiplier": 1.16,
+  "healthMultiplier": 1.16,
+  "reloadMultiplier": 1.1,
+  "permanent": false,
+  "effect": "none"
+}

@@ -1,0 +1,73 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Blastanium Mixer",
+  "size": 6,
+  "category": "crafting",
+  "research": "synapse-blastanium-mixer",
+  "description": "Four mixing vats in one reinforced housing: four times the inputs for 5 Blastanium per cycle. The affordable step between the vanilla machine and its Titanic version. Built from the same materials as the Blastanium Mixer, plus Multimetal.",
+  "requirements": [
+    "lead/1188",
+    "titanium/992",
+    "silicon/1230",
+    "plastanium/596",
+    "thorium/754",
+    "phase-fabric/238",
+    "multimetal/250"
+  ],
+  "craftTime": 90,
+  "outputItem": "blastanium/5",
+  "hasPower": true,
+  "hasItems": true,
+  "hasLiquids": true,
+  "itemCapacity": 32,
+  "liquidCapacity": 120,
+  "craftEffect": {
+    "type": "ExplosionEffect",
+    "waveColor": "e23b3b",
+    "sparkColor": "ff9a6a",
+    "smokeColor": "6e7080",
+    "waveRad": 24,
+    "sparkRad": 34,
+    "smokes": 2,
+    "sparks": 6,
+    "lifetime": 30
+  },
+  "updateEffect": "fireSmoke",
+  "updateEffectChance": 0.04,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.1,
+  "scaledHealth": 70,
+  "armor": 2,
+  "baseExplosiveness": 4,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "ff5a3a",
+        "alpha": 0.85,
+        "glowScale": 5,
+        "glowIntensity": 0.6
+      }
+    ]
+  },
+  "consumes": {
+    "power": 14.4,
+    "items": {
+      "items": [
+        "blast-compound/16",
+        "sand/12",
+        "coal/12",
+        "phase-fabric/4"
+      ]
+    },
+    "liquid": {
+      "liquid": "oil",
+      "amount": 1.0
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Reinforced Power Node",
+  "size": 1,
+  "category": "power",
+  "research": "power-node",
+  "requirements": [
+    "copper/3",
+    "lead/6",
+    "titanium/3"
+  ],
+  "laserRange": 12,
+  "maxNodes": 16,
+  "scaledHealth": 60,
+  "description": "A power node with a reach of 12 blocks that links up to 16 blocks. A small dynamo in its base makes a little power of its own: 2.4 power/s."
+}

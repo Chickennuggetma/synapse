@@ -1,0 +1,32 @@
+{
+  "type": "GenericCrafter",
+  "name": "Blood Centrifuge",
+  "description": "Spins Spar Ichor until the blood crystallises into Hemocrystal.",
+  "size": 2,
+  "category": "crafting",
+  "buildVisibility": "shown",
+  "health": 640,
+  "craftTime": 60,
+  "hasPower": true,
+  "hasLiquids": true,
+  "hasItems": true,
+  "consumes": {
+    "liquid": {
+      "liquid": "synapse-spar-ichor",
+      "amount": 0.2
+    },
+    "power": 1.2
+  },
+  "research": "separator",
+  "itemCapacity": 20,
+  "liquidCapacity": 60,
+  "updateEffect": "none",
+  "craftEffect": "none",
+  "requirements": [
+    "copper/60",
+    "lead/50",
+    "silicon/40",
+    "graphite/30"
+  ],
+  "outputItem": "synapse-hemocrystal/1"
+}

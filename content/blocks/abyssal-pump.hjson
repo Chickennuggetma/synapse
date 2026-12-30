@@ -1,0 +1,22 @@
+{
+  "type": "Pump",
+  "name": "Abyssal Pump",
+  "size": 6,
+  "pumpAmount": 0.34,
+  "liquidCapacity": 800,
+  "category": "liquid",
+  "consumes": {
+    "power": 7.0
+  },
+  "research": "synapse-turbine-pump",
+  "scaledHealth": 60,
+  "requirements": [
+    "copper/320",
+    "metaglass/360",
+    "silicon/120",
+    "titanium/160",
+    "thorium/140",
+    "plastanium/80"
+  ],
+  "description": "Pumps up to 734 liquid per second when every tile stands in liquid."
+}

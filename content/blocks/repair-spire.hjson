@@ -1,0 +1,28 @@
+{
+  "type": "RepairTurret",
+  "name": "Repair Spire",
+  "size": 4,
+  "category": "units",
+  "research": "synapse-repair-array",
+  "requirements": [
+    "silicon/400",
+    "thorium/320",
+    "plastanium/260",
+    "surge-alloy/150",
+    "magmatite/120"
+  ],
+  "repairSpeed": 150,
+  "repairRadius": 260,
+  "powerUse": 25,
+  "length": 14.0,
+  "beamWidth": 1.8,
+  "pulseRadius": 10.4,
+  "pulseStroke": 3.1,
+  "acceptCoolant": true,
+  "coolantUse": 0.4,
+  "coolantMultiplier": 1.6,
+  "scaledHealth": 120,
+  "ambientSoundVolume": 0.05,
+  "description": "Repairs one unit at a time: 9,000 health a second, 32 blocks out. Coolant makes it up to 2.6x faster. Built for tier 7-8 units.",
+  "ambientSound": "repair-hum-loop"
+}

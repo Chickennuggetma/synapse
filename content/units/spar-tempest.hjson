@@ -1,0 +1,88 @@
+{
+ "type": "flying",
+ "flying": true,
+ "name": "Spar Tempest",
+ "speed": 0.45,
+ "hitSize": 190,
+ "health": 1000000,
+ "armor": 60,
+ "rotateSpeed": 6,
+ "accel": 0.08,
+ "drag": 0.04,
+ "engineSize": 0,
+ "circleTarget": true,
+ "lowAltitude": true,
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "explosionCrawler",
+ "description": "An oarfish of the sky, full of charge like an electric eel. It shocks everything near it and calls bolts down out of the clouds.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 130,
+   "rotate": true,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 180,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 410.5,
+    "damage": 17745.0,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  },
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 60,
+   "rotate": false,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 303.0,
+    "damage": 5460.0,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 240.0,
+   "lifetime": 50,
+   "sizeFrom": 32.0,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ]
+}

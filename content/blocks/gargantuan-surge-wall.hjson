@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Gargantuan Surge Wall",
+  "size": 10,
+  "category": "defense",
+  "research": "synapse-mammoth-surge-wall",
+  "requirements": [
+    "surge-alloy/1008",
+    "identitum/50"
+  ],
+  "health": 276000,
+  "armor": 43,
+  "buildCostMultiplier": 0.367,
+  "lightningChance": 0.05,
+  "lightningDamage": 30,
+  "lightningLength": 20,
+  "description": "A 10\u00d710 surge wall. One size under the Titanic wall, for gaps it does not fit. Releases arcs of lightning when hit."
+}

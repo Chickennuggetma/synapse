@@ -1,0 +1,12 @@
+{
+ "name": "Small Vehicle Frame",
+ "description": "A light plate to build on. Weighs a third of a wall and joins the other parts together.",
+ "size": 1,
+ "requirements": [
+  "copper/4",
+  "titanium/2"
+ ],
+ "health": 90,
+ "category": "units",
+ "research": "synapse-vehicle-core"
+}

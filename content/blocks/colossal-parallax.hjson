@@ -1,0 +1,30 @@
+{
+  "type": "TractorBeamTurret",
+  "name": "Libration",
+  "size": 6,
+  "category": "turret",
+  "research": "synapse-massive-parallax",
+  "requirements": [
+    "silicon/2000",
+    "plastanium/900",
+    "surge-alloy/500",
+    "phase-fabric/300"
+  ],
+  "hasPower": true,
+  "targetAir": true,
+  "targetGround": false,
+  "range": 1080,
+  "force": 170,
+  "scaledForce": 75,
+  "damage": 14,
+  "laserWidth": 1.4,
+  "rotateSpeed": 4,
+  "shootLength": 21.6,
+  "scaledHealth": 300,
+  "laserColor": "bfe0ff",
+  "consumes": {
+    "power": 40
+  },
+  "description": "A 6\u00d76 tractor-beam turret, the Parallax grown up: pulls air units in from 135 blocks with 14.2\u00d7 the force of a Parallax and burns them while it holds them.",
+  "shootSound": "parallax-tractor"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "Medium Ground Piston",
+ "description": "Shoves a foot into the ground below it: lifts that side, tips the vehicle, sets it back on its wheels, or makes it hop. I works all of them, Key Controller for each one.",
+ "size": 2,
+ "requirements": [
+  "titanium/80",
+  "graphite/80",
+  "silicon/32"
+ ],
+ "health": 1040,
+ "category": "units",
+ "research": "synapse-vehicle-jack"
+}

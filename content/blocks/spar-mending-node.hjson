@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Mending Node",
+  "size": 2,
+  "health": 4500,
+  "armor": 14,
+  "description": "A pulsing organ that knits flesh: it slowly heals the colony's organisms and tissue around it.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

@@ -1,0 +1,98 @@
+{
+ "template": "TankUnitType",
+ "type": "tank",
+ "name": "Pike",
+ "description": "[lightgray]Role:[] [#ffa665]Breakthrough[] - the thickest hull of any line; main guns that ignore armour. [lightgray]Weak:[] main guns cannot hit aircraft; slow; weak from behind.\n\nA light tank. Rolls out of the Ground Factory with a single quick-firing cannon. Tanks cost twice as much to upgrade, but are far tougher than anything else of their tier.\n\n[accent]Basic move:[] Shove - every few seconds it nudges and knocks the nearest ground enemy.\n[green]Strength:[] Frontal armour: -30% damage from the front.\n[scarlet]Weakness:[] Thin rear: +50% damage from behind.",
+ "health": 740.0,
+ "armor": 6,
+ "speed": 0.75,
+ "hitSize": 14.4,
+ "rotateSpeed": 2.6,
+ "outlineColor": "565666",
+ "researchCostMultiplier": 1,
+ "envDisabled": 0,
+ "crushDamage": 0.5,
+ "treadRects": [
+  {
+   "x": -23.0,
+   "y": -41.0,
+   "width": 9,
+   "height": 80
+  }
+ ],
+ "treadFrames": 8,
+ "treadPullOffset": 0,
+ "itemCapacity": 0,
+ "drownTimeMultiplier": 1.5,
+ "tankMoveVolume": 0.4,
+ "research": "dagger",
+ "weapons": [
+  {
+   "name": "pike-cannon",
+   "x": 0.0,
+   "y": 1.0,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 3.5,
+   "shootY": 7.11,
+   "reload": 40,
+   "recoil": 1.2,
+   "shootSound": "battle-rifle-shot",
+   "layerOffset": 0.0001,
+   "bullet": {
+    "backColor": "d06b53",
+    "frontColor": "fff0b8",
+    "hitColor": "ffa665",
+    "trailColor": "ffa665",
+    "type": "BasicBulletType",
+    "damage": 27,
+    "speed": 5.3,
+    "lifetime": 53,
+    "width": 7,
+    "height": 10,
+    "hitEffect": "hitBulletColor",
+    "shootEffect": "shootSmall",
+    "smokeEffect": "shootSmallSmoke",
+    "trailLength": 4,
+    "trailWidth": 1.6,
+    "collidesAir": false,
+    "knockback": 2.5,
+    "sprite": "synapse-proj-tracer",
+    "status": "synapse-breached",
+    "statusDuration": 100
+   }
+  },
+  {
+   "name": "pike-pd",
+   "type": "PointDefenseWeapon",
+   "x": 0.0,
+   "y": -5.0,
+   "mirror": false,
+   "reload": 14,
+   "targetInterval": 8,
+   "targetSwitchInterval": 8,
+   "shootY": 1.85,
+   "layerOffset": 0.0002,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 80,
+    "damage": 10
+   }
+  }
+ ],
+ "requirements": {
+  "block": "ground-factory",
+  "requirements": [
+   "silicon/54",
+   "lead/40",
+   "titanium/32",
+   "graphite/22"
+  ],
+  "time": 2400
+ },
+ "deathSound": "explosion-small",
+ "abilities": [],
+ "softShadowScl": 0.45
+}

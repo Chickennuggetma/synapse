@@ -1,0 +1,16 @@
+{
+  "type": "LiquidRouter",
+  "name": "Cistern",
+  "size": 4,
+  "liquidCapacity": 3500,
+  "category": "liquid",
+  "solid": true,
+  "health": 888,
+  "research": "liquid-tank",
+  "liquidPadding": 2.0,
+  "requirements": [
+    "titanium/53",
+    "metaglass/71"
+  ],
+  "description": "Stores 3500 units of one liquid and outputs it to all sides."
+}

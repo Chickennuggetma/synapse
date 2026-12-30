@@ -1,0 +1,50 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Melter",
+  "size": 3,
+  "category": "crafting",
+  "craftTime": 10,
+  "outputLiquid": {
+    "liquid": "slag",
+    "amount": 1.0
+  },
+  "outputsLiquid": true,
+  "hasLiquids": true,
+  "hasPower": true,
+  "liquidCapacity": 400,
+  "itemCapacity": 16,
+  "consumes": {
+    "power": 2.8,
+    "items": {
+      "items": [
+        "scrap/4"
+      ]
+    }
+  },
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawRegion",
+        "suffix": "-bottom"
+      },
+      {
+        "type": "DrawLiquidTile",
+        "drawLiquid": "slag"
+      },
+      {
+        "type": "DrawDefault"
+      }
+    ]
+  },
+  "scaledHealth": 85,
+  "armor": 2,
+  "requirements": [
+    "copper/180",
+    "lead/210",
+    "graphite/270",
+    "multimetal/60"
+  ],
+  "research": "melter",
+  "description": "Melts 24 scrap per second into 60 slag per second (1.25x the slag of 4 Melters). The affordable step between the vanilla machine and its Titanic version. Built from the same materials as the vanilla Melter, plus Multimetal."
+}

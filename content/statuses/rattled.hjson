@@ -1,0 +1,8 @@
+{
+  "name": "Rattled",
+  "color": "f0d060",
+  "damageMultiplier": 0.7,
+  "reloadMultiplier": 0.9,
+  "description": "Shaken by a raid: its shots hit 30% softer.",
+  "effect": "none"
+}

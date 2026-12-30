@@ -1,0 +1,61 @@
+{
+  "type": "LaserTurret",
+  "name": "Sunspear",
+  "research": "meltdown",
+  "requirements": [
+    "silicon/5000",
+    "plastanium/2000",
+    "surge-alloy/1800",
+    "phase-fabric/1200",
+    "neutronium/600",
+    "singularium/300",
+    "identitum/300"
+  ],
+  "range": 1400,
+  "reload": 300,
+  "shootDuration": 300,
+  "firingMoveFract": 0.25,
+  "recoil": 3,
+  "shake": 3,
+  "rotateSpeed": 1.2,
+  "unitSort": "strongest",
+  "targetAir": true,
+  "shootY": 50,
+  "shootSound": "none",
+  "loopSound": "sunspear-beam-loop",
+  "loopSoundVolume": 0.9,
+  "scaledHealth": 1600,
+  "armor": 24,
+  "coolantMultiplier": 0.4,
+  "consumes": {
+    "power": 90.0,
+    "coolant": {
+      "amount": 1.5
+    }
+  },
+  "heatColor": "fff0a0",
+  "outlineColor": "3f414c",
+  "shootType": {
+    "type": "ContinuousLaserBulletType",
+    "damage": 10000,
+    "length": 1400,
+    "width": 16,
+    "pierceArmor": true,
+    "buildingDamageMultiplier": 3e-05,
+    "status": "melting",
+    "statusDuration": 120,
+    "colors": [
+      "f0a83c55",
+      "f0a83caa",
+      "fff6b0",
+      "ffffff"
+    ],
+    "lightColor": "fff6b0",
+    "hitEffect": "hitMeltHeal",
+    "largeHit": true,
+    "incendChance": 0
+  },
+  "description": "A focusing dish that holds a beam of starlight on the strongest enemy in 175 blocks for five seconds, then cools for five. Every unit in the beam loses [accent]1.8% of its maximum health a second[] - air or ground, armour ignored. Drinks power and coolant. Ablative plating: no hit takes more than 4% of it, and it loses at most 12% a second.",
+  "size": 6,
+  "category": "turret"
+}

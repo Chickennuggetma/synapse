@@ -1,0 +1,56 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Identitum Forge",
+  "size": 6,
+  "category": "crafting",
+  "research": "synapse-identitum-forge",
+  "requirements": [
+    "silicon/634",
+    "lead/792",
+    "thorium/636",
+    "plastanium/436",
+    "surge-alloy/328",
+    "multimetal/250"
+  ],
+  "craftTime": 90,
+  "outputItem": "identitum/5",
+  "itemCapacity": 28,
+  "hasPower": true,
+  "hasLiquids": true,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "pulverizeSmall",
+  "consumes": {
+    "power": 12.8,
+    "items": {
+      "items": [
+        "surge-alloy/12",
+        "plastanium/4",
+        "thorium/4"
+      ]
+    },
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.8
+    }
+  },
+  "description": "Industrial Identitum Forge: 6×6. 5× output for 4× the input. Forges Identitum from 3 surge alloy, 1 plastanium and 1 thorium, quenched in water. Built from the same materials as the Identitum Forge, plus Multimetal.",
+  "liquidCapacity": 40,
+  "scaledHealth": 60,
+  "armor": 2,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "d9b4ff",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Bleeding",
+  "description": "Losing blood: takes damage over time and moves a little slower.",
+  "damage": 0.22,
+  "speedMultiplier": 0.9,
+  "color": "bc2634",
+  "effect": "none"
+}

@@ -1,0 +1,102 @@
+{
+ "type": "flying",
+ "name": "Elysium",
+ "description": "[lightgray]Role:[] [#84f491]Medic[] - unarmed: heals units and blocks, carries shields. [lightgray]Weak:[] cannot fight at all.\n\nThe last word in support. It cannot attack, but nothing near it dies easily.\n\n[accent]Support only:[] it has no weapons and never attacks.\n\n[accent]Flies and builds:[] it can construct and rebuild blocks like a Poly or a Mega.",
+ "health": 1050000,
+ "armor": 60,
+ "speed": 1.0,
+ "hitSize": 173.2,
+ "rotateSpeed": 1.447,
+ "outlineColor": "565666",
+ "research": "synapse-haven",
+ "weapons": [
+  {
+   "name": "elysium-sig",
+   "x": 113.13,
+   "y": 18.41,
+   "mirror": true,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 60,
+   "recoil": 1.6,
+   "shootY": 19.08,
+   "shake": 1,
+   "shootSound": "sonic-cannon-blast-q17",
+   "bullet": {
+    "type": "MissileBulletType",
+    "speed": 6,
+    "lifetime": 33.3,
+    "damage": 1.88,
+    "width": 24.773333333333333,
+    "height": 37.16,
+    "backColor": "62ae7f",
+    "frontColor": "84f491",
+    "homingPower": 0.08,
+    "trailColor": "62ae7f",
+    "trailLength": 8,
+    "trailWidth": 4.954666666666667,
+    "knockback": -6,
+    "sprite": "synapse-proj-swarm"
+   },
+   "shoot": {
+    "shots": 4,
+    "shotDelay": 4
+   },
+   "alternate": true,
+   "shootSoundVolume": 0.5
+  }
+ ],
+ "targetAir": true,
+ "targetGround": true,
+ "itemCapacity": 0,
+ "abilities": [
+  {
+   "type": "RepairFieldAbility",
+   "amount": 1847.2,
+   "reload": 150,
+   "range": 223.7
+  },
+  {
+   "type": "ShieldRegenFieldAbility",
+   "amount": 2377.7,
+   "max": 23777,
+   "reload": 90,
+   "range": 223.7,
+   "sound": "none"
+  },
+  {
+   "type": "ForceFieldAbility",
+   "radius": 195.6,
+   "regen": 1.38,
+   "max": 13227,
+   "cooldown": 360
+  },
+  {
+   "type": "StatusFieldAbility",
+   "effect": "overclock",
+   "duration": 360,
+   "reload": 420,
+   "range": 223.7
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 149.0,
+   "angle": 100,
+   "regen": 2.4,
+   "max": 5780,
+   "cooldown": 300,
+   "width": 6,
+   "y": 41.8
+  }
+ ],
+ "healColor": "84f491",
+ "range": 357.9,
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.08,
+ "drag": 0.04,
+ "engineOffset": 67.18,
+ "engineSize": 10.2,
+ "buildSpeed": 4.01,
+ "deathSound": "explosion-medium"
+}

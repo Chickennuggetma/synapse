@@ -1,0 +1,61 @@
+{
+  "type": "ItemTurret",
+  "name": "Ammo library (scatter)",
+  "size": 1,
+  "category": "turret",
+  "buildVisibility": "hidden",
+  "inEditor": false,
+  "hideDatabase": true,
+  "range": 1,
+  "ammoTypes": {
+    "plastanium": {
+      "type": "FlakBulletType",
+      "speed": 4.2,
+      "damage": 3,
+      "splashDamage": 40,
+      "splashDamageRadius": 28,
+      "width": 6,
+      "height": 8,
+      "explodeRange": 20,
+      "collidesGround": true,
+      "backColor": "8a9a5a",
+      "frontColor": "ffffff",
+      "hitColor": "d1efb6",
+      "hitEffect": "flakExplosion",
+      "ammoMultiplier": 5,
+      "lifetime": 60,
+      "fragBullets": 4,
+      "fragBullet": {
+        "type": "BasicBulletType",
+        "speed": 3,
+        "damage": 8,
+        "lifetime": 18,
+        "width": 6,
+        "height": 8,
+        "backColor": "8a9a5a",
+        "frontColor": "ffffff"
+      }
+    },
+    "surge-alloy": {
+      "type": "FlakBulletType",
+      "speed": 4.4,
+      "damage": 3,
+      "splashDamage": 36,
+      "splashDamageRadius": 24,
+      "width": 6,
+      "height": 8,
+      "explodeRange": 20,
+      "collidesGround": true,
+      "backColor": "d4b03c",
+      "frontColor": "ffffff",
+      "hitColor": "f3e979",
+      "hitEffect": "flakExplosion",
+      "ammoMultiplier": 5,
+      "lifetime": 60,
+      "lightning": 2,
+      "lightningLength": 5,
+      "lightningDamage": 12
+    }
+  },
+  "description": "Internal: extra ammo for the vanilla scatter."
+}

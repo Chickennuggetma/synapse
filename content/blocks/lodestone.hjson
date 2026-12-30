@@ -1,0 +1,20 @@
+{
+  "type": "Wall",
+  "name": "Lodestone",
+  "size": 4,
+  "category": "defense",
+  "research": "synapse-warden-wall-large",
+  "requirements": [
+    "synapse-neutronium/160",
+    "surge-alloy/120",
+    "phase-fabric/80",
+    "synapse-identitum/60"
+  ],
+  "health": 400000,
+  "armor": 80,
+  "priority": 9,
+  "insulated": true,
+  "absorbLasers": true,
+  "flashHit": true,
+  "description": "A decoy beacon. Enemy units and turrets target it [accent]before any turret[] in reach, and its ablative core lets no hit take more than 0.3% of it and no more than 4% a second. Put it ahead of your guns."
+}

@@ -1,0 +1,41 @@
+{
+ "name": "Stiletto",
+ "description": "A walking pocket knife. [accent]Lunge:[] when an enemy comes close it leaps in and stabs for 24 damage, every 4 seconds.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Ground Reconstructor.[]",
+ "type": "mech",
+ "health": 62,
+ "speed": 0.72,
+ "hitSize": 6,
+ "weapons": [
+  {
+   "name": "micro-pea",
+   "x": 3.6,
+   "y": 0.6,
+   "reload": 15,
+   "mirror": true,
+   "top": false,
+   "shootY": 2,
+   "recoil": 0.6,
+   "shootSound": "shootDuo",
+   "shootSoundVolume": 0.5,
+   "ejectEffect": "casing1",
+   "bullet": {
+    "type": "BasicBulletType",
+    "damage": 6,
+    "speed": 2.6,
+    "lifetime": 21,
+    "width": 5,
+    "height": 7,
+    "hitEffect": "hitBulletColor",
+    "shootEffect": "shootSmall",
+    "smokeEffect": "shootSmallSmoke"
+   }
+  }
+ ],
+ "outlineColor": "565666",
+ "research": "synapse-micro-fabricator",
+ "researchCostMultiplier": 0.5,
+ "outlineRadius": 2,
+ "deathSound": "explosion-small",
+ "softShadowScl": 0.45,
+ "itemCapacity": 0
+}

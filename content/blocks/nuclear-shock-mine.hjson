@@ -1,0 +1,15 @@
+{
+ "name": "Nuclear Shock Mine",
+ "size": 3,
+ "category": "effect",
+ "health": 420,
+ "description": "A mine with a reactor core in it. The first enemy to step on it sets off a [accent]nuclear explosion[]. Enemies cannot see it or aim at it. It does not harm your own side.",
+ "requirements": [
+  "lead/220",
+  "silicon/160",
+  "thorium/180",
+  "plastanium/60",
+  "blast-compound/60"
+ ],
+ "research": "shock-mine"
+}

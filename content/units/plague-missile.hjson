@@ -1,0 +1,55 @@
+{
+  "template": "MissileUnitType",
+  "name": "Brood Missile",
+  "hidden": true,
+  "description": "A Plague brood pod: it homes in, bursts, and five blowflies crawl out of the wreck.",
+  "speed": 5.6,
+  "lifetime": 170,
+  "homingDelay": 12,
+  "maxRange": 8,
+  "health": 6000,
+  "armor": 20,
+  "hitSize": 6,
+  "rotateSpeed": 4,
+  "missileAccelTime": 18,
+  "lowAltitude": true,
+  "targetAir": true,
+  "outlineColor": "565666",
+  "engineSize": 2.4,
+  "engineOffset": 7,
+  "engineColor": "98ffa9",
+  "trailLength": 10,
+  "trailColor": "86bd62",
+  "deathSound": "spore-pod",
+  "weapons": [
+    {
+      "name": "",
+      "shootCone": 360,
+      "mirror": false,
+      "reload": 1,
+      "shootOnDeath": true,
+      "bullet": {
+        "type": "ExplosionBulletType",
+        "splashDamage": 1400,
+        "splashDamageRadius": 40,
+        "killShooter": true,
+        "collidesAir": true,
+        "status": "synapse-contagion-rot",
+        "statusDuration": 240,
+        "hitEffect": [
+          {
+            "type": "WaveEffect",
+            "sizeFrom": 0,
+            "sizeTo": 44,
+            "strokeFrom": 4,
+            "strokeTo": 0,
+            "colorFrom": "c8f59a",
+            "colorTo": "5c8a4c",
+            "lifetime": 22
+          },
+          "sporeSlowed"
+        ]
+      }
+    }
+  ]
+}

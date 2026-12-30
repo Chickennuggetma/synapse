@@ -1,0 +1,19 @@
+{
+  "type": "Battery",
+  "name": "Huge Battery",
+  "size": 4,
+  "category": "power",
+  "research": "battery-large",
+  "requirements": [
+    "titanium/120",
+    "lead/240",
+    "silicon/150",
+    "plastanium/40"
+  ],
+  "consumes": {
+    "powerBuffered": 200000
+  },
+  "baseExplosiveness": 2,
+  "scaledHealth": 40,
+  "description": "Stores 200,000 power."
+}

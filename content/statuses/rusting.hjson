@@ -1,0 +1,6 @@
+{
+  "name": "Rusting",
+  "color": "b06a3a",
+  "description": "Building status. Eaten by caustic slime and miasma: repairs reach it at only 30% strength. Dealt by the Miasma and Glaucus lines.",
+  "effect": "none"
+}

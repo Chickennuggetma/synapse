@@ -1,0 +1,32 @@
+{
+  "type": "PayloadMassDriver",
+  "name": "Orbital Payload Cannon",
+  "size": 12,
+  "category": "units",
+  "research": "synapse-payload-railgun",
+  "requirements": [
+    "silicon/900",
+    "thorium/675",
+    "plastanium/450",
+    "phase-fabric/180",
+    "surge-alloy/225"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 20.0
+  },
+  "range": 8000,
+  "maxPayloadSize": 11.5,
+  "reload": 220,
+  "chargeTime": 150,
+  "length": 44.5,
+  "grabWidth": 32.0,
+  "grabHeight": 11.0,
+  "rotateSpeed": 1.79,
+  "knockback": 20.0,
+  "shake": 12,
+  "scaledHealth": 200,
+  "armor": 9,
+  "fogRadius": 6,
+  "description": "Launches payloads up to 11.5\u00d711.5 (blocks or whole units) to another Orbital Payload Cannon up to 1000 blocks away. Link two by tapping one and then the other."
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Large Side Piston",
+ "description": "Punches out the way it points. Pushes units away, breaks blocks, and pushes your vehicle off from whatever it hits. O, or a Key Controller.",
+ "size": 3,
+ "requirements": [
+  "titanium/180",
+  "graphite/180",
+  "silicon/72"
+ ],
+ "health": 2340,
+ "category": "units",
+ "rotate": true,
+ "research": "synapse-vehicle-piston-2"
+}

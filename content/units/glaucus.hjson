@@ -1,0 +1,228 @@
+{
+ "type": "naval",
+ "drag": 0.16,
+ "accel": 0.2,
+ "faceTarget": false,
+ "moveSoundVolume": 1.1,
+ "moveSound": "shipMoveBig",
+ "trailScl": 4,
+ "controller": "DefenderAI",
+ "buildSpeed": 4,
+ "health": 46000,
+ "speed": 0.66,
+ "hitSize": 82.8,
+ "armor": 24,
+ "rotateSpeed": 1.279,
+ "trailLength": 60,
+ "waveTrailX": 26,
+ "waveTrailY": -60,
+ "abilities": [
+  {
+   "type": "ShieldRegenFieldAbility",
+   "amount": 22.4,
+   "max": 640.0,
+   "reload": 60,
+   "range": 220,
+   "sound": "none"
+  },
+  {
+   "type": "StatusFieldAbility",
+   "effect": "overclock",
+   "duration": 360,
+   "reload": 300,
+   "range": 220
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 74,
+   "angle": 100,
+   "regen": 1.2,
+   "cooldown": 360,
+   "max": 5000,
+   "width": 7,
+   "whenShooting": false,
+   "y": 0
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "poly",
+   "spawnTime": 2400,
+   "spawnX": 0,
+   "spawnY": -30
+  }
+ ],
+ "weapons": [
+  {
+   "name": "glaucus-mercy",
+   "x": 12.65,
+   "y": 31.5,
+   "mirror": true,
+   "rotate": true,
+   "rotateSpeed": 2.5,
+   "reload": 90,
+   "shootY": 6.0,
+   "recoil": 0,
+   "shootCone": 30,
+   "inaccuracy": 4,
+   "velocityRnd": 0,
+   "controllable": false,
+   "autoTarget": false,
+   "shootSound": "shootMissile",
+   "alternate": true,
+   "shoot": {},
+   "bullet": {
+    "type": "BulletType",
+    "speed": 0,
+    "damage": 0,
+    "keepVelocity": false,
+    "collidesAir": false,
+    "spawnUnit": "mercy-missile",
+    "rangeOverride": 344.448,
+    "healPercent": 0.24,
+    "shootEffect": [
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 6,
+      "length": 18,
+      "lifetime": 18,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 6.0,
+      "lenTo": 0,
+      "colorFrom": "efffd8",
+      "colorTo": "84f491",
+      "cone": 30,
+      "interp": "pow5Out"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 10,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "colorFrom": "efffd8",
+      "colorTo": "84f491",
+      "lifetime": 14,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     }
+    ],
+    "smokeEffect": "shootSmallSmoke"
+   },
+   "parts": [],
+   "shootWarmupSpeed": 0.06,
+   "minWarmup": 0.8
+  },
+  {
+   "name": "tethys-repair",
+   "x": 0.0,
+   "y": -5.3,
+   "type": "RepairBeamWeapon",
+   "mirror": false,
+   "rotate": true,
+   "reload": 1,
+   "repairSpeed": 1.6,
+   "fractionRepairSpeed": 0.028,
+   "beamWidth": 1,
+   "laserColor": "84f491",
+   "healColor": "84f491",
+   "targetBuildings": true,
+   "shootY": 4.5,
+   "bullet": {
+    "type": "BulletType",
+    "maxRange": 170
+   }
+  },
+  {
+   "name": "glaucus-beam",
+   "x": 10.35,
+   "y": -0.7,
+   "mirror": true,
+   "rotate": true,
+   "rotateSpeed": 4,
+   "reload": 70,
+   "shootY": 11.65,
+   "recoil": 2.0,
+   "shootSound": "shootLaser",
+   "controllable": false,
+   "autoTarget": false,
+   "shoot": {
+    "shots": 3,
+    "shotDelay": 7
+   },
+   "heatColor": "84f491",
+   "bullet": {
+    "type": "LaserBulletType",
+    "damage": 393.76,
+    "length": 304.0,
+    "width": 14,
+    "healPercent": 2.4,
+    "collidesTeam": true,
+    "colors": [
+     "62ae7f88",
+     "84f491",
+     "ffffff"
+    ],
+    "hitEffect": "hitLaser",
+    "shootEffect": "shootHealYellow",
+    "buildingDamageMultiplier": 0.5,
+    "status": "synapse-slimed",
+    "statusDuration": 240
+   }
+  },
+  {
+   "name": "glaucus-sig",
+   "x": 15.52,
+   "y": 70.6,
+   "mirror": true,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 60,
+   "recoil": 2,
+   "shootY": 0,
+   "shake": 1,
+   "shootSound": "micro-missile-swarm-q17",
+   "bullet": {
+    "type": "MissileBulletType",
+    "speed": 5.5,
+    "lifetime": 55.3,
+    "damage": 12.176,
+    "width": 16.533333333333335,
+    "height": 24.800000000000004,
+    "backColor": "62ae7f",
+    "frontColor": "84f491",
+    "homingPower": 0.08,
+    "trailColor": "62ae7f",
+    "trailLength": 8,
+    "trailWidth": 3.306666666666667,
+    "fragBullets": 5,
+    "fragBullet": {
+     "type": "ArtilleryBulletType",
+     "speed": 2.4,
+     "lifetime": 22,
+     "splashDamage": 4.864,
+     "splashDamageRadius": 33.06666666666667,
+     "width": 12.400000000000002,
+     "height": 12.400000000000002,
+     "backColor": "62ae7f",
+     "frontColor": "84f491",
+     "collidesTiles": false,
+     "sprite": "synapse-proj-shell"
+    },
+    "fragRandomSpread": 100,
+    "sprite": "synapse-proj-swarm"
+   },
+   "shoot": {
+    "shots": 4,
+    "shotDelay": 4
+   },
+   "alternate": true,
+   "shootSoundVolume": 0.5
+  }
+ ],
+ "name": "Glaucus",
+ "description": "[lightgray]Role:[] [#84f491]Naval support[] - repair beams and healing missiles. [lightgray]Weak:[] fire; almost no guns of its own.\n\nA support cruiser. Open pods show their Mercy missiles until they launch, two emitters fire burst lasers that mend allies and burn enemies, a forward shield takes incoming fire, and its deck builds Polys.\n\n[accent]Signature:[] Biolume Cloud - glowing ink that disarms enemies and heals allies inside.\n[green]Strength:[] Shuts enemy weapons down.\n[scarlet]Weakness:[] Soft-bodied: +60% damage while burning.",
+ "research": "navanax",
+ "deathSound": "explosion-medium"
+}

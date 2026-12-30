@@ -1,0 +1,27 @@
+{
+  "type": "LiquidBridge",
+  "name": "Quantum Phase Conduit",
+  "size": 1,
+  "category": "liquid",
+  "research": "phase-conduit",
+  "requirements": [
+    "metaglass/27",
+    "titanium/14",
+    "silicon/11",
+    "phase-fabric/9",
+    "surge-alloy/4"
+  ],
+  "range": 32,
+  "floating": true,
+  "arrowPeriod": 0.9,
+  "arrowTimeScl": 2.75,
+  "hasPower": true,
+  "canOverdrive": false,
+  "pulse": true,
+  "liquidCapacity": 400,
+  "noAcceptDisabled": true,
+  "consumes": {
+    "power": 0.64
+  },
+  "description": "A phase conduit with entangled emitters. Carries liquids across 31 tiles, almost three times the phase conduit's reach, and holds four times as much."
+}

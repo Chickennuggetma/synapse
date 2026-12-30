@@ -1,0 +1,16 @@
+{
+  "name": "Quantum Power Node",
+  "size": 2,
+  "category": "power",
+  "research": "synapse-heavy-power-node",
+  "requirements": [
+    "lead/30",
+    "silicon/20",
+    "surge-alloy/10",
+    "phase-fabric/8"
+  ],
+  "laserRange": 52,
+  "maxNodes": 40,
+  "scaledHealth": 150,
+  "description": "A power node with a reach of 52 blocks that links up to 40 blocks. While powered it wraps itself in a small force field (4 blocks, 900 shield) and slowly repairs itself. Uses a tiny 9 power/s."
+}

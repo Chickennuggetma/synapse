@@ -1,0 +1,30 @@
+{
+  "type": "PayloadMassDriver",
+  "name": "Payload Ballista",
+  "size": 3,
+  "category": "units",
+  "research": "synapse-payload-sling",
+  "requirements": [
+    "copper/90",
+    "graphite/68",
+    "silicon/68",
+    "titanium/45"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 1.2
+  },
+  "range": 1100,
+  "maxPayloadSize": 3,
+  "reload": 120,
+  "chargeTime": 90,
+  "length": 11.12,
+  "grabWidth": 8.0,
+  "grabHeight": 2.75,
+  "rotateSpeed": 2,
+  "knockback": 3,
+  "shake": 2,
+  "scaledHealth": 60,
+  "fogRadius": 4,
+  "description": "Launches payloads up to 3\u00d73 (small blocks or units) to another Payload Ballista up to 137 blocks away. Link two by tapping one and then the other."
+}

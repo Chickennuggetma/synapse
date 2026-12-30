@@ -1,0 +1,56 @@
+{
+ "type": "hover",
+ "name": "Hurricane",
+ "description": "[lightgray]Role:[] [#74aeff]Raider[] - fast, crosses water, double damage to buildings. [lightgray]Weak:[] a thin hull; piercing shots.\n\nCarries a storm: a tornado around it catches enemy shots and throws them back at half damage. Huge bursts of homing grenades from its flanks bounce with a shockwave each time and shut down enemy repair buildings within 12 blocks. Now and then two panels open on its sides and tesla coils throw giant arcs of lightning.\n[green]Strength:[] Evasive: 25% chance to dodge a hit while moving fast.\n[scarlet]Weakness:[] Hull breach: +35% damage from piercing shots and railguns.\n\n[accent]Slipstream:[] at speed it rams what stands in its way and leaves a wake that carries hover units behind it along faster.",
+ "health": 1275000,
+ "armor": 66,
+ "speed": 1.0,
+ "hitSize": 169.6,
+ "rotateSpeed": 2.2,
+ "accel": 0.07,
+ "drag": 0.06,
+ "shadowElevation": 0.12,
+ "engineSize": 4,
+ "outlineColor": "565666",
+ "itemCapacity": 0,
+ "research": "synapse-annihilator",
+ "weapons": [
+  {
+   "name": "hurricane-grenadier",
+   "x": 67.85,
+   "y": 20.75,
+   "mirror": true,
+   "alternate": true,
+   "rotate": true,
+   "rotateSpeed": 4,
+   "reload": 360,
+   "shootY": 24.15,
+   "recoil": 2,
+   "shake": 1.5,
+   "shootSound": "artillery-launch-q17",
+   "inaccuracy": 25,
+   "velocityRnd": 0.2,
+   "shoot": {
+    "shots": 12,
+    "shotDelay": 3
+   },
+   "bullet": {
+    "type": "BulletType",
+    "spawnUnit": "hurricane-grenade",
+    "speed": 3,
+    "rangeOverride": 440,
+    "shootEffect": "shootBigSmoke",
+    "smokeEffect": "shootSmallSmoke"
+   },
+   "shootSoundVolume": 0.5
+  }
+ ],
+ "faceTarget": true,
+ "engineColor": "6af0e0",
+ "engineOffset": 106.85,
+ "deathSound": "explosion-medium",
+ "hovering": true,
+ "canDrown": false,
+ "useEngineElevation": false,
+ "omniMovement": true
+}

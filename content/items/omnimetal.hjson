@@ -1,0 +1,8 @@
+{
+  "name": "OmniMetal",
+  "color": "f0e6ff",
+  "cost": 2.4,
+  "hardness": 5,
+  "charge": 0.4,
+  "description": "Copper, lead, titanium, thorium, plastanium, surge alloy and Multimetal in one lattice that can turn into any of them - and into nearly anything else.\n\n[accent]Feeds any factory:[] a crafter, separator, unit factory or reconstructor takes it off a conveyor and uses it in place of whatever it is short of, liquids included. One OmniMetal is worth 7.5 points of materials (copper 0.5, silicon 0.8, surge alloy 1.2 each; 50 units of liquid 1), so dear recipes need more of it. It does not replace power."
+}

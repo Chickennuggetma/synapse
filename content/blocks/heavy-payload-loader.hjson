@@ -1,0 +1,27 @@
+{
+  "type": "PayloadLoader",
+  "name": "Heavy Payload Loader",
+  "size": 5,
+  "category": "units",
+  "research": "payload-router",
+  "requirements": [
+    "silicon/65",
+    "titanium/65",
+    "graphite/43",
+    "copper/65"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 4.8
+  },
+  "scaledHealth": 90,
+  "armor": 2,
+  "itemCapacity": 60,
+  "liquidCapacity": 300,
+  "maxBlockSize": 5,
+  "itemsLoaded": 24,
+  "liquidsLoaded": 120,
+  "loadTime": 2.0,
+  "maxPowerConsumption": 96.0,
+  "description": "Fills blocks up to 5x5 that pass through it with items and liquids (24 items or 120 liquid per load)."
+}

@@ -1,0 +1,114 @@
+{
+ "name": "Upheaval",
+ "description": "[lightgray]Role:[] [#ffa1c6]Burrower[] - digs under walls and shots and breaks out below the enemy. [lightgray]Weak:[] aircraft; it stands still for a moment before it digs and after it comes up.\n\nThe front digs, the back shoots. [accent]Tail volley:[] it turns round and flings a fan of crystal shards from its tail. [accent]Shift[] (or the Dig button on mobile) digs it in.",
+ "health": 420000,
+ "armor": 70,
+ "speed": 0.4,
+ "hitSize": 76,
+ "rotateSpeed": 1.5,
+ "drag": 0.12,
+ "accel": 0.12,
+ "range": 250,
+ "maxRange": 250,
+ "outlineColor": "565666",
+ "outlineRadius": 3,
+ "omniMovement": true,
+ "rotateMoveFirst": false,
+ "squareShape": false,
+ "envDisabled": 0,
+ "itemCapacity": 0,
+ "crushDamage": 14,
+ "treadEffect": "none",
+ "tankMoveVolume": 0.4,
+ "softShadowScl": 0.9,
+ "weapons": [
+  {
+   "name": "",
+   "x": 0,
+   "y": 27.4,
+   "mirror": false,
+   "top": false,
+   "rotate": false,
+   "reload": 70,
+   "shootCone": 25,
+   "inaccuracy": 3,
+   "shootY": 0,
+   "recoil": 0,
+   "shake": 2.1,
+   "shootSound": "shootArtillerySmall",
+   "shootSoundVolume": 0.6,
+   "bullet": {
+    "type": "BasicBulletType",
+    "sprite": "synapse-burrow-shard1",
+    "damage": 2200,
+    "speed": 6.8,
+    "lifetime": 36.8,
+    "width": 16,
+    "height": 28,
+    "shrinkY": 0,
+    "shrinkX": 0,
+    "hitSize": 11,
+    "frontColor": "ffffff",
+    "backColor": "ffffff",
+    "trailColor": "ffa1c6",
+    "trailLength": 8,
+    "trailWidth": 2.24,
+    "hitColor": "ffa1c6",
+    "hitEffect": [
+     {
+      "type": "ParticleEffect",
+      "particles": 7,
+      "length": 26,
+      "lifetime": 20,
+      "sizeFrom": 3.08,
+      "sizeTo": 0,
+      "colorFrom": "ffd9e8",
+      "colorTo": "b45b86",
+      "cone": 360,
+      "interp": "pow3Out"
+     }
+    ],
+    "despawnEffect": [
+     {
+      "type": "ParticleEffect",
+      "particles": 3,
+      "length": 16.0,
+      "lifetime": 16,
+      "sizeFrom": 2.6,
+      "sizeTo": 0,
+      "colorFrom": "ffd9e8",
+      "colorTo": "b45b86",
+      "cone": 360,
+      "interp": "pow3Out"
+     }
+    ],
+    "shootEffect": [
+     {
+      "type": "ParticleEffect",
+      "particles": 5,
+      "length": 15.6,
+      "lifetime": 14,
+      "sizeFrom": 2.6,
+      "sizeTo": 0,
+      "colorFrom": "ffd9e8",
+      "colorTo": "b45b86",
+      "cone": 360,
+      "interp": "pow3Out"
+     }
+    ],
+    "smokeEffect": "none",
+    "pierce": true,
+    "pierceCap": 2
+   },
+   "shoot": {
+    "type": "ShootSpread",
+    "shots": 3,
+    "spread": 6
+   }
+  }
+ ],
+ "abilities": [],
+ "deathSound": "explosion-medium",
+ "researchCostMultiplier": 1,
+ "research": "synapse-rift"
+}

@@ -1,0 +1,50 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Plastanium Compressor",
+  "size": 4,
+  "category": "crafting",
+  "research": "plastanium-compressor",
+  "requirements": [
+    "silicon/480",
+    "lead/690",
+    "graphite/360",
+    "titanium/480",
+    "multimetal/100"
+  ],
+  "craftTime": 60,
+  "consumes": {
+    "items": {
+      "items": [
+        "titanium/8"
+      ]
+    },
+    "power": 8.64,
+    "liquid": {
+      "liquid": "oil",
+      "amount": 1.0
+    }
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 16,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawFade",
+        "suffix": "-top-big"
+      }
+    ]
+  },
+  "scaledHealth": 85,
+  "armor": 2,
+  "outputItem": "plastanium/5",
+  "hasLiquids": true,
+  "liquidCapacity": 240,
+  "craftEffect": "formsmoke",
+  "updateEffect": "plasticburn",
+  "description": "Four Plastanium Compressors in one 4x4 housing: four times the input per cycle for 1.25x their output. The affordable step between the vanilla machine and its Titanic version. Built from the same materials as the vanilla Plastanium Compressor, plus Multimetal."
+}

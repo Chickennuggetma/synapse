@@ -1,0 +1,29 @@
+{
+  "type": "RepairTurret",
+  "name": "Repair Apex",
+  "size": 6,
+  "category": "units",
+  "research": "synapse-repair-nexus",
+  "requirements": [
+    "silicon/2200",
+    "plastanium/1500",
+    "surge-alloy/1200",
+    "magmatite/800",
+    "neutronium/400",
+    "singularium/150"
+  ],
+  "repairSpeed": 3000,
+  "repairRadius": 420,
+  "powerUse": 150,
+  "length": 19.0,
+  "beamWidth": 2.3,
+  "pulseRadius": 13.600000000000001,
+  "pulseStroke": 3.9000000000000004,
+  "acceptCoolant": true,
+  "coolantUse": 0.6,
+  "coolantMultiplier": 1.6,
+  "scaledHealth": 160,
+  "ambientSoundVolume": 0.05,
+  "description": "Repairs one unit at a time: 180,000 health a second, 52 blocks out. Coolant makes it up to 2.6x faster. Built for tier 11-20 (Ascendant) units.",
+  "ambientSound": "repair-hum-loop"
+}

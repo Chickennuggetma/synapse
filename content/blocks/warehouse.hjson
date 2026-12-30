@@ -1,0 +1,16 @@
+{
+  "type": "StorageBlock",
+  "name": "Warehouse",
+  "size": 5,
+  "itemCapacity": 3000,
+  "category": "effect",
+  "coreMerge": true,
+  "scaledHealth": 55,
+  "research": "synapse-depot",
+  "requirements": [
+    "titanium/555",
+    "thorium/277"
+  ],
+  "description": "Holds 3000 of each item. Next to a core it adds to the core's storage, like a vault.",
+  "placeSound": "vault-door"
+}

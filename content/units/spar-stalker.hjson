@@ -1,0 +1,98 @@
+{
+ "type": "legs",
+ "name": "Spar Stalker",
+ "speed": 1.5,
+ "hitSize": 10,
+ "health": 290,
+ "armor": 3,
+ "rotateSpeed": 6,
+ "legCount": 6,
+ "legLength": 15.3,
+ "legBaseOffset": 2.0,
+ "legMoveSpace": 1.6,
+ "legSpeed": 0.55,
+ "legExtension": -0.7,
+ "legPairOffset": 2,
+ "hovering": true,
+ "allowLegStep": true,
+ "drag": 0.1,
+ "groundLayer": 75,
+ "stepSound": "spar-step",
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "spar-death",
+ "description": "Hunts like a tiger beetle: it outruns its prey and pounces. Fragile, and it has nothing but its jaws.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 18,
+   "rotate": false,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 32.4,
+    "damage": 62.8,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  },
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 170,
+   "rotate": false,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 80.0,
+    "damage": 254.4,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 14.399999999999999,
+   "lifetime": 50,
+   "sizeFrom": 1.92,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "stepSoundVolume": 0.25,
+ "stepSoundPitch": 1.3,
+ "stepSoundPitchRange": 0.2,
+ "engineSize": 0
+}

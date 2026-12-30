@@ -1,0 +1,13 @@
+{
+ "name": "Small Helicopter Blades",
+ "description": "Lifts the vehicle: [accent]take off and land[] with G or its button. Lift counts where the blades sit, so keep the weight in the middle of them or it leans, drifts and crashes. Needs energy. [lightgray]Uses up to 5 power a second.[]",
+ "size": 1,
+ "requirements": [
+  "titanium/17",
+  "silicon/13",
+  "plastanium/4"
+ ],
+ "health": 80,
+ "category": "units",
+ "research": "synapse-vehicle-propeller"
+}

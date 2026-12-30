@@ -1,0 +1,16 @@
+{
+  "type": "Wall",
+  "name": "Bone Rampart",
+  "size": 3,
+  "health": 95000,
+  "armor": 45,
+  "description": "A rampart of fused bone and armour, the colony's heaviest wall. Grown over a carapace; needs bone marrow. Its wet, layered tissue soaks up lasers and stops them dead.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "category": "defense",
+  "rebuildable": false,
+  "createRubble": false,
+  "drawTeamOverlay": false,
+  "absorbLasers": true,
+  "insulated": true
+}

@@ -1,0 +1,18 @@
+{
+  "type": "PowerNode",
+  "name": "Power Pylon",
+  "size": 3,
+  "category": "power",
+  "research": "synapse-quantum-power-node",
+  "requirements": [
+    "lead/60",
+    "silicon/40",
+    "plastanium/20",
+    "surge-alloy/25",
+    "phase-fabric/15"
+  ],
+  "laserRange": 80,
+  "maxNodes": 64,
+  "scaledHealth": 180,
+  "description": "A power node with a reach of 80 blocks that links up to 64 blocks."
+}

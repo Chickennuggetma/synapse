@@ -1,0 +1,49 @@
+{
+  "type": "ItemTurret",
+  "name": "Ammo library (foreshadow)",
+  "size": 1,
+  "category": "turret",
+  "buildVisibility": "hidden",
+  "inEditor": false,
+  "hideDatabase": true,
+  "range": 1,
+  "ammoTypes": {
+    "phase-fabric": {
+      "type": "RailBulletType",
+      "damage": 1250,
+      "length": 620,
+      "rangeChange": 120,
+      "pierceDamageFactor": 0.6,
+      "buildingDamageMultiplier": 0.2,
+      "shootEffect": "instShoot",
+      "hitEffect": "instHit",
+      "pierceEffect": "railHit",
+      "smokeEffect": "smokeCloud",
+      "pointEffect": "instTrail",
+      "despawnEffect": "instBomb",
+      "pointEffectSpace": 20,
+      "hitShake": 6,
+      "ammoMultiplier": 2
+    },
+    "blastanium": {
+      "type": "RailBulletType",
+      "damage": 1100,
+      "length": 500,
+      "splashDamage": 900,
+      "splashDamageRadius": 48,
+      "pierceDamageFactor": 1,
+      "buildingDamageMultiplier": 0.3,
+      "shootEffect": "instShoot",
+      "hitEffect": "massiveExplosion",
+      "pierceEffect": "massiveExplosion",
+      "smokeEffect": "smokeCloud",
+      "pointEffect": "instTrail",
+      "despawnEffect": "instBomb",
+      "pointEffectSpace": 20,
+      "hitShake": 8,
+      "status": "blasted",
+      "ammoMultiplier": 2
+    }
+  },
+  "description": "Internal: extra ammo for the vanilla foreshadow."
+}

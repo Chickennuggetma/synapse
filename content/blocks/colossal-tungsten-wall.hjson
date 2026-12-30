@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Colossal Tungsten Wall",
+  "size": 6,
+  "category": "defense",
+  "research": "synapse-giant-tungsten-wall",
+  "requirements": [
+    "tungsten/311"
+  ],
+  "health": 77760,
+  "armor": 26,
+  "buildCostMultiplier": 0.4,
+  "description": "A 6\u00d76 tungsten wall."
+}

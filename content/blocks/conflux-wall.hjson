@@ -1,0 +1,23 @@
+{
+  "name": "Conflux Wall",
+  "size": 1,
+  "category": "defense",
+  "buildVisibility": "sandboxOnly",
+  "requirements": [
+    "omnimetal/12",
+    "duranium/6",
+    "quadanium/6"
+  ],
+  "health": 9000,
+  "armor": 40,
+  "absorbLasers": true,
+  "insulated": true,
+  "chanceDeflect": 30,
+  "flashHit": true,
+  "lightningChance": 0.05,
+  "lightningDamage": 60,
+  "lightningLength": 14,
+  "buildCostMultiplier": 4,
+  "autotile": true,
+  "description": "Armour without edges. Conflux tiles next to each other grow into one wall of any shape, and their rim opens to any other wall they touch. Has the gifts of every other wall: absorbs lasers, insulates, turns bullets back, strikes with lightning when hit and regrows when left alone. [lightgray]Sandbox only for now.[]"
+}

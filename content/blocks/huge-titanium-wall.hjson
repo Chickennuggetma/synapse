@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Huge Titanium Wall",
+  "size": 3,
+  "category": "defense",
+  "research": "titanium-wall-large",
+  "requirements": [
+    "titanium/59"
+  ],
+  "health": 4356,
+  "armor": 4,
+  "buildCostMultiplier": 0.8,
+  "description": "A 3\u00d73 titanium wall, between the Large and Colossal sizes. A little tougher per tile than smaller walls."
+}

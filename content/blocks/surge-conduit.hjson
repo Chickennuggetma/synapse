@@ -1,0 +1,16 @@
+{
+  "type": "Conduit",
+  "name": "Surge Conduit",
+  "description": "A conduit lined with surge alloy. Holds 120 liquid units and pushes it hard: several times faster than a plated conduit.",
+  "category": "liquid",
+  "research": "plated-conduit",
+  "requirements": [
+    "metaglass/2",
+    "plastanium/1",
+    "surge-alloy/1"
+  ],
+  "liquidCapacity": 120,
+  "liquidPressure": 1.08,
+  "health": 260,
+  "leaks": true
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Oil Canister",
+  "color": "313131",
+  "cost": 0.6,
+  "description": "A metaglass vial holding 20 units of oil. Filled in a Canister Filler, opened in a Canister Emptier. Travels like any item, launch pads included.",
+  "flammability": 1.0,
+  "explosiveness": 0.4
+}

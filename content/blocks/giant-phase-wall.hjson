@@ -1,0 +1,16 @@
+{
+  "type": "Wall",
+  "name": "Giant Phase Wall",
+  "size": 5,
+  "category": "defense",
+  "research": "synapse-massive-phase-wall",
+  "requirements": [
+    "phase-fabric/199"
+  ],
+  "health": 35500,
+  "armor": 20,
+  "buildCostMultiplier": 0.533,
+  "chanceDeflect": 10,
+  "flashHit": true,
+  "description": "A 5\u00d75 phase wall. The odd size between Massive and Colossal, for walls with a centre tile. Deflects some bullets."
+}

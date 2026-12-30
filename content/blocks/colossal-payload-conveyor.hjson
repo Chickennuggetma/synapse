@@ -1,0 +1,21 @@
+{
+  "type": "PayloadConveyor",
+  "name": "Colossal Payload Conveyor",
+  "size": 12,
+  "category": "units",
+  "research": "synapse-titan-payload-conveyor",
+  "requirements": [
+    "silicon/180",
+    "thorium/135",
+    "plastanium/90",
+    "phase-fabric/36",
+    "surge-alloy/45"
+  ],
+  "payloadLimit": 12,
+  "moveTime": 33,
+  "canOverdrive": false,
+  "scaledHealth": 130,
+  "armor": 6,
+  "underBullets": true,
+  "description": "A 12x12 payload carriage that hauls entire buildings and tier-9 units in 12-tile steps."
+}

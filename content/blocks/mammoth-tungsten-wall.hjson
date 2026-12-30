@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Mammoth Tungsten Wall",
+  "size": 8,
+  "category": "defense",
+  "research": "synapse-colossal-tungsten-wall",
+  "requirements": [
+    "tungsten/615"
+  ],
+  "health": 138240,
+  "armor": 27,
+  "buildCostMultiplier": 0.383,
+  "description": "A 8\u00d78 tungsten wall. Lines up with two 4\u00d74-size walls of the same material."
+}

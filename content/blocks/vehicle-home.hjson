@@ -1,0 +1,12 @@
+{
+ "name": "Mobile Core: Shard",
+ "description": "A core for home-made vehicles. It can only be built inside a vehicle yard, touching the vehicle. Once launched it is still your core: [accent]units spawn on it, items go to it and the game goes on for as long as it isn't destroyed[]. Any other core that stands inside the yard and touches the vehicle comes along the same way.",
+ "size": 3,
+ "requirements": [
+  "copper/1000",
+  "lead/800"
+ ],
+ "health": 1100,
+ "category": "units",
+ "research": "synapse-vehicle-core"
+}

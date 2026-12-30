@@ -1,0 +1,17 @@
+{
+  "type": "Wall",
+  "name": "Gargantuan Phase Wall",
+  "size": 10,
+  "category": "defense",
+  "research": "synapse-mammoth-phase-wall",
+  "requirements": [
+    "phase-fabric/1008",
+    "identitum/50"
+  ],
+  "health": 180000,
+  "armor": 34,
+  "buildCostMultiplier": 0.367,
+  "chanceDeflect": 10,
+  "flashHit": true,
+  "description": "A 10\u00d710 phase wall. One size under the Titanic wall, for gaps it does not fit. Deflects some bullets."
+}

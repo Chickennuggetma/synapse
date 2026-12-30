@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Mature Spar Node",
+  "size": 2,
+  "health": 12000,
+  "armor": 12,
+  "description": "A node that has digested enough ore to mature. It ringed itself in bone and grows bigger organisms faster.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

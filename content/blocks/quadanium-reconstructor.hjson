@@ -1,0 +1,44 @@
+{
+  "type": "Reconstructor",
+  "name": "Quadanium Reconstructor",
+  "size": 11,
+  "category": "units",
+  "requirements": [
+    "silicon/9000",
+    "surge-alloy/4000",
+    "phase-fabric/2500",
+    "synapse-neutronium/800",
+    "synapse-singularium/200",
+    "synapse-duranium/4000",
+    "synapse-quadanium/2000"
+  ],
+  "constructTime": 12600,
+  "upgrades": [
+    [
+      "synapse-barbican",
+      "synapse-donjon"
+    ],
+    [
+      "synapse-donjon",
+      "synapse-stronghold"
+    ]
+  ],
+  "consumes": {
+    "power": 45,
+    "items": {
+      "items": [
+        "surge-alloy/2000",
+        "synapse-neutronium/400",
+        "synapse-singularium/120",
+        "synapse-duranium/2400",
+        "synapse-quadanium/900"
+      ]
+    }
+  },
+  "scaledHealth": 240,
+  "armor": 14,
+  "ambientSound": "loopUnitBuilding",
+  "ambientSoundVolume": 0.14,
+  "description": "Rebuilds a Barbican into a Donjon, or a Donjon into a Stronghold (two full sets). A unit leaves after each step.",
+  "buildVisibility": "hidden"
+}

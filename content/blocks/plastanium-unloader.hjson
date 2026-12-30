@@ -1,0 +1,15 @@
+{
+  "type": "Unloader",
+  "name": "Plastanium Unloader",
+  "category": "distribution",
+  "research": "synapse-rapid-unloader",
+  "requirements": [
+    "titanium/45",
+    "silicon/54",
+    "plastanium/22"
+  ],
+  "speed": 1.2,
+  "health": 120,
+  "group": "transportation",
+  "description": "A faster Unloader: takes 50 items per second out of adjacent containers, vaults and cores and passes them to adjacent conveyors. Set an item to filter it."
+}

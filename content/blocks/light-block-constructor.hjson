@@ -1,0 +1,21 @@
+{
+  "type": "Constructor",
+  "name": "Light Block Constructor",
+  "size": 2,
+  "category": "units",
+  "research": "payload-router",
+  "requirements": [
+    "copper/29",
+    "graphite/22",
+    "silicon/17"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 0.8
+  },
+  "minBlockSize": 1,
+  "maxBlockSize": 2,
+  "buildSpeed": 0.6,
+  "scaledHealth": 50,
+  "description": "Builds any block up to 2\u00d72 as a payload from that block's build materials. Pick the block by tapping the constructor."
+}

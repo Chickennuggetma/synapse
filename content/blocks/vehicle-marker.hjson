@@ -1,0 +1,12 @@
+{
+ "name": "Vehicle Marker",
+ "description": "Marks a corner of a building yard for vehicles. Put four of them at the corners of a rectangle of [accent]any size[], build your vehicle inside it round a [accent]Vehicle Core[], then press [accent]Launch[] on the core.",
+ "size": 1,
+ "requirements": [
+  "copper/10",
+  "lead/10"
+ ],
+ "health": 80,
+ "category": "units",
+ "research": "synapse-vehicle-core"
+}

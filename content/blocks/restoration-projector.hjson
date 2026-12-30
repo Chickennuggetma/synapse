@@ -1,0 +1,29 @@
+{
+  "type": "MendProjector",
+  "name": "Restoration Projector",
+  "size": 3,
+  "category": "effect",
+  "research": "mend-projector",
+  "description": "Pulses repair waves over 20 blocks, mending 20% of each block's health every 3 seconds.",
+  "requirements": [
+    "lead/225",
+    "titanium/108",
+    "silicon/144",
+    "copper/135",
+    "plastanium/36"
+  ],
+  "range": 160,
+  "healPercent": 20,
+  "reload": 170,
+  "phaseBoost": 18,
+  "phaseRangeBoost": 80,
+  "scaledHealth": 100,
+  "consumes": {
+    "power": 2.4,
+    "itemsBoost": {
+      "items": [
+        "phase-fabric/1"
+      ]
+    }
+  }
+}

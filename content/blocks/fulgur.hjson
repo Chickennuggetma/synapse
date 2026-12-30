@@ -1,0 +1,12 @@
+{
+  "name": "Fulgur",
+  "category": "turret",
+  "research": "lancer",
+  "requirements": [
+    "copper/300",
+    "lead/250",
+    "silicon/200",
+    "titanium/150"
+  ],
+  "description": "Fulgur of the Arc line: the Lancer's own ammo at 1.5x damage and 1.5x fire rate, 248 range, 1.5x health. Ammo bonuses (fire rate, ammo per item, extra range) are 2x as large. Turns a little slower."
+}

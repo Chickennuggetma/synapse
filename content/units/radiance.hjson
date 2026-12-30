@@ -1,0 +1,101 @@
+{
+ "type": "flying",
+ "flying": true,
+ "lowAltitude": false,
+ "name": "Radiance",
+ "health": 50000000,
+ "armor": 80,
+ "speed": 0.42,
+ "accel": 0.03,
+ "drag": 0.03,
+ "rotateSpeed": 0.7,
+ "hitSize": 265.5,
+ "engineSize": 16,
+ "engineOffset": 72,
+ "engineColor": "ffd86b",
+ "loopSound": "loopHover",
+ "outlineColor": "565666",
+ "research": "synapse-boss-warp-gate",
+ "itemCapacity": 0,
+ "immunities": [
+  "burning",
+  "melting",
+  "shocked",
+  "slow",
+  "synapse-breached",
+  "synapse-fear",
+  "synapse-fractured",
+  "synapse-infected",
+  "synapse-marked",
+  "synapse-scorched",
+  "synapse-spotted",
+  "synapse-stasis",
+  "synapse-sunburn",
+  "synapse-swoon",
+  "synapse-wraith",
+  "wet"
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ExplosionEffect",
+   "waveColor": "ffd86b",
+   "sparkColor": "ffd86b",
+   "smokeColor": "6e7080",
+   "waveRad": 160,
+   "waveStroke": 5,
+   "sparkRad": 256.0,
+   "sparkLen": 20,
+   "sparkStroke": 2,
+   "smokeRad": 160,
+   "smokeSize": 14,
+   "smokes": 6,
+   "sparks": 14,
+   "lifetime": 80
+  },
+  {
+   "type": "WaveEffect",
+   "sizeFrom": 0,
+   "sizeTo": 352.0,
+   "strokeFrom": 8,
+   "strokeTo": 0,
+   "colorFrom": "ffffff",
+   "colorTo": "ffd86b",
+   "lifetime": 45
+  },
+  "dynamicExplosion"
+ ],
+ "description": "[#ffd86b]Boss.[] A vast flying lantern. Its [accent]field[] reaches a hundred and twenty blocks in every direction and never switches off: it does only a little damage, to every enemy unit and building inside, all the time. Everything in the field is a target for [accent]missiles called down from orbit[] - a red mark, a shriek, then the impact. Keep moving, and shoot it down fast: it is weak to anti-air.",
+ "weapons": [
+  {
+   "name": "radiance-prism",
+   "x": 78.2,
+   "y": 89.92,
+   "mirror": true,
+   "alternate": true,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 40,
+   "recoil": 1,
+   "shootSound": "shootLaser",
+   "bullet": {
+    "type": "LaserBulletType",
+    "length": 420,
+    "width": 26,
+    "damage": 26000,
+    "lifetime": 22,
+    "sideAngle": 25,
+    "sideWidth": 1.5,
+    "sideLength": 60,
+    "colors": [
+     "ffd86b55",
+     "ffd86baa",
+     "fff0c0",
+     "ffffff"
+    ],
+    "buildingDamageMultiplier": 0.4,
+    "shootEffect": "none"
+   },
+   "shootY": 24.15
+  }
+ ]
+}

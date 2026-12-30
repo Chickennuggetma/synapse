@@ -1,0 +1,23 @@
+{
+  "type": "Constructor",
+  "name": "Heavy Block Constructor",
+  "size": 5,
+  "category": "units",
+  "research": "payload-router",
+  "requirements": [
+    "silicon/86",
+    "titanium/86",
+    "graphite/58",
+    "copper/86"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 4.8
+  },
+  "minBlockSize": 1,
+  "maxBlockSize": 5,
+  "buildSpeed": 1.5,
+  "scaledHealth": 100,
+  "armor": 2,
+  "description": "Assembles any block up to 5x5 from its usual materials and outputs it as a payload. Tap to choose the block."
+}

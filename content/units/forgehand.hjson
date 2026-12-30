@@ -1,0 +1,49 @@
+{
+  "type": "mech",
+  "name": "Forgehand",
+  "health": 900,
+  "armor": 6,
+  "speed": 0.75,
+  "hitSize": 9,
+  "rotateSpeed": 4,
+  "mechFrontSway": 0.6,
+  "mechStepParticles": true,
+  "canDrown": true,
+  "outlineColor": "565666",
+  "itemCapacity": 0,
+  "useUnitCap": false,
+  "hidden": false,
+  "range": 30,
+  "description": "[lightgray]Role:[] [#ffb44d]Warrior[] - melee, shields that turn bullets aside and stop lasers for the allies behind them; cannot heal. [accent]Shift[] (or Block on mobile) raises the shield.\n\nA Foundry's little worker: it follows hurt allies and holds its shield between them and the enemy.",
+  "weapons": [
+    {
+      "name": "forgehand-aim",
+      "x": 0,
+      "y": 0,
+      "mirror": false,
+      "rotate": true,
+      "rotateSpeed": 20,
+      "reload": 90,
+      "shootCone": 30,
+      "shootSound": "none",
+      "display": false,
+      "bullet": {
+        "type": "BulletType",
+        "speed": 0.1,
+        "lifetime": 2,
+        "damage": 0,
+        "rangeOverride": 30,
+        "collides": false,
+        "collidesTiles": false,
+        "collidesGround": false,
+        "hittable": false,
+        "absorbable": false,
+        "keepVelocity": false,
+        "shootEffect": "none",
+        "smokeEffect": "none",
+        "hitEffect": "none",
+        "despawnEffect": "none"
+      }
+    }
+  ]
+}

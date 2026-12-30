@@ -1,0 +1,27 @@
+{
+  "type": "CoreBlock",
+  "name": "Core: Apotheosis",
+  "size": 10,
+  "category": "effect",
+  "research": "synapse-core-paragon",
+  "requirements": [
+    "copper/54000",
+    "lead/54000",
+    "metaglass/27000",
+    "silicon/49500",
+    "titanium/45000",
+    "thorium/45000",
+    "plastanium/36000",
+    "phase-fabric/31500",
+    "surge-alloy/36000",
+    "blastanium/22500"
+  ],
+  "unitType": "ascendant",
+  "health": 90000,
+  "armor": 24,
+  "itemCapacity": 100000,
+  "unitCapModifier": 72,
+  "thrusterLength": 20.0,
+  "researchCostMultiplier": 0.05,
+  "description": "The final core, built over a Paragon at enormous cost. Holds 100,000 of each item and launches the Ascendant: a flying fortress that builds and mines faster than anything else, shields and repairs everything around it, and carries the firepower of a tier-7 warship."
+}

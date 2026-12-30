@@ -1,0 +1,117 @@
+{
+ "type": "payload",
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.05,
+ "drag": 0.05,
+ "engineColor": "7cf2c7",
+ "loopSound": "loopHover",
+ "controller": "DefenderAI",
+ "mineTier": 4,
+ "mineSpeed": 8,
+ "speed": 0.55,
+ "rotateSpeed": 1.556,
+ "health": 230000,
+ "armor": 32,
+ "hitSize": 161.8,
+ "buildSpeed": 14,
+ "payloadCapacity": 47869,
+ "engineOffset": 88.3,
+ "engineSize": 14.56,
+ "abilities": [
+  {
+   "type": "ForceFieldAbility",
+   "radius": 300,
+   "regen": 3.0,
+   "max": 45000,
+   "cooldown": 360
+  },
+  {
+   "type": "StatusFieldAbility",
+   "effect": "overclock",
+   "duration": 400,
+   "reload": 300,
+   "range": 300
+  },
+  {
+   "type": "RepairFieldAbility",
+   "amount": 280.0,
+   "reload": 120,
+   "range": 300
+  }
+ ],
+ "weapons": [],
+ "name": "Myriad",
+ "description": "[lightgray]Role:[] [#84f491]Utility[] - builds, repairs and supports from the air. [lightgray]Weak:[] weak guns; lasers.\n\nA flying fortress-city. Its dome covers a whole base, overclocks and rebuilds everything under it, and launches Quad bombers. It looses swarms of sixteen homing micro-missiles, shoots incoming fire out of the air and lobs Fractal shells that split again and again.\n\n[accent]Signature:[] Prism Lattice - strings burning laser lines between itself and nearby allies.\n[green]Strength:[] Lifts outposts; the lattice controls space.\n[scarlet]Weakness:[] Overload: +35% damage from lasers.",
+ "research": "synapse-icosa",
+ "deathExplosionEffect": [
+  {
+   "type": "ExplosionEffect",
+   "waveColor": "7cf2c7",
+   "sparkColor": "45b394",
+   "smokeColor": "6e7080",
+   "waveRad": 115.19999999999999,
+   "waveStroke": 4,
+   "sparkRad": 211.20000000000002,
+   "sparkLen": 19.2,
+   "sparkStroke": 2,
+   "smokeRad": 153.60000000000002,
+   "smokeSize": 13.714285714285714,
+   "smokes": 3,
+   "sparks": 10,
+   "lifetime": 90
+  },
+  {
+   "type": "WaveEffect",
+   "sizeFrom": 0,
+   "sizeTo": 240,
+   "strokeFrom": 8,
+   "strokeTo": 0,
+   "colorFrom": "ecfff8",
+   "colorTo": "7cf2c7",
+   "lifetime": 40,
+   "interp": "pow3Out",
+   "lightOpacity": 0.6
+  },
+  {
+   "type": "ParticleEffect",
+   "particles": 30,
+   "length": 192.0,
+   "lifetime": 90,
+   "sizeFrom": 10,
+   "sizeTo": 0,
+   "colorFrom": "7cf2c7",
+   "colorTo": "45b394",
+   "cone": 360,
+   "interp": "pow3Out"
+  },
+  "dynamicExplosion"
+ ],
+ "deathSound": "explosion-medium",
+ "engines": [
+  {
+   "x": 82,
+   "y": -40,
+   "radius": 11,
+   "rotation": 135
+  },
+  {
+   "x": -82,
+   "y": -40,
+   "radius": 11,
+   "rotation": 45
+  },
+  {
+   "x": 53,
+   "y": -70,
+   "radius": 11,
+   "rotation": 225
+  },
+  {
+   "x": -53,
+   "y": -70,
+   "radius": 11,
+   "rotation": 315
+  }
+ ]
+}

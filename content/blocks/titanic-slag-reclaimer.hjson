@@ -1,0 +1,34 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Slag Reclaimer",
+  "size": 6,
+  "category": "crafting",
+  "research": "synapse-heavy-slag-reclaimer",
+  "requirements": [
+    "titanium/1130",
+    "silicon/860",
+    "thorium/540",
+    "plastanium/410",
+    "surge-alloy/170"
+  ],
+  "craftTime": 12,
+  "outputItem": "scrap/5",
+  "itemCapacity": 20,
+  "liquidCapacity": 90.0,
+  "hasLiquids": true,
+  "hasPower": true,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "fireballsmoke",
+  "updateEffectChance": 0.02,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.11,
+  "scaledHealth": 90,
+  "consumes": {
+    "power": 6.0,
+    "liquid": {
+      "liquid": "slag",
+      "amount": 1.5
+    }
+  },
+  "description": "Cools slag back into scrap: 25 scrap a second from 90 slag a second (3.6 slag per scrap - bigger sizes waste less)."
+}

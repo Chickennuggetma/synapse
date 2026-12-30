@@ -1,0 +1,92 @@
+{
+ "size": 3,
+ "category": "turret",
+ "targetAir": true,
+ "targetGround": true,
+ "shootY": 13.1,
+ "outlineColor": "3f414c",
+ "shootCone": 10,
+ "coolantMultiplier": 1.5,
+ "name": "Kindler",
+ "research": "salvo",
+ "requirements": [
+  "copper/150",
+  "graphite/100",
+  "silicon/80",
+  "titanium/70",
+  "thorium/40"
+ ],
+ "scaledHealth": 170,
+ "range": 220,
+ "reload": 10,
+ "rotateSpeed": 7,
+ "inaccuracy": 3,
+ "recoil": 0.8,
+ "maxAmmo": 60,
+ "shoot": {
+  "type": "ShootAlternate",
+  "spread": 5
+ },
+ "shootSound": "scrap-shell-launch-q17",
+ "ammoTypes": {
+  "graphite": {
+   "type": "BasicBulletType",
+   "speed": 7,
+   "damage": 15,
+   "lifetime": 33.3,
+   "width": 6,
+   "height": 10,
+   "collidesAir": true,
+   "hitEffect": "hitBulletSmall",
+   "despawnEffect": "hitBulletSmall",
+   "buildingDamageMultiplier": 0.4,
+   "frontColor": "ffe0c0",
+   "backColor": "d84e3a",
+   "ammoMultiplier": 4,
+   "sprite": "synapse-proj-tracer"
+  },
+  "silicon": {
+   "type": "BasicBulletType",
+   "speed": 7,
+   "damage": 13,
+   "lifetime": 33.3,
+   "width": 6,
+   "height": 10,
+   "collidesAir": true,
+   "hitEffect": "hitBulletSmall",
+   "despawnEffect": "hitBulletSmall",
+   "buildingDamageMultiplier": 0.4,
+   "frontColor": "ffe0c0",
+   "backColor": "d84e3a",
+   "ammoMultiplier": 5,
+   "homingPower": 0.1,
+   "reloadMultiplier": 1.15,
+   "sprite": "synapse-proj-tracer"
+  },
+  "thorium": {
+   "type": "BasicBulletType",
+   "speed": 7,
+   "damage": 24,
+   "lifetime": 33.3,
+   "width": 7,
+   "height": 12,
+   "collidesAir": true,
+   "hitEffect": "hitBulletSmall",
+   "despawnEffect": "hitBulletSmall",
+   "buildingDamageMultiplier": 0.4,
+   "frontColor": "ffe0c0",
+   "backColor": "d84e3a",
+   "ammoMultiplier": 4,
+   "pierce": true,
+   "pierceCap": 2,
+   "sprite": "synapse-proj-tracer"
+  }
+ },
+ "consumes": {
+  "coolant": {
+   "amount": 0.12
+  }
+ },
+ "description": "A rotary gun that heats up as it fires: the hotter it runs, the faster it shoots (up to three times) and the harder it hits (+50%). At full heat it seizes for 4 seconds and vents steam; it cools when it rests. Coolant makes it cool faster. 27 blocks.",
+ "shootSoundVolume": 0.18
+}

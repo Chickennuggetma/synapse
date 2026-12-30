@@ -1,0 +1,14 @@
+{
+ "name": "Small Ram",
+ "description": "A spiked bumper. Driving into units and buildings with it hurts them four times as much, and hardly hurts the vehicle.",
+ "size": 1,
+ "requirements": [
+  "titanium/25",
+  "graphite/12"
+ ],
+ "health": 700,
+ "category": "units",
+ "rotate": true,
+ "armor": 8,
+ "research": "synapse-vehicle-frame"
+}

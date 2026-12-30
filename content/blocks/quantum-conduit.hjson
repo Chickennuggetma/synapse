@@ -1,0 +1,17 @@
+{
+  "type": "Conduit",
+  "name": "Quantum Conduit",
+  "description": "Liquid tunnels through it almost instantly. Holds 800 units; enough for a whole refinery line.",
+  "category": "liquid",
+  "research": "synapse-plasma-conduit",
+  "requirements": [
+    "metaglass/4",
+    "plastanium/2",
+    "surge-alloy/2",
+    "phase-fabric/2"
+  ],
+  "liquidCapacity": 800,
+  "liquidPressure": 1.3,
+  "health": 420,
+  "leaks": true
+}

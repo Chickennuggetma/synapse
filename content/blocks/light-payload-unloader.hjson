@@ -1,0 +1,23 @@
+{
+  "type": "PayloadUnloader",
+  "name": "Light Payload Unloader",
+  "size": 2,
+  "category": "units",
+  "research": "payload-router",
+  "requirements": [
+    "copper/22",
+    "graphite/16",
+    "silicon/13"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 0.6
+  },
+  "scaledHealth": 50,
+  "itemCapacity": 20,
+  "liquidCapacity": 50.0,
+  "maxBlockSize": 2,
+  "offloadSpeed": 2,
+  "maxPowerUnload": 30.0,
+  "description": "Empties the items and liquids out of payload blocks up to 2\u00d72 and recovers their stored power."
+}

@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Huge Copper Wall",
+  "size": 3,
+  "category": "defense",
+  "research": "copper-wall-large",
+  "requirements": [
+    "copper/59"
+  ],
+  "health": 3168,
+  "armor": 3,
+  "buildCostMultiplier": 0.8,
+  "description": "A 3\u00d73 copper wall, between the Large and Colossal sizes. A little tougher per tile than smaller walls."
+}

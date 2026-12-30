@@ -1,0 +1,90 @@
+{
+ "type": "naval",
+ "name": "Spar Maelstrom",
+ "speed": 0.26,
+ "hitSize": 290,
+ "health": 1300000,
+ "armor": 80,
+ "rotateSpeed": 1.2,
+ "accel": 0.3,
+ "drag": 0.14,
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "explosionCrawler",
+ "description": "A kraken that is mostly mouth. It spins the sea round itself, and ten arms pull what is caught in it to a beak in rings of teeth.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 140,
+   "rotate": true,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 180,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 446.5,
+    "damage": 110250.0,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  },
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 60,
+   "rotate": false,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 266.5,
+    "damage": 15750.0,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 264.0,
+   "lifetime": 50,
+   "sizeFrom": 35.2,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "faceTarget": false,
+ "trailLength": 44,
+ "waveTrailX": 72.5,
+ "waveTrailY": -90.0,
+ "trailScl": 7.25,
+ "engineSize": 0
+}

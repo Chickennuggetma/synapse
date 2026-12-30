@@ -1,0 +1,80 @@
+{
+ "type": "flying",
+ "flying": true,
+ "name": "Spar Skymother",
+ "speed": 0.55,
+ "hitSize": 138,
+ "health": 480000,
+ "armor": 40,
+ "rotateSpeed": 1.4,
+ "accel": 0.08,
+ "drag": 0.04,
+ "engineSize": 0,
+ "circleTarget": true,
+ "lowAltitude": true,
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "explosionCrawler",
+ "description": "A jelly whale of the sky with a bell full of unborn. Its curtains of arms sting, hold and drink. It gives birth to gnats and stingers without end.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 130,
+   "rotate": true,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 180,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 291.3,
+    "damage": 42310.4,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "spar-gnat",
+   "spawnTime": 90,
+   "spawnX": 0,
+   "spawnY": -20
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "spar-stinger",
+   "spawnTime": 360,
+   "spawnX": 0,
+   "spawnY": -30
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 168.0,
+   "lifetime": 50,
+   "sizeFrom": 22.400000000000002,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ]
+}

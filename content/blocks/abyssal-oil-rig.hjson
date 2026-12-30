@@ -1,0 +1,35 @@
+{
+  "type": "Fracker",
+  "name": "Abyssal Oil Rig",
+  "size": 5,
+  "category": "production",
+  "research": "synapse-deep-oil-rig",
+  "description": "Bores deep under its 5x5 footprint for three times an Oil Extractor's oil per tile.",
+  "requirements": [
+    "copper/540",
+    "graphite/540",
+    "lead/405",
+    "thorium/450",
+    "silicon/315",
+    "plastanium/180",
+    "surge-alloy/72"
+  ],
+  "result": "oil",
+  "pumpAmount": 0.75,
+  "baseEfficiency": 0.0,
+  "attribute": "oil",
+  "liquidCapacity": 160,
+  "itemUseTime": 60,
+  "updateEffect": "pulverize",
+  "updateEffectChance": 0.05,
+  "scaledHealth": 100,
+  "armor": 4,
+  "consumes": {
+    "item": "sand",
+    "power": 8.8,
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.4
+    }
+  }
+}

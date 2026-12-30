@@ -1,0 +1,11 @@
+{
+  "name": "Pyre",
+  "category": "turret",
+  "research": "synapse-brazier",
+  "requirements": [
+    "copper/140",
+    "graphite/100",
+    "silicon/50"
+  ],
+  "description": "Pyre of the Scorch line: the Scorch's own ammo at 2.2x damage and 2.2x fire rate, 135 range, 2.2x health. Ammo bonuses (fire rate, ammo per item, extra range) are 3x as large. Turns a little slower."
+}

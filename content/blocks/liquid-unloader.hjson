@@ -1,0 +1,21 @@
+{
+  "name": "Liquid Unloader",
+  "size": 1,
+  "category": "liquid",
+  "research": "synapse-liquid-vault",
+  "hasLiquids": true,
+  "liquidCapacity": 30,
+  "update": true,
+  "solid": true,
+  "destructible": true,
+  "configurable": true,
+  "saveConfig": true,
+  "scaledHealth": 70,
+  "requirements": [
+    "titanium/25",
+    "metaglass/30",
+    "silicon/20"
+  ],
+  "description": "Draws the chosen liquid out of an adjacent Liquid Vault and pushes it into its other neighbours. With no liquid chosen it takes whichever stored liquid there is most of.",
+  "placeSound": "liquid-slosh"
+}

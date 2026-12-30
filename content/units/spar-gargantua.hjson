@@ -1,0 +1,130 @@
+{
+ "type": "legs",
+ "name": "Spar Gargantua",
+ "speed": 0.15,
+ "hitSize": 265,
+ "health": 1500000,
+ "armor": 80,
+ "rotateSpeed": 3,
+ "legCount": 6,
+ "legLength": 250.8,
+ "legBaseOffset": 39.6,
+ "legMoveSpace": 1.2,
+ "legSpeed": 0.3,
+ "legExtension": -13.2,
+ "legPairOffset": 2,
+ "hovering": true,
+ "allowLegStep": true,
+ "drag": 0.1,
+ "groundLayer": 75,
+ "stepSound": "spar-step",
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "explosionCrawler",
+ "description": "An alligator snapping turtle that carries its colony on its back. Jaws that shake what they hold, a tail that sweeps the ground, and blood squirted from its eyes like a horned lizard's. It plants new Spar hearts.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 220,
+   "rotate": false,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 330.35,
+    "damage": 121275.0,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  },
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 190,
+   "rotate": true,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 752.75,
+    "damage": 81462.5,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  },
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 260,
+   "rotate": true,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 180,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 340.25,
+    "damage": 63700.0,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "spar-ravager",
+   "spawnTime": 900,
+   "spawnX": 0,
+   "spawnY": -80
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 288.0,
+   "lifetime": 50,
+   "sizeFrom": 38.4,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "legSplashDamage": 8000,
+ "legSplashRange": 180,
+ "stepShake": 8,
+ "stepSoundVolume": 0.45,
+ "stepSoundPitch": 0.7,
+ "stepSoundPitchRange": 0.2,
+ "engineSize": 0
+}

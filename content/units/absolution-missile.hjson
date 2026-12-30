@@ -1,0 +1,139 @@
+{
+  "template": "MissileUnitType",
+  "name": "Absolution Missile",
+  "hidden": true,
+  "description": "Shielded heavy healing nuke. Heals units (18% + 2000) and blocks (22%) across 15 blocks, with lightning against enemies.",
+  "speed": 3.8,
+  "lifetime": 160,
+  "homingDelay": 1000000,
+  "maxRange": 6,
+  "health": 5200,
+  "armor": 13,
+  "hitSize": 27.5,
+  "rotateSpeed": 3.2,
+  "missileAccelTime": 40,
+  "lowAltitude": true,
+  "targetAir": true,
+  "outlineColor": "565666",
+  "engineColor": "84f491",
+  "trailColor": "84f491",
+  "engineSize": 3.5,
+  "engineOffset": 37.5,
+  "trailLength": 12,
+  "engineLayer": 110,
+  "deathSound": "explosionNavanax",
+  "fogRadius": 3,
+  "weapons": [
+    {
+      "name": "",
+      "shootCone": 360,
+      "mirror": false,
+      "reload": 1,
+      "shootOnDeath": true,
+      "shake": 8.5,
+      "bullet": {
+        "type": "ExplosionBulletType",
+        "splashDamage": 2280.0,
+        "splashDamageRadius": 124,
+        "killShooter": true,
+        "collidesAir": true,
+        "buildingDamageMultiplier": 0.5,
+        "healPercent": 8.8,
+        "healColor": "84f491",
+        "hitColor": "84f491",
+        "hitEffect": [
+          {
+            "type": "WaveEffect",
+            "sizeFrom": 0,
+            "sizeTo": 142.6,
+            "strokeFrom": 7.6,
+            "strokeTo": 0,
+            "colorFrom": "efffd8",
+            "colorTo": "84f491",
+            "lifetime": 34,
+            "interp": "pow3Out",
+            "lightOpacity": 0.6
+          },
+          {
+            "type": "WaveEffect",
+            "sizeFrom": 0,
+            "sizeTo": 93.0,
+            "strokeFrom": 3,
+            "strokeTo": 0,
+            "colorFrom": "efffd8",
+            "colorTo": "84f491",
+            "lifetime": 46,
+            "interp": "pow3Out",
+            "lightOpacity": 0.6,
+            "startDelay": 6
+          },
+          {
+            "type": "ParticleEffect",
+            "line": true,
+            "particles": 19,
+            "length": 136.4,
+            "lifetime": 30,
+            "strokeFrom": 2.4,
+            "strokeTo": 0,
+            "lenFrom": 11.399999999999999,
+            "lenTo": 0,
+            "colorFrom": "efffd8",
+            "colorTo": "84f491",
+            "cone": 360,
+            "interp": "pow5Out"
+          },
+          {
+            "type": "ParticleEffect",
+            "particles": 21,
+            "length": 111.60000000000001,
+            "lifetime": 60,
+            "sizeFrom": 6.6,
+            "sizeTo": 0,
+            "colorFrom": "84f491",
+            "colorTo": "62ae7f",
+            "cone": 360,
+            "interp": "pow3Out"
+          },
+          "greenBomb",
+          "healWave"
+        ],
+        "shootEffect": "none",
+        "hitShake": 7.25,
+        "lightningColor": "84f491",
+        "lightning": 12,
+        "lightningLength": 14,
+        "lightningDamage": 57.0
+      }
+    }
+  ],
+  "abilities": [
+    {
+      "type": "MoveEffectAbility",
+      "y": -37.5,
+      "interval": 3,
+      "rotateEffect": true,
+      "minVelocity": 0.4,
+      "effect": {
+        "type": "ParticleEffect",
+        "particles": 2,
+        "length": 14.0,
+        "lifetime": 50,
+        "sizeFrom": 11.5,
+        "sizeTo": 0,
+        "colorFrom": "989aa4cc",
+        "colorTo": "3f414c00",
+        "cone": 360,
+        "interp": "pow2Out",
+        "layer": 99
+      }
+    },
+    {
+      "type": "ForceFieldAbility",
+      "radius": 30,
+      "regen": 1.2,
+      "max": 2500,
+      "cooldown": 300,
+      "sides": 6
+    }
+  ]
+}

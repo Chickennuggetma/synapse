@@ -1,0 +1,12 @@
+{
+  "name": "Entombed",
+  "color": "a8e4ff",
+  "speedMultiplier": 0,
+  "reloadMultiplier": 0,
+  "buildSpeedMultiplier": 0,
+  "disarm": true,
+  "healthMultiplier": 25,
+  "permanent": false,
+  "effect": "none",
+  "description": "Sealed for good in the Ice Mage's ice. It will not move or fire again, and it is hard to break. Bosses and the fire mechs of the Cinder line melt their way out."
+}

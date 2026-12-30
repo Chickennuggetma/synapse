@@ -1,0 +1,38 @@
+{
+  "type": "GenericCrafter",
+  "name": "Serum Mixer",
+  "description": "Brews Regen Serum from Spar Ichor, Hemocrystal and silicon.",
+  "size": 2,
+  "category": "crafting",
+  "buildVisibility": "shown",
+  "health": 640,
+  "craftTime": 90,
+  "hasPower": true,
+  "hasLiquids": true,
+  "hasItems": true,
+  "consumes": {
+    "items": {
+      "items": [
+        "synapse-hemocrystal/1",
+        "silicon/1"
+      ]
+    },
+    "liquid": {
+      "liquid": "synapse-spar-ichor",
+      "amount": 0.2
+    },
+    "power": 1.0
+  },
+  "research": "cryofluid-mixer",
+  "itemCapacity": 20,
+  "liquidCapacity": 60,
+  "updateEffect": "none",
+  "craftEffect": "none",
+  "requirements": [
+    "copper/60",
+    "lead/50",
+    "silicon/40",
+    "graphite/30"
+  ],
+  "outputLiquid": "synapse-regen-serum/0.2"
+}

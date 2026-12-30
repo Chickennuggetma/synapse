@@ -1,0 +1,19 @@
+{
+  "type": "StackConveyor",
+  "name": "Quantum Batch Conveyor",
+  "category": "distribution",
+  "research": "plastanium-conveyor",
+  "description": "A phase-stabilised batch conveyor. Packs items into batches of 100 (ten times a plastanium conveyor) and moves them 2.5 times as fast. Like plastanium conveyors, it only accepts items at the start of a line and unloads them at the end.",
+  "requirements": [
+    "plastanium/3",
+    "phase-fabric/1",
+    "surge-alloy/1",
+    "silicon/2",
+    "graphite/2"
+  ],
+  "health": 320,
+  "armor": 8,
+  "speed": 0.16666666666666666,
+  "itemCapacity": 100,
+  "recharge": 2
+}

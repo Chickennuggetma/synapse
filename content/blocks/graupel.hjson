@@ -1,0 +1,10 @@
+{
+  "name": "Graupel",
+  "category": "turret",
+  "research": "hail",
+  "requirements": [
+    "copper/70",
+    "graphite/30"
+  ],
+  "description": "Graupel of the Hail line: the Hail's own ammo at 1.5x damage and 1.5x fire rate, 352 range, 1.5x health. Ammo bonuses (fire rate, ammo per item, extra range) are 2x as large. Turns a little slower."
+}

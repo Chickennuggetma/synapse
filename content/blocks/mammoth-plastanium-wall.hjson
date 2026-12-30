@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Mammoth Plastanium Wall",
+  "size": 8,
+  "category": "defense",
+  "research": "synapse-colossal-plastanium-wall",
+  "requirements": [
+    "plastanium/499",
+    "metaglass/200",
+    "identitum/16"
+  ],
+  "health": 96000,
+  "armor": 27,
+  "buildCostMultiplier": 0.383,
+  "insulated": true,
+  "absorbLasers": true,
+  "description": "A 8\u00d78 plastanium wall. Lines up with two 4\u00d74-size walls of the same material. Absorbs lasers and blocks power links."
+}

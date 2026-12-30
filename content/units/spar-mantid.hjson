@@ -1,0 +1,76 @@
+{
+ "type": "legs",
+ "name": "Spar Mantid",
+ "speed": 0.85,
+ "hitSize": 27,
+ "health": 9100,
+ "armor": 12,
+ "rotateSpeed": 3,
+ "legCount": 4,
+ "legLength": 50.4,
+ "legBaseOffset": 6.7,
+ "legMoveSpace": 1.2,
+ "legSpeed": 0.5,
+ "legExtension": -2.2,
+ "legPairOffset": 2,
+ "hovering": true,
+ "allowLegStep": true,
+ "drag": 0.1,
+ "groundLayer": 75,
+ "stepSound": "spar-step",
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "spar-death",
+ "description": "Hunts like a mantis: two folded scythes that strike faster than the eye. Little armour behind.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 40,
+   "rotate": false,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 85.05,
+    "damage": 1997.8,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 43.199999999999996,
+   "lifetime": 50,
+   "sizeFrom": 5.76,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "stepSoundVolume": 0.45,
+ "stepSoundPitch": 1.0,
+ "stepSoundPitchRange": 0.2,
+ "engineSize": 0
+}

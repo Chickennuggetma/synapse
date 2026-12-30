@@ -1,0 +1,20 @@
+{
+  "type": "Wall",
+  "name": "Colossal Warden Wall",
+  "size": 8,
+  "category": "defense",
+  "research": "synapse-warden-wall-huge",
+  "requirements": [
+    "synapse-neutronium/384",
+    "plastanium/384",
+    "surge-alloy/256",
+    "synapse-singularium/36"
+  ],
+  "health": 960000,
+  "armor": 85,
+  "insulated": true,
+  "absorbLasers": true,
+  "flashHit": true,
+  "buildCostMultiplier": 1.2,
+  "description": "A 8\u00d78 Warden Wall: no hit takes more than [accent]0.3% of it[], at most [accent]4% a second[]. Absorbs lasers."
+}

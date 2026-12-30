@@ -1,0 +1,58 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Spore Press",
+  "size": 4,
+  "category": "crafting",
+  "research": "spore-press",
+  "requirements": [
+    "lead/210",
+    "silicon/180",
+    "multimetal/100"
+  ],
+  "craftTime": 20,
+  "outputLiquid": {
+    "liquid": "oil",
+    "amount": 1.5
+  },
+  "hasLiquids": true,
+  "hasPower": true,
+  "liquidCapacity": 300.0,
+  "itemCapacity": 16,
+  "craftEffect": "none",
+  "consumes": {
+    "items": {
+      "items": [
+        "spore-pod/4"
+      ]
+    },
+    "power": 2.24
+  },
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawRegion",
+        "suffix": "-bottom"
+      },
+      {
+        "type": "DrawPistons",
+        "sinMag": 2.0,
+        "lenOffset": -2.0
+      },
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawLiquidRegion",
+        "drawLiquid": "oil"
+      },
+      {
+        "type": "DrawRegion",
+        "suffix": "-top"
+      }
+    ]
+  },
+  "scaledHealth": 85,
+  "armor": 2,
+  "description": "Four Spore Presses in one 4x4 housing: four times the pods per cycle for 1.25x their oil. The affordable step between the vanilla machine and its Titanic version. Built from the same materials as the vanilla Spore Press, plus Multimetal."
+}

@@ -1,0 +1,131 @@
+{
+ "template": "TankUnitType",
+ "type": "tank",
+ "name": "Halberd",
+ "description": "[lightgray]Role:[] [#ffa665]Breakthrough[] - the thickest hull of any line; main guns that ignore armour. [lightgray]Weak:[] main guns cannot hit aircraft; slow; weak from behind.\n\nA tank with a heavier cannon and a coaxial machine gun. Tanks cost twice as much to upgrade, but are far tougher than anything else of their tier.\n\n[accent]Basic move:[] Shove - every few seconds it nudges and knocks the nearest ground enemy.\n[green]Strength:[] Frontal armour: -30% damage from the front.\n[scarlet]Weakness:[] Thin rear: +50% damage from behind.",
+ "health": 2250.0,
+ "armor": 10,
+ "speed": 0.7,
+ "hitSize": 19.8,
+ "rotateSpeed": 2.38,
+ "outlineColor": "565666",
+ "researchCostMultiplier": 1,
+ "envDisabled": 0,
+ "crushDamage": 1.1,
+ "treadRects": [
+  {
+   "x": -46.0,
+   "y": -49.0,
+   "width": 14,
+   "height": 100
+  }
+ ],
+ "treadFrames": 10,
+ "treadPullOffset": 0,
+ "itemCapacity": 0,
+ "drownTimeMultiplier": 1.9,
+ "tankMoveVolume": 0.52,
+ "research": "synapse-pike",
+ "weapons": [
+  {
+   "name": "halberd-launcher",
+   "x": 0.0,
+   "y": 0.88,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 3.2,
+   "shootY": 3.75,
+   "reload": 26,
+   "recoil": 1.0,
+   "shootSound": "missile-launch",
+   "layerOffset": 0.0001,
+   "bullet": {
+    "backColor": "d06b53",
+    "frontColor": "fff0b8",
+    "hitColor": "ffa665",
+    "trailColor": "ffa665",
+    "type": "MissileBulletType",
+    "damage": 40,
+    "splashDamage": 26,
+    "splashDamageRadius": 20,
+    "speed": 4.6,
+    "lifetime": 70,
+    "width": 4,
+    "height": 7,
+    "homingPower": 0.16,
+    "homingRange": 140,
+    "homingDelay": 6,
+    "trailLength": 8,
+    "trailWidth": 1.2,
+    "hitEffect": "blastExplosion",
+    "despawnEffect": "blastExplosion",
+    "shootEffect": "shootSmall",
+    "smokeEffect": "shootSmallSmoke",
+    "collidesAir": true,
+    "sprite": "synapse-proj-hornet",
+    "weaveScale": 0,
+    "weaveMag": 0
+   }
+  }
+ ],
+ "requirements": {
+  "block": "additive-reconstructor",
+  "previous": "pike"
+ },
+ "deathSound": "explosion-small",
+ "abilities": [
+  {
+   "type": "ShieldArcAbility",
+   "radius": 16.05,
+   "angle": 92.5,
+   "angleOffset": 0,
+   "width": 3.75,
+   "max": 1500,
+   "regen": 0.83,
+   "cooldown": 1800,
+   "whenShooting": false,
+   "pushUnits": false,
+   "drawArc": false
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 13.85,
+   "angle": 92.5,
+   "angleOffset": 180,
+   "width": 3.75,
+   "max": 1500,
+   "regen": 0.83,
+   "cooldown": 1800,
+   "whenShooting": false,
+   "pushUnits": false,
+   "drawArc": false
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 15.4,
+   "angle": 99.5,
+   "angleOffset": 90,
+   "width": 3.75,
+   "max": 1500,
+   "regen": 0.83,
+   "cooldown": 1800,
+   "whenShooting": false,
+   "pushUnits": false,
+   "drawArc": false
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 15.4,
+   "angle": 99.5,
+   "angleOffset": -90,
+   "width": 3.75,
+   "max": 1500,
+   "regen": 0.83,
+   "cooldown": 1800,
+   "whenShooting": false,
+   "pushUnits": false,
+   "drawArc": false
+  }
+ ],
+ "softShadowScl": 0.8
+}

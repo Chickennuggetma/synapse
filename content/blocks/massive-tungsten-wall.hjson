@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Massive Tungsten Wall",
+  "size": 4,
+  "category": "defense",
+  "research": "synapse-huge-tungsten-wall",
+  "requirements": [
+    "tungsten/116"
+  ],
+  "health": 19967,
+  "armor": 19,
+  "buildCostMultiplier": 0.667,
+  "description": "A 4\u00d74 tungsten wall. Lines up with two 2\u00d72-size walls of the same material."
+}

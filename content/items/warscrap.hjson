@@ -1,0 +1,8 @@
+{
+  "name": "Warscrap",
+  "color": "a9aeb8",
+  "cost": 1.3,
+  "hardness": 3,
+  "research": "scrap",
+  "description": "Armour plate, actuators and gun barrels torn from destroyed war machines. Every enemy machine you destroy sends its wreckage to your core - the bigger the kill, the bigger the haul. A Wreck Recaster can cast a poor copy from scrap.\n\n[accent]Earned by:[] fighting. Needed from tier 7."
+}

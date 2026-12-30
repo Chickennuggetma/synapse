@@ -1,0 +1,6 @@
+{
+  "name": "Dragging",
+  "speedMultiplier": 0.15,
+  "show": true,
+  "permanent": false
+}

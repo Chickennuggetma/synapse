@@ -1,0 +1,30 @@
+{
+  "type": "Drill",
+  "name": "Thorium Drill",
+  "size": 2,
+  "category": "production",
+  "research": "pneumatic-drill",
+  "requirements": [
+    "copper/24",
+    "graphite/20",
+    "titanium/18",
+    "thorium/14"
+  ],
+  "tier": 4,
+  "drillTime": 250,
+  "itemCapacity": 12,
+  "rotateSpeed": 3.2,
+  "scaledHealth": 50,
+  "liquidBoostIntensity": 1.6,
+  "consumes": {
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.06,
+      "optional": true,
+      "booster": true
+    }
+  },
+  "description": "The pneumatic drill rebuilt around a thorium cutter. Mines up to thorium about 1.6 times as fast as a pneumatic drill - not as fast as the Surge Drill - and needs no power. Boosted by water.",
+  "ambientSound": "drill-thorium",
+  "ambientSoundVolume": 0.06
+}

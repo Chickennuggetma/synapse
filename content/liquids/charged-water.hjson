@@ -1,0 +1,12 @@
+{
+  "name": "Charged Water",
+  "description": "Water carrying a heavy electric charge, made in a Charge Condenser. It shocks whatever it soaks. Stormsurge ammo.",
+  "color": "9fe8ff",
+  "lightColor": "9fe8ff",
+  "temperature": 0.3,
+  "heatCapacity": 0.4,
+  "viscosity": 0.45,
+  "effect": "shocked",
+  "hidden": false,
+  "coolant": false
+}

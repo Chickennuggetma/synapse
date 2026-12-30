@@ -1,0 +1,17 @@
+{
+  "type": "Floor",
+  "name": "Serum Shallows",
+  "variants": 0,
+  "isLiquid": true,
+  "shallow": true,
+  "liquidDrop": "regen-serum",
+  "liquidMultiplier": 0.5,
+  "cacheLayer": "water",
+  "status": "overclock",
+  "statusDuration": 90,
+  "speedMultiplier": 0.9,
+  "supportsOverlay": false,
+  "inEditor": true,
+  "albedo": 0.6,
+  "description": "A shallow pool of regenerative serum. Pumps draw Regen Serum from it."
+}

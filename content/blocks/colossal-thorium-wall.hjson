@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Colossal Thorium Wall",
+  "size": 6,
+  "category": "defense",
+  "research": "synapse-giant-thorium-wall",
+  "requirements": [
+    "thorium/311"
+  ],
+  "health": 86400,
+  "armor": 29,
+  "buildCostMultiplier": 0.4,
+  "description": "A 6\u00d76 thorium wall, half the side of a Titanic wall: two of them line up with one."
+}

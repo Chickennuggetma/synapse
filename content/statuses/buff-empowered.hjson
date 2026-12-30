@@ -1,0 +1,9 @@
+{
+  "name": "Empowered",
+  "color": "ffb36b",
+  "permanent": false,
+  "effect": "overclocked",
+  "effectChance": 0.08,
+  "description": "[#ffb36b]Support buff, tier 4.[] +6% damage. Only allies smaller than the support unit receive it, and a unit keeps only its strongest buff.",
+  "damageMultiplier": 1.062
+}

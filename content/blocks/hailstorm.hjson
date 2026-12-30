@@ -1,0 +1,11 @@
+{
+  "name": "Hailstorm",
+  "category": "turret",
+  "research": "synapse-graupel",
+  "requirements": [
+    "copper/150",
+    "graphite/90",
+    "silicon/40"
+  ],
+  "description": "Hailstorm of the Hail line: the Hail's own ammo at 2.2x damage and 2.2x fire rate, 529 range, 2.2x health. Ammo bonuses (fire rate, ammo per item, extra range) are 3x as large. Turns a little slower."
+}

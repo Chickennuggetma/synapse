@@ -1,0 +1,36 @@
+{
+  "type": "Fracker",
+  "name": "Mantle Siphon",
+  "size": 6,
+  "category": "production",
+  "research": "synapse-abyssal-oil-rig",
+  "description": "Draws oil straight from the planet's mantle: more than four times an Oil Extractor per tile, and it even works on plain ground.",
+  "requirements": [
+    "copper/1080",
+    "graphite/990",
+    "lead/810",
+    "thorium/900",
+    "silicon/630",
+    "plastanium/405",
+    "surge-alloy/225",
+    "phase-fabric/108"
+  ],
+  "result": "oil",
+  "pumpAmount": 1.1,
+  "baseEfficiency": 0.35,
+  "attribute": "oil",
+  "liquidCapacity": 220,
+  "itemUseTime": 60,
+  "updateEffect": "pulverize",
+  "updateEffectChance": 0.05,
+  "scaledHealth": 120,
+  "armor": 6,
+  "consumes": {
+    "item": "sand",
+    "power": 16.0,
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.65
+    }
+  }
+}

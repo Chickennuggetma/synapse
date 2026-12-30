@@ -1,0 +1,47 @@
+{
+ "name": "Dinghy",
+ "description": "A one-seat hovercraft that crosses water. [accent]Slipstream:[] friendly units close behind it move 25% faster.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Ground Reconstructor.[]",
+ "type": "hover",
+ "health": 85,
+ "speed": 1.25,
+ "accel": 0.09,
+ "drag": 0.05,
+ "hitSize": 6.5,
+ "rotateSpeed": 4,
+ "hovering": true,
+ "canDrown": false,
+ "engineSize": 0,
+ "weapons": [
+  {
+   "name": "micro-pea",
+   "x": 2.6,
+   "y": 1,
+   "reload": 16,
+   "mirror": true,
+   "top": false,
+   "shootY": 2,
+   "recoil": 0.6,
+   "shootSound": "shootDuo",
+   "shootSoundVolume": 0.5,
+   "ejectEffect": "casing1",
+   "bullet": {
+    "type": "BasicBulletType",
+    "damage": 6,
+    "speed": 3,
+    "lifetime": 19,
+    "width": 5,
+    "height": 7,
+    "hitEffect": "hitBulletColor",
+    "shootEffect": "shootSmall",
+    "smokeEffect": "shootSmallSmoke"
+   }
+  }
+ ],
+ "outlineColor": "565666",
+ "research": "synapse-micro-fabricator",
+ "researchCostMultiplier": 0.5,
+ "outlineRadius": 2,
+ "deathSound": "explosion-small",
+ "softShadowScl": 0.45,
+ "itemCapacity": 0
+}

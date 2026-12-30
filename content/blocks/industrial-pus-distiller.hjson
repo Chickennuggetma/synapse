@@ -1,0 +1,35 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Pus Distiller",
+  "description": "Industrial Pus Distiller: 4×4. 5× output for 4× the input. Boils Spar Pus down into oil, leaving spore pods behind. Built from the same materials as the Pus Distiller, plus Multimetal.",
+  "size": 4,
+  "category": "crafting",
+  "buildVisibility": "shown",
+  "health": 3072,
+  "craftTime": 90,
+  "hasPower": true,
+  "hasLiquids": true,
+  "hasItems": true,
+  "consumes": {
+    "liquid": {
+      "liquid": "synapse-spar-pus",
+      "amount": 1.0
+    },
+    "power": 4.0
+  },
+  "research": "synapse-pus-distiller",
+  "itemCapacity": 20,
+  "liquidCapacity": 240,
+  "updateEffect": "none",
+  "craftEffect": "none",
+  "requirements": [
+    "copper/264",
+    "lead/220",
+    "silicon/176",
+    "graphite/132",
+    "multimetal/100"
+  ],
+  "outputItem": "spore-pod/5",
+  "outputLiquid": "oil/0.75",
+  "armor": 2
+}

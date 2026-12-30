@@ -1,0 +1,46 @@
+{
+  "name": "Driftwing",
+  "description": "A drifting manta-moth that floats over everything. Harmless. Drops a little silicon when killed.",
+  "health": 260,
+  "armor": 0,
+  "speed": 0.9,
+  "hitSize": 8.8,
+  "outlineColor": "1c1410",
+  "healColor": "9ee08a",
+  "deathSound": "explosionCrawler",
+  "immunities": [],
+  "weapons": [],
+  "targetAir": true,
+  "targetGround": true,
+  "abilities": [
+    {
+      "type": "RegenAbility",
+      "percentAmount": 0.012
+    }
+  ],
+  "canBoost": false,
+  "useUnitCap": false,
+  "itemCapacity": 0,
+  "mineTier": -1,
+  "deathExplosionEffect": [
+    {
+      "type": "ParticleEffect",
+      "particles": 10,
+      "length": 19.179999999999996,
+      "lifetime": 45,
+      "sizeFrom": 2.74,
+      "sizeTo": 0,
+      "colorFrom": "8a1c28",
+      "colorTo": "3a1218",
+      "cone": 360
+    }
+  ],
+  "type": "flying",
+  "flying": true,
+  "rotateSpeed": 5,
+  "accel": 0.08,
+  "drag": 0.04,
+  "engineSize": 0,
+  "lowAltitude": true,
+  "circleTarget": false
+}

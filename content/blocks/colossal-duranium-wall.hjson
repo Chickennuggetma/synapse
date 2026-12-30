@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Colossal Duranium Wall",
+  "size": 6,
+  "category": "defense",
+  "research": "synapse-giant-duranium-wall",
+  "requirements": [
+    "synapse-duranium/864"
+  ],
+  "health": 1440000,
+  "armor": 100,
+  "buildCostMultiplier": 6,
+  "description": "Duranium: by far the toughest wall there is - nearly three times a Warden's health per tile, and armour that shrugs off all but the heaviest guns. Lasers pass through it.",
+  "absorbLasers": false
+}

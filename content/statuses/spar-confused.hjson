@@ -1,0 +1,20 @@
+{
+  "name": "Confused",
+  "description": "Disoriented by a Spar hunter: wanders off course and fires slowly and wildly.",
+  "speedMultiplier": 0.7,
+  "reloadMultiplier": 0.4,
+  "damageMultiplier": 0.6,
+  "color": "b08ad8",
+  "effect": {
+    "type": "ParticleEffect",
+    "particles": 2,
+    "length": 8,
+    "lifetime": 40,
+    "sizeFrom": 1.6,
+    "sizeTo": 0,
+    "colorFrom": "d8b8ff",
+    "colorTo": "5a3a8a",
+    "cone": 360
+  },
+  "effectChance": 0.15
+}

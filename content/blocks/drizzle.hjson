@@ -1,0 +1,80 @@
+{
+  "type": "LiquidTurret",
+  "name": "Drizzle",
+  "size": 1,
+  "category": "turret",
+  "research": "duo",
+  "requirements": [
+    "copper/30",
+    "metaglass/20"
+  ],
+  "range": 85,
+  "reload": 5,
+  "inaccuracy": 6,
+  "shootCone": 50,
+  "recoil": 0,
+  "velocityRnd": 0.1,
+  "liquidCapacity": 8,
+  "scaledHealth": 220,
+  "targetAir": false,
+  "outlineColor": "3f414c",
+  "extinguish": true,
+  "shootEffect": "shootLiquid",
+  "shootY": 3.5,
+  "shootSoundVolume": 0.6,
+  "ammoTypes": {
+    "water": {
+      "type": "LiquidBulletType",
+      "liquid": "water",
+      "speed": 3.2,
+      "lifetime": 28,
+      "drag": 0.01,
+      "orbSize": 2,
+      "puddleSize": 4,
+      "knockback": 0.4,
+      "damage": 0.1,
+      "ammoMultiplier": 1.2,
+      "layer": 98
+    },
+    "slag": {
+      "type": "LiquidBulletType",
+      "liquid": "slag",
+      "speed": 3.2,
+      "lifetime": 28,
+      "drag": 0.01,
+      "orbSize": 2,
+      "puddleSize": 4,
+      "knockback": 0.2,
+      "damage": 3,
+      "ammoMultiplier": 1.2,
+      "layer": 98
+    },
+    "cryofluid": {
+      "type": "LiquidBulletType",
+      "liquid": "cryofluid",
+      "speed": 3.2,
+      "lifetime": 28,
+      "drag": 0.01,
+      "orbSize": 2,
+      "puddleSize": 4,
+      "knockback": 0.2,
+      "damage": 0.1,
+      "ammoMultiplier": 1.2,
+      "layer": 98
+    },
+    "oil": {
+      "type": "LiquidBulletType",
+      "liquid": "oil",
+      "speed": 3.2,
+      "lifetime": 28,
+      "drag": 0.01,
+      "orbSize": 2,
+      "puddleSize": 4,
+      "knockback": 0.2,
+      "damage": 0.1,
+      "ammoMultiplier": 1.2,
+      "layer": 98
+    }
+  },
+  "description": "A one-tile water turret made of nothing but copper and metaglass. It puts out fires, soaks and nudges ground units, and takes slag, cryofluid and oil too. The smallest size of the Wave."
+}

@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Massive Reinforced Surge Wall",
+  "size": 4,
+  "category": "defense",
+  "research": "synapse-huge-reinforced-surge-wall",
+  "requirements": [
+    "surge-alloy/116",
+    "tungsten/39"
+  ],
+  "health": 27733,
+  "armor": 25,
+  "buildCostMultiplier": 0.667,
+  "lightningChance": 0.1,
+  "lightningDamage": 30,
+  "lightningLength": 20,
+  "description": "A 4\u00d74 reinforced surge wall. Lines up with two 2\u00d72-size walls of the same material. Releases arcs of lightning when hit."
+}

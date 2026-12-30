@@ -1,0 +1,25 @@
+{
+  "type": "Constructor",
+  "name": "Gargantuan Block Constructor",
+  "size": 16,
+  "category": "units",
+  "research": "synapse-colossal-block-constructor",
+  "requirements": [
+    "silicon/1584",
+    "thorium/1152",
+    "plastanium/864",
+    "phase-fabric/432",
+    "surge-alloy/576",
+    "titanium/1296"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 88.0
+  },
+  "minBlockSize": 1,
+  "maxBlockSize": 16,
+  "buildSpeed": 24,
+  "scaledHealth": 190,
+  "armor": 8,
+  "description": "Builds any block up to 16\u00d716, the largest that exists, as a payload from that block's materials. Pair it with a Stellar Payload Cannon to drop whole reconstructors across the map."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Enraged",
+  "color": "ff5a3c",
+  "damageMultiplier": 1.2,
+  "reloadMultiplier": 1.2,
+  "speedMultiplier": 1.15,
+  "healthMultiplier": 1.15,
+  "permanent": false,
+  "effect": "overclocked",
+  "effectChance": 0.12,
+  "description": "A boss past half health: hits harder, fires faster, moves faster and shrugs off more damage."
+}

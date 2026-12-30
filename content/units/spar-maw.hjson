@@ -1,0 +1,108 @@
+{
+ "type": "legs",
+ "name": "Spar Maw",
+ "speed": 0.36,
+ "hitSize": 62,
+ "health": 28000,
+ "armor": 20,
+ "rotateSpeed": 3,
+ "legCount": 6,
+ "legLength": 74.5,
+ "legBaseOffset": 11.8,
+ "legMoveSpace": 1.2,
+ "legSpeed": 0.3,
+ "legExtension": -3.9,
+ "legPairOffset": 2,
+ "hovering": true,
+ "allowLegStep": true,
+ "drag": 0.1,
+ "groundLayer": 75,
+ "stepSound": "spar-step",
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "explosionCrawler",
+ "description": "Hunts like a goblin shark: its inner jaws leave the head to bite. It keeps birthing mites.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 70,
+   "rotate": false,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 139.29999999999998,
+    "damage": 2572.5,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  },
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 60,
+   "rotate": false,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 90.3,
+    "damage": 945.0,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "spar-mite",
+   "spawnTime": 600,
+   "spawnX": 0,
+   "spawnY": -14
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 62.4,
+   "lifetime": 50,
+   "sizeFrom": 8.32,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "legSplashDamage": 300,
+ "legSplashRange": 60,
+ "stepShake": 1,
+ "stepSoundVolume": 0.45,
+ "stepSoundPitch": 1.0,
+ "stepSoundPitchRange": 0.2,
+ "engineSize": 0
+}

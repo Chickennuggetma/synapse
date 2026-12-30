@@ -1,0 +1,53 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Silicon Smelter",
+  "size": 4,
+  "category": "crafting",
+  "research": "silicon-smelter",
+  "requirements": [
+    "titanium/320",
+    "metaglass/215",
+    "plastanium/95",
+    "silicon/160",
+    "multimetal/100"
+  ],
+  "craftTime": 40,
+  "consumes": {
+    "items": {
+      "items": [
+        "coal/4",
+        "sand/8",
+        "pyratite/4"
+      ]
+    },
+    "power": 1.44
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 24,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffef99",
+        "flameX": 0,
+        "flameY": 0,
+        "lightRadius": 16.0,
+        "flameRadius": 4.1,
+        "flameRadiusIn": 2.6,
+        "flameRadiusMag": 0.8
+      }
+    ]
+  },
+  "scaledHealth": 85,
+  "armor": 2,
+  "outputItem": "silicon/8",
+  "craftEffect": "smeltsmoke",
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.1,
+  "description": "A Silicon Smelter in an upgraded 4x4 housing that also burns pyratite: 4 coal, 8 sand and 4 pyratite make 8 silicon a cycle - twice four smelters' output. Built from the same materials as the vanilla Silicon Crucible, plus Multimetal."
+}

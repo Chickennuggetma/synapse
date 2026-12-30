@@ -1,0 +1,66 @@
+{
+ "type": "mech",
+ "name": "Shieldbearer",
+ "description": "[lightgray]Role:[] [#ffb44d]Warrior[] - melee, mechanical arms carrying shields that turn bullets aside and stop lasers for the allies behind them; cannot heal. [accent]Shift[] (or Block on mobile) raises the shield.\n\nA riot shield held in both arms and a shield bash - nothing else, but tougher than most.\n\n[accent]Kindled:[] fighting up close heats it until a ring of embers burns everything around it. Water puts it out.",
+ "health": 5200,
+ "armor": 9,
+ "speed": 0.45,
+ "hitSize": 18.9,
+ "rotateSpeed": 2.7600000000000002,
+ "mechFrontSway": 0.84,
+ "mechSideSway": 0.36,
+ "mechStepParticles": true,
+ "stepShake": 0.4,
+ "stepSound": "step-light-robot",
+ "canDrown": true,
+ "drownTimeMultiplier": 1.7999999999999998,
+ "outlineColor": "565666",
+ "research": "synapse-ember",
+ "immunities": [
+  "burning",
+  "melting",
+  "synapse-chilled",
+  "synapse-frozen"
+ ],
+ "weapons": [
+  {
+   "name": "scoria-aim",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 20,
+   "reload": 90,
+   "shootCone": 30,
+   "shootSound": "none",
+   "display": false,
+   "bullet": {
+    "type": "BulletType",
+    "speed": 0.1,
+    "lifetime": 2,
+    "damage": 0,
+    "rangeOverride": 26,
+    "collides": false,
+    "collidesTiles": false,
+    "collidesGround": false,
+    "hittable": false,
+    "absorbable": false,
+    "keepVelocity": false,
+    "shootEffect": "none",
+    "smokeEffect": "none",
+    "hitEffect": "none",
+    "despawnEffect": "none"
+   }
+  }
+ ],
+ "itemCapacity": 0,
+ "mechStride": 11.7,
+ "requirements": {
+  "block": "multiplicative-reconstructor",
+  "previous": "ember"
+ },
+ "deathSound": "explosion-small",
+ "stepSoundVolume": 0.5,
+ "range": 26,
+ "abilities": []
+}

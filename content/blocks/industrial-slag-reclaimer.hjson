@@ -1,0 +1,33 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Slag Reclaimer",
+  "size": 3,
+  "category": "crafting",
+  "research": "synapse-slag-reclaimer",
+  "requirements": [
+    "lead/240",
+    "graphite/160",
+    "silicon/140",
+    "multimetal/60"
+  ],
+  "craftTime": 24,
+  "outputItem": "scrap/2",
+  "itemCapacity": 10,
+  "liquidCapacity": 24.0,
+  "hasLiquids": true,
+  "hasPower": true,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "fireballsmoke",
+  "updateEffectChance": 0.02,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.07,
+  "scaledHealth": 70,
+  "consumes": {
+    "power": 1.2,
+    "liquid": {
+      "liquid": "slag",
+      "amount": 0.4
+    }
+  },
+  "description": "Cools slag back into scrap: 5 scrap a second from 24 slag a second (4.8 slag per scrap - bigger sizes waste less). Built from the same materials as the Slag Reclaimer, plus Multimetal."
+}

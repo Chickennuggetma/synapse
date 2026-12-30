@@ -1,0 +1,22 @@
+{
+  "type": "PayloadRouter",
+  "name": "Gargantuan Payload Router",
+  "size": 16,
+  "category": "units",
+  "research": "synapse-colossal-payload-router",
+  "requirements": [
+    "silicon/693",
+    "thorium/504",
+    "plastanium/378",
+    "phase-fabric/189",
+    "surge-alloy/252",
+    "titanium/567"
+  ],
+  "payloadLimit": 40,
+  "moveTime": 32,
+  "canOverdrive": false,
+  "scaledHealth": 160,
+  "armor": 8,
+  "underBullets": true,
+  "description": "Moves enormous payloads: blocks up to 16\u00d716 and units up to 40 tiles across, even the Amalgam. Routes them to the sides, configurable by item filter."
+}

@@ -1,0 +1,63 @@
+{
+  "type": "AttributeCrafter",
+  "name": "Spore Incubator",
+  "size": 4,
+  "category": "production",
+  "buildVisibility": "shown",
+  "research": "cultivator",
+  "requirements": [
+    "copper/400",
+    "lead/350",
+    "silicon/220",
+    "metaglass/120",
+    "titanium/150"
+  ],
+  "outputItem": "spore-pod/10",
+  "craftTime": 100,
+  "attribute": "spores",
+  "hasLiquids": true,
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 30,
+  "liquidCapacity": 300.0,
+  "craftEffect": "none",
+  "ambientSound": "loopCultivator",
+  "ambientSoundVolume": 0.08,
+  "consumes": {
+    "power": 3.5,
+    "liquid": {
+      "liquid": "water",
+      "amount": 1.0
+    }
+  },
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawRegion",
+        "suffix": "-bottom"
+      },
+      {
+        "type": "DrawLiquidTile",
+        "drawLiquid": "water"
+      },
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawCultivator",
+        "spread": 12,
+        "bubbles": 48,
+        "radius": 5.0,
+        "recurrence": 6
+      },
+      {
+        "type": "DrawRegion",
+        "suffix": "-top"
+      }
+    ]
+  },
+  "scaledHealth": 70,
+  "armor": 2,
+  "description": "The mid-sized cultivator: a warm, humid incubator that grows 10 spore pods every 1.7 s from water and power (6.0 per second, about 14x a Cultivator). Grows faster on spore moss."
+}

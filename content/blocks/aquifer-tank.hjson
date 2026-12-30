@@ -1,0 +1,17 @@
+{
+  "type": "LiquidRouter",
+  "name": "Aquifer Tank",
+  "size": 7,
+  "liquidCapacity": 12000,
+  "category": "liquid",
+  "solid": true,
+  "health": 2722,
+  "research": "synapse-basin",
+  "liquidPadding": 3.5,
+  "requirements": [
+    "titanium/163",
+    "metaglass/217",
+    "plastanium/65"
+  ],
+  "description": "Stores 12000 units of one liquid and outputs it to all sides."
+}

@@ -1,0 +1,17 @@
+{
+  "type": "Wall",
+  "name": "Spar Artery",
+  "size": 1,
+  "health": 900,
+  "armor": 6,
+  "solid": false,
+  "underBullets": true,
+  "description": "A vein swollen with nutrients near an evolved node: much tougher, and it carries more.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

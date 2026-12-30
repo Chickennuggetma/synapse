@@ -1,0 +1,12 @@
+{
+ "name": "Small Pontoon",
+ "description": "Keeps a vehicle afloat on deep water. Drags over land. Push the boat along with a propeller or thrusters. [lightgray]Uses up to 6 power a second.[]",
+ "size": 1,
+ "requirements": [
+  "titanium/14",
+  "metaglass/10"
+ ],
+ "health": 260,
+ "category": "units",
+ "research": "synapse-vehicle-frame"
+}

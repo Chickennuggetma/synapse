@@ -1,0 +1,14 @@
+{
+ "name": "Medium Vehicle Engine",
+ "description": "Makes 15 power a second per tile while the vehicle is out, for the moving parts and for every block on board. Standing still on the ground it idles and gives [accent]12[] power a second to whatever it is wired to, like a solar panel, with no fuel. [scarlet]Explodes when it is destroyed.[]",
+ "size": 2,
+ "requirements": [
+  "copper/80",
+  "titanium/52",
+  "silicon/52",
+  "metaglass/20"
+ ],
+ "health": 520,
+ "category": "units",
+ "research": "synapse-vehicle-engine-1"
+}

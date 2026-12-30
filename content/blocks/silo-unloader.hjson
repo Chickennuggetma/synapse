@@ -1,0 +1,17 @@
+{
+  "type": "PayloadSource",
+  "name": "Silo Unloader",
+  "size": 3,
+  "category": "units",
+  "research": "synapse-payload-silo",
+  "requirements": [
+    "copper/72",
+    "lead/54",
+    "graphite/36",
+    "silicon/27"
+  ],
+  "scaledHealth": 60,
+  "hasPower": false,
+  "configurable": true,
+  "description": "Place next to a Payload Silo, tap it and pick a block or unit. It takes it out of the silo one at a time and pushes it out of its front as a payload."
+}

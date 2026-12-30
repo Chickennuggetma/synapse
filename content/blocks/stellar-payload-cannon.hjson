@@ -1,0 +1,33 @@
+{
+  "type": "PayloadMassDriver",
+  "name": "Stellar Payload Cannon",
+  "size": 16,
+  "category": "units",
+  "research": "synapse-orbital-payload-cannon",
+  "requirements": [
+    "silicon/2475",
+    "thorium/1800",
+    "plastanium/1350",
+    "phase-fabric/675",
+    "surge-alloy/900",
+    "titanium/2025"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 56.0
+  },
+  "range": 14000,
+  "maxPayloadSize": 40,
+  "reload": 300,
+  "chargeTime": 200,
+  "length": 59.33,
+  "grabWidth": 42.67,
+  "grabHeight": 14.67,
+  "rotateSpeed": 0.9,
+  "knockback": 40,
+  "shake": 20,
+  "scaledHealth": 260,
+  "armor": 14,
+  "fogRadius": 8,
+  "description": "The largest launcher that can be built. Throws anything up to 40 tiles across, any block and any unit including the Amalgam, to another Stellar Payload Cannon up to 1,750 blocks away."
+}

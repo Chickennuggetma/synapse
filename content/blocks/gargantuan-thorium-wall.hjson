@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Gargantuan Thorium Wall",
+  "size": 10,
+  "category": "defense",
+  "research": "synapse-mammoth-thorium-wall",
+  "requirements": [
+    "thorium/1008",
+    "identitum/50"
+  ],
+  "health": 240000,
+  "armor": 38,
+  "buildCostMultiplier": 0.367,
+  "description": "A 10\u00d710 thorium wall. One size under the Titanic wall, for gaps it does not fit."
+}

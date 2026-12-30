@@ -1,0 +1,55 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Identitum Forge",
+  "size": 12,
+  "category": "crafting",
+  "research": "synapse-identitum-forge",
+  "requirements": [
+    "silicon/2880",
+    "lead/3600",
+    "thorium/2160",
+    "plastanium/1440",
+    "surge-alloy/1080"
+  ],
+  "craftTime": 90,
+  "outputItem": "identitum/56",
+  "itemCapacity": 116,
+  "hasPower": true,
+  "hasLiquids": true,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "pulverizeSmall",
+  "consumes": {
+    "power": 38.4,
+    "items": {
+      "items": [
+        "surge-alloy/48",
+        "plastanium/16",
+        "thorium/16"
+      ]
+    },
+    "liquid": {
+      "liquid": "water",
+      "amount": 3.2
+    }
+  },
+  "description": "Titanic Identitum Forge: 12×12. 56× output for 16× the input, at a quarter less power per input. Forges Identitum from 3 surge alloy, 1 plastanium and 1 thorium, quenched in water.",
+  "liquidCapacity": 160,
+  "scaledHealth": 100,
+  "armor": 6,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "d9b4ff",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+ "type": "hover",
+ "flying": false,
+ "name": "Wisp",
+ "description": "[lightgray]Role:[] [#b8f05a]Plague[] - corroding clouds and darts that weaken whatever they touch. [lightgray]Weak:[] fire; low damage of its own.\n\nSprays tar that slows and slicks its targets, then saps them. Its jaws give a weak, corroding nip.\n\n[accent]Basic move:[] Spore Puff - slows enemies right next to it every few seconds.\n[green]Strength:[] Regrows inside its own spore clouds.\n[scarlet]Weakness:[] Flammable: +80% damage while burning.",
+ "health": 760,
+ "armor": 2,
+ "speed": 1.43,
+ "hitSize": 14.6,
+ "rotateSpeed": 4,
+ "accel": 0.09,
+ "drag": 0.07,
+ "lowAltitude": false,
+ "circleTarget": true,
+ "faceTarget": false,
+ "engineColor": "b6e04a",
+ "outlineColor": "565666",
+ "itemCapacity": 0,
+ "research": "synapse-mote",
+ "weapons": [
+  {
+   "name": "wisp-sapper",
+   "x": 0.0,
+   "y": 1.21,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 6,
+   "reload": 18,
+   "shootY": 4.23,
+   "recoil": 0.5,
+   "shootSound": "shootSap",
+   "bullet": {
+    "type": "SapBulletType",
+    "sapStrength": 0.6,
+    "length": 78,
+    "damage": 22,
+    "shootEffect": "shootSmall",
+    "hitColor": "98ffa9",
+    "color": "98ffa9",
+    "despawnEffect": "none",
+    "width": 0.55,
+    "lifetime": 30,
+    "knockback": -1
+   },
+   "shootSoundVolume": 0.8
+  },
+  {
+   "name": "wisp-pd",
+   "type": "PointDefenseWeapon",
+   "x": 0.0,
+   "y": -3.95,
+   "mirror": false,
+   "reload": 22,
+   "targetInterval": 10,
+   "targetSwitchInterval": 10,
+   "shootY": 0.8,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 56,
+    "damage": 7
+   }
+  }
+ ],
+ "targetAir": true,
+ "requirements": {
+  "block": "additive-reconstructor",
+  "previous": "mote"
+ },
+ "trailLength": 0,
+ "deathSound": "explosion-small",
+ "hovering": true,
+ "canDrown": false,
+ "shadowElevation": 0.12,
+ "range": 78
+}

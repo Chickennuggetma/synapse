@@ -1,0 +1,37 @@
+{
+  "type": "GenericCrafter",
+  "name": "Culture Vat",
+  "description": "Rots spore pods in warm water into Spar Pus, for maps without a Spar colony to pump it from.",
+  "size": 2,
+  "category": "crafting",
+  "buildVisibility": "shown",
+  "health": 640,
+  "craftTime": 60,
+  "hasPower": true,
+  "hasLiquids": true,
+  "hasItems": true,
+  "consumes": {
+    "items": {
+      "items": [
+        "spore-pod/1"
+      ]
+    },
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.2
+    },
+    "power": 0.6
+  },
+  "research": "cultivator",
+  "itemCapacity": 20,
+  "liquidCapacity": 60,
+  "updateEffect": "none",
+  "craftEffect": "none",
+  "requirements": [
+    "copper/60",
+    "lead/50",
+    "silicon/40",
+    "graphite/30"
+  ],
+  "outputLiquid": "synapse-spar-pus/0.16"
+}

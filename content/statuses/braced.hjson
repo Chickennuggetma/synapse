@@ -1,0 +1,8 @@
+{
+  "name": "Braced",
+  "color": "7ce8ff",
+  "speedMultiplier": 0.15,
+  "permanent": false,
+  "effect": "none",
+  "description": "Dug in to take the recoil of its own gun: for a moment after each shot it can barely move."
+}

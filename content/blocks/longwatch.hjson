@@ -1,0 +1,61 @@
+{
+  "name": "Longwatch",
+  "size": 3,
+  "category": "turret",
+  "research": "lancer",
+  "requirements": [
+    "copper/100",
+    "lead/120",
+    "silicon/110",
+    "titanium/80",
+    "graphite/50"
+  ],
+  "targetAir": true,
+  "targetGround": true,
+  "shootY": 21.0,
+  "scaledHealth": 150,
+  "outlineColor": "3f414c",
+  "shootCone": 12,
+  "coolantMultiplier": 1.5,
+  "description": "A power turret with the longest reach of the three - 52 blocks. Its laser bolts pass through up to three small units in a row and cull them: +60% armour-piercing damage against tier 1-4 units, much less against bigger ones.",
+  "type": "PowerTurret",
+  "range": 420,
+  "reload": 13,
+  "rotateSpeed": 8,
+  "inaccuracy": 0.5,
+  "recoil": 1,
+  "shoot": {
+    "type": "ShootAlternate",
+    "spread": 3
+  },
+  "shootSound": "shootLaser",
+  "consumes": {
+    "power": 2.4,
+    "coolant": {
+      "amount": 0.1
+    }
+  },
+  "shootType": {
+    "type": "LaserBoltBulletType",
+    "speed": 9,
+    "damage": 32,
+    "lifetime": 49.5,
+    "width": 2.6,
+    "height": 10,
+    "pierce": true,
+    "pierceCap": 3,
+    "collidesAir": true,
+    "healPercent": 0,
+    "collidesTeam": false,
+    "frontColor": "e8fbff",
+    "backColor": "4eb2d8",
+    "hitEffect": "hitBulletColor",
+    "despawnEffect": "hitBulletColor",
+    "buildingDamageMultiplier": 0.4,
+    "hitColor": "4eb2d8",
+    "lightColor": "4eb2d8",
+    "smokeEffect": "none",
+    "shootEffect": "shootSmallColor"
+  },
+  "shootSoundVolume": 0.35
+}

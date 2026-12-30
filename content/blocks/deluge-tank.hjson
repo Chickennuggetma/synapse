@@ -1,0 +1,17 @@
+{
+  "type": "LiquidRouter",
+  "name": "Deluge Tank",
+  "size": 8,
+  "liquidCapacity": 16000,
+  "category": "liquid",
+  "solid": true,
+  "health": 3555,
+  "research": "synapse-aquifer-tank",
+  "liquidPadding": 4.0,
+  "requirements": [
+    "titanium/213",
+    "metaglass/284",
+    "plastanium/85"
+  ],
+  "description": "Stores 16000 units of one liquid and outputs it to all sides."
+}

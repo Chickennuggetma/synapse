@@ -1,0 +1,9 @@
+{
+  "name": "Neutronium",
+  "color": "bfe0ff",
+  "cost": 2.6,
+  "hardness": 6,
+  "radioactivity": 0.6,
+  "research": "thorium",
+  "description": "A pellet of collapsed matter, heavier than anything its size has a right to be. An Isotope Centrifuge spins thorium apart to find it: most batches give only slag metals, about one in seven a pellet.\n\n[accent]Earned by:[] luck and patience. Needed from tier 8."
+}

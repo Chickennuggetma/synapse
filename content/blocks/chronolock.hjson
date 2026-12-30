@@ -1,0 +1,95 @@
+{
+  "type": "PowerTurret",
+  "name": "Chronolock",
+  "research": "lancer",
+  "requirements": [
+    "silicon/1400",
+    "plastanium/600",
+    "surge-alloy/400",
+    "phase-fabric/300",
+    "neutronium/80"
+  ],
+  "range": 470,
+  "reload": 660,
+  "recoil": 2,
+  "shake": 2,
+  "rotateSpeed": 5,
+  "shootCone": 6,
+  "unitSort": "strongest",
+  "targetAir": true,
+  "shootY": 10,
+  "shootSound": "chronolock-blast",
+  "scaledHealth": 200,
+  "armor": 8,
+  "consumes": {
+    "power": 45.0
+  },
+  "heatColor": "8ce8ff",
+  "outlineColor": "3f414c",
+  "shootType": {
+    "type": "LaserBulletType",
+    "damage": 900,
+    "length": 480,
+    "width": 22,
+    "lifetime": 24,
+    "sideAngle": 20,
+    "sideWidth": 1.5,
+    "sideLength": 50,
+    "pierceCap": 3,
+    "status": "synapse-stasis",
+    "statusDuration": 300,
+    "buildingDamageMultiplier": 0.2,
+    "colors": [
+      "4ab0d055",
+      "8ce8ffaa",
+      "c8f6ff",
+      "ffffff"
+    ],
+    "lightColor": "8ce8ff",
+    "hitEffect": [
+      {
+        "type": "WaveEffect",
+        "sizeFrom": 0,
+        "sizeTo": 50,
+        "strokeFrom": 4,
+        "strokeTo": 0,
+        "colorFrom": "ffffff",
+        "colorTo": "8ce8ff",
+        "lifetime": 40,
+        "interp": "pow3Out"
+      },
+      {
+        "type": "ParticleEffect",
+        "line": true,
+        "particles": 12,
+        "length": 50,
+        "lifetime": 40,
+        "strokeFrom": 2,
+        "strokeTo": 0,
+        "lenFrom": 10,
+        "lenTo": 0,
+        "colorFrom": "ffffff",
+        "colorTo": "8ce8ff",
+        "cone": 360,
+        "interp": "pow5Out"
+      }
+    ],
+    "shootEffect": [
+      {
+        "type": "WaveEffect",
+        "sizeFrom": 0,
+        "sizeTo": 30,
+        "strokeFrom": 4,
+        "strokeTo": 0,
+        "colorFrom": "ffffff",
+        "colorTo": "8ce8ff",
+        "lifetime": 24,
+        "interp": "pow3Out"
+      }
+    ]
+  },
+  "description": "Picks the strongest enemy in reach and locks it (and up to two units in the beam's way) in Stasis for five seconds: it crawls, and fires at a fifth of its rate. Eleven seconds between shots, and it drinks power. One Chronolock takes one big unit out of a fight; bosses are immune.",
+  "size": 4,
+  "category": "turret",
+  "shootSoundVolume": 0.48
+}

@@ -1,0 +1,22 @@
+{
+  "type": "Constructor",
+  "name": "Compact Block Constructor",
+  "size": 3,
+  "category": "units",
+  "research": "synapse-light-block-constructor",
+  "requirements": [
+    "copper/58",
+    "graphite/43",
+    "silicon/43",
+    "titanium/29"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 1.6
+  },
+  "minBlockSize": 1,
+  "maxBlockSize": 3,
+  "buildSpeed": 1,
+  "scaledHealth": 50,
+  "description": "Builds any block up to 3\u00d73 as a payload from that block's build materials. Pick the block by tapping the constructor."
+}

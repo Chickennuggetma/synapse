@@ -1,0 +1,34 @@
+{
+  "type": "Fracker",
+  "name": "Deep Oil Rig",
+  "size": 4,
+  "category": "production",
+  "research": "oil-extractor",
+  "description": "A larger fracking rig. Pumps oil out of sand, shale and tar about twice as fast per tile as an Oil Extractor.",
+  "requirements": [
+    "copper/270",
+    "graphite/288",
+    "lead/216",
+    "thorium/216",
+    "silicon/144",
+    "plastanium/54"
+  ],
+  "result": "oil",
+  "pumpAmount": 0.5,
+  "baseEfficiency": 0.0,
+  "attribute": "oil",
+  "liquidCapacity": 100,
+  "itemUseTime": 60,
+  "updateEffect": "pulverize",
+  "updateEffectChance": 0.05,
+  "scaledHealth": 80,
+  "armor": 2,
+  "consumes": {
+    "item": "sand",
+    "power": 4.8,
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.25
+    }
+  }
+}

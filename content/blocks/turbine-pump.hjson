@@ -1,0 +1,22 @@
+{
+  "type": "Pump",
+  "name": "Turbine Pump",
+  "size": 5,
+  "pumpAmount": 0.3,
+  "liquidCapacity": 555,
+  "category": "liquid",
+  "consumes": {
+    "power": 4.4
+  },
+  "research": "synapse-hydraulic-pump",
+  "scaledHealth": 60,
+  "requirements": [
+    "copper/222",
+    "metaglass/250",
+    "silicon/83",
+    "titanium/111",
+    "thorium/97",
+    "plastanium/55"
+  ],
+  "description": "Pumps up to 450 liquid per second when every tile stands in liquid."
+}

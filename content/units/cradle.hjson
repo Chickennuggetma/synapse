@@ -1,0 +1,37 @@
+{
+ "type": "payload",
+ "flying": false,
+ "name": "Cradle",
+ "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything.\n\n[lightgray]Weak, slow and unarmed: guard it.[]",
+ "health": 170,
+ "armor": 1,
+ "speed": 0.315,
+ "hitSize": 20.2,
+ "rotateSpeed": 2.6,
+ "accel": 0.25,
+ "drag": 0.3,
+ "canDrown": false,
+ "outlineColor": "565666",
+ "research": "ground-factory",
+ "targetAir": true,
+ "targetGround": true,
+ "itemCapacity": 0,
+ "payloadCapacity": 256,
+ "pickupUnits": true,
+ "allowedInPayloads": false,
+ "mechStepParticles": false,
+ "stepShake": 0,
+ "shadowElevation": 0.1,
+ "groundLayer": 60,
+ "requirements": {
+  "block": "ground-factory",
+  "requirements": [
+   "silicon/60",
+   "lead/60",
+   "titanium/30"
+  ],
+  "time": 2400
+ },
+ "deathSound": "explosion-small",
+ "range": 40
+}

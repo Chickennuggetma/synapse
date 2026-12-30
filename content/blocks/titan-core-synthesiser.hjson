@@ -1,0 +1,54 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titan Core Synthesiser",
+  "category": "crafting",
+  "research": "synapse-collapse-chamber",
+  "requirements": [
+    "silicon/2500",
+    "plastanium/1400",
+    "surge-alloy/1200",
+    "phase-fabric/800",
+    "neutronium/300",
+    "singularium/120",
+    "identitum/200"
+  ],
+  "craftTime": 3600,
+  "outputItem": "titan-core/1",
+  "itemCapacity": 240,
+  "hasPower": true,
+  "craftEffect": "impactReactorExplosion",
+  "updateEffect": "hitLancer",
+  "updateEffectChance": 0.03,
+  "ambientSound": "loopPulse",
+  "ambientSoundVolume": 0.12,
+  "consumes": {
+    "power": 60.0,
+    "items": {
+      "items": [
+        "identitum/40",
+        "singularium/25",
+        "warscrap/120",
+        "surge-alloy/60"
+      ]
+    }
+  },
+  "description": "Builds a Titan Core the hard way: 40 Identitum, 25 Singularium, 120 Warscrap and 60 surge alloy, a minute each. Killing a boss is quicker.",
+  "size": 5,
+  "scaledHealth": 90,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "ffb27a",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  }
+}

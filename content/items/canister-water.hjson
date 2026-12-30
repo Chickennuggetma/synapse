@@ -1,0 +1,6 @@
+{
+  "name": "Water Canister",
+  "color": "596ab8",
+  "cost": 0.6,
+  "description": "A metaglass vial holding 20 units of water. Filled in a Canister Filler, opened in a Canister Emptier. Travels like any item, launch pads included."
+}

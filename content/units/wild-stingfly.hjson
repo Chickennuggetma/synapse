@@ -1,0 +1,72 @@
+{
+  "name": "Stingfly",
+  "description": "A swarming amber wasp. Stingflies come in clouds and sting anything nearby. Drops a sliver of hemocrystal.",
+  "health": 90,
+  "armor": 0,
+  "speed": 1.9,
+  "hitSize": 4.2,
+  "outlineColor": "1c1410",
+  "healColor": "9ee08a",
+  "deathSound": "explosionCrawler",
+  "immunities": [],
+  "weapons": [
+    {
+      "name": "wild-sting",
+      "x": 0,
+      "y": 2,
+      "mirror": false,
+      "reload": 22,
+      "rotate": false,
+      "shootCone": 30,
+      "shootSound": "shootSap",
+      "bullet": {
+        "type": "BasicBulletType",
+        "damage": 8.55,
+        "speed": 4,
+        "lifetime": 16,
+        "width": 3,
+        "height": 7,
+        "backColor": "cc9222",
+        "frontColor": "fae28a",
+        "status": "synapse-bleeding",
+        "statusDuration": 60,
+        "hitEffect": "hitBulletSmall",
+        "despawnEffect": "none",
+        "sprite": "synapse-proj-tracer"
+      }
+    }
+  ],
+  "targetAir": true,
+  "targetGround": true,
+  "abilities": [
+    {
+      "type": "RegenAbility",
+      "percentAmount": 0.012
+    }
+  ],
+  "canBoost": false,
+  "useUnitCap": false,
+  "itemCapacity": 0,
+  "mineTier": -1,
+  "deathExplosionEffect": [
+    {
+      "type": "ParticleEffect",
+      "particles": 10,
+      "length": 9.52,
+      "lifetime": 45,
+      "sizeFrom": 1.36,
+      "sizeTo": 0,
+      "colorFrom": "8a1c28",
+      "colorTo": "3a1218",
+      "cone": 360
+    }
+  ],
+  "type": "flying",
+  "flying": true,
+  "rotateSpeed": 5,
+  "accel": 0.08,
+  "drag": 0.04,
+  "engineSize": 0,
+  "lowAltitude": true,
+  "circleTarget": true
+}

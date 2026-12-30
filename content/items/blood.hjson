@@ -1,0 +1,7 @@
+{
+  "name": "Blood",
+  "color": "a01020",
+  "cost": 1.2,
+  "research": "spore-pod",
+  "description": "Grown in vats from spore pods, or pressed out of hemocrystal. The Burning God will not come without it."
+}

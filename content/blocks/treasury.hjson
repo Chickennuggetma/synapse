@@ -1,0 +1,18 @@
+{
+  "type": "StorageBlock",
+  "name": "Treasury",
+  "size": 8,
+  "itemCapacity": 9000,
+  "category": "effect",
+  "coreMerge": true,
+  "scaledHealth": 55,
+  "research": "synapse-repository",
+  "requirements": [
+    "titanium/1422",
+    "thorium/711",
+    "plastanium/284",
+    "surge-alloy/142"
+  ],
+  "description": "Holds 9000 of each item. Next to a core it adds to the core's storage, like a vault.",
+  "placeSound": "vault-door"
+}

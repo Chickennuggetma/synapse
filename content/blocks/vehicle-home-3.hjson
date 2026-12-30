@@ -1,0 +1,14 @@
+{
+ "name": "Mobile Core: Nucleus",
+ "description": "A core for home-made vehicles. It can only be built inside a vehicle yard, touching the vehicle. Once launched it is still your core: [accent]units spawn on it, items go to it and the game goes on for as long as it isn't destroyed[]. Any other core that stands inside the yard and touches the vehicle comes along the same way.",
+ "size": 5,
+ "requirements": [
+  "copper/8000",
+  "lead/8000",
+  "silicon/5000",
+  "thorium/4000"
+ ],
+ "health": 6000,
+ "category": "units",
+ "research": "core-nucleus"
+}

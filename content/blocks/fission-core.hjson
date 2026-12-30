@@ -1,0 +1,40 @@
+{
+  "type": "NuclearReactor",
+  "name": "Fission Core",
+  "size": 5,
+  "category": "power",
+  "buildVisibility": "shown",
+  "research": "thorium-reactor",
+  "requirements": [
+    "lead/900",
+    "silicon/700",
+    "graphite/600",
+    "metaglass/400",
+    "thorium/700",
+    "plastanium/300",
+    "surge-alloy/200"
+  ],
+  "powerProduction": 120,
+  "itemDuration": 240,
+  "itemCapacity": 60,
+  "heating": 0.012,
+  "coolantPower": 0.6,
+  "explosionRadius": 28,
+  "explosionDamage": 12000,
+  "liquidCapacity": 120,
+  "hasLiquids": true,
+  "hasItems": true,
+  "lightColor": "7f19ea",
+  "scaledHealth": 120,
+  "armor": 8,
+  "ambientSound": "loopThoriumReactor",
+  "ambientSoundVolume": 0.3,
+  "consumes": {
+    "item": "thorium",
+    "liquid": {
+      "liquid": "cryofluid",
+      "amount": 0.4
+    }
+  },
+  "description": "A heavy thorium reactor: up to 7,200 power a second when full of thorium. Keep it cooled with cryofluid. If it overheats, it detonates with a blast far larger than a Thorium Reactor's."
+}

@@ -1,0 +1,9 @@
+{
+  "name": "SWOON",
+  "color": "ff8ad8",
+  "speedMultiplier": 0,
+  "reloadMultiplier": 0,
+  "disarm": true,
+  "description": "Overwhelmed. Everything goes black... and when the lights come back, it is already dead.",
+  "effect": "none"
+}

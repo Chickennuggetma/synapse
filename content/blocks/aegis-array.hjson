@@ -1,0 +1,29 @@
+{
+ "type": "PointDefenseTurret",
+ "name": "Aegis Array",
+ "research": "segment",
+ "requirements": [
+  "silicon/2600",
+  "plastanium/1000",
+  "surge-alloy/900",
+  "phase-fabric/700",
+  "neutronium/200"
+ ],
+ "range": 480,
+ "reload": 4,
+ "shootLength": 18,
+ "bulletDamage": 4000,
+ "rotateSpeed": 30,
+ "scaledHealth": 1300,
+ "armor": 20,
+ "consumes": {
+  "power": 40.0
+ },
+ "color": "8ae4ff",
+ "outlineColor": "3f414c",
+ "shootSound": "aegis-zap-q9",
+ "description": "Shoots down enemy shots within 60 blocks, and its dome intercepts [accent]call-down strikes[] - lightning, missile salvos, barrages, orbital lasers, meteors, ice rain - aimed anywhere inside it: one strike every three seconds per Array. Ablative plating: no hit takes more than 4% of it, and it loses at most 12% a second.",
+ "size": 5,
+ "category": "turret",
+ "shootSoundVolume": 0.228
+}

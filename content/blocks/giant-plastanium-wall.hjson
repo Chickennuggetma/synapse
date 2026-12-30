@@ -1,0 +1,17 @@
+{
+  "type": "Wall",
+  "name": "Giant Plastanium Wall",
+  "size": 5,
+  "category": "defense",
+  "research": "synapse-massive-plastanium-wall",
+  "requirements": [
+    "plastanium/166",
+    "metaglass/67"
+  ],
+  "health": 29583,
+  "armor": 18,
+  "buildCostMultiplier": 0.533,
+  "insulated": true,
+  "absorbLasers": true,
+  "description": "A 5\u00d75 plastanium wall. The odd size between Massive and Colossal, for walls with a centre tile. Absorbs lasers and blocks power links."
+}

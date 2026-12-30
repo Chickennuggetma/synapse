@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Mammoth Beryllium Wall",
+  "size": 8,
+  "category": "defense",
+  "research": "synapse-colossal-beryllium-wall",
+  "requirements": [
+    "beryllium/615"
+  ],
+  "health": 99840,
+  "armor": 16,
+  "buildCostMultiplier": 0.383,
+  "description": "A 8\u00d78 beryllium wall. Lines up with two 4\u00d74-size walls of the same material."
+}

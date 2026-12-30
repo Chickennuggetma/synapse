@@ -1,0 +1,16 @@
+{
+  "type": "StorageBlock",
+  "name": "Crate",
+  "category": "effect",
+  "research": "core-shard",
+  "requirements": [
+    "lead/20",
+    "silicon/12"
+  ],
+  "size": 1,
+  "itemCapacity": 80,
+  "scaledHealth": 55,
+  "coreMerge": true,
+  "description": "A one-tile container: holds 80 of each item. Next to a core it adds to the core's storage, like a container. Unloaders can take from it.",
+  "placeSound": "vault-door"
+}

@@ -1,0 +1,12 @@
+{
+ "name": "Medium Outrigger",
+ "description": "Folds legs out onto the ground and locks the vehicle in place, so heavy guns can't push or tip it. L, or a Key Controller. It can't drive while they are down.",
+ "size": 2,
+ "requirements": [
+  "titanium/120",
+  "graphite/100"
+ ],
+ "health": 1360,
+ "category": "units",
+ "research": "synapse-vehicle-anchor"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Spotted",
+  "healthMultiplier": 0.92,
+  "color": "8cd8ff",
+  "effect": "none",
+  "permanent": false
+}

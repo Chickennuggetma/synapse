@@ -1,0 +1,10 @@
+{
+  "name": "Quadanium",
+  "color": "c890ff",
+  "cost": 3.6,
+  "hardness": 9,
+  "research": "synapse-singularium",
+  "description": "Four crystals locked in one lattice. Struck, it splits in four along perfect planes; charged, it holds a hard-light lattice between two pieces.\n\n[accent]Used for:[] Quadanium walls, fractal quadanium ammunition and the Fortress line.",
+  "radioactivity": 0.4,
+  "charge": 0.9
+}

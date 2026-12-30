@@ -1,0 +1,12 @@
+{
+ "name": "Medium Vehicle Frame",
+ "description": "A light plate to build on. Weighs a third of a wall and joins the other parts together.",
+ "size": 2,
+ "requirements": [
+  "copper/16",
+  "titanium/8"
+ ],
+ "health": 360,
+ "category": "units",
+ "research": "synapse-vehicle-frame"
+}

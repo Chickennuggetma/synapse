@@ -1,0 +1,8 @@
+{
+  "type": "Floor",
+  "name": "Corrupted Flesh",
+  "variants": 3,
+  "speedMultiplier": 0.8,
+  "inEditor": true,
+  "description": "Ground the Spar have turned to flesh around their hearts, nodes and hives. It slows anything that walks on it."
+}

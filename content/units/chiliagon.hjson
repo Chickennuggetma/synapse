@@ -1,0 +1,128 @@
+{
+ "type": "payload",
+ "mineTier": 4,
+ "mineSpeed": 8,
+ "speed": 0.6,
+ "rotateSpeed": 1.394,
+ "health": 506000,
+ "armor": 44,
+ "hitSize": 226.5,
+ "buildSpeed": 14,
+ "abilities": [
+  {
+   "type": "ForceFieldAbility",
+   "radius": 440,
+   "regen": 6,
+   "max": 160000,
+   "cooldown": 360
+  },
+  {
+   "type": "StatusFieldAbility",
+   "effect": "overclock",
+   "duration": 400,
+   "reload": 300,
+   "range": 333.8
+  },
+  {
+   "type": "RepairFieldAbility",
+   "amount": 504.0,
+   "reload": 120,
+   "range": 333.8
+  }
+ ],
+ "weapons": [
+  {
+   "name": "chiliagon-crane",
+   "x": 0,
+   "y": -25,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 0,
+   "reload": 99999,
+   "top": true,
+   "controllable": false,
+   "autoTarget": false,
+   "useAttackRange": false,
+   "shootWarmupSpeed": 0,
+   "recoil": 0,
+   "shadow": 21,
+   "bullet": {
+    "type": "BulletType",
+    "damage": 0,
+    "speed": 0,
+    "lifetime": 40,
+    "collides": false,
+    "collidesTiles": false,
+    "hittable": false,
+    "absorbable": false,
+    "reflectable": false,
+    "keepVelocity": false,
+    "rangeOverride": 720,
+    "hitEffect": "none",
+    "despawnEffect": "none",
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   },
+   "shootY": 14.1,
+   "shootSound": "battle-rifle-shot"
+  }
+ ],
+ "name": "Chiliagon",
+ "description": "[lightgray]Role:[] [#84f491]Utility[] - builds, repairs and supports from the air. [lightgray]Weak:[] weak guns; lasers.\n\nA thousand-sided sanctuary that floats over the battle. A Vertex Rail spears straight through enemy lines, twin Flak batteries burst into shards, its Gravity Orb drifts forward shedding lightning before it detonates, and its Prison crushes a single target. A great crane lifts allies and sets them down far away.\n\n[accent]Signature:[] Prism Lattice - strings burning laser lines between itself and nearby allies.\n[green]Strength:[] Its crane ferries allies; the lattice controls space.\n[scarlet]Weakness:[] Overload: +35% damage from lasers.",
+ "research": "synapse-myriad",
+ "deathExplosionEffect": [
+  {
+   "type": "ExplosionEffect",
+   "waveColor": "7cf2c7",
+   "sparkColor": "45b394",
+   "smokeColor": "6e7080",
+   "waveRad": 136.896,
+   "waveStroke": 4,
+   "sparkRad": 250.97600000000003,
+   "sparkLen": 22.816,
+   "sparkStroke": 2,
+   "smokeRad": 182.52800000000002,
+   "smokeSize": 16.297142857142855,
+   "smokes": 3,
+   "sparks": 10,
+   "lifetime": 90
+  },
+  {
+   "type": "WaveEffect",
+   "sizeFrom": 0,
+   "sizeTo": 285.2,
+   "strokeFrom": 8,
+   "strokeTo": 0,
+   "colorFrom": "ecfff8",
+   "colorTo": "7cf2c7",
+   "lifetime": 40,
+   "interp": "pow3Out",
+   "lightOpacity": 0.6
+  },
+  {
+   "type": "ParticleEffect",
+   "particles": 30,
+   "length": 228.16,
+   "lifetime": 90,
+   "sizeFrom": 10,
+   "sizeTo": 0,
+   "colorFrom": "7cf2c7",
+   "colorTo": "45b394",
+   "cone": 360,
+   "interp": "pow3Out"
+  },
+  "dynamicExplosion"
+ ],
+ "drawShields": false,
+ "controller": "DefenderAI",
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.05,
+ "drag": 0.05,
+ "engineColor": "7cf2c7",
+ "loopSound": "loopHover",
+ "engineOffset": 120.2,
+ "engineSize": 10.0,
+ "payloadCapacity": 1000000,
+ "deathSound": "explosion-medium"
+}

@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Nurture Pod",
+  "size": 2,
+  "health": 3200,
+  "armor": 14,
+  "description": "A brood pouch grown by a worker. It digests the ground beneath it into biomass for the colony, more on ore.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

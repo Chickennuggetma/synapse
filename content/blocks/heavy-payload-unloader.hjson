@@ -1,0 +1,25 @@
+{
+  "type": "PayloadUnloader",
+  "name": "Heavy Payload Unloader",
+  "size": 5,
+  "category": "units",
+  "research": "payload-router",
+  "requirements": [
+    "silicon/65",
+    "titanium/65",
+    "graphite/43",
+    "copper/65"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 4.8
+  },
+  "scaledHealth": 90,
+  "armor": 2,
+  "itemCapacity": 60,
+  "liquidCapacity": 300,
+  "maxBlockSize": 5,
+  "offloadSpeed": 12,
+  "maxPowerUnload": 240,
+  "description": "Drains items and liquids out of blocks up to 5x5 that pass through it, and recovers their stored power."
+}

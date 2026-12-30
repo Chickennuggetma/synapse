@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Giant Carbide Wall",
+  "size": 5,
+  "category": "defense",
+  "research": "synapse-massive-carbide-wall",
+  "requirements": [
+    "thorium/199",
+    "carbide/199"
+  ],
+  "health": 63899,
+  "armor": 24,
+  "buildCostMultiplier": 0.533,
+  "description": "A 5\u00d75 carbide wall. The odd size between Massive and Colossal, for walls with a centre tile."
+}

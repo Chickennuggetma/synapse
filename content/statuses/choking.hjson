@@ -1,0 +1,8 @@
+{
+  "name": "Choking",
+  "color": "9aa64a",
+  "damage": 0.25,
+  "reloadMultiplier": 0.7,
+  "description": "Breathing miasma: loses health and fires slower. It spreads to nearby allies.",
+  "effect": "none"
+}

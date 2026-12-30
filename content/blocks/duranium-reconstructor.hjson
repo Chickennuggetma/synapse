@@ -1,0 +1,44 @@
+{
+  "type": "Reconstructor",
+  "name": "Duranium Reconstructor",
+  "size": 9,
+  "category": "units",
+  "requirements": [
+    "silicon/5000",
+    "thorium/3000",
+    "plastanium/2000",
+    "surge-alloy/1500",
+    "phase-fabric/800",
+    "synapse-duranium/1500",
+    "synapse-quadanium/500"
+  ],
+  "constructTime": 7200,
+  "upgrades": [
+    [
+      "synapse-redoubt",
+      "synapse-ravelin"
+    ],
+    [
+      "synapse-ravelin",
+      "synapse-barbican"
+    ]
+  ],
+  "consumes": {
+    "power": 30,
+    "items": {
+      "items": [
+        "plastanium/800",
+        "surge-alloy/600",
+        "phase-fabric/300",
+        "synapse-duranium/800",
+        "synapse-quadanium/200"
+      ]
+    }
+  },
+  "scaledHealth": 220,
+  "armor": 12,
+  "ambientSound": "loopUnitBuilding",
+  "ambientSoundVolume": 0.12,
+  "description": "Rebuilds a Redoubt into a Ravelin, or a Ravelin into a Barbican (two full sets). A unit leaves after each step - send it through again, or through a second one, for the next.",
+  "buildVisibility": "hidden"
+}

@@ -1,0 +1,65 @@
+{
+  "type": "ConsumeGenerator",
+  "name": "Turbo Steam Generator",
+  "size": 3,
+  "category": "power",
+  "buildVisibility": "shown",
+  "research": "steam-generator",
+  "requirements": [
+    "copper/90",
+    "lead/80",
+    "graphite/60",
+    "silicon/45"
+  ],
+  "powerProduction": 15,
+  "itemDuration": 60,
+  "hasLiquids": true,
+  "hasItems": true,
+  "itemCapacity": 20,
+  "liquidCapacity": 24.0,
+  "generateEffect": "generatespark",
+  "effectChance": 0.04,
+  "ambientSound": "loopSteam",
+  "ambientSoundVolume": 0.06,
+  "scaledHealth": 75,
+  "armor": 1,
+  "consumes": {
+    "item": "coal",
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.2
+    }
+  },
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawWarmupRegion"
+      },
+      {
+        "type": "DrawRegion",
+        "suffix": "-turbine",
+        "rotateSpeed": 2,
+        "spinSprite": true
+      },
+      {
+        "type": "DrawRegion",
+        "suffix": "-turbine",
+        "rotateSpeed": -2,
+        "spinSprite": true
+      },
+      {
+        "type": "DrawRegion",
+        "suffix": "-cap"
+      },
+      {
+        "type": "DrawLiquidRegion",
+        "drawLiquid": "water"
+      }
+    ]
+  },
+  "description": "A cheap, bigger steam generator: one coal a second and a little water for 900 power a second, nearly three Steam Generators in a 3x3."
+}

@@ -1,0 +1,24 @@
+{
+  "type": "PayloadDeconstructor",
+  "name": "Compact Payload Deconstructor",
+  "size": 3,
+  "category": "units",
+  "research": "synapse-light-payload-deconstructor",
+  "requirements": [
+    "copper/50",
+    "graphite/38",
+    "silicon/38",
+    "titanium/25"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 1.6
+  },
+  "maxPayloadSize": 3,
+  "deconstructSpeed": 1.6,
+  "itemCapacity": 800,
+  "itemBuffer": 760,
+  "dumpRate": 3,
+  "scaledHealth": 50,
+  "description": "Takes apart any unit or block up to 3\u00d73 fed in as a payload and refunds everything it cost to build. Outputs the items to adjacent conveyors."
+}

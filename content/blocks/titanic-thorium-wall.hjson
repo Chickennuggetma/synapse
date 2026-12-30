@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Titanic Thorium Wall",
+  "description": "A 12\u00d712 slab of dense thorium. Holds 3\u00d7 the health of the same area of vanilla walls, with heavy armour. At this size and height it also stops anti-air fire: bullets that can only hit air units are absorbed when they pass over it.",
+  "size": 12,
+  "category": "defense",
+  "research": "synapse-gargantuan-thorium-wall",
+  "requirements": [
+    "thorium/1555",
+    "identitum/108"
+  ],
+  "health": 345600,
+  "armor": 42,
+  "buildCostMultiplier": 0.35
+}

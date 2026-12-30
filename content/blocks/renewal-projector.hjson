@@ -1,0 +1,28 @@
+{
+  "name": "Renewal Beam",
+  "size": 4,
+  "category": "effect",
+  "research": "synapse-restoration-projector",
+  "description": "Swings a steady green beam onto the most damaged block within 45 blocks and holds it there: 8% of its health a second, and a third of that for the blocks that touch it. Phase Fabric makes it half as strong again.",
+  "requirements": [
+    "lead/540",
+    "titanium/270",
+    "silicon/360",
+    "plastanium/135",
+    "surge-alloy/54"
+  ],
+  "scaledHealth": 120,
+  "consumes": {
+    "power": 5.6,
+    "items": {
+      "items": [
+        "phase-fabric/1"
+      ],
+      "optional": true,
+      "booster": true
+    }
+  },
+  "itemCapacity": 10,
+  "hasPower": true,
+  "hasItems": true
+}

@@ -1,0 +1,35 @@
+{
+  "type": "ForceProjector",
+  "name": "Citadel Dome",
+  "size": 6,
+  "category": "effect",
+  "research": "synapse-bastion-projector",
+  "description": "A bigger Force Projector: a 200-block shield that absorbs 45000 damage. Phase fabric boosts it.",
+  "requirements": [
+    "lead/1800",
+    "titanium/1350",
+    "silicon/1620",
+    "plastanium/810",
+    "thorium/900",
+    "surge-alloy/540",
+    "phase-fabric/270",
+    "identitum/360"
+  ],
+  "radius": 1600,
+  "shieldHealth": 45000,
+  "cooldownNormal": 35.0,
+  "cooldownLiquid": 1.2,
+  "cooldownBrokenBase": 1.4,
+  "phaseRadiusBoost": 160,
+  "phaseShieldBoost": 20000,
+  "scaledHealth": 135,
+  "armor": 9,
+  "consumes": {
+    "power": 25.6,
+    "itemsBoost": {
+      "items": [
+        "phase-fabric/1"
+      ]
+    }
+  }
+}

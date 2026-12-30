@@ -1,0 +1,134 @@
+{
+ "type": "payload",
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.05,
+ "drag": 0.05,
+ "engineColor": "7cf2c7",
+ "loopSound": "loopHover",
+ "controller": "DefenderAI",
+ "mineTier": 4,
+ "mineSpeed": 8,
+ "speed": 0.62,
+ "rotateSpeed": 1.796,
+ "health": 96000,
+ "armor": 24,
+ "hitSize": 103.0,
+ "buildSpeed": 9,
+ "payloadCapacity": 21759,
+ "engineOffset": 46.5,
+ "engineSize": 10.2,
+ "abilities": [
+  {
+   "type": "ForceFieldAbility",
+   "radius": 300,
+   "regen": 3.5,
+   "max": 42000,
+   "cooldown": 420
+  },
+  {
+   "type": "ShieldRegenFieldAbility",
+   "amount": 36.0,
+   "max": 640.0,
+   "reload": 60,
+   "range": 220,
+   "sound": "none"
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "mega",
+   "spawnTime": 2400,
+   "spawnX": 0,
+   "spawnY": -42.5
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 400,
+   "angle": 360,
+   "width": 16,
+   "max": 60000,
+   "regen": 9,
+   "cooldown": 720,
+   "whenShooting": false,
+   "pushUnits": false
+  }
+ ],
+ "weapons": [
+  {
+   "name": "icosa-pd",
+   "x": 0.0,
+   "y": 48.75,
+   "type": "PointDefenseWeapon",
+   "reload": 5,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "mirror": false,
+   "shootY": 4.55,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 230,
+    "damage": 520
+   }
+  },
+  {
+   "name": "icosa-pd",
+   "x": 36.0,
+   "y": 41.75,
+   "type": "PointDefenseWeapon",
+   "reload": 5,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "mirror": true,
+   "shootY": 4.55,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 230,
+    "damage": 520
+   }
+  },
+  {
+   "name": "icosa-pd",
+   "x": 50.0,
+   "y": -17.25,
+   "type": "PointDefenseWeapon",
+   "reload": 5,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "mirror": true,
+   "shootY": 4.55,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 230,
+    "damage": 520
+   }
+  },
+  {
+   "name": "icosa-pd",
+   "x": 26.0,
+   "y": -49.25,
+   "type": "PointDefenseWeapon",
+   "reload": 5,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "mirror": true,
+   "shootY": 4.55,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 230,
+    "damage": 520
+   }
+  }
+ ],
+ "name": "Icosa",
+ "description": "[lightgray]Role:[] [#84f491]Utility[] - builds, repairs and supports from the air. [lightgray]Weak:[] weak guns; lasers.\n\nA geodesic command sphere. Its EMP mortar shuts down enemy grids while overcharging friendly ones, a vast force dome and shield field protect the fleet, a repair beam mends allies, and it constructs Mega drones in flight.\n\n[accent]Signature:[] Prism Lattice - strings burning laser lines between itself and nearby allies.\n[green]Strength:[] Lifts outposts; the lattice controls space.\n[scarlet]Weakness:[] Overload: +35% damage from lasers.",
+ "research": "synapse-dodeca",
+ "deathSound": "explosion-medium"
+}

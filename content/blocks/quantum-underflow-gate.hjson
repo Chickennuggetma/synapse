@@ -1,0 +1,14 @@
+{
+  "name": "Quantum Underflow Gate",
+  "category": "distribution",
+  "research": "synapse-arc-underflow-gate",
+  "requirements": [
+    "plastanium/2",
+    "surge-alloy/1",
+    "phase-fabric/1"
+  ],
+  "health": 320,
+  "maxConsecutive": 16,
+  "description": "Instant, like the vanilla underflow gate - but up to 16 of these can pass an item along in a row (vanilla allows 2).",
+  "armor": 8
+}

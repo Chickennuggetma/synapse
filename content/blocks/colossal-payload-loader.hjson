@@ -1,0 +1,28 @@
+{
+  "type": "PayloadLoader",
+  "name": "Colossal Payload Loader",
+  "size": 12,
+  "category": "units",
+  "research": "synapse-titan-payload-loader",
+  "requirements": [
+    "silicon/432",
+    "thorium/324",
+    "plastanium/216",
+    "phase-fabric/86",
+    "surge-alloy/108"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 28.8
+  },
+  "scaledHealth": 150,
+  "armor": 6,
+  "itemCapacity": 360,
+  "liquidCapacity": 1800,
+  "maxBlockSize": 12,
+  "itemsLoaded": 144,
+  "liquidsLoaded": 720,
+  "loadTime": 1.0,
+  "maxPowerConsumption": 576.0,
+  "description": "Fills whole 12x12 buildings in seconds (144 items or 720 liquid per load)."
+}

@@ -1,0 +1,20 @@
+{
+  "type": "Door",
+  "name": "Titanic Door",
+  "description": "A 12\u00d712 armoured gate. Tap it to open or close: open, it lets even the largest units through, and closed it is as tough as a Titanic Titanium Wall. Can be linked to logic. At this size and height it also stops anti-air fire: bullets that can only hit air units are absorbed when they pass over it.",
+  "size": 12,
+  "category": "defense",
+  "research": "door-large",
+  "requirements": [
+    "titanium/1530",
+    "silicon/810",
+    "thorium/540",
+    "plastanium/180",
+    "identitum/180"
+  ],
+  "health": 190080,
+  "armor": 30,
+  "buildCostMultiplier": 0.35,
+  "openfx": "dooropenlarge",
+  "closefx": "doorcloselarge"
+}

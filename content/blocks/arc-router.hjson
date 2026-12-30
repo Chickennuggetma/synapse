@@ -1,0 +1,16 @@
+{
+  "type": "Router",
+  "name": "Arc Router",
+  "size": 1,
+  "category": "distribution",
+  "speed": 2,
+  "research": "synapse-hyper-router",
+  "requirements": [
+    "titanium/2",
+    "plastanium/1",
+    "surge-alloy/1"
+  ],
+  "health": 200,
+  "description": "Passes 30 items a second to its neighbours (a Router moves 7.5).",
+  "armor": 5
+}

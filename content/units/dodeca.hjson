@@ -1,0 +1,53 @@
+{
+ "type": "payload",
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.05,
+ "drag": 0.05,
+ "engineColor": "7cf2c7",
+ "loopSound": "loopHover",
+ "controller": "DefenderAI",
+ "mineTier": 4,
+ "mineSpeed": 8,
+ "speed": 0.68,
+ "rotateSpeed": 2.008,
+ "health": 42000,
+ "armor": 18,
+ "hitSize": 78.5,
+ "buildSpeed": 6,
+ "payloadCapacity": 11645,
+ "engineOffset": 24.8,
+ "engineSize": 0,
+ "abilities": [
+  {
+   "type": "ForceFieldAbility",
+   "radius": 160,
+   "regen": 1.2,
+   "max": 9000,
+   "cooldown": 480
+  },
+  {
+   "type": "RepairFieldAbility",
+   "amount": 104.0,
+   "reload": 120,
+   "range": 200
+  }
+ ],
+ "weapons": [],
+ "name": "Dodeca",
+ "description": "[lightgray]Role:[] [#84f491]Utility[] - builds, repairs and supports from the air. [lightgray]Weak:[] weak guns; lasers.\n\nA twelve-sided field carrier. It lifts whole outposts as payload, projects a wide force field and repairs everything around it. Its Prism Scatter fires a fan of seven crystal shards, and six Facet shards orbit it before striking one after another.\n\n[accent]Signature:[] Prism Lattice - strings burning laser lines between itself and nearby allies.\n[green]Strength:[] Lifts outposts; the lattice controls space.\n[scarlet]Weakness:[] Overload: +35% damage from lasers.",
+ "research": "oct",
+ "deathSound": "explosion-medium",
+ "engines": [
+  {
+   "x": 26,
+   "y": -38,
+   "radius": 6
+  },
+  {
+   "x": -26,
+   "y": -38,
+   "radius": 6
+  }
+ ]
+}

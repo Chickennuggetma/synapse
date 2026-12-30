@@ -1,0 +1,6 @@
+{
+  "name": "Overgrown",
+  "color": "c84a5a",
+  "description": "Building status. Spar flesh grows over it: loses 0.8% of its health a second and cannot be repaired. Dealt by every Spar organism.",
+  "effect": "none"
+}

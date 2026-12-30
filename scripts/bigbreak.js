@@ -1,0 +1,19 @@
+// v23.0: the area you mark for deconstruction (hold the break button and drag) can be any size. The game stops at 100 tiles a side (a constant that is
+// compiled into its input class), so on a computer that class is replaced by one that hands on a far larger number.
+(function(){
+const ALL = 1000000, DI = Packages.mindustry.input.DesktopInput;
+let me = null;
+function install(){
+    try{
+        let old = Vars.control.input;
+        if(Vars.headless || Vars.mobile || old == null || old == me || String(old.getClass().getName()) != "mindustry.input.DesktopInput") return;      // (another mod's own input is left alone)
+        me = extend(DI, {
+            removeSelection(x1, y1, x2, y2, a, b){ let flush = arguments.length == 6 ? a : typeof a == "boolean" ? a : false; this.super$removeSelection(x1, y1, x2, y2, flush, ALL); },
+            drawBreakSelection(x1, y1, x2, y2, a, b){ this.super$drawBreakSelection(x1, y1, x2, y2, ALL, arguments.length == 6 ? b : true); }
+        });
+        Vars.control.setInput(me);
+    }catch(e){ Log.err("[Synapse] big break area: " + e); }
+}
+Events.on(EventType.ClientLoadEvent, () => Core.app.post(run(install)));
+module.exports = {input: () => me};
+})();

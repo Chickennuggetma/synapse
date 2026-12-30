@@ -1,0 +1,30 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Coal Centrifuge",
+  "size": 8,
+  "category": "crafting",
+  "research": "synapse-industrial-coal-centrifuge",
+  "requirements": [
+    "titanium/750",
+    "graphite/1250",
+    "lead/840",
+    "silicon/500",
+    "plastanium/250"
+  ],
+  "craftTime": 30,
+  "outputItem": "coal/22",
+  "itemCapacity": 88,
+  "liquidCapacity": 96.0,
+  "hasLiquids": true,
+  "hasPower": true,
+  "craftEffect": "smeltsmoke",
+  "scaledHealth": 60,
+  "consumes": {
+    "liquid": {
+      "liquid": "oil",
+      "amount": 1.6
+    },
+    "power": 8.7
+  },
+  "description": "Spins 96 oil a second into 44 coal a second."
+}

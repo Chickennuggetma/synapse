@@ -1,0 +1,12 @@
+{
+  "name": "Fusillade",
+  "category": "turret",
+  "research": "synapse-volley",
+  "requirements": [
+    "copper/300",
+    "graphite/200",
+    "titanium/150",
+    "silicon/120"
+  ],
+  "description": "Fusillade of the Duo line: the Duo's own ammo at 3.4x damage and 3.4x fire rate, 371 range, 3.4x health. Ammo bonuses (fire rate, ammo per item, extra range) are 4x as large. Turns a little slower."
+}

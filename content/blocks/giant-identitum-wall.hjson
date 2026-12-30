@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Giant Identitum Wall",
+  "size": 5,
+  "category": "defense",
+  "research": "synapse-massive-identitum-wall",
+  "requirements": [
+    "identitum/200"
+  ],
+  "health": 38400,
+  "armor": 25,
+  "buildCostMultiplier": 0.533,
+  "insulated": true,
+  "absorbLasers": true,
+  "chanceDeflect": 12,
+  "flashHit": true,
+  "description": "A 5\u00d75 identitum wall. The odd size between Massive and Colossal, for walls with a centre tile. Absorbs lasers and blocks power links. Deflects some bullets."
+}

@@ -1,0 +1,727 @@
+{
+ "type": "UnitFactory",
+ "name": "Warp Gate",
+ "size": 5,
+ "category": "units",
+ "buildVisibility": "shown",
+ "research": "ground-factory",
+ "requirements": [
+  "copper/250",
+  "lead/220",
+  "silicon/180",
+  "graphite/120",
+  "titanium/80",
+  "synapse-multimetal/60"
+ ],
+ "plans": [
+  {
+   "unit": "synapse-stiletto",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20"
+   ]
+  },
+  {
+   "unit": "synapse-twinkle",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20",
+    "graphite/5"
+   ]
+  },
+  {
+   "unit": "synapse-skitter",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20"
+   ]
+  },
+  {
+   "unit": "synapse-midge",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20"
+   ]
+  },
+  {
+   "unit": "synapse-nibbler",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20",
+    "graphite/5"
+   ]
+  },
+  {
+   "unit": "synapse-minnow",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20"
+   ]
+  },
+  {
+   "unit": "synapse-sprat",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20",
+    "graphite/5"
+   ]
+  },
+  {
+   "unit": "synapse-bodkin",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20"
+   ]
+  },
+  {
+   "unit": "synapse-pebble",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20"
+   ]
+  },
+  {
+   "unit": "synapse-dinghy",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20"
+   ]
+  },
+  {
+   "unit": "synapse-wren",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20"
+   ]
+  },
+  {
+   "unit": "synapse-speck",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20"
+   ]
+  },
+  {
+   "unit": "synapse-matchstick",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20"
+   ]
+  },
+  {
+   "unit": "synapse-dab",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20",
+    "graphite/5"
+   ]
+  },
+  {
+   "unit": "synapse-crib",
+   "time": 420,
+   "requirements": [
+    "copper/25",
+    "lead/20",
+    "graphite/5"
+   ]
+  },
+  {
+   "unit": "dagger",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "nova",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "crawler",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "flare",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "mono",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "risso",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "retusa",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "synapse-pike",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "synapse-tremor",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "synapse-cinder",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "synapse-salve",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "synapse-skiff",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "synapse-kestrel",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "synapse-mote",
+   "time": 720,
+   "requirements": [
+    "silicon/15",
+    "lead/15",
+    "blood/5"
+   ]
+  },
+  {
+   "unit": "mace",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "pulsar",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "atrax",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "horizon",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "poly",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "minke",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "oxynoe",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "synapse-halberd",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "synapse-furrow",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "synapse-ember",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "synapse-balm",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "synapse-cutter",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "synapse-merlin",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "synapse-wisp",
+   "time": 1200,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30",
+    "blood/12"
+   ]
+  },
+  {
+   "unit": "fortress",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "quasar",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "spiroct",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "zenith",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "mega",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "bryde",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "cyerce",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "synapse-ironclad",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "synapse-scarp",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "synapse-scoria",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "synapse-tonic",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "synapse-corsair",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "synapse-harrier",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "synapse-haze",
+   "time": 1920,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40",
+    "blood/25"
+   ]
+  },
+  {
+   "unit": "scepter",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "vela",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "arkyid",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "antumbra",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "quad",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "sei",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "aegires",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-juggernaut",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-fissure",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-clinker",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-remedy",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-marauder",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-goshawk",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-miasma",
+   "time": 3000,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "blood/50",
+    "synapse-multimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-cradle",
+   "time": 936,
+   "requirements": [
+    "silicon/15",
+    "lead/15"
+   ]
+  },
+  {
+   "unit": "synapse-nursery",
+   "time": 1560,
+   "requirements": [
+    "silicon/45",
+    "lead/40",
+    "graphite/30"
+   ]
+  },
+  {
+   "unit": "synapse-workshop",
+   "time": 2496,
+   "requirements": [
+    "silicon/120",
+    "graphite/70",
+    "titanium/80",
+    "metaglass/40"
+   ]
+  },
+  {
+   "unit": "synapse-atelier",
+   "time": 3900,
+   "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "thorium/100",
+    "plastanium/50",
+    "synapse-multimetal/60"
+   ]
+  }
+ ],
+ "consumes": {
+  "power": 3.0
+ },
+ "scaledHealth": 70,
+ "armor": 2,
+ "configurable": true,
+ "ambientSound": "loopPulse",
+ "ambientSoundVolume": 0.08,
+ "payloadSpeed": 0,
+ "description": "Summons units of tier 1, 2, 3, 4, 5 through a warp portal. Tap it to pick a unit, deliver the resources shown and give it power: once the unit has formed it warps in just outside the gate, in the first free spot (naval units need water nearby). Includes the vanilla trees and every Synapse line."
+}

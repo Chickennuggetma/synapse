@@ -1,0 +1,33 @@
+{
+  "type": "GenericCrafter",
+  "name": "Heavy Slag Reclaimer",
+  "size": 4,
+  "category": "crafting",
+  "research": "synapse-industrial-slag-reclaimer",
+  "requirements": [
+    "titanium/160",
+    "silicon/130",
+    "thorium/70",
+    "plastanium/45"
+  ],
+  "craftTime": 18,
+  "outputItem": "scrap/3",
+  "itemCapacity": 12,
+  "liquidCapacity": 42.0,
+  "hasLiquids": true,
+  "hasPower": true,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "fireballsmoke",
+  "updateEffectChance": 0.02,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.09,
+  "scaledHealth": 80,
+  "consumes": {
+    "power": 2.5,
+    "liquid": {
+      "liquid": "slag",
+      "amount": 0.7
+    }
+  },
+  "description": "Cools slag back into scrap: 10 scrap a second from 42 slag a second (4.2 slag per scrap - bigger sizes waste less)."
+}

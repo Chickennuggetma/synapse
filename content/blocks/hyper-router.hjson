@@ -1,0 +1,16 @@
+{
+  "type": "Router",
+  "name": "Hyper Router",
+  "size": 1,
+  "category": "distribution",
+  "speed": 3,
+  "research": "router",
+  "requirements": [
+    "titanium/2",
+    "silicon/2",
+    "plastanium/1"
+  ],
+  "health": 120,
+  "description": "Passes 20 items a second to its neighbours (a Router moves 7.5).",
+  "armor": 3
+}

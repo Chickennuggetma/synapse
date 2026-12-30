@@ -1,0 +1,16 @@
+{
+  "type": "Wall",
+  "name": "Huge Phase Wall",
+  "size": 3,
+  "category": "defense",
+  "research": "phase-wall-large",
+  "requirements": [
+    "phase-fabric/59"
+  ],
+  "health": 5940,
+  "armor": 5,
+  "buildCostMultiplier": 0.8,
+  "description": "A 3\u00d73 phase wall, between the Large and Colossal sizes. A little tougher per tile than smaller walls.",
+  "chanceDeflect": 10,
+  "flashHit": true
+}

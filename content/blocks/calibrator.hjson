@@ -1,0 +1,22 @@
+{
+  "name": "Calibrator",
+  "size": 2,
+  "category": "turret",
+  "buildVisibility": "sandboxOnly",
+  "requirements": [
+    "copper/1"
+  ],
+  "targetAir": true,
+  "targetGround": true,
+  "shootY": 8.7,
+  "health": 100000,
+  "outlineColor": "3f414c",
+  "range": 1000,
+  "reload": 30,
+  "rotateSpeed": 12,
+  "shootCone": 6,
+  "recoil": 1.2,
+  "shootSound": "shootLancer",
+  "description": "Sandbox only. A testing turret: tap it and type a percentage, and every shot deals that percentage of the target's maximum health (0.001-100%). Armour, health multipliers and boss resistances still apply, so it shows what a percentage weapon really does to something. Shots on a Culmination segment count against the whole worm. 125 blocks, 2 shots a second, no power or ammo.",
+  "shootSoundVolume": 0.29
+}

@@ -1,0 +1,19 @@
+{
+  "type": "CoreBlock",
+  "name": "Mature Spar Heart",
+  "size": 4,
+  "health": 150000,
+  "armor": 24,
+  "unitType": "mono",
+  "itemCapacity": 0,
+  "unitCapModifier": 60,
+  "isFirstTier": false,
+  "description": "A Spar heart grown strong on ore, wrapped in a ribcage.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

@@ -1,0 +1,31 @@
+{
+  "type": "MassDriver",
+  "name": "Wormhole Conveyor",
+  "size": 1,
+  "category": "distribution",
+  "research": "synapse-quantum-phase-conveyor",
+  "requirements": [
+    "lead/30",
+    "graphite/30",
+    "silicon/40",
+    "phase-fabric/25",
+    "surge-alloy/20",
+    "plastanium/15"
+  ],
+  "range": 800,
+  "itemCapacity": 400,
+  "reload": 1,
+  "minDistribute": 1,
+  "bullet": {
+    "speed": 5.5,
+    "damage": 0,
+    "lifetime": 200
+  },
+  "shootSound": "none",
+  "rotateSpeed": 360,
+  "consumes": {
+    "power": 3
+  },
+  "health": 200,
+  "description": "The last phase conveyor. Link it to another Wormhole Conveyor up to 100 tiles away, at any angle, like a mass driver: it moves up to 1000 items per second through a wormhole, instantly. Wormholes can be chained into relays."
+}

@@ -1,0 +1,22 @@
+{
+  "type": "PayloadConveyor",
+  "name": "Gargantuan Payload Conveyor",
+  "size": 16,
+  "category": "units",
+  "research": "synapse-colossal-payload-conveyor",
+  "requirements": [
+    "silicon/495",
+    "thorium/360",
+    "plastanium/270",
+    "phase-fabric/135",
+    "surge-alloy/180",
+    "titanium/405"
+  ],
+  "payloadLimit": 40,
+  "moveTime": 32,
+  "canOverdrive": false,
+  "scaledHealth": 160,
+  "armor": 8,
+  "underBullets": true,
+  "description": "Moves enormous payloads: blocks up to 16\u00d716 and units up to 40 tiles across, even the Amalgam."
+}

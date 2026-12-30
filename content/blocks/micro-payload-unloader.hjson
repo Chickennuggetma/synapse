@@ -1,0 +1,21 @@
+{
+  "size": 1,
+  "category": "units",
+  "hasPower": false,
+  "scaledHealth": 30,
+  "type": "PayloadUnloader",
+  "name": "Micro Payload Unloader",
+  "research": "synapse-light-payload-unloader",
+  "requirements": [
+    "copper/8",
+    "graphite/6",
+    "lead/4"
+  ],
+  "itemCapacity": 20,
+  "liquidCapacity": 50,
+  "maxBlockSize": 1,
+  "offloadSpeed": 2,
+  "maxPowerUnload": 0,
+  "outputsPower": false,
+  "description": "Empties the items and liquids out of 1\u00d71 payload blocks. Needs no power."
+}

@@ -1,0 +1,31 @@
+{
+  "type": "SolidPump",
+  "name": "Deep Magma Tap",
+  "size": 6,
+  "category": "production",
+  "research": "synapse-magma-tap",
+  "requirements": [
+    "lead/1350",
+    "graphite/1080",
+    "silicon/810",
+    "titanium/630",
+    "thorium/450",
+    "plastanium/225",
+    "metaglass/360"
+  ],
+  "result": "slag",
+  "pumpAmount": 2.6,
+  "attribute": "heat",
+  "baseEfficiency": 1,
+  "liquidCapacity": 780,
+  "rotateSpeed": 2.6,
+  "consumes": {
+    "power": 17.6
+  },
+  "envRequired": 0,
+  "updateEffect": "fire",
+  "updateEffectChance": 0.02,
+  "scaledHealth": 135,
+  "armor": 6,
+  "description": "A deep-crust magma tap, built to the standard of a third-tier extractor: 156 slag per second on any solid ground, faster on hot rock and magma rock."
+}

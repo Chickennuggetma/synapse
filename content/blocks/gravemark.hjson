@@ -1,0 +1,89 @@
+{
+  "name": "Gravemark",
+  "size": 2,
+  "category": "turret",
+  "research": "synapse-picket",
+  "requirements": [
+    "copper/80",
+    "lead/40",
+    "graphite/35",
+    "silicon/25"
+  ],
+  "targetAir": true,
+  "targetGround": true,
+  "shootY": 8.7,
+  "scaledHealth": 160,
+  "outlineColor": "3f414c",
+  "shootCone": 10,
+  "coolantMultiplier": 1.5,
+  "description": "A cheap anti-swarm gun (35 blocks). A small unit it kills bursts into an echo shot that leaps to the next small enemy nearby, up to 4 times in a row. Culls small units: +60% armour-piercing damage against tier 1-4 units, much less against bigger ones.",
+  "type": "ItemTurret",
+  "range": 280,
+  "reload": 20,
+  "rotateSpeed": 8,
+  "inaccuracy": 1,
+  "recoil": 1.6,
+  "shootSound": "gravemark-shot",
+  "maxAmmo": 40,
+  "ammoTypes": {
+    "graphite": {
+      "type": "BasicBulletType",
+      "speed": 6.5,
+      "damage": 26,
+      "lifetime": 45.7,
+      "width": 8,
+      "height": 11,
+      "collidesAir": true,
+      "hitEffect": "hitBulletSmall",
+      "despawnEffect": "hitBulletSmall",
+      "buildingDamageMultiplier": 0.4,
+      "frontColor": "f0e8ff",
+      "backColor": "8e72d0",
+      "ammoMultiplier": 3,
+      "sprite": "synapse-proj-tracer"
+    },
+    "silicon": {
+      "type": "BasicBulletType",
+      "speed": 6.5,
+      "damage": 22,
+      "lifetime": 45.7,
+      "width": 8,
+      "height": 11,
+      "collidesAir": true,
+      "hitEffect": "hitBulletSmall",
+      "despawnEffect": "hitBulletSmall",
+      "buildingDamageMultiplier": 0.4,
+      "frontColor": "f0e8ff",
+      "backColor": "8e72d0",
+      "ammoMultiplier": 4,
+      "homingPower": 0.12,
+      "reloadMultiplier": 1.25,
+      "sprite": "synapse-proj-tracer"
+    },
+    "pyratite": {
+      "type": "BasicBulletType",
+      "speed": 6.5,
+      "damage": 22,
+      "lifetime": 45.7,
+      "width": 8,
+      "height": 11,
+      "collidesAir": true,
+      "hitEffect": "hitBulletSmall",
+      "despawnEffect": "hitBulletSmall",
+      "buildingDamageMultiplier": 0.4,
+      "frontColor": "ffd8b0",
+      "backColor": "e8703a",
+      "ammoMultiplier": 4,
+      "status": "burning",
+      "statusDuration": 180,
+      "makeFire": true,
+      "sprite": "synapse-proj-tracer"
+    }
+  },
+  "consumes": {
+    "coolant": {
+      "amount": 0.1
+    }
+  },
+  "shootSoundVolume": 0.53
+}

@@ -1,0 +1,38 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Graphite Press",
+  "size": 4,
+  "category": "crafting",
+  "research": "graphite-press",
+  "requirements": [
+    "titanium/265",
+    "silicon/65",
+    "lead/265",
+    "graphite/135",
+    "multimetal/100"
+  ],
+  "craftTime": 90,
+  "consumes": {
+    "items": {
+      "items": [
+        "coal/8"
+      ]
+    }
+  },
+  "hasPower": false,
+  "hasItems": true,
+  "itemCapacity": 16,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      }
+    ]
+  },
+  "scaledHealth": 85,
+  "armor": 2,
+  "outputItem": "graphite/5",
+  "craftEffect": "pulverizeMedium",
+  "description": "Four Graphite Presses in one 4x4 housing: four times the input per cycle for 1.25x their output. The affordable step between the vanilla machine and its Titanic version. Built from the same materials as the vanilla Multi-Press, plus Multimetal."
+}

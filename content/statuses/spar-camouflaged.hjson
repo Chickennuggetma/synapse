@@ -1,0 +1,8 @@
+{
+  "name": "Camouflaged",
+  "description": "Hidden by the Spar's shifting skin: nearly invisible and takes a third of the damage.",
+  "healthMultiplier": 3,
+  "speedMultiplier": 1.1,
+  "color": "8a7aa8",
+  "show": true
+}

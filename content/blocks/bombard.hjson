@@ -1,0 +1,13 @@
+{
+  "name": "Bombard",
+  "category": "turret",
+  "research": "ripple",
+  "requirements": [
+    "copper/600",
+    "graphite/400",
+    "titanium/300",
+    "thorium/200",
+    "plastanium/120"
+  ],
+  "description": "Bombard of the Hail line: the Ripple's own ammo at 1.5x damage and 1.5x fire rate, 435 range, 1.5x health. Ammo bonuses (fire rate, ammo per item, extra range) are 2x as large. Turns a little slower."
+}

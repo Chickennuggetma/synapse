@@ -1,0 +1,8 @@
+{
+  "name": "Scorched",
+  "color": "ff6a20",
+  "damage": 0.35,
+  "healthMultiplier": 0.92,
+  "description": "Charred by forge fire: burning, and its hull softened.",
+  "effect": "none"
+}

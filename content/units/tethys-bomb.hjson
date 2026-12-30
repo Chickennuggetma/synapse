@@ -1,0 +1,137 @@
+{
+  "template": "MissileUnitType",
+  "name": "Healing Bomb",
+  "hidden": true,
+  "description": "Tethys' lobbed healing bomb. Zaps enemies on the way and heals allies where it lands.",
+  "speed": 2.6,
+  "lifetime": 150,
+  "homingDelay": 1000000,
+  "maxRange": 6,
+  "health": 300,
+  "armor": 11,
+  "hitSize": 19.8,
+  "rotateSpeed": 1.5,
+  "missileAccelTime": 5,
+  "lowAltitude": true,
+  "targetAir": true,
+  "outlineColor": "565666",
+  "engineColor": "84f491",
+  "trailColor": "84f491",
+  "engineSize": 2.8,
+  "engineOffset": 27.0,
+  "trailLength": 10,
+  "engineLayer": 110,
+  "deathSound": "explosionNavanax",
+  "fogRadius": 3,
+  "weapons": [
+    {
+      "name": "",
+      "shootCone": 360,
+      "mirror": false,
+      "reload": 1,
+      "shootOnDeath": true,
+      "shake": 6.4,
+      "bullet": {
+        "type": "ExplosionBulletType",
+        "splashDamage": 665.0,
+        "splashDamageRadius": 72,
+        "killShooter": true,
+        "collidesAir": true,
+        "buildingDamageMultiplier": 0.5,
+        "healPercent": 5.6,
+        "healColor": "84f491",
+        "hitColor": "84f491",
+        "hitEffect": [
+          {
+            "type": "WaveEffect",
+            "sizeFrom": 0,
+            "sizeTo": 82.8,
+            "strokeFrom": 6.800000000000001,
+            "strokeTo": 0,
+            "colorFrom": "efffd8",
+            "colorTo": "84f491",
+            "lifetime": 34,
+            "interp": "pow3Out",
+            "lightOpacity": 0.6
+          },
+          {
+            "type": "WaveEffect",
+            "sizeFrom": 0,
+            "sizeTo": 54.0,
+            "strokeFrom": 3,
+            "strokeTo": 0,
+            "colorFrom": "efffd8",
+            "colorTo": "84f491",
+            "lifetime": 46,
+            "interp": "pow3Out",
+            "lightOpacity": 0.6,
+            "startDelay": 6
+          },
+          {
+            "type": "ParticleEffect",
+            "line": true,
+            "particles": 17,
+            "length": 79.2,
+            "lifetime": 30,
+            "strokeFrom": 2.4,
+            "strokeTo": 0,
+            "lenFrom": 10.2,
+            "lenTo": 0,
+            "colorFrom": "efffd8",
+            "colorTo": "84f491",
+            "cone": 360,
+            "interp": "pow5Out"
+          },
+          {
+            "type": "ParticleEffect",
+            "particles": 19,
+            "length": 64.8,
+            "lifetime": 60,
+            "sizeFrom": 5.800000000000001,
+            "sizeTo": 0,
+            "colorFrom": "84f491",
+            "colorTo": "62ae7f",
+            "cone": 360,
+            "interp": "pow3Out"
+          },
+          "greenBomb",
+          "healWave"
+        ],
+        "shootEffect": "none",
+        "hitShake": 5.5,
+        "lightningColor": "84f491"
+      }
+    }
+  ],
+  "abilities": [
+    {
+      "type": "MoveEffectAbility",
+      "y": -27.0,
+      "interval": 3,
+      "rotateEffect": true,
+      "minVelocity": 0.4,
+      "effect": {
+        "type": "ParticleEffect",
+        "particles": 2,
+        "length": 11.2,
+        "lifetime": 50,
+        "sizeFrom": 9.4,
+        "sizeTo": 0,
+        "colorFrom": "989aa4cc",
+        "colorTo": "3f414c00",
+        "cone": 360,
+        "interp": "pow2Out",
+        "layer": 99
+      }
+    },
+    {
+      "type": "MoveLightningAbility",
+      "damage": 32,
+      "length": 9,
+      "chance": 0.22,
+      "minSpeed": 0.4,
+      "maxSpeed": 4,
+      "color": "84f491"
+    }
+  ]
+}

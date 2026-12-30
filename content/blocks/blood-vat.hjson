@@ -1,0 +1,32 @@
+{
+  "name": "Blood Vat",
+  "type": "GenericCrafter",
+  "size": 3,
+  "category": "crafting",
+  "research": "spore-press",
+  "requirements": [
+    "copper/120",
+    "lead/100",
+    "metaglass/80",
+    "silicon/60"
+  ],
+  "craftTime": 90,
+  "hasLiquids": true,
+  "hasPower": true,
+  "craftEffect": "none",
+  "updateEffect": "none",
+  "outputItem": "blood/2",
+  "consumes": {
+    "items": {
+      "items": [
+        "spore-pod/3"
+      ]
+    },
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.2
+    },
+    "power": 2.5
+  },
+  "description": "Grows Blood from spore pods and water."
+}

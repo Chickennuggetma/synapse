@@ -1,0 +1,14 @@
+{
+  "name": "Arc Sorter",
+  "category": "distribution",
+  "research": "synapse-hyper-sorter",
+  "requirements": [
+    "titanium/2",
+    "plastanium/1",
+    "surge-alloy/1"
+  ],
+  "health": 200,
+  "maxConsecutive": 8,
+  "description": "Instant, like the vanilla sorter - but up to 8 of these can pass an item along in a row (vanilla allows 2).",
+  "armor": 5
+}

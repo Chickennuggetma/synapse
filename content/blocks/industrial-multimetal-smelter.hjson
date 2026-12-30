@@ -1,0 +1,54 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Multimetal Smelter",
+  "size": 4,
+  "category": "crafting",
+  "research": "synapse-multimetal-smelter",
+  "requirements": [
+    "copper/500",
+    "lead/420",
+    "graphite/260",
+    "titanium/220",
+    "silicon/160",
+    "multimetal/150"
+  ],
+  "craftTime": 60,
+  "outputItem": "multimetal/12",
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 28,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "fireSmoke",
+  "updateEffectChance": 0.03,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.05,
+  "scaledHealth": 60,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      "DrawDefault",
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffb48a",
+        "flameX": 0,
+        "flameY": 0,
+        "lightRadius": 16.0,
+        "flameRadius": 4.3,
+        "flameRadiusIn": 2.8,
+        "flameRadiusMag": 0.8
+      }
+    ]
+  },
+  "consumes": {
+    "power": 2.5,
+    "items": {
+      "items": [
+        "copper/10",
+        "lead/10",
+        "titanium/5"
+      ]
+    }
+  },
+  "description": "The larger the furnace, the less is lost: six times the Multimetal of the small smelter for five times the metal.",
+  "armor": 2
+}

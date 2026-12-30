@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Spar Hive",
+  "size": 1,
+  "health": 1800,
+  "armor": 10,
+  "description": "Rock the Spar have overgrown with armoured flesh: a living wall that protects the colony.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

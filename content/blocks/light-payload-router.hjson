@@ -1,0 +1,18 @@
+{
+  "type": "PayloadRouter",
+  "name": "Light Payload Router",
+  "size": 2,
+  "category": "units",
+  "research": "payload-router",
+  "requirements": [
+    "copper/13",
+    "graphite/9",
+    "silicon/7"
+  ],
+  "payloadLimit": 2,
+  "moveTime": 35,
+  "canOverdrive": false,
+  "scaledHealth": 30,
+  "underBullets": true,
+  "description": "Moves small payloads up to 2\u00d72 (blocks and units) in 2-tile steps. Routes them to the sides, configurable by item filter."
+}

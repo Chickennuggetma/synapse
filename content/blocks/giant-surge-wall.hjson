@@ -1,0 +1,17 @@
+{
+  "type": "Wall",
+  "name": "Giant Surge Wall",
+  "size": 5,
+  "category": "defense",
+  "research": "synapse-massive-surge-wall",
+  "requirements": [
+    "surge-alloy/199"
+  ],
+  "health": 54433,
+  "armor": 25,
+  "buildCostMultiplier": 0.533,
+  "lightningChance": 0.05,
+  "lightningDamage": 30,
+  "lightningLength": 20,
+  "description": "A 5\u00d75 surge wall. The odd size between Massive and Colossal, for walls with a centre tile. Releases arcs of lightning when hit."
+}

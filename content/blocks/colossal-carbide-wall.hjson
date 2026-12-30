@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Colossal Carbide Wall",
+  "size": 6,
+  "category": "defense",
+  "research": "synapse-giant-carbide-wall",
+  "requirements": [
+    "thorium/311",
+    "carbide/311"
+  ],
+  "health": 116640,
+  "armor": 28,
+  "buildCostMultiplier": 0.4,
+  "description": "A 6\u00d76 carbide wall."
+}

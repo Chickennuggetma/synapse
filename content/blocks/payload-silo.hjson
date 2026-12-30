@@ -1,0 +1,18 @@
+{
+  "type": "PayloadVoid",
+  "name": "Payload Silo",
+  "size": 6,
+  "category": "units",
+  "research": "payload-router",
+  "requirements": [
+    "copper/360",
+    "lead/270",
+    "graphite/180",
+    "silicon/135",
+    "titanium/90"
+  ],
+  "scaledHealth": 80,
+  "armor": 4,
+  "hasPower": false,
+  "description": "Stores blocks fed in as payloads, of any size, up to 250,000 tiles of them in total: a 500\u00d7500 area. Use a Silo Unloader next to it to take blocks back out. Blocks are stored empty, and everything inside is lost if the silo is destroyed or deconstructed. Units can be stored too, and keep the health and shield they went in with."
+}

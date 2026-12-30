@@ -1,0 +1,52 @@
+{
+  "name": "Midge",
+  "description": "A speck of an interceptor. [accent]Flicker:[] when hit it turns intangible for half a second, every 5 seconds.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Air Reconstructor.[]",
+  "type": "flying",
+  "flying": true,
+  "health": 42,
+  "speed": 3.2,
+  "accel": 0.09,
+  "drag": 0.045,
+  "hitSize": 4.1,
+  "engineOffset": 3.4,
+  "engineSize": 1.4,
+  "circleTarget": true,
+  "targetFlags": [
+    "generator",
+    null
+  ],
+  "weapons": [
+    {
+      "name": "",
+      "x": 1.6,
+      "y": 2,
+      "reload": 18,
+      "mirror": true,
+      "top": false,
+      "shootY": 2,
+      "recoil": 0.6,
+      "shootSound": "shootDuo",
+      "shootSoundVolume": 0.5,
+      "ejectEffect": "casing1",
+      "bullet": {
+        "type": "BasicBulletType",
+        "damage": 5,
+        "speed": 3.2,
+        "lifetime": 12,
+        "width": 5,
+        "height": 7,
+        "hitEffect": "hitBulletColor",
+        "shootEffect": "shootSmall",
+        "smokeEffect": "shootSmallSmoke"
+      },
+      "shootCone": 30
+    }
+  ],
+  "outlineColor": "565666",
+  "research": "synapse-micro-fabricator",
+  "researchCostMultiplier": 0.5,
+  "outlineRadius": 2,
+  "deathSound": "explosion-small",
+  "softShadowScl": 0.45,
+  "itemCapacity": 0
+}

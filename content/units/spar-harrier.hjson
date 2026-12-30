@@ -1,0 +1,66 @@
+{
+ "type": "flying",
+ "flying": true,
+ "name": "Spar Harrier",
+ "speed": 2.0,
+ "hitSize": 20,
+ "health": 3300,
+ "armor": 6,
+ "rotateSpeed": 6,
+ "accel": 0.08,
+ "drag": 0.04,
+ "engineSize": 0,
+ "circleTarget": true,
+ "lowAltitude": true,
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "explosionCrawler",
+ "description": "Hunts like a falcon: it climbs, folds its wings and falls on its prey, talons first. Fragile wings.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 95,
+   "rotate": false,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 205.0,
+    "damage": 738.1,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 31.2,
+   "lifetime": 50,
+   "sizeFrom": 4.16,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ]
+}

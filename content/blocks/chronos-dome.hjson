@@ -1,0 +1,32 @@
+{
+  "type": "OverdriveProjector",
+  "name": "Chronos Dome",
+  "size": 6,
+  "category": "effect",
+  "research": "synapse-hyperdrive-dome",
+  "description": "A bigger Overdrive Dome: speeds up every block within 200 blocks by 500%.",
+  "requirements": [
+    "lead/2160",
+    "titanium/1350",
+    "silicon/1620",
+    "plastanium/900",
+    "surge-alloy/1170",
+    "phase-fabric/450"
+  ],
+  "range": 1600,
+  "speedBoost": 6.0,
+  "useTime": 300,
+  "hasBoost": false,
+  "ambientSoundVolume": 0.05,
+  "scaledHealth": 140,
+  "consumes": {
+    "power": 48.0,
+    "items": {
+      "items": [
+        "phase-fabric/1",
+        "silicon/4"
+      ]
+    }
+  },
+  "ambientSound": "overdrive-hum"
+}

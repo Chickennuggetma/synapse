@@ -1,0 +1,20 @@
+{
+  "type": "DirectionalUnloader",
+  "name": "Quantum Unloader",
+  "category": "distribution",
+  "research": "synapse-surge-unloader",
+  "requirements": [
+    "silicon/108",
+    "plastanium/54",
+    "phase-fabric/27",
+    "surge-alloy/45",
+    "titanium/72"
+  ],
+  "speed": 0.25,
+  "health": 320,
+  "rotate": true,
+  "regionRotated1": 1,
+  "allowCoreUnload": true,
+  "description": "The fastest unloader: pulls 240 items per second out of the block behind it and pushes them into the block in front. It only works in the one direction it faces. Set an item to filter it.",
+  "armor": 8
+}

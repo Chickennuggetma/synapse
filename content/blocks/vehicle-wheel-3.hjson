@@ -1,0 +1,13 @@
+{
+ "name": "Large Wheel",
+ "description": "Fast and fragile, with a firm grip in corners: a narrow or tall vehicle [scarlet]tips over[] when it turns too fast. Wheels in front and at the back steer. A wheel only pushes as hard as the weight that rests on it, so spread them out evenly. Bigger wheels carry more and roll easier. [lightgray]Uses up to 135 power a second.[]",
+ "size": 3,
+ "requirements": [
+  "copper/180",
+  "graphite/90",
+  "silicon/54"
+ ],
+ "health": 1440,
+ "category": "units",
+ "research": "synapse-vehicle-wheel-2"
+}

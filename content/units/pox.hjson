@@ -1,0 +1,48 @@
+{
+  "type": "legs",
+  "name": "Pox",
+  "description": "A hive on legs: hatches blowflies and ticks, shoots down shells with point defence and bites with its fangs.",
+  "health": 14000,
+  "armor": 12,
+  "hitSize": 20,
+  "speed": 0.55,
+  "rotateSpeed": 2.2,
+  "legCount": 4,
+  "legLength": 26,
+  "legForwardScl": 0.7,
+  "legMoveSpace": 1.1,
+  "legBaseOffset": 6.4,
+  "legExtension": -2,
+  "hovering": true,
+  "allowLegStep": true,
+  "legPhysicsLayer": false,
+  "lockLegBase": true,
+  "legContinuousMove": true,
+  "shadowElevation": 0.35,
+  "outlineColor": "565666",
+  "useUnitCap": true,
+  "itemCapacity": 0,
+  "targetAir": true,
+  "range": 120,
+  "weapons": [
+    {
+      "name": "pox-pd",
+      "type": "PointDefenseWeapon",
+      "x": 0,
+      "y": 0,
+      "mirror": false,
+      "reload": 8,
+      "targetInterval": 6,
+      "targetSwitchInterval": 8,
+      "shootSound": "none",
+      "color": "98ffa9",
+      "bullet": {
+        "type": "BulletType",
+        "shootEffect": "sparkShoot",
+        "hitEffect": "pointHit",
+        "maxRange": 120,
+        "damage": 70
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "Conduit",
+  "name": "Plasma Conduit",
+  "description": "Magnetically confined flow. Holds 300 units and moves liquid many times faster than a plated conduit.",
+  "category": "liquid",
+  "research": "synapse-surge-conduit",
+  "requirements": [
+    "metaglass/3",
+    "plastanium/2",
+    "surge-alloy/1",
+    "phase-fabric/1"
+  ],
+  "liquidCapacity": 300,
+  "liquidPressure": 1.15,
+  "health": 340,
+  "leaks": true
+}

@@ -1,0 +1,33 @@
+{
+  "type": "ForceProjector",
+  "name": "Bastion Projector",
+  "size": 5,
+  "category": "effect",
+  "research": "synapse-aegis-projector",
+  "description": "A shield for a whole base district: a 37-block dome that absorbs 16,000 damage and recharges fast.",
+  "requirements": [
+    "lead/810",
+    "titanium/630",
+    "silicon/810",
+    "plastanium/360",
+    "thorium/450",
+    "surge-alloy/180"
+  ],
+  "radius": 300,
+  "shieldHealth": 16000,
+  "cooldownNormal": 14.0,
+  "cooldownLiquid": 1.2,
+  "cooldownBrokenBase": 1.0499999999999998,
+  "phaseRadiusBoost": 200,
+  "phaseShieldBoost": 8000,
+  "scaledHealth": 110,
+  "armor": 6,
+  "consumes": {
+    "power": 12.8,
+    "itemsBoost": {
+      "items": [
+        "phase-fabric/1"
+      ]
+    }
+  }
+}

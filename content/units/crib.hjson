@@ -1,0 +1,16 @@
+{
+ "name": "Crib",
+ "description": "The smallest walking factory. Buildings within 5 blocks work 15% faster and it slips a free item into one of them now and then. Helpless on its own.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Ground Reconstructor.[]",
+ "type": "mech",
+ "health": 90,
+ "armor": 0,
+ "speed": 0.4,
+ "hitSize": 9.5,
+ "outlineColor": "565666",
+ "research": "synapse-micro-fabricator",
+ "researchCostMultiplier": 0.5,
+ "outlineRadius": 2,
+ "deathSound": "explosion-small",
+ "softShadowScl": 0.45,
+ "itemCapacity": 0
+}

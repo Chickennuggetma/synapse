@@ -1,0 +1,14 @@
+{
+ "name": "Large Ram",
+ "description": "A spiked bumper. Driving into units and buildings with it hurts them four times as much, and hardly hurts the vehicle.",
+ "size": 3,
+ "requirements": [
+  "titanium/225",
+  "graphite/108"
+ ],
+ "health": 6300,
+ "category": "units",
+ "rotate": true,
+ "armor": 8,
+ "research": "synapse-vehicle-ram-2"
+}

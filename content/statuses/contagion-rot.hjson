@@ -1,0 +1,11 @@
+{
+  "name": "Contagion",
+  "color": "86bd62",
+  "damage": 0.5,
+  "speedMultiplier": 0.85,
+  "healthMultiplier": 0.88,
+  "reloadMultiplier": 0.85,
+  "effect": "sporeSlowed",
+  "show": true,
+  "description": "A creeping green rot from the plague tier. Units that touch an infected ally catch it too."
+}

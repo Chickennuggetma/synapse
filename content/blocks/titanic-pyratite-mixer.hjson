@@ -1,0 +1,43 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Pyratite Mixer",
+  "size": 8,
+  "category": "crafting",
+  "research": "pyratite-mixer",
+  "requirements": [
+    "copper/1080",
+    "lead/540",
+    "plastanium/900",
+    "thorium/900",
+    "phase-fabric/540",
+    "surge-alloy/540"
+  ],
+  "craftTime": 80,
+  "consumes": {
+    "items": {
+      "items": [
+        "coal/16",
+        "lead/32",
+        "sand/32"
+      ]
+    },
+    "power": 1.728
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 114,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      }
+    ]
+  },
+  "scaledHealth": 135,
+  "armor": 6,
+  "outputItem": "pyratite/56",
+  "ambientSound": "loopMachineSpin",
+  "ambientSoundVolume": 0.12,
+  "description": "A pyratite refinery. It goes up like a volcano if it is destroyed. Consumes 16 coal, 32 lead, 32 sand per cycle and produces 56 pyratite: 3.50× the output of 16 pyratite mixers. The only upgraded tier of this factory, built to be far more efficient than anything before it."
+}

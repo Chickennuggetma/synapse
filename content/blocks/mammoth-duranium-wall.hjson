@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Mammoth Duranium Wall",
+  "size": 8,
+  "category": "defense",
+  "research": "synapse-colossal-duranium-wall",
+  "requirements": [
+    "synapse-duranium/1536"
+  ],
+  "health": 2560000,
+  "armor": 104,
+  "buildCostMultiplier": 6,
+  "description": "Duranium: by far the toughest wall there is - nearly three times a Warden's health per tile, and armour that shrugs off all but the heaviest guns. Lasers pass through it.",
+  "absorbLasers": false
+}

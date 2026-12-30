@@ -1,0 +1,16 @@
+{
+  "type": "Router",
+  "name": "Quantum Router",
+  "size": 1,
+  "category": "distribution",
+  "speed": 1,
+  "research": "synapse-arc-router",
+  "requirements": [
+    "plastanium/2",
+    "surge-alloy/1",
+    "phase-fabric/1"
+  ],
+  "health": 320,
+  "description": "Passes 60 items a second to its neighbours (a Router moves 7.5).",
+  "armor": 8
+}

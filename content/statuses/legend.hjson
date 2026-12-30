@@ -1,0 +1,10 @@
+{
+  "name": "Legend",
+  "description": "A legend of its army. +25% damage, +25% toughness, +15% fire rate, and it slowly repairs itself.",
+  "color": "ff8c3c",
+  "damageMultiplier": 1.25,
+  "healthMultiplier": 1.25,
+  "reloadMultiplier": 1.15,
+  "permanent": false,
+  "effect": "none"
+}

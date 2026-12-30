@@ -1,0 +1,8 @@
+{
+  "name": "Parasitized",
+  "color": "c84a5a",
+  "damage": 0.08,
+  "speedMultiplier": 0.9,
+  "description": "Something is growing inside it. When it dies, a Spar Mite hatches out.",
+  "effect": "none"
+}

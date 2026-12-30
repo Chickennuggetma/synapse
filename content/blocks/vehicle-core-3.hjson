@@ -1,0 +1,15 @@
+{
+ "name": "Large Vehicle Core",
+ "description": "The driver's seat of a home-made vehicle, which faces the way the core points. Everything that touches it inside the four markers comes along and keeps working: [accent]turrets, conveyors, factories, drills, containers, power[]... Select it to see weight, balance, speed and energy, and to launch. All power on board is one network: [accent]engines, generators, solar panels and batteries[] feed the moving parts and the machines alike.",
+ "size": 3,
+ "requirements": [
+  "copper/270",
+  "lead/225",
+  "silicon/180",
+  "graphite/90"
+ ],
+ "health": 2700,
+ "category": "units",
+ "rotate": true,
+ "research": "synapse-vehicle-core"
+}

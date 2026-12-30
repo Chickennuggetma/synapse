@@ -1,0 +1,66 @@
+{
+  "type": "ConsumeGenerator",
+  "name": "Steam Megaturbine",
+  "size": 5,
+  "category": "power",
+  "buildVisibility": "shown",
+  "research": "synapse-turbo-steam-generator",
+  "requirements": [
+    "copper/320",
+    "lead/260",
+    "graphite/200",
+    "silicon/160",
+    "metaglass/80"
+  ],
+  "powerProduction": 60,
+  "itemDuration": 30,
+  "hasLiquids": true,
+  "hasItems": true,
+  "itemCapacity": 20,
+  "liquidCapacity": 72.0,
+  "generateEffect": "generatespark",
+  "effectChance": 0.04,
+  "ambientSound": "loopSteam",
+  "ambientSoundVolume": 0.06,
+  "scaledHealth": 90,
+  "armor": 2,
+  "consumes": {
+    "item": "coal",
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.6
+    }
+  },
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawWarmupRegion"
+      },
+      {
+        "type": "DrawRegion",
+        "suffix": "-turbine",
+        "rotateSpeed": 2,
+        "spinSprite": true
+      },
+      {
+        "type": "DrawRegion",
+        "suffix": "-turbine",
+        "rotateSpeed": -2,
+        "spinSprite": true
+      },
+      {
+        "type": "DrawRegion",
+        "suffix": "-cap"
+      },
+      {
+        "type": "DrawLiquidRegion",
+        "drawLiquid": "water"
+      }
+    ]
+  },
+  "description": "Twin turbines spun by high-pressure steam: two coal a second for 3,600 power a second. Cheap for what it makes."
+}

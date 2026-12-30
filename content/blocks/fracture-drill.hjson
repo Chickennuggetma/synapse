@@ -1,0 +1,38 @@
+{
+  "type": "Drill",
+  "name": "Fracture Drill",
+  "size": 5,
+  "category": "production",
+  "research": "blast-drill",
+  "description": "A bigger, faster Blast Drill. Mines any ore (tier 5) over its 5x5 footprint.",
+  "requirements": [
+    "copper/198",
+    "silicon/162",
+    "titanium/144",
+    "thorium/180",
+    "plastanium/54"
+  ],
+  "tier": 5,
+  "drillTime": 120,
+  "drawRim": true,
+  "hasPower": true,
+  "rotateSpeed": 8,
+  "warmupSpeed": 0.01,
+  "itemCapacity": 100,
+  "liquidBoostIntensity": 2.0,
+  "hardnessDrillMultiplier": 30,
+  "updateEffect": "pulverizeRed",
+  "updateEffectChance": 0.04,
+  "drillEffect": "mineHuge",
+  "scaledHealth": 80,
+  "armor": 2,
+  "consumes": {
+    "power": 4.8,
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.18,
+      "booster": true,
+      "optional": true
+    }
+  }
+}

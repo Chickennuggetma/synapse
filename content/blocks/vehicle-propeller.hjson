@@ -1,0 +1,14 @@
+{
+ "name": "Small Propeller",
+ "description": "Pushes the way it points, on land, on water and in the air, without needing grip. Needs energy. [lightgray]Uses up to 20 power a second.[]",
+ "size": 1,
+ "requirements": [
+  "titanium/20",
+  "silicon/12",
+  "graphite/8"
+ ],
+ "health": 150,
+ "category": "units",
+ "rotate": true,
+ "research": "synapse-vehicle-engine-1"
+}

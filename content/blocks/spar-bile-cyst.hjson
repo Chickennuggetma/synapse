@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Bile Cyst",
+  "size": 2,
+  "health": 14000,
+  "armor": 18,
+  "description": "Fills with caustic bile. Acid-spitting Spar and bile turrets are fed from it.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

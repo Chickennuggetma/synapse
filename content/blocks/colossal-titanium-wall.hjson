@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Colossal Titanium Wall",
+  "size": 6,
+  "category": "defense",
+  "research": "synapse-giant-titanium-wall",
+  "requirements": [
+    "titanium/311"
+  ],
+  "health": 47520,
+  "armor": 21,
+  "buildCostMultiplier": 0.4,
+  "description": "A 6\u00d76 titanium wall, half the side of a Titanic wall: two of them line up with one."
+}

@@ -1,0 +1,84 @@
+{
+ "type": "flying",
+ "name": "Remedy",
+ "description": "[lightgray]Role:[] [#84f491]Medic[] - unarmed: heals units and blocks, carries shields. [lightgray]Weak:[] cannot fight at all.\n\nIts field heals faster and reaches further. Keep it behind the line.\n\n[accent]Support only:[] it has no weapons and never attacks.\n\n[accent]Flies and builds:[] it can construct and rebuild blocks like a Poly or a Mega.",
+ "health": 8800,
+ "armor": 10,
+ "speed": 1.78,
+ "hitSize": 20.7,
+ "rotateSpeed": 2.7399999999999998,
+ "outlineColor": "565666",
+ "research": "synapse-tonic",
+ "weapons": [
+  {
+   "name": "remedy-sig",
+   "x": 0.0,
+   "y": 4.98,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 60,
+   "recoil": 1.6,
+   "shootY": 6.12,
+   "shake": 1,
+   "shootSound": "micro-missile-swarm-q17",
+   "bullet": {
+    "type": "MissileBulletType",
+    "speed": 5.5,
+    "lifetime": 36.4,
+    "damage": 2.08,
+    "width": 6.4,
+    "height": 9.600000000000001,
+    "backColor": "62ae7f",
+    "frontColor": "84f491",
+    "homingPower": 0.08,
+    "trailColor": "62ae7f",
+    "trailLength": 8,
+    "trailWidth": 1.2800000000000002,
+    "splashDamage": 2.08,
+    "splashDamageRadius": 40.0,
+    "hitShake": 6,
+    "hitEffect": "massiveExplosion",
+    "sprite": "synapse-proj-swarm"
+   },
+   "shoot": {
+    "shots": 4,
+    "shotDelay": 4
+   },
+   "shootSoundVolume": 0.5
+  }
+ ],
+ "targetAir": true,
+ "targetGround": true,
+ "itemCapacity": 0,
+ "abilities": [
+  {
+   "type": "RepairFieldAbility",
+   "amount": 64.3,
+   "reload": 150,
+   "range": 106.8
+  },
+  {
+   "type": "ShieldRegenFieldAbility",
+   "amount": 50.5,
+   "max": 505,
+   "reload": 90,
+   "range": 106.8,
+   "sound": "none"
+  }
+ ],
+ "healColor": "84f491",
+ "range": 170.9,
+ "requirements": {
+  "block": "exponential-reconstructor",
+  "previous": "tonic"
+ },
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.08,
+ "drag": 0.04,
+ "engineOffset": 12.23,
+ "engineSize": 2.2,
+ "buildSpeed": 1.67,
+ "deathSound": "explosion-small"
+}

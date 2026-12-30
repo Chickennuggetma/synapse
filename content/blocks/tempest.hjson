@@ -1,0 +1,92 @@
+{
+  "type": "ItemTurret",
+  "name": "Tempest",
+  "description": "A storm coil that throws six chains of lightning at once, at air and ground. Needs power and ammo: silicon (standard), surge alloy (stronger), phase fabric (longer chains) or Blastanium (heaviest).",
+  "size": 4,
+  "category": "turret",
+  "research": "lancer",
+  "requirements": [
+    "copper/1080",
+    "lead/810",
+    "silicon/720",
+    "titanium/540",
+    "surge-alloy/225"
+  ],
+  "range": 300,
+  "reload": 42,
+  "rotateSpeed": 6,
+  "shootY": 50,
+  "shootCone": 40,
+  "targetAir": true,
+  "recoil": 0,
+  "shootSound": "tempest-thunder",
+  "scaledHealth": 200,
+  "consumes": {
+    "power": 17.6
+  },
+  "outlineColor": "3f414c",
+  "heatColor": "ffd37f",
+  "shoot": {
+    "shots": 6,
+    "shotDelay": 2
+  },
+  "inaccuracy": 18,
+  "maxAmmo": 60,
+  "ammoPerShot": 1,
+  "ammoTypes": {
+    "silicon": {
+      "type": "LightningBulletType",
+      "damage": 760.0,
+      "lightningLength": 34,
+      "lightningLengthRand": 8,
+      "lightningColor": "c0c3cc",
+      "collidesAir": true,
+      "status": "electrified",
+      "statusDuration": 180,
+      "hitEffect": "hitLancer",
+      "buildingDamageMultiplier": 0.5,
+      "ammoMultiplier": 4
+    },
+    "surge-alloy": {
+      "type": "LightningBulletType",
+      "damage": 1200.0,
+      "lightningLength": 42,
+      "lightningLengthRand": 8,
+      "lightningColor": "f3e979",
+      "collidesAir": true,
+      "status": "electrified",
+      "statusDuration": 300,
+      "hitEffect": "hitLancer",
+      "buildingDamageMultiplier": 0.5,
+      "ammoMultiplier": 4
+    },
+    "phase-fabric": {
+      "type": "LightningBulletType",
+      "damage": 880.0,
+      "lightningLength": 60,
+      "lightningLengthRand": 8,
+      "lightningColor": "ffd37f",
+      "collidesAir": true,
+      "status": "electrified",
+      "statusDuration": 180,
+      "hitEffect": "hitLancer",
+      "buildingDamageMultiplier": 0.5,
+      "ammoMultiplier": 4,
+      "rangeChange": 120
+    },
+    "blastanium": {
+      "type": "LightningBulletType",
+      "damage": 1680.0,
+      "lightningLength": 30,
+      "lightningLengthRand": 8,
+      "lightningColor": "e23b3b",
+      "collidesAir": true,
+      "status": "blasted",
+      "statusDuration": 180,
+      "hitEffect": "hitLancer",
+      "buildingDamageMultiplier": 0.5,
+      "ammoMultiplier": 4
+    }
+  },
+  "shootSoundVolume": 0.28
+}

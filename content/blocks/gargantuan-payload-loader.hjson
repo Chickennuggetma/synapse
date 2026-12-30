@@ -1,0 +1,29 @@
+{
+  "type": "PayloadLoader",
+  "name": "Gargantuan Payload Loader",
+  "size": 16,
+  "category": "units",
+  "research": "synapse-colossal-payload-loader",
+  "requirements": [
+    "silicon/1188",
+    "thorium/864",
+    "plastanium/648",
+    "phase-fabric/324",
+    "surge-alloy/432",
+    "titanium/972"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 72.0
+  },
+  "scaledHealth": 180,
+  "armor": 8,
+  "itemCapacity": 900,
+  "liquidCapacity": 4500,
+  "maxBlockSize": 16,
+  "itemsLoaded": 360,
+  "liquidsLoaded": 1800,
+  "loadTime": 0.4,
+  "maxPowerConsumption": 1440.0,
+  "description": "Loads items and liquids into blocks up to 16\u00d716 brought in as payloads, then sends them on."
+}

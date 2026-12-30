@@ -1,0 +1,10 @@
+{
+  "name": "Chilled",
+  "description": "Slowed by frost.",
+  "speedMultiplier": 0.6,
+  "reloadMultiplier": 0.8,
+  "color": "8cd8ff",
+  "effect": "freezing",
+  "effectChance": 0.08,
+  "permanent": false
+}

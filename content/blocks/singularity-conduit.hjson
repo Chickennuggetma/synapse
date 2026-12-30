@@ -1,0 +1,18 @@
+{
+  "type": "Conduit",
+  "name": "Singularity Conduit",
+  "description": "A collapsed-space conduit holding 2000 units of liquid and moving it about as fast as anything can take it.",
+  "category": "liquid",
+  "research": "synapse-quantum-conduit",
+  "requirements": [
+    "metaglass/6",
+    "plastanium/3",
+    "surge-alloy/3",
+    "phase-fabric/3",
+    "silicon/4"
+  ],
+  "liquidCapacity": 2000,
+  "liquidPressure": 1.5,
+  "health": 520,
+  "leaks": true
+}

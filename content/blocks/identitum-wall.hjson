@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Identitum Wall",
+  "size": 1,
+  "category": "defense",
+  "research": "surge-wall",
+  "requirements": [
+    "identitum/5"
+  ],
+  "health": 1280,
+  "armor": 8,
+  "buildCostMultiplier": 6,
+  "insulated": true,
+  "absorbLasers": true,
+  "chanceDeflect": 12,
+  "flashHit": true,
+  "description": "An Identitum wall. Absorbs lasers, blocks power links and deflects some bullets."
+}

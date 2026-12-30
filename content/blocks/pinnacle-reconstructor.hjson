@@ -1,0 +1,40 @@
+{
+  "type": "Reconstructor",
+  "name": "Pinnacle Reconstructor",
+  "size": 16,
+  "category": "units",
+  "requirements": [
+    "silicon/40000",
+    "surge-alloy/24000",
+    "phase-fabric/14000",
+    "synapse-singularium/2400",
+    "synapse-titan-core/24",
+    "synapse-duranium/30000",
+    "synapse-quadanium/16000"
+  ],
+  "constructTime": 36000,
+  "upgrades": [
+    [
+      "synapse-citadel",
+      "synapse-acropolis"
+    ]
+  ],
+  "consumes": {
+    "power": 150,
+    "items": {
+      "items": [
+        "surge-alloy/12000",
+        "synapse-singularium/1000",
+        "synapse-titan-core/4",
+        "synapse-duranium/18000",
+        "synapse-quadanium/9000"
+      ]
+    }
+  },
+  "scaledHealth": 300,
+  "armor": 20,
+  "ambientSound": "loopUnitBuilding",
+  "ambientSoundVolume": 0.2,
+  "description": "Raises a Citadel into the Acropolis, the last of the Fortress line. Takes three full sets of materials.",
+  "buildVisibility": "hidden"
+}

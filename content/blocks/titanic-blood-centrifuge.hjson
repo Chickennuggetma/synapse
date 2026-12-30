@@ -1,0 +1,34 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Blood Centrifuge",
+  "description": "Titanic Blood Centrifuge: 8\u00d78. 56\u00d7 output for 16\u00d7 the input, at a quarter less power per input. Spins Spar Ichor until the blood crystallises into Hemocrystal.",
+  "size": 8,
+  "category": "crafting",
+  "buildVisibility": "shown",
+  "health": 16384,
+  "craftTime": 60,
+  "hasPower": true,
+  "hasLiquids": true,
+  "hasItems": true,
+  "consumes": {
+    "liquid": {
+      "liquid": "synapse-spar-ichor",
+      "amount": 3.2
+    },
+    "power": 14.4
+  },
+  "research": "synapse-blood-centrifuge",
+  "itemCapacity": 116,
+  "liquidCapacity": 960,
+  "updateEffect": "none",
+  "craftEffect": "none",
+  "requirements": [
+    "copper/1200",
+    "lead/1000",
+    "silicon/800",
+    "graphite/600",
+    "surge-alloy/1280"
+  ],
+  "outputItem": "synapse-hemocrystal/56",
+  "armor": 6
+}

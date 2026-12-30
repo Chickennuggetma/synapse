@@ -1,0 +1,19 @@
+{
+  "type": "CoreBlock",
+  "name": "Spar Heart",
+  "size": 4,
+  "health": 60000,
+  "armor": 14,
+  "unitType": "mono",
+  "itemCapacity": 0,
+  "unitCapModifier": 40,
+  "isFirstTier": false,
+  "description": "The heart of a Spar colony. As long as one beats, the colony grows. Destroy every heart.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

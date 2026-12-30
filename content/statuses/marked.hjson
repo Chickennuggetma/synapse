@@ -1,0 +1,7 @@
+{
+  "name": "Marked",
+  "color": "ff4a3c",
+  "healthMultiplier": 0.85,
+  "description": "In a sniper's sights: takes about 67% more damage from everything.",
+  "effect": "none"
+}

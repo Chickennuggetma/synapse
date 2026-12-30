@@ -1,0 +1,21 @@
+{
+  "type": "LightBlock",
+  "name": "Arc Beacon",
+  "size": 6,
+  "category": "effect",
+  "research": "synapse-floodlight",
+  "requirements": [
+    "graphite/36",
+    "silicon/27",
+    "lead/36",
+    "metaglass/14"
+  ],
+  "radius": 1000,
+  "brightness": 0.9,
+  "consumes": {
+    "power": 0.096
+  },
+  "buildCostMultiplier": 0.5,
+  "scaledHealth": 40,
+  "description": "A huge, cheap lamp. Lights a 125-block radius for only 7.2 power per second. Configure its colour like an Illuminator."
+}

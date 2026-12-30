@@ -1,0 +1,63 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Cryofluid Mixer",
+  "size": 8,
+  "category": "crafting",
+  "research": "cryofluid-mixer",
+  "requirements": [
+    "lead/1404",
+    "silicon/864",
+    "titanium/1296",
+    "plastanium/900",
+    "thorium/900",
+    "phase-fabric/540",
+    "surge-alloy/540"
+  ],
+  "craftTime": 120,
+  "consumes": {
+    "items": {
+      "items": [
+        "titanium/16"
+      ]
+    },
+    "power": 8.64,
+    "liquid": {
+      "liquid": "water",
+      "amount": 3.2
+    }
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 32,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawRegion",
+        "suffix": "-bottom"
+      },
+      {
+        "type": "DrawLiquidTile",
+        "drawLiquid": "water"
+      },
+      {
+        "type": "DrawLiquidTile",
+        "drawLiquid": "cryofluid"
+      },
+      {
+        "type": "DrawDefault"
+      }
+    ]
+  },
+  "scaledHealth": 135,
+  "armor": 6,
+  "outputLiquid": {
+    "liquid": "cryofluid",
+    "amount": 11.2
+  },
+  "outputsLiquid": true,
+  "hasLiquids": true,
+  "lightLiquid": "cryofluid",
+  "liquidCapacity": 1920,
+  "description": "A cryofluid works that can cool an entire turret line or reactor bank. 16× the inputs of a vanilla one for 3.50× the cryofluid of 16 cryofluid mixers. The only upgraded tier of this factory, built to be far more efficient than anything before it."
+}

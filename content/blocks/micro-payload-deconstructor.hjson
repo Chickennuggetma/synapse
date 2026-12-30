@@ -1,0 +1,20 @@
+{
+  "size": 1,
+  "category": "units",
+  "hasPower": false,
+  "scaledHealth": 30,
+  "type": "PayloadDeconstructor",
+  "name": "Micro Payload Deconstructor",
+  "research": "synapse-light-payload-deconstructor",
+  "requirements": [
+    "copper/10",
+    "graphite/7",
+    "lead/4"
+  ],
+  "maxPayloadSize": 1,
+  "deconstructSpeed": 0.6,
+  "itemCapacity": 100,
+  "itemBuffer": 90,
+  "dumpRate": 1,
+  "description": "Takes apart any 1\u00d71 unit or block fed in as a payload and refunds everything it cost to build. Needs no power."
+}

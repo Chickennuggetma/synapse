@@ -1,0 +1,71 @@
+{
+ "type": "mech",
+ "name": "Squire",
+ "description": "[lightgray]Role:[] [#ffb44d]Warrior[] - melee, mechanical arms carrying shields that turn bullets aside and stop lasers for the allies behind them; cannot heal. [accent]Shift[] (or Block on mobile) raises the shield.\n\nA small shield on its right arm; its left arm throws little daggers. Blocking holds the shield in front: bullets glance off it and lasers stop on it. Almost as tough as a tier-1 tank.",
+ "health": 680,
+ "armor": 2,
+ "speed": 0.5,
+ "hitSize": 10.8,
+ "rotateSpeed": 3.2,
+ "mechFrontSway": 0.6,
+ "mechSideSway": 0.3,
+ "mechStepParticles": true,
+ "stepShake": 0.0,
+ "stepSound": "step-light-robot",
+ "canDrown": true,
+ "drownTimeMultiplier": 1.2,
+ "outlineColor": "565666",
+ "research": "dagger",
+ "immunities": [
+  "burning",
+  "melting",
+  "synapse-chilled",
+  "synapse-frozen"
+ ],
+ "weapons": [
+  {
+   "name": "cinder-aim",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 20,
+   "reload": 90,
+   "shootCone": 30,
+   "shootSound": "none",
+   "display": false,
+   "bullet": {
+    "type": "BulletType",
+    "speed": 0.1,
+    "lifetime": 2,
+    "damage": 0,
+    "rangeOverride": 20,
+    "collides": false,
+    "collidesTiles": false,
+    "collidesGround": false,
+    "hittable": false,
+    "absorbable": false,
+    "keepVelocity": false,
+    "shootEffect": "none",
+    "smokeEffect": "none",
+    "hitEffect": "none",
+    "despawnEffect": "none"
+   }
+  }
+ ],
+ "itemCapacity": 0,
+ "mechStride": 7.2,
+ "requirements": {
+  "block": "ground-factory",
+  "requirements": [
+   "silicon/30",
+   "lead/30",
+   "graphite/20"
+  ],
+  "time": 1800
+ },
+ "deathSound": "explosion-small",
+ "stepSoundVolume": 0.5,
+ "range": 20,
+ "abilities": []
+}

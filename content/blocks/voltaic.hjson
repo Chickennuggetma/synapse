@@ -1,0 +1,11 @@
+{
+  "name": "Voltaic",
+  "category": "turret",
+  "research": "arc",
+  "requirements": [
+    "copper/70",
+    "lead/70",
+    "graphite/30"
+  ],
+  "description": "Voltaic of the Arc line: the Arc's own ammo at 1.5x damage and 1.5x fire rate, 135 range, 1.5x health. Ammo bonuses (fire rate, ammo per item, extra range) are 2x as large. Turns a little slower."
+}

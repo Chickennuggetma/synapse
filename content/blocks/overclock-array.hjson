@@ -1,0 +1,20 @@
+{
+  "name": "Overclock Array",
+  "size": 3,
+  "category": "effect",
+  "research": "overdrive-projector",
+  "requirements": [
+    "lead/150",
+    "silicon/120",
+    "titanium/80",
+    "graphite/60"
+  ],
+  "update": true,
+  "solid": true,
+  "hasPower": true,
+  "scaledHealth": 120,
+  "consumes": {
+    "power": 1.5
+  },
+  "description": "Speeds up every turret within 22 blocks while enemies are in range: +25% as soon as one is, then +5% for each enemy after the first, up to x4."
+}

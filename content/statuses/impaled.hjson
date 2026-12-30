@@ -1,0 +1,7 @@
+{
+  "name": "Impaled",
+  "color": "74aeff",
+  "speedMultiplier": 0.82,
+  "effect": "none",
+  "description": "A blade sticks through it: it moves more slowly."
+}

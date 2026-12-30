@@ -1,0 +1,16 @@
+{
+  "type": "Wall",
+  "name": "Massive Phase Wall",
+  "size": 4,
+  "category": "defense",
+  "research": "synapse-huge-phase-wall",
+  "requirements": [
+    "phase-fabric/116"
+  ],
+  "health": 16640,
+  "armor": 12,
+  "buildCostMultiplier": 0.667,
+  "chanceDeflect": 10,
+  "flashHit": true,
+  "description": "A 4\u00d74 phase wall. Lines up with two 2\u00d72-size walls of the same material. Deflects some bullets."
+}

@@ -1,0 +1,15 @@
+{
+  "type": "Unloader",
+  "name": "Rapid Unloader",
+  "category": "distribution",
+  "research": "unloader",
+  "requirements": [
+    "titanium/36",
+    "silicon/36",
+    "graphite/18"
+  ],
+  "speed": 2.4,
+  "health": 95,
+  "group": "transportation",
+  "description": "A faster Unloader: takes 25 items per second out of adjacent containers, vaults and cores and passes them to adjacent conveyors. Set an item to filter it."
+}

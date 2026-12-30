@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Spar Sea Node",
+  "size": 2,
+  "health": 9000,
+  "armor": 10,
+  "description": "A floating bloom of the Spar. It feeds on the water itself and grows sea organisms.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false,
+  "floating": true,
+  "placeableLiquid": true,
+  "requiresWater": false
+}

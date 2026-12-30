@@ -1,0 +1,17 @@
+{
+  "type": "Floor",
+  "variants": 0,
+  "isLiquid": true,
+  "cacheLayer": "water",
+  "albedo": 0.7,
+  "supportsOverlay": false,
+  "inEditor": true,
+  "name": "Deep Blood Pool",
+  "liquidDrop": "spar-ichor",
+  "status": "wet",
+  "statusDuration": 90,
+  "speedMultiplier": 0.35,
+  "drownTime": 260,
+  "liquidMultiplier": 1.5,
+  "description": "The deep heart of a Spar blood pool. Ground units that are not Spar can drown in it."
+}

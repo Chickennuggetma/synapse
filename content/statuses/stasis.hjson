@@ -1,0 +1,11 @@
+{
+  "name": "Stasis",
+  "color": "8ce8ff",
+  "speedMultiplier": 0.08,
+  "reloadMultiplier": 0.2,
+  "buildSpeedMultiplier": 0.1,
+  "dragMultiplier": 3,
+  "permanent": false,
+  "effect": "none",
+  "description": "Caught in a Chronolock's field: time runs at a crawl. It can barely move and fires at a fifth of its rate. Bosses are immune."
+}

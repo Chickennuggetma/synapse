@@ -1,0 +1,29 @@
+{
+  "type": "PayloadMassDriver",
+  "name": "Payload Sling",
+  "size": 2,
+  "category": "units",
+  "research": "mass-driver",
+  "requirements": [
+    "copper/45",
+    "graphite/33",
+    "silicon/27"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 0.6
+  },
+  "range": 600,
+  "maxPayloadSize": 2,
+  "reload": 120,
+  "chargeTime": 90,
+  "length": 7.42,
+  "grabWidth": 5.33,
+  "grabHeight": 1.83,
+  "rotateSpeed": 2,
+  "knockback": 3,
+  "shake": 2,
+  "scaledHealth": 60,
+  "fogRadius": 4,
+  "description": "Launches payloads up to 2\u00d72 (small blocks or units) to another Payload Sling up to 75 blocks away. Link two by tapping one and then the other."
+}

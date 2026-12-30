@@ -1,0 +1,51 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Surge Smelter",
+  "size": 6,
+  "category": "crafting",
+  "research": "surge-smelter",
+  "requirements": [
+    "silicon/480",
+    "lead/480",
+    "thorium/420",
+    "multimetal/250"
+  ],
+  "craftTime": 75,
+  "consumes": {
+    "items": {
+      "items": [
+        "copper/12",
+        "lead/16",
+        "titanium/8",
+        "silicon/12"
+      ]
+    },
+    "power": 11.52
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 32,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffc999",
+        "flameX": 0,
+        "flameY": 0,
+        "lightRadius": 24.0,
+        "flameRadius": 6.4,
+        "flameRadiusIn": 4.1,
+        "flameRadiusMag": 1.2
+      }
+    ]
+  },
+  "scaledHealth": 85,
+  "armor": 2,
+  "outputItem": "surge-alloy/5",
+  "craftEffect": "smeltsmoke",
+  "description": "Four Surge Smelters in one 6x6 housing: four times the input per cycle for 1.25x their output. The affordable step between the vanilla machine and its Titanic version. Built from the same materials as the vanilla Surge Smelter, plus Multimetal."
+}

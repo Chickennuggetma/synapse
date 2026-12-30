@@ -1,0 +1,20 @@
+{
+  "type": "PayloadRouter",
+  "name": "Titan Payload Router",
+  "size": 8,
+  "category": "units",
+  "research": "synapse-heavy-payload-router",
+  "requirements": [
+    "silicon/101",
+    "titanium/101",
+    "thorium/76",
+    "plastanium/38"
+  ],
+  "payloadLimit": 8,
+  "moveTime": 37,
+  "canOverdrive": false,
+  "scaledHealth": 100,
+  "armor": 4,
+  "underBullets": true,
+  "description": "Turns 8x8 payloads to the sides with heavy rotating clamps. Filterable."
+}

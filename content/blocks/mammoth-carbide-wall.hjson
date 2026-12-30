@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Mammoth Carbide Wall",
+  "size": 8,
+  "category": "defense",
+  "research": "synapse-colossal-carbide-wall",
+  "requirements": [
+    "thorium/615",
+    "carbide/615"
+  ],
+  "health": 207360,
+  "armor": 29,
+  "buildCostMultiplier": 0.383,
+  "description": "A 8\u00d78 carbide wall. Lines up with two 4\u00d74-size walls of the same material."
+}

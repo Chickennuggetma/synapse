@@ -1,0 +1,12 @@
+{
+ "name": "Medium Pontoon",
+ "description": "Keeps a vehicle afloat on deep water. Drags over land. Push the boat along with a propeller or thrusters. [lightgray]Uses up to 24 power a second.[]",
+ "size": 2,
+ "requirements": [
+  "titanium/56",
+  "metaglass/40"
+ ],
+ "health": 1040,
+ "category": "units",
+ "research": "synapse-vehicle-pontoon"
+}

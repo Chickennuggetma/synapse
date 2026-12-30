@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Mammoth Quadanium Wall",
+  "size": 8,
+  "category": "defense",
+  "research": "synapse-colossal-quadanium-wall",
+  "requirements": [
+    "synapse-quadanium/384"
+  ],
+  "health": 166400,
+  "armor": 25,
+  "buildCostMultiplier": 6,
+  "description": "Quadanium: a lattice wall. Absorbs lasers, turns 40% of bullets back, and slowly regrows when left alone.",
+  "absorbLasers": true,
+  "chanceDeflect": 40,
+  "flashHit": true,
+  "insulated": true
+}

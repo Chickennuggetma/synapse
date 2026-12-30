@@ -1,0 +1,21 @@
+{
+  "name": "Overclock Nexus",
+  "size": 5,
+  "category": "effect",
+  "research": "synapse-overclock-array",
+  "requirements": [
+    "silicon/600",
+    "plastanium/300",
+    "surge-alloy/250",
+    "phase-fabric/200",
+    "neutronium/80"
+  ],
+  "update": true,
+  "solid": true,
+  "hasPower": true,
+  "scaledHealth": 160,
+  "consumes": {
+    "power": 8
+  },
+  "description": "The late-game Overclock Array: turrets within 40 blocks run +50% faster as soon as an enemy is in range, then +8% for each enemy after the first, up to x8."
+}

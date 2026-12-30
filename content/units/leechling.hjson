@@ -1,0 +1,23 @@
+{
+  "name": "Leechling",
+  "type": "legs",
+  "hitSize": 12,
+  "health": 2600,
+  "armor": 3,
+  "speed": 1.7,
+  "rotateSpeed": 6,
+  "legCount": 6,
+  "legLength": 9,
+  "legForwardScl": 0.6,
+  "legMoveSpace": 1.4,
+  "legBaseOffset": 3,
+  "hovering": true,
+  "allowLegStep": false,
+  "legPhysicsLayer": false,
+  "shadowElevation": 0.1,
+  "range": 14,
+  "useUnitCap": false,
+  "description": "A heavy crawler from the Blight. It latches on to an enemy and drains it straight through armour, keeping what it takes.",
+  "weapons": [],
+  "physics": false
+}

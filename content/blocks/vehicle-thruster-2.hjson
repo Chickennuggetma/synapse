@@ -1,0 +1,14 @@
+{
+ "name": "Medium Rocket Booster",
+ "description": "A burst of thrust the way it points (Shift, or the Boost button). It pushes where it sits: off to one side it spins the vehicle. A Key Controller can work it.",
+ "size": 2,
+ "requirements": [
+  "titanium/120",
+  "silicon/100",
+  "metaglass/40"
+ ],
+ "health": 800,
+ "category": "units",
+ "rotate": true,
+ "research": "synapse-vehicle-thruster"
+}

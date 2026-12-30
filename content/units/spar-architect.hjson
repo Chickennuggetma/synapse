@@ -1,0 +1,98 @@
+{
+ "type": "legs",
+ "name": "Spar Architect",
+ "speed": 0.55,
+ "hitSize": 38,
+ "health": 15000,
+ "armor": 18,
+ "rotateSpeed": 3,
+ "legCount": 6,
+ "legLength": 61.4,
+ "legBaseOffset": 7.7,
+ "legMoveSpace": 1.2,
+ "legSpeed": 0.3,
+ "legExtension": -2.6,
+ "legPairOffset": 2,
+ "hovering": true,
+ "allowLegStep": true,
+ "drag": 0.1,
+ "groundLayer": 75,
+ "stepSound": "spar-step",
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "spar-death",
+ "description": "The colony's master builder. It grows carapace walls outright and seeds outposts deep in enemy land. Its shovels cut steel, its silk ties down what comes too close.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 32,
+   "rotate": false,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 83.7,
+    "damage": 1191.7,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  },
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 240,
+   "rotate": true,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 205.3,
+    "damage": 2234.4,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 50.4,
+   "lifetime": 50,
+   "sizeFrom": 6.72,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "stepSoundVolume": 0.45,
+ "stepSoundPitch": 1.0,
+ "stepSoundPitchRange": 0.2,
+ "engineSize": 0
+}

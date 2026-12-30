@@ -1,0 +1,14 @@
+{
+ "name": "Medium Ram",
+ "description": "A spiked bumper. Driving into units and buildings with it hurts them four times as much, and hardly hurts the vehicle.",
+ "size": 2,
+ "requirements": [
+  "titanium/100",
+  "graphite/48"
+ ],
+ "health": 2800,
+ "category": "units",
+ "rotate": true,
+ "armor": 8,
+ "research": "synapse-vehicle-ram"
+}

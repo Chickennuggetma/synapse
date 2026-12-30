@@ -1,0 +1,6 @@
+{
+  "name": "Palisade",
+  "description": "A duranium stake wall the Ravelin plants along its flanks as it walks. It swings open for its own team's ground units and stays shut against everyone else. Rusts away after 45 seconds.",
+  "category": "defense",
+  "requirements": ["synapse-duranium/1"]
+}

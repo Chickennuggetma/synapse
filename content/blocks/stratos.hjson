@@ -1,0 +1,14 @@
+{
+  "name": "Stratos",
+  "category": "turret",
+  "research": "synapse-cumulus",
+  "requirements": [
+    "copper/900",
+    "titanium/500",
+    "silicon/400",
+    "plastanium/300",
+    "thorium/300",
+    "surge-alloy/200"
+  ],
+  "description": "Stratos of the Scatter line: the Scatter's own ammo at 7.6x damage and 7.6x fire rate, 1671 range, 7.6x health. Ammo bonuses (fire rate, ammo per item, extra range) are 6x as large. Turns a little slower."
+}

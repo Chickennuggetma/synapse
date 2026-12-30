@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Spar Sea Heart",
+  "size": 4,
+  "health": 260000,
+  "armor": 28,
+  "description": "A vast floating heart that the colony grows in open water once it is old. It grows the largest sea organisms.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false,
+  "floating": true,
+  "placeableLiquid": true,
+  "requiresWater": false
+}

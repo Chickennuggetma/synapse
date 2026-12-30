@@ -1,0 +1,26 @@
+{
+  "type": "ConsumeGenerator",
+  "name": "Bile Generator",
+  "size": 2,
+  "category": "power",
+  "buildVisibility": "shown",
+  "health": 640,
+  "powerProduction": 4.5,
+  "itemDuration": 120,
+  "hasLiquids": true,
+  "consumes": {
+    "liquid": {
+      "liquid": "synapse-spar-pus",
+      "amount": 0.2
+    }
+  },
+  "generateEffect": "generatespark",
+  "description": "Burns the gas that bubbles off Spar Pus. 270 power a second.",
+  "research": "combustion-generator",
+  "requirements": [
+    "copper/50",
+    "lead/60",
+    "silicon/40",
+    "graphite/40"
+  ]
+}

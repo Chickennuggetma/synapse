@@ -1,0 +1,52 @@
+{
+  "type": "GenericCrafter",
+  "name": "Identitum Forge",
+  "size": 3,
+  "category": "crafting",
+  "research": "surge-smelter",
+  "requirements": [
+    "silicon/144",
+    "lead/180",
+    "thorium/108",
+    "plastanium/72",
+    "surge-alloy/54"
+  ],
+  "craftTime": 90,
+  "outputItem": "identitum/1",
+  "itemCapacity": 20,
+  "hasPower": true,
+  "hasLiquids": true,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "pulverizeSmall",
+  "consumes": {
+    "power": 3.2,
+    "items": {
+      "items": [
+        "surge-alloy/3",
+        "plastanium/1",
+        "thorium/1"
+      ]
+    },
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.2
+    }
+  },
+  "description": "Forges Identitum from 3 surge alloy, 1 plastanium and 1 thorium, quenched in water.",
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "d9b4ff",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  }
+}

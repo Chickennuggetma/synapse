@@ -1,0 +1,7 @@
+{
+  "name": "Webbed",
+  "color": "e8e0d0",
+  "speedMultiplier": 0.25,
+  "description": "Tangled in spider silk: barely able to move. Buildings: run at 40% speed.",
+  "effect": "none"
+}

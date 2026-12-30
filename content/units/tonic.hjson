@@ -1,0 +1,71 @@
+{
+ "type": "flying",
+ "name": "Tonic",
+ "description": "[lightgray]Role:[] [#84f491]Medic[] - unarmed: heals units and blocks, carries shields. [lightgray]Weak:[] cannot fight at all.\n\nA walking aid station: steady healing, shield recharge and block repair over a wider area.\n\n[accent]Support only:[] it has no weapons and never attacks.\n\n[accent]Flies and builds:[] it can construct and rebuild blocks like a Poly or a Mega.",
+ "health": 2500,
+ "armor": 6,
+ "speed": 1.91,
+ "hitSize": 16.2,
+ "rotateSpeed": 2.96,
+ "outlineColor": "565666",
+ "research": "synapse-balm",
+ "weapons": [
+  {
+   "name": "tonic-sig",
+   "x": 0.0,
+   "y": 5.81,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 60,
+   "recoil": 1.6,
+   "shootY": 6.12,
+   "shake": 1,
+   "shootSound": "pump-shotgun-blast",
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 200,
+    "damage": 15.0,
+    "width": 12.8,
+    "serrations": 9,
+    "fromColor": "84f491",
+    "toColor": "62ae7f",
+    "status": "sapped",
+    "statusDuration": 240
+   }
+  }
+ ],
+ "targetAir": true,
+ "targetGround": true,
+ "itemCapacity": 0,
+ "abilities": [
+  {
+   "type": "RepairFieldAbility",
+   "amount": 36.8,
+   "reload": 150,
+   "range": 91.8
+  },
+  {
+   "type": "ShieldRegenFieldAbility",
+   "amount": 26.6,
+   "max": 266,
+   "reload": 90,
+   "range": 91.8,
+   "sound": "none"
+  }
+ ],
+ "healColor": "84f491",
+ "range": 146.9,
+ "requirements": {
+  "block": "multiplicative-reconstructor",
+  "previous": "balm"
+ },
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.08,
+ "drag": 0.04,
+ "engineOffset": 8.98,
+ "engineSize": 2.2,
+ "buildSpeed": 1.28,
+ "deathSound": "explosion-small"
+}

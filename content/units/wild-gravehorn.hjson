@@ -1,0 +1,110 @@
+{
+ "name": "Gravehorn",
+ "description": "A rare, colossal horned beast. It gores and stomps anything in its territory. Drops a hoard of hemocrystal and thorium.",
+ "health": 14000,
+ "armor": 14,
+ "speed": 0.42,
+ "hitSize": 43.7,
+ "outlineColor": "1c1410",
+ "healColor": "9ee08a",
+ "deathSound": "explosionCrawler",
+ "immunities": [],
+ "weapons": [
+  {
+   "name": "wild-gore",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 70,
+   "rotate": false,
+   "shootCone": 40,
+   "shootSound": "shootSap",
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 76,
+    "damage": 399.0,
+    "width": 8,
+    "serrations": 4,
+    "fromColor": "f2e2c8",
+    "toColor": "8a1c28",
+    "shootEffect": "shootSmall",
+    "hitEffect": "hitBulletColor",
+    "status": "synapse-bleeding",
+    "statusDuration": 180
+   }
+  },
+  {
+   "name": "wild-stomp",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 180,
+   "rotate": false,
+   "shootCone": 360,
+   "shootSound": "explosionDull",
+   "minShootVelocity": -1,
+   "shootY": 0,
+   "bullet": {
+    "type": "BasicBulletType",
+    "damage": 0,
+    "speed": 0,
+    "lifetime": 1,
+    "width": 0,
+    "height": 0,
+    "collides": false,
+    "hittable": false,
+    "splashDamage": 247.0,
+    "splashDamageRadius": 70,
+    "killShooter": false,
+    "instantDisappear": true,
+    "hitEffect": "none",
+    "despawnEffect": "landShock",
+    "shootEffect": "none",
+    "smokeEffect": "none",
+    "despawnShake": 6,
+    "maxRange": 60,
+    "sprite": "synapse-proj-tracer"
+   }
+  }
+ ],
+ "targetAir": true,
+ "targetGround": true,
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.012
+  }
+ ],
+ "canBoost": false,
+ "useUnitCap": false,
+ "itemCapacity": 0,
+ "mineTier": -1,
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 10,
+   "length": 61.18,
+   "lifetime": 45,
+   "sizeFrom": 8.74,
+   "sizeTo": 0,
+   "colorFrom": "8a1c28",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "type": "legs",
+ "legCount": 6,
+ "legLength": 40,
+ "legBaseOffset": 13,
+ "legMoveSpace": 1.2,
+ "legSpeed": 0.25,
+ "legExtension": -2,
+ "legPairOffset": 2,
+ "hovering": true,
+ "allowLegStep": true,
+ "rotateSpeed": 3,
+ "drag": 0.1,
+ "groundLayer": 74,
+ "stepSound": "stepMud",
+ "mechStepParticles": true
+}

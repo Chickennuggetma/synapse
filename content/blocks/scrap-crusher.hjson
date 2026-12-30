@@ -1,0 +1,13 @@
+{
+  "name": "Scrap Crusher",
+  "category": "crafting",
+  "size": 2,
+  "research": "graphite-press",
+  "requirements": [
+    "lead/60",
+    "graphite/50",
+    "silicon/40"
+  ],
+  "health": 320,
+  "description": "Crushes any item into Scrap - the dearer the item, the more scrap (2 x item cost^1.5: copper 0.7, graphite 2, plastanium 3, a Titan Core 29). 7.5 items a second; needs 0.6 power/s. Scrap itself is refused."
+}

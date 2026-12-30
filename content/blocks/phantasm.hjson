@@ -1,0 +1,14 @@
+{
+  "name": "Phantasm",
+  "category": "turret",
+  "research": "spectre",
+  "requirements": [
+    "copper/1500",
+    "graphite/800",
+    "silicon/600",
+    "thorium/600",
+    "plastanium/400",
+    "surge-alloy/300"
+  ],
+  "description": "Phantasm of the Duo line: the Spectre's own ammo at 1.5x damage and 1.5x fire rate, 390 range, 1.5x health. Ammo bonuses (fire rate, ammo per item, extra range) are 2x as large. Turns a little slower."
+}

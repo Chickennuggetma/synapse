@@ -1,0 +1,14 @@
+{
+ "name": "Small Side Piston",
+ "description": "Punches out the way it points. Pushes units away, breaks blocks, and pushes your vehicle off from whatever it hits. O, or a Key Controller.",
+ "size": 1,
+ "requirements": [
+  "titanium/20",
+  "graphite/20",
+  "silicon/8"
+ ],
+ "health": 260,
+ "category": "units",
+ "rotate": true,
+ "research": "synapse-vehicle-jack"
+}

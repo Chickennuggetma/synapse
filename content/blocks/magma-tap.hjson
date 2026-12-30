@@ -1,0 +1,29 @@
+{
+  "type": "SolidPump",
+  "name": "Magma Tap",
+  "size": 3,
+  "category": "production",
+  "research": "melter",
+  "requirements": [
+    "copper/135",
+    "lead/108",
+    "graphite/108",
+    "silicon/72",
+    "metaglass/54"
+  ],
+  "result": "slag",
+  "pumpAmount": 0.4,
+  "attribute": "heat",
+  "baseEfficiency": 1,
+  "liquidCapacity": 120,
+  "rotateSpeed": 1.7999999999999998,
+  "consumes": {
+    "power": 2.4
+  },
+  "envRequired": 0,
+  "updateEffect": "fire",
+  "updateEffectChance": 0.02,
+  "scaledHealth": 85,
+  "armor": 2,
+  "description": "Bores down to the magma beneath the surface and draws up slag: 24 slag per second on any solid ground, faster on hot rock and magma rock."
+}

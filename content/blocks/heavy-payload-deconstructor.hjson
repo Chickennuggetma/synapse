@@ -1,0 +1,25 @@
+{
+  "type": "PayloadDeconstructor",
+  "name": "Heavy Payload Deconstructor",
+  "size": 5,
+  "category": "units",
+  "research": "payload-router",
+  "requirements": [
+    "silicon/76",
+    "titanium/76",
+    "graphite/50",
+    "copper/76"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 2.4
+  },
+  "maxPayloadSize": 5,
+  "deconstructSpeed": 2.5,
+  "itemCapacity": 2000,
+  "itemBuffer": 1950,
+  "dumpRate": 4,
+  "scaledHealth": 90,
+  "armor": 2,
+  "description": "Takes apart any unit or block up to 5\u00d75 fed in as a payload and refunds everything it cost to build, including the materials of every reconstructor upgrade. Outputs the items to adjacent conveyors."
+}

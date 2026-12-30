@@ -1,0 +1,13 @@
+{
+  "name": "Skyscreen",
+  "category": "turret",
+  "research": "synapse-flakburst",
+  "requirements": [
+    "copper/300",
+    "lead/200",
+    "titanium/150",
+    "silicon/120",
+    "metaglass/80"
+  ],
+  "description": "Skyscreen of the Scatter line: the Scatter's own ammo at 3.4x damage and 3.4x fire rate, 742 range, 3.4x health. Ammo bonuses (fire rate, ammo per item, extra range) are 4x as large. Turns a little slower."
+}

@@ -1,0 +1,17 @@
+{
+  "type": "Junction",
+  "name": "Quantum Junction",
+  "category": "distribution",
+  "research": "synapse-arc-junction",
+  "requirements": [
+    "plastanium/2",
+    "surge-alloy/1",
+    "phase-fabric/1"
+  ],
+  "speed": 5,
+  "capacity": 10,
+  "displayedSpeed": 60,
+  "health": 320,
+  "description": "A junction for the Quantum Conveyor: items cross at 60 per second on each side, so it never slows the line down.",
+  "armor": 8
+}

@@ -1,0 +1,26 @@
+{
+  "type": "PayloadUnloader",
+  "name": "Colossal Payload Unloader",
+  "size": 12,
+  "category": "units",
+  "research": "synapse-titan-payload-unloader",
+  "requirements": [
+    "silicon/432",
+    "thorium/324",
+    "plastanium/216",
+    "phase-fabric/86",
+    "surge-alloy/108"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 28.8
+  },
+  "scaledHealth": 150,
+  "armor": 6,
+  "itemCapacity": 360,
+  "liquidCapacity": 1800,
+  "maxBlockSize": 12,
+  "offloadSpeed": 72,
+  "maxPowerUnload": 1440,
+  "description": "Empties entire 12x12 buildings at 72 items per tick."
+}

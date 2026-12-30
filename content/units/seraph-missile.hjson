@@ -1,0 +1,128 @@
+{
+  "template": "MissileUnitType",
+  "name": "Seraph Missile",
+  "hidden": true,
+  "description": "A tiny support missile that Thalassa fires in swarms. Each heals 3% + 120 in a small radius.",
+  "speed": 6.0,
+  "lifetime": 95,
+  "homingDelay": 1000000,
+  "maxRange": 6,
+  "health": 160,
+  "armor": 14,
+  "hitSize": 7.92,
+  "rotateSpeed": 5,
+  "missileAccelTime": 24,
+  "lowAltitude": true,
+  "targetAir": true,
+  "outlineColor": "565666",
+  "engineColor": "84f491",
+  "trailColor": "84f491",
+  "engineSize": 1.72,
+  "engineOffset": 10.799999999999999,
+  "trailLength": 7,
+  "engineLayer": 110,
+  "deathSound": "explosionPlasmaSmall",
+  "fogRadius": 3,
+  "weapons": [
+    {
+      "name": "",
+      "shootCone": 360,
+      "mirror": false,
+      "reload": 1,
+      "shootOnDeath": true,
+      "shake": 3.16,
+      "bullet": {
+        "type": "ExplosionBulletType",
+        "splashDamage": 85.5,
+        "splashDamageRadius": 24,
+        "killShooter": true,
+        "collidesAir": true,
+        "buildingDamageMultiplier": 0.5,
+        "healPercent": 1.6,
+        "healColor": "84f491",
+        "hitColor": "84f491",
+        "hitEffect": [
+          {
+            "type": "WaveEffect",
+            "sizeFrom": 0,
+            "sizeTo": 27.599999999999998,
+            "strokeFrom": 8.0,
+            "strokeTo": 0,
+            "colorFrom": "efffd8",
+            "colorTo": "84f491",
+            "lifetime": 34,
+            "interp": "pow3Out",
+            "lightOpacity": 0.6
+          },
+          {
+            "type": "WaveEffect",
+            "sizeFrom": 0,
+            "sizeTo": 18.0,
+            "strokeFrom": 3,
+            "strokeTo": 0,
+            "colorFrom": "efffd8",
+            "colorTo": "84f491",
+            "lifetime": 46,
+            "interp": "pow3Out",
+            "lightOpacity": 0.6,
+            "startDelay": 6
+          },
+          {
+            "type": "ParticleEffect",
+            "line": true,
+            "particles": 20,
+            "length": 26.400000000000002,
+            "lifetime": 30,
+            "strokeFrom": 2.4,
+            "strokeTo": 0,
+            "lenFrom": 12.0,
+            "lenTo": 0,
+            "colorFrom": "efffd8",
+            "colorTo": "84f491",
+            "cone": 360,
+            "interp": "pow5Out"
+          },
+          {
+            "type": "ParticleEffect",
+            "particles": 22,
+            "length": 21.6,
+            "lifetime": 60,
+            "sizeFrom": 7.0,
+            "sizeTo": 0,
+            "colorFrom": "84f491",
+            "colorTo": "62ae7f",
+            "cone": 360,
+            "interp": "pow3Out"
+          },
+          "greenBomb",
+          "healWave"
+        ],
+        "shootEffect": "none",
+        "hitShake": 2.8,
+        "lightningColor": "84f491"
+      }
+    }
+  ],
+  "abilities": [
+    {
+      "type": "MoveEffectAbility",
+      "y": -10.799999999999999,
+      "interval": 5,
+      "rotateEffect": true,
+      "minVelocity": 0.4,
+      "effect": {
+        "type": "ParticleEffect",
+        "particles": 2,
+        "length": 6.88,
+        "lifetime": 50,
+        "sizeFrom": 6.16,
+        "sizeTo": 0,
+        "colorFrom": "989aa4cc",
+        "colorTo": "3f414c00",
+        "cone": 360,
+        "interp": "pow2Out",
+        "layer": 99
+      }
+    }
+  ]
+}

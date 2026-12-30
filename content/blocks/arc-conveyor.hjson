@@ -1,0 +1,16 @@
+{
+  "type": "Conveyor",
+  "name": "Arc Conveyor",
+  "category": "distribution",
+  "research": "synapse-hyper-conveyor",
+  "requirements": [
+    "titanium/1",
+    "plastanium/1",
+    "surge-alloy/1"
+  ],
+  "health": 200,
+  "armor": 5,
+  "speed": 0.28,
+  "displayedSpeed": 30,
+  "description": "A surge-alloy conveyor driven by arcing currents: 30 items per second."
+}

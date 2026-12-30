@@ -1,0 +1,43 @@
+{
+  "duo": [
+    "thorium",
+    "surge-alloy"
+  ],
+  "scatter": [
+    "plastanium",
+    "surge-alloy"
+  ],
+  "hail": [
+    "blast-compound",
+    "surge-alloy",
+    "blastanium"
+  ],
+  "salvo": [
+    "surge-alloy",
+    "blastanium"
+  ],
+  "ripple": [
+    "surge-alloy",
+    "phase-fabric"
+  ],
+  "fuse": [
+    "surge-alloy",
+    "phase-fabric"
+  ],
+  "swarmer": [
+    "plastanium",
+    "blastanium"
+  ],
+  "cyclone": [
+    "phase-fabric"
+  ],
+  "spectre": [
+    "surge-alloy",
+    "plastanium",
+    "blastanium"
+  ],
+  "foreshadow": [
+    "phase-fabric",
+    "blastanium"
+  ]
+}

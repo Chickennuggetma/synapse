@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Titanic Plastanium Wall",
+  "description": "A 12\u00d712 plastanium barrier. Blocks power lasers and absorbs laser beams. Holds 3\u00d7 the health of the same area of vanilla walls, with heavy armour. At this size and height it also stops anti-air fire: bullets that can only hit air units are absorbed when they pass over it.",
+  "size": 12,
+  "category": "defense",
+  "research": "synapse-gargantuan-plastanium-wall",
+  "requirements": [
+    "plastanium/1296",
+    "metaglass/518",
+    "identitum/108"
+  ],
+  "health": 216000,
+  "armor": 34,
+  "buildCostMultiplier": 0.35,
+  "insulated": true,
+  "absorbLasers": true
+}

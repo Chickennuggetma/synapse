@@ -1,0 +1,13 @@
+{
+  "name": "Cumulus",
+  "category": "turret",
+  "research": "synapse-skyscreen",
+  "requirements": [
+    "copper/500",
+    "titanium/300",
+    "silicon/250",
+    "plastanium/150",
+    "thorium/120"
+  ],
+  "description": "Cumulus of the Scatter line: the Scatter's own ammo at 5.1x damage and 5.1x fire rate, 1114 range, 5.1x health. Ammo bonuses (fire rate, ammo per item, extra range) are 5x as large. Turns a little slower."
+}

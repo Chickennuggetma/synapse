@@ -1,0 +1,20 @@
+{
+  "type": "PayloadConveyor",
+  "name": "Heavy Payload Conveyor",
+  "size": 5,
+  "category": "units",
+  "research": "payload-conveyor",
+  "requirements": [
+    "silicon/27",
+    "titanium/27",
+    "graphite/18",
+    "copper/27"
+  ],
+  "payloadLimit": 5,
+  "moveTime": 41,
+  "canOverdrive": false,
+  "scaledHealth": 70,
+  "armor": 2,
+  "underBullets": true,
+  "description": "A heavy payload belt for blocks and units up to 5x5, in 5-tile steps."
+}

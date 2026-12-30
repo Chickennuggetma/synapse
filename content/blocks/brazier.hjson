@@ -1,0 +1,10 @@
+{
+  "name": "Brazier",
+  "category": "turret",
+  "research": "scorch",
+  "requirements": [
+    "copper/50",
+    "graphite/35"
+  ],
+  "description": "Brazier of the Scorch line: the Scorch's own ammo at 1.5x damage and 1.5x fire rate, 90 range, 1.5x health. Ammo bonuses (fire rate, ammo per item, extra range) are 2x as large. Turns a little slower."
+}

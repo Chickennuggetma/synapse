@@ -1,0 +1,6 @@
+{
+  "name": "Jammed",
+  "color": "8ad8ff",
+  "description": "Building status. Scrambled by EMP: turrets, factories and drills run at a quarter speed. Dealt by the Strike, Magnetar and Hover lines.",
+  "effect": "none"
+}

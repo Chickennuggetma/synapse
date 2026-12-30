@@ -1,0 +1,39 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Culture Vat",
+  "description": "Titanic Culture Vat: 8\u00d78. 56\u00d7 output for 16\u00d7 the input, at a quarter less power per input. Rots spore pods in warm water into Spar Pus, for maps without a Spar colony to pump it from.",
+  "size": 8,
+  "category": "crafting",
+  "buildVisibility": "shown",
+  "health": 16384,
+  "craftTime": 60,
+  "hasPower": true,
+  "hasLiquids": true,
+  "hasItems": true,
+  "consumes": {
+    "items": {
+      "items": [
+        "spore-pod/16"
+      ]
+    },
+    "liquid": {
+      "liquid": "water",
+      "amount": 3.2
+    },
+    "power": 7.2
+  },
+  "research": "synapse-culture-vat",
+  "itemCapacity": 36,
+  "liquidCapacity": 960,
+  "updateEffect": "none",
+  "craftEffect": "none",
+  "requirements": [
+    "copper/1200",
+    "lead/1000",
+    "silicon/800",
+    "graphite/600",
+    "surge-alloy/1280"
+  ],
+  "outputLiquid": "synapse-spar-pus/8.96",
+  "armor": 6
+}

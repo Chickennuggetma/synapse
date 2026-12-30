@@ -1,0 +1,69 @@
+{
+  "type": "LaserTurret",
+  "name": "Eventide",
+  "size": 9,
+  "category": "turret",
+  "research": "meltdown",
+  "description": "A gigantic Meltdown. Burns a beam five tiles wide and 100 blocks long into its target for eight seconds, melting armour. Needs a huge supply of power and coolant.",
+  "requirements": [
+    "copper/9000",
+    "lead/5400",
+    "graphite/4500",
+    "surge-alloy/4950",
+    "silicon/6300",
+    "phase-fabric/1800",
+    "plastanium/2700"
+  ],
+  "range": 790,
+  "reload": 160,
+  "shootDuration": 480,
+  "firingMoveFract": 0.35,
+  "rotateSpeed": 0.9,
+  "recoil": 6,
+  "shake": 4,
+  "shootCone": 40,
+  "shootY": 80,
+  "targetAir": true,
+  "unitSort": "strongest",
+  "shootSound": "shootMeltdown",
+  "loopSound": "eventide-beam-loop",
+  "loopSoundVolume": 0.9,
+  "shootEffect": "shootBigSmoke2",
+  "scaledHealth": 300,
+  "armor": 22,
+  "liquidCapacity": 300,
+  "coolantMultiplier": 0.25,
+  "consumes": {
+    "power": 112.0,
+    "coolant": {
+      "amount": 2.2
+    }
+  },
+  "outlineColor": "3f414c",
+  "shootType": {
+    "type": "ContinuousLaserBulletType",
+    "damage": 16000.0,
+    "length": 800,
+    "width": 20,
+    "hitEffect": "hitMeltdown",
+    "hitColor": "ff795e",
+    "status": "melting",
+    "statusDuration": 180,
+    "drawSize": 1700,
+    "timescaleDamage": true,
+    "pierceArmor": true,
+    "buildingDamageMultiplier": 0.4,
+    "incendChance": 0.5,
+    "incendSpread": 12,
+    "incendAmount": 2,
+    "shake": 2,
+    "colors": [
+      "ec745855",
+      "ec7458aa",
+      "ff9c5a",
+      "ffffff"
+    ],
+    "lightColor": "ff9c5a"
+  },
+  "shootSoundVolume": 0.74
+}

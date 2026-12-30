@@ -1,0 +1,50 @@
+{
+  "type": "missile",
+  "name": "Proteus missile",
+  "hidden": true,
+  "health": 60,
+  "hitSize": 6,
+  "speed": 4.4,
+  "lifetime": 85,
+  "rotateSpeed": 4.5,
+  "homingDelay": 8,
+  "missileAccelTime": 12,
+  "lowAltitude": true,
+  "outlineColor": "565666",
+  "engineColor": "ffa664",
+  "trailColor": "ffa664",
+  "trailLength": 12,
+  "engineSize": 1.6,
+  "engineOffset": 4,
+  "targetAir": true,
+  "playerControllable": false,
+  "logicControllable": false,
+  "isEnemy": false,
+  "useUnitCap": false,
+  "physics": false,
+  "createWreck": false,
+  "createScorch": false,
+  "drawMinimap": false,
+  "range": 30,
+  "targetPriority": -1,
+  "flying": true,
+  "description": "Fired by Proteus missile pods.",
+  "weapons": [
+    {
+      "name": "",
+      "shootCone": 360,
+      "mirror": false,
+      "reload": 1,
+      "shootOnDeath": true,
+      "shootSound": "explosionMissile",
+      "bullet": {
+        "type": "ExplosionBulletType",
+        "splashDamage": 70,
+        "splashDamageRadius": 22,
+        "killShooter": true,
+        "shootEffect": "blastExplosion",
+        "collidesAir": true
+      }
+    }
+  ]
+}

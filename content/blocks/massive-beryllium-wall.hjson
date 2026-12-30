@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Massive Beryllium Wall",
+  "size": 4,
+  "category": "defense",
+  "research": "synapse-huge-beryllium-wall",
+  "requirements": [
+    "beryllium/116"
+  ],
+  "health": 14421,
+  "armor": 8,
+  "buildCostMultiplier": 0.667,
+  "description": "A 4\u00d74 beryllium wall. Lines up with two 2\u00d72-size walls of the same material."
+}

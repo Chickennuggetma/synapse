@@ -1,0 +1,40 @@
+{
+  "type": "AttributeCrafter",
+  "name": "Titanic Magma Forge",
+  "category": "crafting",
+  "research": "synapse-magma-forge",
+  "requirements": [
+    "titanium/4400",
+    "graphite/3000",
+    "silicon/3600",
+    "thorium/1800",
+    "metaglass/1600",
+    "surge-alloy/1280"
+  ],
+  "craftTime": 60,
+  "outputItem": "magmatite/22",
+  "itemCapacity": 88,
+  "hasPower": true,
+  "attribute": "heat",
+  "baseEfficiency": 0.6,
+  "boostScale": 0.0231,
+  "maxBoost": 2.5,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "fireballsmoke",
+  "updateEffectChance": 0.03,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.07,
+  "consumes": {
+    "power": 55.0,
+    "items": {
+      "items": [
+        "titanium/16",
+        "sand/32"
+      ]
+    }
+  },
+  "description": "Melts titanium and sand into Magmatite: 13.2 a second on cold ground, up to 68.2 a second when the whole block sits on magma rock (hot rock and heat vents help too). One titanium and two sand per Magmatite.",
+  "size": 12,
+  "scaledHealth": 150,
+  "armor": 6
+}

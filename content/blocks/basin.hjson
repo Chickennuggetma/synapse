@@ -1,0 +1,16 @@
+{
+  "type": "LiquidRouter",
+  "name": "Basin",
+  "size": 6,
+  "liquidCapacity": 8500,
+  "category": "liquid",
+  "solid": true,
+  "health": 2000,
+  "research": "synapse-reservoir",
+  "liquidPadding": 3.0,
+  "requirements": [
+    "titanium/120",
+    "metaglass/160"
+  ],
+  "description": "Stores 8500 units of one liquid and outputs it to all sides."
+}

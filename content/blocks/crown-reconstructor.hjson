@@ -1,0 +1,44 @@
+{
+  "type": "Reconstructor",
+  "name": "Crown Reconstructor",
+  "size": 15,
+  "category": "units",
+  "requirements": [
+    "silicon/26000",
+    "surge-alloy/14000",
+    "phase-fabric/8000",
+    "synapse-singularium/1200",
+    "synapse-titan-core/10",
+    "synapse-duranium/16000",
+    "synapse-quadanium/9000"
+  ],
+  "constructTime": 25200,
+  "upgrades": [
+    [
+      "synapse-hornwork",
+      "synapse-crownwork"
+    ],
+    [
+      "synapse-crownwork",
+      "synapse-citadel"
+    ]
+  ],
+  "consumes": {
+    "power": 100,
+    "items": {
+      "items": [
+        "surge-alloy/7000",
+        "synapse-singularium/600",
+        "synapse-titan-core/2",
+        "synapse-duranium/11000",
+        "synapse-quadanium/5000"
+      ]
+    }
+  },
+  "scaledHealth": 280,
+  "armor": 18,
+  "ambientSound": "loopUnitBuilding",
+  "ambientSoundVolume": 0.18,
+  "description": "Rebuilds a Hornwork into a Crownwork, or a Crownwork into a Citadel (two full sets). A unit leaves after each step.",
+  "buildVisibility": "hidden"
+}

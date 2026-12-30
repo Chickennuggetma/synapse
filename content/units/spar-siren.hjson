@@ -1,0 +1,75 @@
+{
+ "type": "naval",
+ "name": "Spar Siren",
+ "speed": 0.95,
+ "hitSize": 28,
+ "health": 5200,
+ "armor": 8,
+ "rotateSpeed": 4.25,
+ "accel": 0.3,
+ "drag": 0.14,
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "explosionCrawler",
+ "description": "Hunts like a vampire squid: eight arms and a cloak close round its prey and do not let go. It gives birth to leeches. Soft-bodied.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 120,
+   "rotate": true,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 180,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 101.0,
+    "damage": 2148.3,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "spar-leech",
+   "spawnTime": 500,
+   "spawnX": 0,
+   "spawnY": -10
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 36.0,
+   "lifetime": 50,
+   "sizeFrom": 4.8,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "faceTarget": false,
+ "trailLength": 13,
+ "waveTrailX": 7.0,
+ "waveTrailY": -14.4,
+ "trailScl": 0.7,
+ "engineSize": 0
+}

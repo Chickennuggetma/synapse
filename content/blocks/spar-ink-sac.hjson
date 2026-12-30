@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Ink Sac",
+  "size": 2,
+  "health": 12000,
+  "armor": 18,
+  "description": "Fills with umbral ink, which lets the Spar's hunters change their skin and hide.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

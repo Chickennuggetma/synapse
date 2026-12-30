@@ -1,0 +1,140 @@
+{
+  "template": "MissileUnitType",
+  "name": "Covenant Warhead",
+  "description": "Giant healing nuke from Thalassa's silo.",
+  "hidden": true,
+  "speed": 7.0,
+  "lifetime": 760,
+  "homingDelay": 1000000,
+  "maxRange": 8,
+  "health": 14000,
+  "armor": 30,
+  "hitSize": 27.1,
+  "rotateSpeed": 1.6,
+  "missileAccelTime": 55,
+  "lowAltitude": false,
+  "targetAir": true,
+  "outlineColor": "565666",
+  "engineSize": 22.6,
+  "engineOffset": 52.6,
+  "engineColor": "84f491",
+  "trailLength": 60,
+  "trailColor": "84f491",
+  "loopSound": "loopMissileTrail",
+  "loopSoundVolume": 1.6,
+  "deathSound": "explosionReactor",
+  "fogRadius": 16,
+  "abilities": [
+    {
+      "type": "ForceFieldAbility",
+      "radius": 72,
+      "regen": 2.4,
+      "max": 8000,
+      "cooldown": 300,
+      "sides": 6
+    },
+    {
+      "type": "MoveEffectAbility",
+      "y": -56.0,
+      "interval": 2,
+      "rotateEffect": true,
+      "minVelocity": 0.5,
+      "effect": {
+        "type": "ParticleEffect",
+        "particles": 3,
+        "length": 20,
+        "lifetime": 90,
+        "sizeFrom": 12,
+        "sizeTo": 0,
+        "colorFrom": "6e7080cc",
+        "colorTo": "3f414c00",
+        "cone": 360,
+        "interp": "pow2Out",
+        "layer": 99
+      }
+    }
+  ],
+  "weapons": [
+    {
+      "name": "",
+      "shootCone": 360,
+      "mirror": false,
+      "reload": 1,
+      "shootOnDeath": true,
+      "shake": 8.5,
+      "bullet": {
+        "type": "ExplosionBulletType",
+        "splashDamage": 15200.0,
+        "splashDamageRadius": 340,
+        "killShooter": true,
+        "collidesAir": true,
+        "buildingDamageMultiplier": 0.5,
+        "healPercent": 20.0,
+        "healColor": "84f491",
+        "hitColor": "84f491",
+        "hitEffect": [
+          {
+            "type": "WaveEffect",
+            "sizeFrom": 0,
+            "sizeTo": 391.0,
+            "strokeFrom": 7.6,
+            "strokeTo": 0,
+            "colorFrom": "efffd8",
+            "colorTo": "84f491",
+            "lifetime": 34,
+            "interp": "pow3Out",
+            "lightOpacity": 0.6
+          },
+          {
+            "type": "WaveEffect",
+            "sizeFrom": 0,
+            "sizeTo": 255.0,
+            "strokeFrom": 3,
+            "strokeTo": 0,
+            "colorFrom": "efffd8",
+            "colorTo": "84f491",
+            "lifetime": 46,
+            "interp": "pow3Out",
+            "lightOpacity": 0.6,
+            "startDelay": 6
+          },
+          {
+            "type": "ParticleEffect",
+            "line": true,
+            "particles": 19,
+            "length": 374.0,
+            "lifetime": 30,
+            "strokeFrom": 2.4,
+            "strokeTo": 0,
+            "lenFrom": 11.399999999999999,
+            "lenTo": 0,
+            "colorFrom": "efffd8",
+            "colorTo": "84f491",
+            "cone": 360,
+            "interp": "pow5Out"
+          },
+          {
+            "type": "ParticleEffect",
+            "particles": 21,
+            "length": 306.0,
+            "lifetime": 60,
+            "sizeFrom": 6.6,
+            "sizeTo": 0.0,
+            "colorFrom": "84f491",
+            "colorTo": "62ae7f",
+            "cone": 360,
+            "interp": "pow3Out"
+          },
+          "greenBomb",
+          "healWave"
+        ],
+        "shootEffect": "none",
+        "hitShake": 30,
+        "lightningColor": "84f491",
+        "lightning": 18,
+        "lightningLength": 22,
+        "lightningDamage": 202.35
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Massive Carbide Wall",
+  "size": 4,
+  "category": "defense",
+  "research": "synapse-huge-carbide-wall",
+  "requirements": [
+    "thorium/116",
+    "carbide/116"
+  ],
+  "health": 29952,
+  "armor": 21,
+  "buildCostMultiplier": 0.667,
+  "description": "A 4\u00d74 carbide wall. Lines up with two 2\u00d72-size walls of the same material."
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Stormcaller",
+  "category": "turret",
+  "research": "synapse-thunderlance",
+  "requirements": [
+    "copper/1000",
+    "lead/800",
+    "silicon/700",
+    "titanium/400",
+    "plastanium/250",
+    "surge-alloy/250"
+  ],
+  "description": "Stormcaller of the Arc line: the Lancer's own ammo at 3.4x damage and 3.4x fire rate, 557 range, 3.4x health. Ammo bonuses (fire rate, ammo per item, extra range) are 4x as large. Turns a little slower."
+}

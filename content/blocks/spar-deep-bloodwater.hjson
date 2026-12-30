@@ -1,0 +1,16 @@
+{
+  "type": "Floor",
+  "name": "Deep Blood Water",
+  "variants": 0,
+  "isLiquid": true,
+  "liquidDrop": "water",
+  "cacheLayer": "water",
+  "status": "wet",
+  "statusDuration": 120,
+  "speedMultiplier": 0.3,
+  "albedo": 0.9,
+  "supportsOverlay": true,
+  "inEditor": true,
+  "description": "Water the Spar have bled into around their sea tissue.",
+  "drownTime": 200
+}

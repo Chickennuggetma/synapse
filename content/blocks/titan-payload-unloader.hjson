@@ -1,0 +1,25 @@
+{
+  "type": "PayloadUnloader",
+  "name": "Titan Payload Unloader",
+  "size": 8,
+  "category": "units",
+  "research": "synapse-heavy-payload-unloader",
+  "requirements": [
+    "silicon/173",
+    "titanium/173",
+    "thorium/130",
+    "plastanium/65"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 12.0
+  },
+  "scaledHealth": 120,
+  "armor": 4,
+  "itemCapacity": 150,
+  "liquidCapacity": 750.0,
+  "maxBlockSize": 8,
+  "offloadSpeed": 30,
+  "maxPowerUnload": 600.0,
+  "description": "Strips blocks up to 8x8 of items, liquids and power at 30 items per tick."
+}

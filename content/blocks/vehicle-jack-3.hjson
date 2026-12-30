@@ -1,0 +1,13 @@
+{
+ "name": "Large Ground Piston",
+ "description": "Shoves a foot into the ground below it: lifts that side, tips the vehicle, sets it back on its wheels, or makes it hop. I works all of them, Key Controller for each one.",
+ "size": 3,
+ "requirements": [
+  "titanium/180",
+  "graphite/180",
+  "silicon/72"
+ ],
+ "health": 2340,
+ "category": "units",
+ "research": "synapse-vehicle-jack-2"
+}

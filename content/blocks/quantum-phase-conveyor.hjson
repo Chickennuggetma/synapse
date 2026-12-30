@@ -1,0 +1,27 @@
+{
+  "type": "ItemBridge",
+  "name": "Quantum Phase Conveyor",
+  "size": 1,
+  "category": "distribution",
+  "research": "phase-conveyor",
+  "requirements": [
+    "lead/14",
+    "graphite/14",
+    "silicon/11",
+    "phase-fabric/9",
+    "surge-alloy/5"
+  ],
+  "range": 16,
+  "transportTime": 0.25,
+  "itemCapacity": 40,
+  "hasPower": true,
+  "pulse": true,
+  "arrowPeriod": 0.9,
+  "arrowTimeScl": 2.75,
+  "consumes": {
+    "power": 0.8
+  },
+  "description": "A phase conveyor with entangled emitters. Moves up to 240 items/s across 15 tiles. Feed it fast enough (quantum conveyors or several inputs) to reach full speed.",
+  "health": 320,
+  "armor": 8
+}

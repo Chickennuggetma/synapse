@@ -1,0 +1,127 @@
+{
+ "type": "legs",
+ "legMoveSpace": 1.4,
+ "legForwardScl": 0.6,
+ "hovering": true,
+ "shadowElevation": 0.3,
+ "groundLayer": 75,
+ "drownTimeMultiplier": 2.5,
+ "stepSound": "walkerStep",
+ "stepSoundVolume": 1.2,
+ "stepSoundPitch": 0.75,
+ "drawShields": false,
+ "allowLegStep": true,
+ "hitSize": 79.7,
+ "health": 115000,
+ "armor": 32,
+ "stepShake": 2.4,
+ "rotateSpeed": 2.056,
+ "speed": 0.3,
+ "legCount": 4,
+ "legLength": 62,
+ "legBaseOffset": 20.34,
+ "abilities": [
+  {
+   "type": "RepairFieldAbility",
+   "amount": 62.4,
+   "reload": 140,
+   "range": 220
+  },
+  {
+   "type": "StatusFieldAbility",
+   "effect": "overclock",
+   "duration": 360,
+   "reload": 300,
+   "range": 220
+  }
+ ],
+ "weapons": [
+  {
+   "name": "blazar-jet",
+   "x": 15.41,
+   "y": 24.53,
+   "top": true,
+   "mirror": true,
+   "alternate": false,
+   "rotate": true,
+   "rotateSpeed": 2,
+   "rotationLimit": 30,
+   "reload": 260,
+   "shootY": 15.15,
+   "recoil": 0,
+   "shake": 2,
+   "continuous": true,
+   "cooldownTime": 200,
+   "shootSound": "beamPlasma",
+   "parts": [
+    {
+     "type": "HaloPart",
+     "y": 11.3,
+     "shapes": 3,
+     "tri": true,
+     "radius": 2.82,
+     "radiusTo": 2.82,
+     "triLength": 0,
+     "triLengthTo": 7.5,
+     "haloRadius": 9.04,
+     "haloRadiusTo": 9.04,
+     "haloRotateSpeed": 5,
+     "color": "84f491",
+     "progress": "warmup",
+     "layer": 110
+    }
+   ],
+   "bullet": {
+    "type": "ContinuousLaserBulletType",
+    "damage": 620.977,
+    "length": 544.0,
+    "width": 9,
+    "lifetime": 200,
+    "hitEffect": [
+     "hitMeltdown",
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 3,
+      "length": 25,
+      "lifetime": 16,
+      "strokeFrom": 1.5,
+      "strokeTo": 0,
+      "lenFrom": 5,
+      "lenTo": 0,
+      "colorFrom": "efffd8",
+      "colorTo": "84f491",
+      "cone": 360,
+      "interp": "pow5Out"
+     }
+    ],
+    "drawSize": 500,
+    "shake": 1.5,
+    "healPercent": 0.288,
+    "collidesTeam": true,
+    "despawnEffect": "smokeCloud",
+    "colors": [
+     "62ae7f66",
+     "62ae7faa",
+     "84f491",
+     "ffffff"
+    ],
+    "lightColor": "84f491",
+    "status": "synapse-magnetized",
+    "statusDuration": 240,
+    "lightning": 2,
+    "lightningLength": 6,
+    "lightningDamage": 74.518,
+    "lightningColor": "f3e979"
+   }
+  }
+ ],
+ "name": "Blazar",
+ "description": "[lightgray]Role:[] [#84f491]Support[] - lasers that mend allied blocks while they burn enemies; shield domes. [lightgray]Weak:[] fragile when shocked; little armour.\n\nTier 7 of the Nova line. Its Jet emitters cut through armour up close. Two rear Uplinks call down pinprick lasers from orbit on anything up to 175 tiles away: barely a scratch, but they never stop.\n\n[accent]Signature:[] Aegis Dome - a hex dome that absorbs enemy bullets and cuts damage to allies inside by 40%.\n[green]Strength:[] Heals and shields its allies.\n[scarlet]Weakness:[] Fragile emitters: double damage while shocked or electrified.",
+ "research": "synapse-magnetar",
+ "deathSound": "explosion-medium",
+ "canBoost": true,
+ "buildSpeed": 2.5,
+ "boostMultiplier": 1.6,
+ "riseSpeed": 0.06
+}

@@ -1,0 +1,20 @@
+{
+  "type": "PayloadConveyor",
+  "name": "Titan Payload Conveyor",
+  "size": 8,
+  "category": "units",
+  "research": "synapse-heavy-payload-conveyor",
+  "requirements": [
+    "silicon/72",
+    "titanium/72",
+    "thorium/54",
+    "plastanium/27"
+  ],
+  "payloadLimit": 8,
+  "moveTime": 37,
+  "canOverdrive": false,
+  "scaledHealth": 100,
+  "armor": 4,
+  "underBullets": true,
+  "description": "A wide payload track for anything up to 8x8, including tier-6 units, moved in 8-tile steps."
+}

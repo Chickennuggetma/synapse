@@ -1,0 +1,73 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Blastanium Mixer",
+  "size": 12,
+  "category": "crafting",
+  "research": "synapse-blastanium-mixer",
+  "description": "A Blastanium refinery with eight satellite vats. Makes 56 Blastanium per cycle. Build it far from anything you value. The only upgraded tier of this factory, built to be far more efficient than anything before it.",
+  "requirements": [
+    "lead/5400",
+    "titanium/3600",
+    "silicon/4500",
+    "plastanium/2700",
+    "thorium/2520",
+    "phase-fabric/1620",
+    "surge-alloy/1260"
+  ],
+  "craftTime": 90,
+  "outputItem": "blastanium/56",
+  "hasPower": true,
+  "hasItems": true,
+  "hasLiquids": true,
+  "itemCapacity": 128,
+  "liquidCapacity": 480,
+  "craftEffect": {
+    "type": "ExplosionEffect",
+    "waveColor": "e23b3b",
+    "sparkColor": "ff9a6a",
+    "smokeColor": "6e7080",
+    "waveRad": 42,
+    "sparkRad": 58,
+    "smokes": 2,
+    "sparks": 6,
+    "lifetime": 30
+  },
+  "updateEffect": "fireSmoke",
+  "updateEffectChance": 0.04,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.1,
+  "scaledHealth": 110,
+  "armor": 6,
+  "baseExplosiveness": 8,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "ff5a3a",
+        "alpha": 0.85,
+        "glowScale": 5,
+        "glowIntensity": 0.6
+      }
+    ]
+  },
+  "consumes": {
+    "power": 43.2,
+    "items": {
+      "items": [
+        "blast-compound/64",
+        "sand/48",
+        "coal/48",
+        "phase-fabric/16"
+      ]
+    },
+    "liquid": {
+      "liquid": "oil",
+      "amount": 4.0
+    }
+  }
+}

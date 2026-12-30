@@ -1,0 +1,31 @@
+{
+  "type": "mech",
+  "name": "John Mindustry",
+  "description": "[#e0c48c]Joke boss.[] A completely normal Dagger, except for the top hat, the mustache and the fact that nothing can hurt him. He walks up to your buildings and gives his opinion of your defense, in the most refined language, whether you asked for it or not. After three minutes he self-destructs.",
+  "speed": 0.5,
+  "hitSize": 8,
+  "health": 150,
+  "stepSoundVolume": 0.4,
+  "canDrown": false,
+  "useUnitCap": false,
+  "playerControllable": false,
+  "research": "synapse-boss-warp-gate",
+  "weapons": [
+    {
+      "name": "large-weapon",
+      "reload": 13,
+      "x": 4,
+      "y": 2,
+      "top": false,
+      "ejectEffect": "casing1",
+      "bullet": {
+        "type": "BasicBulletType",
+        "speed": 2.5,
+        "damage": 9,
+        "width": 7,
+        "height": 9,
+        "lifetime": 60
+      }
+    }
+  ]
+}

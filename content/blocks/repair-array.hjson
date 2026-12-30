@@ -1,0 +1,27 @@
+{
+  "type": "RepairTurret",
+  "name": "Repair Array",
+  "size": 3,
+  "category": "units",
+  "research": "repair-turret",
+  "requirements": [
+    "silicon/180",
+    "thorium/150",
+    "plastanium/120",
+    "phase-fabric/40"
+  ],
+  "repairSpeed": 30,
+  "repairRadius": 200,
+  "powerUse": 10,
+  "length": 11.5,
+  "beamWidth": 1.55,
+  "pulseRadius": 8.8,
+  "pulseStroke": 2.7,
+  "acceptCoolant": true,
+  "coolantUse": 0.3,
+  "coolantMultiplier": 1.6,
+  "scaledHealth": 100,
+  "ambientSoundVolume": 0.05,
+  "description": "Repairs one unit at a time: 1,800 health a second, 25 blocks out. Coolant makes it up to 2.6x faster. Built for tier 5-6 units.",
+  "ambientSound": "repair-hum-loop"
+}

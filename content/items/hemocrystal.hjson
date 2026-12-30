@@ -1,0 +1,9 @@
+{
+  "name": "Hemocrystal",
+  "color": "bc2634",
+  "cost": 1.4,
+  "hardness": 2,
+  "flammability": 0.1,
+  "research": "silicon",
+  "description": "Blood crystallised in a centrifuge, or taken from wildlife. Duo and Ripple ammo that makes targets bleed, and used to brew Regen Serum."
+}

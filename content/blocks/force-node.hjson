@@ -1,0 +1,29 @@
+{
+  "type": "ForceProjector",
+  "category": "effect",
+  "name": "Force Node",
+  "size": 1,
+  "research": "force-projector",
+  "description": "A one-tile shield bubble. Needs no power; silicon widens and strengthens it.",
+  "requirements": [
+    "copper/40",
+    "lead/30",
+    "graphite/25"
+  ],
+  "radius": 36,
+  "shieldHealth": 240,
+  "cooldownNormal": 0.9,
+  "cooldownLiquid": 1.4,
+  "cooldownBrokenBase": 0.3,
+  "phaseRadiusBoost": 24,
+  "phaseShieldBoost": 120,
+  "scaledHealth": 60,
+  "consumes": {
+    "itemsBoost": {
+      "items": [
+        "silicon/1"
+      ]
+    }
+  },
+  "hasPower": false
+}

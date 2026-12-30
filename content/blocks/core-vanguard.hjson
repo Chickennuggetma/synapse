@@ -1,0 +1,22 @@
+{
+  "type": "CoreBlock",
+  "name": "Core: Vanguard",
+  "size": 6,
+  "category": "effect",
+  "research": "core-nucleus",
+  "requirements": [
+    "copper/9900",
+    "lead/9900",
+    "silicon/7200",
+    "titanium/5400",
+    "thorium/6300"
+  ],
+  "unitType": "epsilon",
+  "health": 14000,
+  "armor": 8,
+  "itemCapacity": 20000,
+  "unitCapModifier": 32,
+  "thrusterLength": 12.0,
+  "researchCostMultiplier": 0.05,
+  "description": "A fortified upgrade of the Nucleus. Place it over a Nucleus. Holds 20,000 of each item and launches the Epsilon, a sturdier builder that can mine titanium."
+}

@@ -1,0 +1,14 @@
+{
+ "name": "Small Tank Tracks",
+ "description": "As tough as a wall, slow, and very stable: tracks sit low, slide rather than tip, and turn on the spot. They turn away many of the bullets that hit them. [lightgray]Uses up to 20 power a second.[]",
+ "size": 1,
+ "requirements": [
+  "titanium/15",
+  "graphite/10",
+  "silicon/5"
+ ],
+ "health": 800,
+ "category": "units",
+ "armor": 10,
+ "research": "synapse-vehicle-wheel"
+}

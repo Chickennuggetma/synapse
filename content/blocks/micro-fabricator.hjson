@@ -1,0 +1,146 @@
+{
+ "type": "UnitFactory",
+ "name": "Micro Fabricator",
+ "size": 1,
+ "category": "units",
+ "research": "duo",
+ "requirements": [
+  "copper/40",
+  "lead/25"
+ ],
+ "plans": [
+  {
+   "unit": "synapse-stiletto",
+   "time": 420,
+   "requirements": [
+    "copper/12",
+    "lead/8"
+   ]
+  },
+  {
+   "unit": "synapse-twinkle",
+   "time": 600,
+   "requirements": [
+    "copper/12",
+    "lead/8",
+    "graphite/1"
+   ]
+  },
+  {
+   "unit": "synapse-skitter",
+   "time": 420,
+   "requirements": [
+    "copper/12",
+    "lead/8"
+   ]
+  },
+  {
+   "unit": "synapse-midge",
+   "time": 420,
+   "requirements": [
+    "copper/12",
+    "lead/8"
+   ]
+  },
+  {
+   "unit": "synapse-nibbler",
+   "time": 600,
+   "requirements": [
+    "copper/12",
+    "lead/8",
+    "graphite/2"
+   ]
+  },
+  {
+   "unit": "synapse-minnow",
+   "time": 420,
+   "requirements": [
+    "copper/12",
+    "lead/8"
+   ]
+  },
+  {
+   "unit": "synapse-sprat",
+   "time": 600,
+   "requirements": [
+    "copper/12",
+    "lead/8",
+    "graphite/2"
+   ]
+  },
+  {
+   "unit": "synapse-bodkin",
+   "time": 420,
+   "requirements": [
+    "copper/12",
+    "lead/8"
+   ]
+  },
+  {
+   "unit": "synapse-pebble",
+   "time": 420,
+   "requirements": [
+    "copper/12",
+    "lead/8"
+   ]
+  },
+  {
+   "unit": "synapse-dinghy",
+   "time": 420,
+   "requirements": [
+    "copper/12",
+    "lead/8"
+   ]
+  },
+  {
+   "unit": "synapse-wren",
+   "time": 420,
+   "requirements": [
+    "copper/12",
+    "lead/8"
+   ]
+  },
+  {
+   "unit": "synapse-speck",
+   "time": 420,
+   "requirements": [
+    "copper/12",
+    "lead/8"
+   ]
+  },
+  {
+   "unit": "synapse-matchstick",
+   "time": 420,
+   "requirements": [
+    "copper/12",
+    "lead/8"
+   ]
+  },
+  {
+   "unit": "synapse-dab",
+   "time": 600,
+   "requirements": [
+    "copper/12",
+    "lead/8",
+    "graphite/2"
+   ]
+  },
+  {
+   "unit": "synapse-crib",
+   "time": 600,
+   "requirements": [
+    "copper/12",
+    "lead/8",
+    "graphite/2"
+   ]
+  }
+ ],
+ "consumes": {
+  "power": 0.3
+ },
+ "health": 120,
+ "selectionColumns": 5,
+ "ambientSound": "loopUnitBuilding",
+ "ambientSoundVolume": 0.03,
+ "description": "A one-tile factory for tier 1 units of every line. Copper and lead are all most of them need; support units take a pinch of graphite. Face it into a Ground, Air or Naval Reconstructor to turn its units into tier 2."
+}

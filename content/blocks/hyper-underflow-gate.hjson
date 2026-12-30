@@ -1,0 +1,14 @@
+{
+  "name": "Hyper Underflow Gate",
+  "category": "distribution",
+  "research": "underflow-gate",
+  "requirements": [
+    "titanium/2",
+    "silicon/2",
+    "plastanium/1"
+  ],
+  "health": 120,
+  "maxConsecutive": 4,
+  "description": "Instant, like the vanilla underflow gate - but up to 4 of these can pass an item along in a row (vanilla allows 2).",
+  "armor": 3
+}

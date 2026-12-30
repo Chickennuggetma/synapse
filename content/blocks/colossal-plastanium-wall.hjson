@@ -1,0 +1,17 @@
+{
+  "type": "Wall",
+  "name": "Colossal Plastanium Wall",
+  "size": 6,
+  "category": "defense",
+  "research": "synapse-giant-plastanium-wall",
+  "requirements": [
+    "plastanium/259",
+    "metaglass/104"
+  ],
+  "health": 54000,
+  "armor": 24,
+  "buildCostMultiplier": 0.4,
+  "insulated": true,
+  "absorbLasers": true,
+  "description": "A 6\u00d76 plastanium wall, half the side of a Titanic wall: two of them line up with one. Absorbs lasers and blocks power links."
+}

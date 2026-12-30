@@ -1,0 +1,7 @@
+{
+  "name": "Magnetized",
+  "color": "8aa8ff",
+  "speedMultiplier": 0.6,
+  "description": "Charged by a magnetic field: slowed, and dragged together with other magnetized allies.",
+  "effect": "none"
+}

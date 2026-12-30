@@ -1,0 +1,50 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Charge Condenser",
+  "description": "Industrial Charge Condenser: 4×4. 5× output for 4× the input. Packs a heavy electric charge into water. Charged Water shocks whatever it soaks and fuels the Stormsurge. Built from the same materials as the Charge Condenser, plus Multimetal.",
+  "size": 4,
+  "category": "crafting",
+  "buildVisibility": "shown",
+  "health": 3072,
+  "craftTime": 60,
+  "hasPower": true,
+  "hasLiquids": true,
+  "hasItems": true,
+  "consumes": {
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.8
+    },
+    "power": 12.0
+  },
+  "research": "synapse-charge-condenser",
+  "itemCapacity": 20,
+  "liquidCapacity": 240,
+  "updateEffect": "none",
+  "craftEffect": "none",
+  "requirements": [
+    "copper/264",
+    "lead/220",
+    "silicon/176",
+    "graphite/132",
+    "multimetal/100"
+  ],
+  "outputLiquid": "synapse-charged-water/1.0",
+  "armor": 2,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "9fe8ff",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  }
+}

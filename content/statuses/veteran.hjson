@@ -1,0 +1,10 @@
+{
+  "name": "Veteran",
+  "description": "Blooded: this unit has made its first kills. +8% damage, +8% toughness, +5% fire rate.",
+  "color": "ffd37f",
+  "damageMultiplier": 1.08,
+  "healthMultiplier": 1.08,
+  "reloadMultiplier": 1.05,
+  "permanent": false,
+  "effect": "none"
+}

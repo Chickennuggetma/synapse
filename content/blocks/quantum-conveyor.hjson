@@ -1,0 +1,16 @@
+{
+  "type": "Conveyor",
+  "name": "Quantum Conveyor",
+  "category": "distribution",
+  "research": "synapse-arc-conveyor",
+  "requirements": [
+    "plastanium/1",
+    "surge-alloy/1",
+    "phase-fabric/1"
+  ],
+  "health": 320,
+  "armor": 8,
+  "speed": 0.45,
+  "displayedSpeed": 60,
+  "description": "A phase-fabric conveyor that nudges items through space: 60 items per second."
+}

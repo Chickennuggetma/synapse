@@ -1,0 +1,48 @@
+{
+  "name": "Tether",
+  "size": 3,
+  "category": "turret",
+  "research": "synapse-longwatch",
+  "requirements": [
+    "lead/160",
+    "silicon/140",
+    "titanium/100",
+    "thorium/70",
+    "plastanium/40"
+  ],
+  "targetAir": true,
+  "targetGround": true,
+  "shootY": 13.1,
+  "scaledHealth": 170,
+  "outlineColor": "3f414c",
+  "shootCone": 10,
+  "coolantMultiplier": 1.5,
+  "description": "Fires a binding bolt (30 blocks). The unit it hits is chained to the nearest other enemy for 8 seconds, and 60% of every hit either of them takes is dealt to the other as armour-piercing damage. Best against groups of tough units.",
+  "type": "PowerTurret",
+  "range": 240,
+  "reload": 90,
+  "rotateSpeed": 6,
+  "inaccuracy": 0,
+  "recoil": 1.4,
+  "shootSound": "tether-lash",
+  "consumes": {
+    "power": 4
+  },
+  "shootType": {
+    "type": "LaserBoltBulletType",
+    "speed": 7,
+    "damage": 60,
+    "lifetime": 36.3,
+    "width": 4,
+    "height": 14,
+    "collidesAir": true,
+    "healPercent": 0,
+    "collidesTeam": false,
+    "frontColor": "ffe0f6",
+    "backColor": "c04ea8",
+    "hitEffect": "hitLaser",
+    "despawnEffect": "hitLaser",
+    "buildingDamageMultiplier": 0.3
+  },
+  "shootSoundVolume": 0.86
+}

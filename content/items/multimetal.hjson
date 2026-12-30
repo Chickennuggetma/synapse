@@ -1,0 +1,7 @@
+{
+  "name": "Multimetal",
+  "color": "c9a0a8",
+  "cost": 0.9,
+  "hardness": 2,
+  "description": "Copper, lead and titanium folded into one laminated alloy. The housing of every Industrial factory and of the Multifactory.\n\nFactories take it only once a [accent]Multimetal Packer[] has pressed five of it into a [accent]Multimetal Block[].\n\nAs turret ammo the layers part in midair: each round splits into a wide cone of five fragments - two plain, one that homes in, one that pierces and one that bursts like flak, whatever turret fires it."
+}

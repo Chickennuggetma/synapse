@@ -1,0 +1,19 @@
+{
+  "type": "CoreBlock",
+  "name": "Primordial Spar Heart",
+  "size": 4,
+  "health": 2000000,
+  "armor": 60,
+  "unitType": "mono",
+  "itemCapacity": 0,
+  "unitCapModifier": 160,
+  "isFirstTier": false,
+  "description": "The first and last heart. It grows archons, and when the colony has fed long enough, a gargantua.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

@@ -1,0 +1,53 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Phase Weaver",
+  "size": 8,
+  "category": "crafting",
+  "research": "phase-weaver",
+  "requirements": [
+    "silicon/2808",
+    "lead/2592",
+    "thorium/2520",
+    "plastanium/900",
+    "phase-fabric/540",
+    "surge-alloy/540"
+  ],
+  "craftTime": 120,
+  "consumes": {
+    "items": {
+      "items": [
+        "thorium/64",
+        "sand/160"
+      ]
+    },
+    "power": 43.2
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 320,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawRegion",
+        "suffix": "-bottom"
+      },
+      {
+        "type": "DrawRegion",
+        "suffix": "-weave-big",
+        "rotateSpeed": 0.6,
+        "drawPlan": false
+      },
+      {
+        "type": "DrawDefault"
+      }
+    ]
+  },
+  "scaledHealth": 135,
+  "armor": 6,
+  "outputItem": "phase-fabric/56",
+  "craftEffect": "smeltsmoke",
+  "ambientSound": "loopTech",
+  "ambientSoundVolume": 0.04,
+  "description": "Nine phase looms turning as one. It bends light around its edges. Consumes 64 thorium, 160 sand per cycle and produces 56 phase fabric: 3.50× the output of 16 phase weavers. The only upgraded tier of this factory, built to be far more efficient than anything before it."
+}

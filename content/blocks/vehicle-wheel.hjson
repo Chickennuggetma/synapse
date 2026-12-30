@@ -1,0 +1,13 @@
+{
+ "name": "Small Wheel",
+ "description": "Fast and fragile, with a firm grip in corners: a narrow or tall vehicle [scarlet]tips over[] when it turns too fast. Wheels in front and at the back steer. A wheel only pushes as hard as the weight that rests on it, so spread them out evenly. Bigger wheels carry more and roll easier. [lightgray]Uses up to 15 power a second.[]",
+ "size": 1,
+ "requirements": [
+  "copper/20",
+  "graphite/10",
+  "silicon/6"
+ ],
+ "health": 160,
+ "category": "units",
+ "research": "synapse-vehicle-frame"
+}

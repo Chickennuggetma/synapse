@@ -1,0 +1,96 @@
+{
+ "template": "TankUnitType",
+ "type": "tank",
+ "name": "Warden",
+ "description": "[lightgray]Role:[] [#ffa665]Breakthrough[] - the thickest hull of any line; main guns that ignore armour. [lightgray]Weak:[] main guns cannot hit aircraft; slow; weak from behind.\n\nA tank destroyer. A rail cannon punches straight through lines of armour. Tanks cost twice as much to upgrade, but are far tougher than anything else of their tier.\n\n[accent]Signature:[] Breach Round - an armour-piercing shell through the whole line; its treads crush small units.\n[green]Strength:[] Frontal armour: -30% damage from the front.\n[scarlet]Weakness:[] Thin rear: +50% damage from behind.",
+ "health": 160000.0,
+ "armor": 60,
+ "speed": 0.45,
+ "hitSize": 62.1,
+ "rotateSpeed": 2.286,
+ "outlineColor": "565666",
+ "researchCostMultiplier": 1,
+ "envDisabled": 0,
+ "crushDamage": 3.5,
+ "treadRects": [
+  {
+   "x": -133.0,
+   "y": -128.0,
+   "width": 34,
+   "height": 270
+  }
+ ],
+ "treadFrames": 18,
+ "treadPullOffset": 0,
+ "itemCapacity": 0,
+ "drownTimeMultiplier": 3.5,
+ "tankMoveVolume": 1.0,
+ "research": "synapse-colossus",
+ "weapons": [
+  {
+   "name": "warden-chaingun",
+   "x": 0.0,
+   "y": -0.15,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 2.6,
+   "shootY": 34.12,
+   "reload": 6,
+   "recoil": 0.8,
+   "shake": 0.6,
+   "shootSound": "small-railgun-crack-q12",
+   "layerOffset": 0.0001,
+   "bullet": {
+    "backColor": "d06b53",
+    "frontColor": "fff0b8",
+    "hitColor": "ffa665",
+    "trailColor": "ffa665",
+    "type": "RailBulletType",
+    "damage": 160,
+    "length": 576,
+    "pierceDamageFactor": 0.5,
+    "shootEffect": "shootBig",
+    "pointEffect": "railTrail",
+    "pierceEffect": "railHit",
+    "hitEffect": "hitBulletColor",
+    "smokeEffect": "shootBigSmoke",
+    "pointEffectSpace": 30,
+    "collidesAir": false
+   },
+   "shootSoundVolume": 0.36
+  }
+ ],
+ "abilities": [
+  {
+   "type": "ArmorPlateAbility",
+   "healthMultiplier": 0.4
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 39.35,
+   "angle": 96.8,
+   "angleOffset": 0,
+   "width": 10.12,
+   "max": 40000,
+   "regen": 22.22,
+   "cooldown": 1800,
+   "whenShooting": false,
+   "pushUnits": false,
+   "drawArc": false
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 37.9,
+   "angle": 96.8,
+   "angleOffset": 180,
+   "width": 10.12,
+   "max": 40000,
+   "regen": 22.22,
+   "cooldown": 1800,
+   "whenShooting": false,
+   "pushUnits": false,
+   "drawArc": false
+  }
+ ],
+ "deathSound": "explosion-medium"
+}

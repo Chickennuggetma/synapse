@@ -1,0 +1,17 @@
+{
+  "type": "StorageBlock",
+  "name": "Repository",
+  "size": 7,
+  "itemCapacity": 6600,
+  "category": "effect",
+  "coreMerge": true,
+  "scaledHealth": 55,
+  "research": "synapse-stockpile",
+  "requirements": [
+    "titanium/1088",
+    "thorium/544",
+    "plastanium/217"
+  ],
+  "description": "Holds 6600 of each item. Next to a core it adds to the core's storage, like a vault.",
+  "placeSound": "vault-door"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "LightBlock",
+  "name": "Lighthouse",
+  "size": 10,
+  "category": "effect",
+  "research": "synapse-arc-beacon",
+  "requirements": [
+    "graphite/81",
+    "silicon/63",
+    "lead/81",
+    "metaglass/36",
+    "titanium/27"
+  ],
+  "radius": 2200,
+  "brightness": 0.9,
+  "consumes": {
+    "power": 0.2
+  },
+  "buildCostMultiplier": 0.5,
+  "scaledHealth": 50,
+  "description": "A huge, cheap lamp. Lights a 275-block radius for only 15.0 power per second. Configure its colour like an Illuminator."
+}

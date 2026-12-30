@@ -1,0 +1,27 @@
+{
+ "type": "PointDefenseTurret",
+ "name": "Bulwark",
+ "description": "A rapid point-defence laser that shoots incoming shells and missiles out of the air.",
+ "size": 3,
+ "category": "turret",
+ "research": "lancer",
+ "requirements": [
+  "silicon/360",
+  "titanium/270",
+  "thorium/225",
+  "phase-fabric/72"
+ ],
+ "range": 260,
+ "reload": 5,
+ "shootLength": 18,
+ "bulletDamage": 70,
+ "rotateSpeed": 20,
+ "scaledHealth": 220,
+ "consumes": {
+  "power": 7.2
+ },
+ "color": "ffa665",
+ "outlineColor": "3f414c",
+ "shootSound": "bulwark-zap-q12",
+ "shootSoundVolume": 0.318
+}

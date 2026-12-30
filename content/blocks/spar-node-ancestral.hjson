@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Ancestral Spar Node",
+  "size": 2,
+  "health": 70000,
+  "armor": 30,
+  "description": "The oldest kind of node, armoured in chitin. It can grow sovereigns.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

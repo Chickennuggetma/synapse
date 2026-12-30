@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Titanic Surge Wall",
+  "description": "A 12\u00d712 surge barrier that discharges lightning when struck. Holds 3\u00d7 the health of the same area of vanilla walls, with heavy armour. At this size and height it also stops anti-air fire: bullets that can only hit air units are absorbed when they pass over it.",
+  "size": 12,
+  "category": "defense",
+  "research": "synapse-gargantuan-surge-wall",
+  "requirements": [
+    "surge-alloy/1555",
+    "identitum/108"
+  ],
+  "health": 397440,
+  "armor": 48,
+  "buildCostMultiplier": 0.35,
+  "lightningChance": 0.08,
+  "lightningDamage": 40,
+  "lightningLength": 22
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Phase Power Node",
+  "size": 1,
+  "category": "power",
+  "research": "synapse-reinforced-power-node",
+  "requirements": [
+    "lead/10",
+    "silicon/6",
+    "titanium/6",
+    "phase-fabric/3"
+  ],
+  "laserRange": 22,
+  "maxNodes": 24,
+  "scaledHealth": 90,
+  "description": "A power node with a reach of 22 blocks that links up to 24 blocks. While powered it wraps itself in a small force field (2.5 blocks, 250 shield) and slowly repairs itself. Uses a tiny 3 power/s."
+}

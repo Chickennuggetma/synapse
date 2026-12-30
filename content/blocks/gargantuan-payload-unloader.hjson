@@ -1,0 +1,27 @@
+{
+  "type": "PayloadUnloader",
+  "name": "Gargantuan Payload Unloader",
+  "size": 16,
+  "category": "units",
+  "research": "synapse-colossal-payload-unloader",
+  "requirements": [
+    "silicon/1188",
+    "thorium/864",
+    "plastanium/648",
+    "phase-fabric/324",
+    "surge-alloy/432",
+    "titanium/972"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 72.0
+  },
+  "scaledHealth": 180,
+  "armor": 8,
+  "itemCapacity": 900,
+  "liquidCapacity": 4500,
+  "maxBlockSize": 16,
+  "offloadSpeed": 180,
+  "maxPowerUnload": 3600,
+  "description": "Empties the items and liquids out of payload blocks up to 16\u00d716 and recovers their stored power."
+}

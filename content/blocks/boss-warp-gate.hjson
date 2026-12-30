@@ -1,0 +1,194 @@
+{
+ "type": "UnitFactory",
+ "name": "Boss Warp Gate",
+ "size": 11,
+ "category": "units",
+ "buildVisibility": "shown",
+ "research": "synapse-apex-warp-gate",
+ "requirements": [
+  "lead/4000",
+  "silicon/3500",
+  "thorium/2000",
+  "plastanium/1200",
+  "surge-alloy/1000",
+  "phase-fabric/800",
+  "warscrap/800",
+  "neutronium/300",
+  "singularium/200",
+  "synapse-omnimetal/800",
+  "synapse-duranium/600",
+  "synapse-quadanium/150"
+ ],
+ "plans": [
+  {
+   "unit": "synapse-warmonger",
+   "time": 21600,
+   "requirements": [
+    "silicon/9000",
+    "surge-alloy/3000",
+    "warscrap/1500",
+    "neutronium/500",
+    "singularium/220",
+    "identitum/300",
+    "synapse-omnimetal/200",
+    "synapse-duranium/400"
+   ]
+  },
+  {
+   "unit": "synapse-harbinger",
+   "time": 28800,
+   "requirements": [
+    "silicon/12000",
+    "surge-alloy/4000",
+    "warscrap/2000",
+    "neutronium/700",
+    "singularium/320",
+    "identitum/450",
+    "synapse-omnimetal/280",
+    "synapse-duranium/560"
+   ]
+  },
+  {
+   "unit": "synapse-amalgam",
+   "time": 36000,
+   "requirements": [
+    "silicon/18000",
+    "phase-fabric/5000",
+    "warscrap/3500",
+    "neutronium/1100",
+    "singularium/520",
+    "identitum/800",
+    "titan-core/3",
+    "synapse-omnimetal/440",
+    "synapse-duranium/880"
+   ]
+  },
+  {
+   "unit": "synapse-worldforge",
+   "time": 43200,
+   "requirements": [
+    "silicon/24000",
+    "phase-fabric/6500",
+    "warscrap/3000",
+    "neutronium/1500",
+    "singularium/700",
+    "identitum/1200",
+    "titan-core/5",
+    "synapse-omnimetal/600",
+    "synapse-duranium/1200"
+   ]
+  },
+  {
+   "unit": "synapse-warhammer",
+   "time": 25920,
+   "requirements": [
+    "silicon/11000",
+    "surge-alloy/3600",
+    "warscrap/2600",
+    "neutronium/600",
+    "singularium/280",
+    "identitum/380",
+    "synapse-omnimetal/240",
+    "synapse-duranium/480"
+   ]
+  },
+  {
+   "unit": "synapse-paragrim",
+   "time": 27000,
+   "requirements": [
+    "silicon/12000",
+    "surge-alloy/3800",
+    "warscrap/2600",
+    "neutronium/650",
+    "singularium/300",
+    "identitum/400",
+    "synapse-omnimetal/260",
+    "synapse-duranium/520"
+   ]
+  },
+  {
+   "unit": "synapse-ice-mage",
+   "time": 25920,
+   "requirements": [
+    "silicon/12000",
+    "surge-alloy/3800",
+    "warscrap/2600",
+    "neutronium/650",
+    "singularium/300",
+    "identitum/400",
+    "synapse-omnimetal/260",
+    "synapse-duranium/520"
+   ]
+  },
+  {
+   "unit": "synapse-radiance",
+   "time": 25920,
+   "requirements": [
+    "silicon/12000",
+    "surge-alloy/3800",
+    "warscrap/2600",
+    "neutronium/650",
+    "singularium/300",
+    "identitum/400",
+    "synapse-omnimetal/260",
+    "synapse-duranium/520"
+   ]
+  },
+  {
+   "unit": "synapse-burning-god",
+   "time": 28800,
+   "requirements": [
+    "silicon/14000",
+    "surge-alloy/4200",
+    "warscrap/3000",
+    "neutronium/800",
+    "singularium/360",
+    "magmatite/2400",
+    "blood/1500",
+    "synapse-omnimetal/320",
+    "synapse-duranium/640"
+   ]
+  },
+  {
+   "unit": "synapse-apache",
+   "time": 21600,
+   "requirements": [
+    "silicon/12000",
+    "titanium/9000",
+    "plastanium/3000",
+    "surge-alloy/2400",
+    "warscrap/1800",
+    "neutronium/600",
+    "synapse-omnimetal/240",
+    "synapse-duranium/480"
+   ]
+  },
+  {
+   "unit": "synapse-culmination",
+   "time": 72000,
+   "requirements": [
+    "silicon/60000",
+    "surge-alloy/24000",
+    "plastanium/20000",
+    "phase-fabric/16000",
+    "warscrap/12000",
+    "neutronium/6000",
+    "singularium/3000",
+    "titan-core/400",
+    "blood/5000",
+    "synapse-omnimetal/2400",
+    "synapse-duranium/4800"
+   ]
+  }
+ ],
+ "consumes": {
+  "power": 60.0
+ },
+ "scaledHealth": 160,
+ "armor": 16,
+ "configurable": true,
+ "ambientSound": "loopPulse",
+ "ambientSoundVolume": 0.12,
+ "payloadSpeed": 0,
+ "description": "Summons boss units: one-of-a-kind war machines that belong to no unit line. They arrive as Guardians (the Boss status). Tap it to pick a boss, deliver the resources and give it power.\n\nBosses: Warmonger, Harbinger, Amalgam, Worldforge, Warhammer, Paragrim, Ice-Mage, Radiance."
+}

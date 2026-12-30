@@ -1,0 +1,13 @@
+{
+ "name": "Key Controller",
+ "description": "Ties a key to a block. Select it, tap the block to hook up, and pick a key. The key makes that block do its basic job once: [accent]a turret fires one shot or burst, a piston pushes, a door opens, a factory or conveyor stops or starts, a mine goes off[]. Works on vehicles and on the ground. A turret on a key no longer fires by itself while you drive.",
+ "size": 1,
+ "requirements": [
+  "copper/20",
+  "lead/20",
+  "silicon/15"
+ ],
+ "health": 120,
+ "category": "units",
+ "research": "synapse-vehicle-core"
+}

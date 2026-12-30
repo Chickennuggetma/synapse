@@ -1,0 +1,76 @@
+{
+ "name": "Thornmaw",
+ "description": "A spined pack predator. Thornmaws hunt in threes and attack anything that comes near. Its bite makes you bleed. Drops hemocrystal.",
+ "health": 620,
+ "armor": 3,
+ "speed": 0.85,
+ "hitSize": 9.2,
+ "outlineColor": "1c1410",
+ "healColor": "9ee08a",
+ "deathSound": "explosionCrawler",
+ "immunities": [],
+ "weapons": [
+  {
+   "name": "wild-bite",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 32,
+   "rotate": false,
+   "shootCone": 40,
+   "shootSound": "shootSap",
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 30,
+    "damage": 32.3,
+    "width": 8,
+    "serrations": 4,
+    "fromColor": "f2e2c8",
+    "toColor": "8a1c28",
+    "shootEffect": "shootSmall",
+    "hitEffect": "hitBulletColor",
+    "status": "synapse-bleeding",
+    "statusDuration": 180
+   }
+  }
+ ],
+ "targetAir": true,
+ "targetGround": true,
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.012
+  }
+ ],
+ "canBoost": false,
+ "useUnitCap": false,
+ "itemCapacity": 0,
+ "mineTier": -1,
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 10,
+   "length": 20.16,
+   "lifetime": 45,
+   "sizeFrom": 2.8800000000000003,
+   "sizeTo": 0,
+   "colorFrom": "8a1c28",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "type": "legs",
+ "legCount": 4,
+ "legLength": 19,
+ "legBaseOffset": 4,
+ "legMoveSpace": 1.2,
+ "legSpeed": 0.25,
+ "legExtension": -2,
+ "legPairOffset": 2,
+ "hovering": true,
+ "allowLegStep": false,
+ "rotateSpeed": 3,
+ "drag": 0.1,
+ "groundLayer": 74,
+ "stepSound": "stepMud"
+}

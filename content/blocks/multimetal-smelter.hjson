@@ -1,0 +1,45 @@
+{
+  "type": "GenericCrafter",
+  "name": "Multimetal Smelter",
+  "size": 2,
+  "category": "crafting",
+  "research": "graphite-press",
+  "requirements": [
+    "copper/60",
+    "lead/50",
+    "graphite/30",
+    "titanium/25"
+  ],
+  "craftTime": 60,
+  "outputItem": "multimetal/2",
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 12,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "fireSmoke",
+  "updateEffectChance": 0.03,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.05,
+  "scaledHealth": 50,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      "DrawDefault",
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffb48a"
+      }
+    ]
+  },
+  "consumes": {
+    "power": 0.5,
+    "items": {
+      "items": [
+        "copper/2",
+        "lead/2",
+        "titanium/1"
+      ]
+    }
+  },
+  "description": "Folds copper, lead and titanium into Multimetal, the laminated alloy that Industrial factories and Multifactories are built from."
+}

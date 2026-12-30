@@ -1,0 +1,14 @@
+{
+  "name": "Thunderlance",
+  "category": "turret",
+  "research": "synapse-fulgur",
+  "requirements": [
+    "copper/500",
+    "lead/400",
+    "silicon/400",
+    "titanium/250",
+    "plastanium/120",
+    "surge-alloy/60"
+  ],
+  "description": "Thunderlance of the Arc line: the Lancer's own ammo at 2.2x damage and 2.2x fire rate, 371 range, 2.2x health. Ammo bonuses (fire rate, ammo per item, extra range) are 3x as large. Turns a little slower."
+}

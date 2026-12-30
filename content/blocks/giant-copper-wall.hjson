@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Giant Copper Wall",
+  "size": 5,
+  "category": "defense",
+  "research": "synapse-massive-copper-wall",
+  "requirements": [
+    "copper/199"
+  ],
+  "health": 18933,
+  "armor": 11,
+  "buildCostMultiplier": 0.533,
+  "description": "A 5\u00d75 copper wall. The odd size between Massive and Colossal, for walls with a centre tile."
+}

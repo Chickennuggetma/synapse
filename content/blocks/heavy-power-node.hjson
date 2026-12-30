@@ -1,0 +1,16 @@
+{
+  "name": "Heavy Power Node",
+  "size": 2,
+  "category": "power",
+  "research": "power-node-large",
+  "requirements": [
+    "lead/24",
+    "titanium/12",
+    "silicon/10",
+    "plastanium/6"
+  ],
+  "laserRange": 36,
+  "maxNodes": 28,
+  "scaledHealth": 120,
+  "description": "A power node with a reach of 36 blocks that links up to 28 blocks. A dynamo in its base makes a little power of its own: 15 power/s."
+}

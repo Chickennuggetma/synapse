@@ -1,0 +1,17 @@
+{
+  "type": "Wall",
+  "name": "Spar Vein",
+  "size": 1,
+  "health": 220,
+  "armor": 2,
+  "solid": false,
+  "underBullets": true,
+  "description": "Living vein of The Spar. Carries nutrients from corrupted ore to the colony. Units walk over it; it can be shot or crushed.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

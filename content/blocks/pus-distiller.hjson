@@ -1,0 +1,33 @@
+{
+  "type": "GenericCrafter",
+  "name": "Pus Distiller",
+  "description": "Boils Spar Pus down into oil, leaving spore pods behind.",
+  "size": 2,
+  "category": "crafting",
+  "buildVisibility": "shown",
+  "health": 640,
+  "craftTime": 90,
+  "hasPower": true,
+  "hasLiquids": true,
+  "hasItems": true,
+  "consumes": {
+    "liquid": {
+      "liquid": "synapse-spar-pus",
+      "amount": 0.25
+    },
+    "power": 1.0
+  },
+  "research": "spore-press",
+  "itemCapacity": 20,
+  "liquidCapacity": 60,
+  "updateEffect": "none",
+  "craftEffect": "none",
+  "requirements": [
+    "copper/60",
+    "lead/50",
+    "silicon/40",
+    "graphite/30"
+  ],
+  "outputItem": "spore-pod/1",
+  "outputLiquid": "oil/0.15"
+}

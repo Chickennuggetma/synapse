@@ -1,0 +1,32 @@
+{
+ "type": "GenericCrafter",
+ "name": "Multimetal Packer",
+ "size": 1,
+ "category": "crafting",
+ "research": "synapse-multimetal-smelter",
+ "requirements": [
+  "copper/35",
+  "lead/30",
+  "graphite/20",
+  "titanium/10"
+ ],
+ "craftTime": 60,
+ "outputItem": "multimetal-block/1",
+ "hasPower": true,
+ "hasItems": true,
+ "itemCapacity": 20,
+ "craftEffect": "pulverizeMedium",
+ "scaledHealth": 60,
+ "drawer": {
+  "type": "DrawDefault"
+ },
+ "consumes": {
+  "power": 0.4,
+  "items": {
+   "items": [
+    "multimetal/5"
+   ]
+  }
+ },
+ "description": "Presses five Multimetal into one Multimetal Block. Factories only take Multimetal in blocks: they use it in place of whatever they are short of."
+}

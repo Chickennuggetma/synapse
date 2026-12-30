@@ -1,0 +1,12 @@
+{
+ "name": "Medium Ballast",
+ "description": "Dead weight, low down. Keeps a tall vehicle or a big gun from tipping, at the price of speed.",
+ "size": 2,
+ "requirements": [
+  "lead/160",
+  "copper/40"
+ ],
+ "health": 1200,
+ "category": "units",
+ "research": "synapse-vehicle-ballast"
+}

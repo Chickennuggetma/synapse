@@ -1,0 +1,47 @@
+{
+  "type": "GenericCrafter",
+  "name": "Wreck Recaster",
+  "category": "crafting",
+  "research": "pulverizer",
+  "requirements": [
+    "copper/300",
+    "lead/250",
+    "graphite/160",
+    "titanium/140",
+    "silicon/120"
+  ],
+  "craftTime": 150,
+  "outputItem": "warscrap/1",
+  "itemCapacity": 30,
+  "hasPower": true,
+  "craftEffect": "pulverizeMedium",
+  "updateEffect": "pulverizeSmall",
+  "consumes": {
+    "power": 3.0,
+    "items": {
+      "items": [
+        "scrap/6",
+        "thorium/1"
+      ]
+    }
+  },
+  "description": "Shreds scrap and casts it round a thorium spine: a poor copy of real Warscrap, and slow. The battlefield pays far better - every enemy machine you destroy sends its wreckage straight to your core.",
+  "size": 3,
+  "scaledHealth": 90,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "ffb070",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  }
+}

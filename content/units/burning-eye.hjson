@@ -1,0 +1,48 @@
+{
+  "name": "Burning Eye",
+  "flying": true,
+  "health": 30000,
+  "armor": 25,
+  "speed": 2.4,
+  "accel": 0.08,
+  "drag": 0.04,
+  "hitSize": 26,
+  "engineSize": 0,
+  "circleTarget": true,
+  "itemCapacity": 0,
+  "range": 260,
+  "playerControllable": false,
+  "immunities": [
+    "burning",
+    "melting"
+  ],
+  "deathExplosionEffect": "blastExplosion",
+  "description": "A lesser eye of the Burning God. It hunts what its master points at.",
+  "weapons": [
+    {
+      "name": "burning-eye-bolt",
+      "x": 0,
+      "y": 0,
+      "mirror": false,
+      "rotate": true,
+      "rotateSpeed": 10,
+      "reload": 45,
+      "shootSound": "shootLaser",
+      "bullet": {
+        "type": "LaserBoltBulletType",
+        "speed": 6,
+        "lifetime": 46,
+        "damage": 320,
+        "width": 3,
+        "height": 12,
+        "frontColor": "fff0c0",
+        "backColor": "ff5a1e",
+        "status": "burning",
+        "statusDuration": 120,
+        "collidesAir": true,
+        "hitEffect": "hitLaser",
+        "despawnEffect": "hitLaser"
+      }
+    }
+  ]
+}

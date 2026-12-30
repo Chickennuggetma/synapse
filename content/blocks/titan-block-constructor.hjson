@@ -1,0 +1,23 @@
+{
+  "type": "Constructor",
+  "name": "Titan Block Constructor",
+  "size": 8,
+  "category": "units",
+  "research": "synapse-heavy-block-constructor",
+  "requirements": [
+    "silicon/230",
+    "titanium/230",
+    "thorium/173",
+    "plastanium/86"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 14.4
+  },
+  "minBlockSize": 1,
+  "maxBlockSize": 8,
+  "buildSpeed": 4,
+  "scaledHealth": 130,
+  "armor": 4,
+  "description": "Assembles any block up to 8x8, such as reconstructors, large turrets and factories, as a payload."
+}

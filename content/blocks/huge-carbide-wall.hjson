@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Huge Carbide Wall",
+  "size": 3,
+  "category": "defense",
+  "research": "carbide-wall-large",
+  "requirements": [
+    "thorium/59",
+    "carbide/59"
+  ],
+  "health": 10692,
+  "armor": 18,
+  "buildCostMultiplier": 0.8,
+  "description": "A 3\u00d73 carbide wall, between the Large and Colossal sizes. A little tougher per tile than smaller walls."
+}

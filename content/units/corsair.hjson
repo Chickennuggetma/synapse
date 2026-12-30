@@ -1,0 +1,59 @@
+{
+ "type": "hover",
+ "name": "Corsair",
+ "description": "[lightgray]Role:[] [#74aeff]Raider[] - fast, crosses water, double damage to buildings. [lightgray]Weak:[] a thin hull; piercing shots.\n\nNo guns: a blade on its bow that slides out when enemies are near, and a dash ([accent]Shift[]) that cuts through whatever it meets for heavy damage.\n[green]Strength:[] Evasive: 25% chance to dodge a hit while moving fast.\n[scarlet]Weakness:[] Hull breach: +35% damage from piercing shots and railguns.\n\n[accent]Slipstream:[] at speed it rams what stands in its way and leaves a wake that carries hover units behind it along faster.",
+ "health": 1600,
+ "armor": 6,
+ "speed": 2.1,
+ "hitSize": 21.2,
+ "rotateSpeed": 4.2,
+ "accel": 0.1,
+ "drag": 0.08,
+ "hovering": true,
+ "canDrown": false,
+ "shadowElevation": 0.12,
+ "useEngineElevation": false,
+ "engineOffset": 10.12,
+ "engineSize": 2.5,
+ "outlineColor": "565666",
+ "itemCapacity": 0,
+ "research": "synapse-cutter",
+ "weapons": [
+  {
+   "name": "corsair-aim",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 20,
+   "reload": 90,
+   "shootCone": 25,
+   "shootSound": "none",
+   "display": false,
+   "bullet": {
+    "type": "BulletType",
+    "speed": 0.1,
+    "lifetime": 2,
+    "damage": 0,
+    "rangeOverride": 120,
+    "collides": false,
+    "collidesTiles": false,
+    "collidesGround": false,
+    "hittable": false,
+    "absorbable": false,
+    "keepVelocity": false,
+    "shootEffect": "none",
+    "smokeEffect": "none",
+    "hitEffect": "none",
+    "despawnEffect": "none"
+   }
+  }
+ ],
+ "requirements": {
+  "block": "multiplicative-reconstructor",
+  "previous": "cutter"
+ },
+ "deathSound": "explosion-small",
+ "faceTarget": true,
+ "omniMovement": true
+}

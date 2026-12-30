@@ -1,0 +1,104 @@
+{
+ "type": "naval",
+ "name": "Spar Tidemother",
+ "speed": 0.42,
+ "hitSize": 132,
+ "health": 110000,
+ "armor": 30,
+ "rotateSpeed": 3.0,
+ "accel": 0.3,
+ "drag": 0.14,
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "explosionCrawler",
+ "description": "A lion's mane jelly as wide as a harbour. Every arm stings, holds and pulls. It gives birth to eels and sirens.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 130,
+   "rotate": true,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 180,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 233.7,
+    "damage": 24804.8,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  },
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 200,
+   "rotate": true,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 436.2,
+    "damage": 9540.3,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "spar-eel",
+   "spawnTime": 300,
+   "spawnX": 0,
+   "spawnY": -40
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "spar-siren",
+   "spawnTime": 1200,
+   "spawnX": 0,
+   "spawnY": -40
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 96.0,
+   "lifetime": 50,
+   "sizeFrom": 12.8,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "faceTarget": false,
+ "trailLength": 21,
+ "waveTrailX": 33.0,
+ "waveTrailY": -45.0,
+ "trailScl": 3.3,
+ "engineSize": 0
+}

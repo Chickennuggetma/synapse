@@ -1,0 +1,14 @@
+{
+ "name": "Large Propeller",
+ "description": "Pushes the way it points, on land, on water and in the air, without needing grip. Needs energy. [lightgray]Uses up to 180 power a second.[]",
+ "size": 3,
+ "requirements": [
+  "titanium/180",
+  "silicon/108",
+  "graphite/72"
+ ],
+ "health": 1350,
+ "category": "units",
+ "rotate": true,
+ "research": "synapse-vehicle-propeller-2"
+}

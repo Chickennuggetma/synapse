@@ -1,0 +1,31 @@
+{
+  "type": "PayloadMassDriver",
+  "name": "Payload Catapult",
+  "size": 5,
+  "category": "units",
+  "research": "mass-driver",
+  "requirements": [
+    "silicon/135",
+    "titanium/135",
+    "graphite/90",
+    "copper/135"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 3.2
+  },
+  "range": 2000,
+  "maxPayloadSize": 4.5,
+  "reload": 130,
+  "chargeTime": 100,
+  "length": 18.54,
+  "grabWidth": 13.33,
+  "grabHeight": 4.58,
+  "rotateSpeed": 3.12,
+  "knockback": 8.333333333333334,
+  "shake": 6,
+  "scaledHealth": 120,
+  "armor": 3,
+  "fogRadius": 6,
+  "description": "Launches payloads up to 4.5\u00d74.5 (blocks or whole units) to another Payload Catapult up to 250 blocks away. Link two by tapping one and then the other."
+}

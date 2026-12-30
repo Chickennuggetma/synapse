@@ -1,0 +1,70 @@
+{
+ "type": "hover",
+ "name": "Skiff",
+ "description": "[lightgray]Role:[] [#74aeff]Raider[] - fast, crosses water, double damage to buildings. [lightgray]Weak:[] a thin hull; piercing shots.\n\nA light skimmer with one homing pistol. It rams: running into an enemy at speed hurts it.\n[green]Strength:[] Evasive: 25% chance to dodge a hit while moving fast.\n[scarlet]Weakness:[] Hull breach: +35% damage from piercing shots and railguns.\n\n[accent]Slipstream:[] at speed it rams what stands in its way and leaves a wake that carries hover units behind it along faster.",
+ "health": 220,
+ "armor": 1,
+ "speed": 2.4,
+ "hitSize": 11.7,
+ "rotateSpeed": 5.0,
+ "accel": 0.1,
+ "drag": 0.08,
+ "hovering": true,
+ "canDrown": false,
+ "shadowElevation": 0.12,
+ "useEngineElevation": false,
+ "engineOffset": 8.77,
+ "engineSize": 2.1,
+ "outlineColor": "565666",
+ "itemCapacity": 0,
+ "research": "flare",
+ "weapons": [
+  {
+   "name": "skiff-homing",
+   "x": 0.0,
+   "y": -4.95,
+   "mirror": false,
+   "alternate": false,
+   "rotate": true,
+   "rotateSpeed": 9,
+   "reload": 22,
+   "shootY": 3.75,
+   "recoil": 0.6,
+   "shootSound": "energy-pistol-shot",
+   "shootSoundVolume": 0.3,
+   "inaccuracy": 3,
+   "bullet": {
+    "backColor": "3f6fc8",
+    "frontColor": "e2fbff",
+    "hitColor": "74aeff",
+    "type": "BasicBulletType",
+    "damage": 14,
+    "speed": 5.5,
+    "lifetime": 42,
+    "width": 5,
+    "height": 7,
+    "homingPower": 0.1,
+    "homingRange": 90,
+    "trailColor": "74aeff",
+    "trailLength": 5,
+    "trailWidth": 1.3,
+    "hitEffect": "hitBulletColor",
+    "shootEffect": "shootSmallColor",
+    "smokeEffect": "shootSmallSmoke",
+    "buildingDamageMultiplier": 1.5
+   }
+  }
+ ],
+ "requirements": {
+  "block": "ground-factory",
+  "requirements": [
+   "silicon/20",
+   "lead/11",
+   "metaglass/5"
+  ],
+  "time": 1200
+ },
+ "deathSound": "explosion-small",
+ "faceTarget": true,
+ "omniMovement": true
+}

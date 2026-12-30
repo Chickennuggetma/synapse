@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Spar Node",
+  "size": 2,
+  "health": 4200,
+  "armor": 6,
+  "description": "A bud of The Spar grown on corrupted ore. It digests biomass and grows new Spar organisms.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

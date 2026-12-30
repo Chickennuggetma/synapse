@@ -1,0 +1,47 @@
+{
+  "type": "Separator",
+  "name": "Titanic Isotope Centrifuge",
+  "category": "crafting",
+  "research": "synapse-isotope-centrifuge",
+  "requirements": [
+    "titanium/7000",
+    "silicon/6000",
+    "thorium/5200",
+    "plastanium/2400",
+    "metaglass/3000",
+    "surge-alloy/1280"
+  ],
+  "craftTime": 3.75,
+  "itemCapacity": 160,
+  "hasPower": true,
+  "hasLiquids": true,
+  "liquidCapacity": 960,
+  "results": [
+    "titanium/8",
+    "thorium/10",
+    "synapse-neutronium/30",
+    "plastanium/12",
+    "phase-fabric/12",
+    "surge-alloy/10",
+    "synapse-blastanium/6",
+    "synapse-singularium/4"
+  ],
+  "ambientSound": "centrifuge-genesis",
+  "ambientSoundVolume": 0.07,
+  "consumes": {
+    "power": 57.6,
+    "items": {
+      "items": [
+        "thorium/2"
+      ]
+    },
+    "liquid": {
+      "liquid": "cryofluid",
+      "amount": 3.2
+    }
+  },
+  "description": "Titanic Isotope Centrifuge: 12\u00d712. Rolls 16\u00d7 as many results for 16\u00d7 the input, and almost all of them are rare: Neutronium, plastanium, phase fabric, surge alloy, blastanium, and a little Singularium. Sort the outputs, or it clogs.",
+  "size": 12,
+  "scaledHealth": 150,
+  "armor": 6
+}

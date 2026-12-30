@@ -1,0 +1,57 @@
+{
+ "type": "GenericCrafter",
+ "name": "Omni Forge",
+ "size": 3,
+ "category": "crafting",
+ "research": "synapse-multimetal-smelter",
+ "requirements": [
+  "multimetal/150",
+  "lead/200",
+  "silicon/150",
+  "thorium/100",
+  "plastanium/60",
+  "surge-alloy/40"
+ ],
+ "craftTime": 180,
+ "outputItem": "omnimetal/4",
+ "hasPower": true,
+ "hasItems": true,
+ "itemCapacity": 30,
+ "craftEffect": "smeltsmoke",
+ "updateEffect": "fireSmoke",
+ "updateEffectChance": 0.03,
+ "ambientSound": "loopSmelter",
+ "ambientSoundVolume": 0.06,
+ "scaledHealth": 70,
+ "drawer": {
+  "type": "DrawMulti",
+  "drawers": [
+   {
+    "type": "DrawDefault"
+   },
+   {
+    "type": "DrawGlowRegion",
+    "suffix": "-glow",
+    "color": "f0e6ff",
+    "alpha": 0.7,
+    "glowScale": 6,
+    "glowIntensity": 0.5
+   }
+  ]
+ },
+ "consumes": {
+  "power": 5,
+  "items": {
+   "items": [
+    "copper/8",
+    "lead/8",
+    "titanium/6",
+    "thorium/4",
+    "plastanium/2",
+    "surge-alloy/2",
+    "multimetal-block/1"
+   ]
+  }
+ },
+ "description": "Fuses copper, lead, titanium, thorium, plastanium, surge alloy and a Multimetal Block into OmniMetal, the one material every factory accepts."
+}

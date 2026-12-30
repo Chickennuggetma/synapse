@@ -1,0 +1,9 @@
+{
+  "name": "Duranium",
+  "color": "6fd3ea",
+  "cost": 3.0,
+  "hardness": 8,
+  "research": "synapse-singularium",
+  "description": "A dense, cold-forged alloy that the Genesis Centrifuge squeezes out of thorium. Duranium shrugs off impacts that shatter surge alloy.\n\n[accent]Used for:[] Duranium walls, duranium slug ammunition and the Fortress line.",
+  "charge": 0.2
+}

@@ -1,0 +1,49 @@
+{
+ "name": "Skitter",
+ "description": "A bomb on tiny legs. [accent]Pounce:[] jumps the last few blocks onto its target. The blast jolts whatever survives and slows it.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Ground Reconstructor.[]",
+ "type": "mech",
+ "health": 70,
+ "speed": 1.15,
+ "hitSize": 6,
+ "controller": "SuicideAI",
+ "targetAir": false,
+ "range": 30,
+ "mechSideSway": 0.2,
+ "weapons": [
+  {
+   "name": "",
+   "shootOnDeath": true,
+   "reload": 24,
+   "shootCone": 180,
+   "ejectEffect": "none",
+   "shootSound": "explosion",
+   "shootSoundVolume": 0.4,
+   "x": 0,
+   "shootY": 0,
+   "mirror": false,
+   "bullet": {
+    "type": "BulletType",
+    "collidesTiles": false,
+    "collides": false,
+    "rangeOverride": 22,
+    "hitEffect": "pulverize",
+    "speed": 0,
+    "splashDamageRadius": 30,
+    "instantDisappear": true,
+    "splashDamage": 34,
+    "killShooter": true,
+    "hittable": false,
+    "collidesAir": true,
+    "status": "electrified",
+    "statusDuration": 90
+   }
+  }
+ ],
+ "outlineColor": "565666",
+ "research": "synapse-micro-fabricator",
+ "researchCostMultiplier": 0.5,
+ "outlineRadius": 2,
+ "deathSound": "explosion-small",
+ "softShadowScl": 0.45,
+ "itemCapacity": 0
+}

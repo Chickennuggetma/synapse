@@ -1,0 +1,49 @@
+{
+  "size": 3,
+  "category": "turret",
+  "targetAir": true,
+  "targetGround": true,
+  "shootY": 13.1,
+  "outlineColor": "3f414c",
+  "shootCone": 10,
+  "coolantMultiplier": 1.5,
+  "name": "Oracle",
+  "research": "synapse-longwatch",
+  "requirements": [
+    "lead/120",
+    "silicon/200",
+    "titanium/120",
+    "plastanium/60",
+    "surge-alloy/40"
+  ],
+  "scaledHealth": 160,
+  "range": 330,
+  "reload": 40,
+  "rotateSpeed": 7,
+  "inaccuracy": 0,
+  "recoil": 1.2,
+  "shootSound": "oracle-shot",
+  "consumes": {
+    "power": 5
+  },
+  "shootType": {
+    "type": "BasicBulletType",
+    "speed": 6,
+    "damage": 150,
+    "lifetime": 59.4,
+    "width": 6,
+    "height": 14,
+    "collidesAir": true,
+    "frontColor": "e8fff6",
+    "backColor": "3eb89a",
+    "trailColor": "3eb89a",
+    "trailLength": 8,
+    "trailWidth": 2,
+    "hitEffect": "hitLaser",
+    "despawnEffect": "hitLaser",
+    "buildingDamageMultiplier": 0.3,
+    "sprite": "synapse-proj-tracer"
+  },
+  "description": "A marksman that studies the enemy. For every enemy unit type it learns which way those units move while its shots are in flight - the dodging their neural brains have learned - and aims where they will be. What it learns is kept for every save, like the enemy brains. 41 blocks.",
+  "shootSoundVolume": 0.45
+}

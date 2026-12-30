@@ -1,0 +1,52 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Melter",
+  "size": 7,
+  "category": "crafting",
+  "research": "melter",
+  "requirements": [
+    "lead/1800",
+    "graphite/1620",
+    "silicon/1080",
+    "titanium/900",
+    "thorium/540",
+    "plastanium/270"
+  ],
+  "craftTime": 10,
+  "outputLiquid": {
+    "liquid": "slag",
+    "amount": 17.5
+  },
+  "outputsLiquid": true,
+  "hasLiquids": true,
+  "hasPower": true,
+  "liquidCapacity": 7000,
+  "itemCapacity": 100,
+  "consumes": {
+    "power": 21.0,
+    "items": {
+      "items": [
+        "scrap/25"
+      ]
+    }
+  },
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawRegion",
+        "suffix": "-bottom"
+      },
+      {
+        "type": "DrawLiquidTile",
+        "drawLiquid": "slag"
+      },
+      {
+        "type": "DrawDefault"
+      }
+    ]
+  },
+  "scaledHealth": 135,
+  "armor": 6,
+  "description": "A bigger, more powerful Melter. Melts 150 scrap per second into 1050 slag per second (3.50× the slag of 25 Melters). Enough to feed the higher-tier Disassemblers. The only upgraded tier of this factory, built to be far more efficient than anything before it."
+}

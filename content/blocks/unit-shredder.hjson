@@ -1,0 +1,26 @@
+{
+  "type": "PowerGenerator",
+  "name": "Unit Shredder",
+  "size": 8,
+  "category": "power",
+  "research": "synapse-surge-discharge-reactor",
+  "description": "Feed it units by payload conveyor (or order units to enter it). It grinds them up and turns everything they cost to build into power: the more expensive the unit, the longer it runs. Outputs up to 12,000 power per second while it has stored energy.",
+  "requirements": [
+    "copper/2700",
+    "lead/2250",
+    "silicon/1800",
+    "titanium/1620",
+    "thorium/1350",
+    "plastanium/720",
+    "surge-alloy/540"
+  ],
+  "powerProduction": 200,
+  "acceptsPayload": true,
+  "outputsPayload": false,
+  "solid": true,
+  "update": true,
+  "ambientSound": "loopDrill",
+  "ambientSoundVolume": 0.2,
+  "scaledHealth": 120,
+  "armor": 10
+}

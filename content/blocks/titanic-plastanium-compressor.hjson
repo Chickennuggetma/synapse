@@ -1,0 +1,69 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Plastanium Compressor",
+  "size": 8,
+  "category": "crafting",
+  "research": "plastanium-compressor",
+  "requirements": [
+    "silicon/1728",
+    "lead/2484",
+    "graphite/1296",
+    "titanium/1728",
+    "plastanium/900",
+    "thorium/900",
+    "phase-fabric/540",
+    "surge-alloy/540"
+  ],
+  "craftTime": 60,
+  "consumes": {
+    "items": {
+      "items": [
+        "titanium/32"
+      ]
+    },
+    "power": 25.92,
+    "liquid": {
+      "liquid": "oil",
+      "amount": 4.0
+    }
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 114,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawFade",
+        "x": 14.08,
+        "y": 14.08
+      },
+      {
+        "type": "DrawFade",
+        "x": 14.08,
+        "y": -14.08
+      },
+      {
+        "type": "DrawFade",
+        "x": -14.08,
+        "y": 14.08
+      },
+      {
+        "type": "DrawFade",
+        "x": -14.08,
+        "y": -14.08
+      }
+    ]
+  },
+  "scaledHealth": 135,
+  "armor": 6,
+  "outputItem": "plastanium/56",
+  "hasLiquids": true,
+  "liquidCapacity": 960,
+  "craftEffect": "formsmoke",
+  "updateEffect": "plasticburn",
+  "description": "A plastanium refinery. It needs a river of oil to stay fed. Consumes 32 titanium per cycle and produces 56 plastanium: 3.50× the output of 16 plastanium compressors. The only upgraded tier of this factory, built to be far more efficient than anything before it."
+}

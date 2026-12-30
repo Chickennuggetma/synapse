@@ -1,0 +1,19 @@
+{
+  "type": "Wall",
+  "name": "Warden Wall",
+  "size": 2,
+  "category": "defense",
+  "research": "synapse-titanic-identitum-wall",
+  "requirements": [
+    "synapse-neutronium/24",
+    "plastanium/24",
+    "surge-alloy/16"
+  ],
+  "health": 60000,
+  "armor": 60,
+  "insulated": true,
+  "absorbLasers": true,
+  "flashHit": true,
+  "buildCostMultiplier": 1.2,
+  "description": "Neutronium-plated wall for the Ascendant era. Ablative plating: no single hit takes more than [accent]1% of the wall[] and it loses at most [accent]6% a second[] however much fire it takes. Absorbs lasers."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Volley",
+  "category": "turret",
+  "research": "synapse-quartet",
+  "requirements": [
+    "copper/150",
+    "graphite/80",
+    "silicon/50"
+  ],
+  "description": "Volley of the Duo line: the Duo's own ammo at 2.2x damage and 2.2x fire rate, 248 range, 2.2x health. Ammo bonuses (fire rate, ammo per item, extra range) are 3x as large. Turns a little slower."
+}

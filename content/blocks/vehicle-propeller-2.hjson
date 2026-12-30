@@ -1,0 +1,14 @@
+{
+ "name": "Medium Propeller",
+ "description": "Pushes the way it points, on land, on water and in the air, without needing grip. Needs energy. [lightgray]Uses up to 80 power a second.[]",
+ "size": 2,
+ "requirements": [
+  "titanium/80",
+  "silicon/48",
+  "graphite/32"
+ ],
+ "health": 600,
+ "category": "units",
+ "rotate": true,
+ "research": "synapse-vehicle-propeller"
+}

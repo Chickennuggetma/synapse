@@ -1,0 +1,19 @@
+{
+  "type": "CoreBlock",
+  "name": "Colossal Spar Heart",
+  "size": 4,
+  "health": 900000,
+  "armor": 46,
+  "unitType": "mono",
+  "itemCapacity": 0,
+  "unitCapModifier": 120,
+  "isFirstTier": false,
+  "description": "A heart grown a shell of bone. It can grow hierarchs.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

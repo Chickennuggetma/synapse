@@ -1,0 +1,20 @@
+{
+  "type": "Battery",
+  "name": "Titanic Battery",
+  "size": 8,
+  "category": "power",
+  "research": "synapse-colossal-battery",
+  "requirements": [
+    "lead/1500",
+    "silicon/1000",
+    "surge-alloy/400",
+    "phase-fabric/200",
+    "plastanium/400"
+  ],
+  "consumes": {
+    "powerBuffered": 6000000
+  },
+  "baseExplosiveness": 4,
+  "scaledHealth": 40,
+  "description": "Stores 6,000,000 power."
+}

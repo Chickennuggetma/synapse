@@ -1,0 +1,107 @@
+{
+ "name": "Pebble",
+ "description": "[lightgray]Role:[] [#ffa1c6]Burrower[] - digs under walls and shots and breaks out below the enemy. [lightgray]Weak:[] aircraft; it stands still for a moment before it digs and after it comes up.\n\nA pocket-sized digger that hunts in packs. [accent]Ambush:[] it comes up right under the feet of what it hunts and bites. [accent]Shift[] (or the Dig button on mobile) digs it in.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Ground Reconstructor.[]",
+ "health": 140,
+ "armor": 1,
+ "speed": 0.85,
+ "hitSize": 7,
+ "rotateSpeed": 5,
+ "drag": 0.12,
+ "accel": 0.12,
+ "range": 62,
+ "maxRange": 62,
+ "outlineColor": "565666",
+ "outlineRadius": 2,
+ "omniMovement": true,
+ "rotateMoveFirst": false,
+ "squareShape": false,
+ "envDisabled": 0,
+ "itemCapacity": 0,
+ "crushDamage": 0,
+ "treadEffect": "none",
+ "tankMoveVolume": 0,
+ "softShadowScl": 0.9,
+ "weapons": [
+  {
+   "name": "",
+   "x": 0,
+   "y": 2.5,
+   "mirror": false,
+   "top": false,
+   "rotate": false,
+   "reload": 33,
+   "shootCone": 25,
+   "inaccuracy": 3,
+   "shootY": 0,
+   "recoil": 0,
+   "shake": 0,
+   "shootSound": "shootAtrax",
+   "shootSoundVolume": 0.5,
+   "bullet": {
+    "type": "BasicBulletType",
+    "sprite": "synapse-burrow-shard0",
+    "damage": 8,
+    "speed": 4,
+    "lifetime": 15.5,
+    "width": 5,
+    "height": 8,
+    "shrinkY": 0,
+    "shrinkX": 0,
+    "hitSize": 4,
+    "frontColor": "ffffff",
+    "backColor": "ffffff",
+    "trailColor": "ffa1c6",
+    "trailLength": 5,
+    "trailWidth": 0.7,
+    "hitColor": "ffa1c6",
+    "hitEffect": [
+     {
+      "type": "ParticleEffect",
+      "particles": 4,
+      "length": 15,
+      "lifetime": 20,
+      "sizeFrom": 1.65,
+      "sizeTo": 0,
+      "colorFrom": "ffd9e8",
+      "colorTo": "b45b86",
+      "cone": 360,
+      "interp": "pow3Out"
+     }
+    ],
+    "despawnEffect": [
+     {
+      "type": "ParticleEffect",
+      "particles": 3,
+      "length": 10.5,
+      "lifetime": 16,
+      "sizeFrom": 1.5,
+      "sizeTo": 0,
+      "colorFrom": "ffd9e8",
+      "colorTo": "b45b86",
+      "cone": 360,
+      "interp": "pow3Out"
+     }
+    ],
+    "shootEffect": [
+     {
+      "type": "ParticleEffect",
+      "particles": 3,
+      "length": 9.0,
+      "lifetime": 14,
+      "sizeFrom": 1.5,
+      "sizeTo": 0,
+      "colorFrom": "ffd9e8",
+      "colorTo": "b45b86",
+      "cone": 360,
+      "interp": "pow3Out"
+     }
+    ],
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "abilities": [],
+ "deathSound": "explosion-small",
+ "researchCostMultiplier": 0.5,
+ "research": "synapse-micro-fabricator"
+}

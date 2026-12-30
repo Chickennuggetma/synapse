@@ -1,0 +1,22 @@
+{
+  "name": "Wither",
+  "description": "A creeping blight: the unit turns sickly, slows to 55% and rots away quickly.",
+  "speedMultiplier": 0.55,
+  "damage": 6,
+  "reloadMultiplier": 0.85,
+  "color": "9aa04a",
+  "effect": {
+    "type": "ParticleEffect",
+    "particles": 3,
+    "length": 6,
+    "lifetime": 50,
+    "sizeFrom": 2.2,
+    "sizeTo": 0,
+    "colorFrom": "b9c26a",
+    "colorTo": "5a5e2c",
+    "baseRotation": 270,
+    "cone": 40
+  },
+  "effectChance": 0.2,
+  "permanent": false
+}

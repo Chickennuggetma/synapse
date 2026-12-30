@@ -1,0 +1,79 @@
+{
+ "type": "flying",
+ "name": "Buttress",
+ "description": "[lightgray]Role:[] [#84f491]Medic[] - unarmed: heals units and blocks, carries shields. [lightgray]Weak:[] cannot fight at all.\n\nRaises a force-field bubble over its patients while it heals them.\n\n[accent]Support only:[] it has no weapons and never attacks.\n\n[accent]Flies and builds:[] it can construct and rebuild blocks like a Poly or a Mega.",
+ "health": 23000,
+ "armor": 15,
+ "speed": 1.65,
+ "hitSize": 27.0,
+ "rotateSpeed": 2.846,
+ "outlineColor": "565666",
+ "research": "synapse-remedy",
+ "weapons": [
+  {
+   "name": "buttress-sig",
+   "x": 0.0,
+   "y": 5.62,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 60,
+   "recoil": 1.6,
+   "shootY": 7.4,
+   "shake": 1,
+   "shootSound": "small-railgun-crack",
+   "bullet": {
+    "type": "RailBulletType",
+    "length": 200,
+    "damage": 15.0,
+    "pierceDamageFactor": 0.6,
+    "shootEffect": "railShoot",
+    "hitEffect": "railHit",
+    "pointEffect": "railTrail",
+    "pointEffectSpace": 11.200000000000001,
+    "status": "electrified",
+    "statusDuration": 150
+   }
+  }
+ ],
+ "targetAir": true,
+ "targetGround": true,
+ "itemCapacity": 0,
+ "abilities": [
+  {
+   "type": "RepairFieldAbility",
+   "amount": 112.5,
+   "reload": 150,
+   "range": 122.4
+  },
+  {
+   "type": "ShieldRegenFieldAbility",
+   "amount": 96.0,
+   "max": 960,
+   "reload": 90,
+   "range": 122.4,
+   "sound": "none"
+  },
+  {
+   "type": "ForceFieldAbility",
+   "radius": 93.6,
+   "regen": 0.78,
+   "max": 700,
+   "cooldown": 360
+  }
+ ],
+ "healColor": "84f491",
+ "range": 195.8,
+ "requirements": {
+  "block": "tetrative-reconstructor",
+  "previous": "remedy"
+ },
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.08,
+ "drag": 0.04,
+ "engineOffset": 16.34,
+ "engineSize": 2.6,
+ "buildSpeed": 2.06,
+ "deathSound": "explosion-small"
+}

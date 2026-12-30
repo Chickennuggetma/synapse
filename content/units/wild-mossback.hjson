@@ -1,0 +1,52 @@
+{
+ "name": "Mossback",
+ "description": "A gentle grazing beetle with a garden growing on its shell. It wanders, eats and flees when hurt. Drops spore pods when killed.",
+ "health": 900,
+ "armor": 6,
+ "speed": 0.32,
+ "hitSize": 15.2,
+ "outlineColor": "1c1410",
+ "healColor": "9ee08a",
+ "deathSound": "explosionCrawler",
+ "immunities": [],
+ "weapons": [],
+ "targetAir": true,
+ "targetGround": true,
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.012
+  }
+ ],
+ "canBoost": false,
+ "useUnitCap": false,
+ "itemCapacity": 0,
+ "mineTier": -1,
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 10,
+   "length": 21.279999999999998,
+   "lifetime": 45,
+   "sizeFrom": 3.04,
+   "sizeTo": 0,
+   "colorFrom": "8a1c28",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "type": "legs",
+ "legCount": 6,
+ "legLength": 23,
+ "legBaseOffset": 6,
+ "legMoveSpace": 1.2,
+ "legSpeed": 0.25,
+ "legExtension": -2,
+ "legPairOffset": 2,
+ "hovering": true,
+ "allowLegStep": false,
+ "rotateSpeed": 3,
+ "drag": 0.1,
+ "groundLayer": 74,
+ "stepSound": "stepMud"
+}

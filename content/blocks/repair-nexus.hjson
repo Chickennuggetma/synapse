@@ -1,0 +1,29 @@
+{
+  "type": "RepairTurret",
+  "name": "Repair Nexus",
+  "size": 5,
+  "category": "units",
+  "research": "synapse-repair-spire",
+  "requirements": [
+    "silicon/900",
+    "plastanium/600",
+    "surge-alloy/400",
+    "magmatite/300",
+    "warscrap/200",
+    "neutronium/120"
+  ],
+  "repairSpeed": 600,
+  "repairRadius": 330,
+  "powerUse": 60,
+  "length": 16.5,
+  "beamWidth": 2.05,
+  "pulseRadius": 12.0,
+  "pulseStroke": 3.5,
+  "acceptCoolant": true,
+  "coolantUse": 0.5,
+  "coolantMultiplier": 1.6,
+  "scaledHealth": 140,
+  "ambientSoundVolume": 0.05,
+  "description": "Repairs one unit at a time: 36,000 health a second, 41 blocks out. Coolant makes it up to 2.6x faster. Built for tier 9-10 units.",
+  "ambientSound": "repair-hum-loop"
+}

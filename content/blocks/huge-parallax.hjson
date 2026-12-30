@@ -1,0 +1,30 @@
+{
+  "type": "TractorBeamTurret",
+  "name": "Aberration",
+  "size": 3,
+  "category": "turret",
+  "research": "parallax",
+  "requirements": [
+    "silicon/300",
+    "titanium/220",
+    "graphite/120",
+    "plastanium/60"
+  ],
+  "hasPower": true,
+  "targetAir": true,
+  "targetGround": false,
+  "range": 540,
+  "force": 30,
+  "scaledForce": 14,
+  "damage": 1.2,
+  "laserWidth": 0.8,
+  "rotateSpeed": 8,
+  "shootLength": 10.8,
+  "scaledHealth": 200,
+  "laserColor": "bfe0ff",
+  "consumes": {
+    "power": 7
+  },
+  "description": "A 3\u00d73 tractor-beam turret, the Parallax grown up: pulls air units in from 67 blocks with 2.5\u00d7 the force of a Parallax and burns them while it holds them.",
+  "shootSound": "parallax-tractor"
+}

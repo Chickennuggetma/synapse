@@ -1,0 +1,12 @@
+{
+  "category": "units",
+  "name": "Unit Summoner",
+  "size": 2,
+  "health": 1000000,
+  "buildVisibility": "sandboxOnly",
+  "alwaysUnlocked": true,
+  "description": "Sandbox only. Can't be damaged. Tap it to pick a unit, the team it fights for and how many seconds pass between units; it keeps summoning while it stands. Units summoned for other teams start under Neural Vanguard and go looking for a fight. In sandbox every team has no unit cap.",
+  "requirements": [
+    "copper/1"
+  ]
+}

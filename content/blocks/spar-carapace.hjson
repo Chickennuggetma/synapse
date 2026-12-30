@@ -1,0 +1,16 @@
+{
+  "type": "Wall",
+  "name": "Carapace Wall",
+  "size": 2,
+  "health": 24000,
+  "armor": 30,
+  "description": "Overlapping plates of hardened chitin the colony grows across the path of its enemies. Grown from four bastions; needs biofilm. Its wet, layered tissue soaks up lasers and stops them dead.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "category": "defense",
+  "rebuildable": false,
+  "createRubble": false,
+  "drawTeamOverlay": false,
+  "absorbLasers": true,
+  "insulated": true
+}

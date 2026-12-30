@@ -1,0 +1,22 @@
+{
+ "type": "Block",
+ "name": "Plumb Line",
+ "size": 3,
+ "category": "effect",
+ "research": "synapse-restoration-projector",
+ "update": true,
+ "solid": true,
+ "destructible": true,
+ "sync": true,
+ "scaledHealth": 700,
+ "description": "Holds our world shut. Whatever comes within 34 blocks and has [#b98cff]four dimensions[], also somebody who is elsewhere and cannot be seen, is pulled in and pinned here, where it can be shot. It cannot slip away, and hyperspheres are pressed flat. Holding is hard work: after about 12 seconds one Plumb Line has to cool down for 8, so build two or more.",
+ "requirements": [
+  "titanium/400",
+  "silicon/350",
+  "surge-alloy/120",
+  "phase-fabric/90"
+ ],
+ "consumes": {
+  "power": 9
+ }
+}

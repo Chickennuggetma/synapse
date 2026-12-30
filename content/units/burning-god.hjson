@@ -1,0 +1,106 @@
+{
+  "name": "The Burning God",
+  "flying": true,
+  "lowAltitude": false,
+  "health": 83200000,
+  "armor": 110,
+  "speed": 0.36,
+  "accel": 0.02,
+  "drag": 0.03,
+  "rotateSpeed": 0.8,
+  "hitSize": 240,
+  "engineSize": 0,
+  "research": "synapse-boss-warp-gate",
+  "itemCapacity": 0,
+  "range": 760,
+  "loopSound": "loopHover",
+  "immunities": [
+    "burning",
+    "melting",
+    "shocked",
+    "slow",
+    "synapse-breached",
+    "synapse-fear",
+    "synapse-fractured",
+    "synapse-infected",
+    "synapse-marked",
+    "synapse-scorched",
+    "synapse-spotted",
+    "synapse-stasis",
+    "synapse-sunburn",
+    "synapse-swoon",
+    "synapse-wraith",
+    "wet"
+  ],
+  "deathExplosionEffect": [
+    {
+      "type": "ExplosionEffect",
+      "waveColor": "ff8a2c",
+      "sparkColor": "ffd36a",
+      "smokeColor": "3a2a2a",
+      "waveRad": 200,
+      "waveStroke": 6,
+      "sparkRad": 300,
+      "sparkLen": 24,
+      "sparkStroke": 2.5,
+      "smokeRad": 180,
+      "smokeSize": 16,
+      "smokes": 8,
+      "sparks": 18,
+      "lifetime": 90
+    },
+    {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 420,
+      "strokeFrom": 10,
+      "strokeTo": 0,
+      "colorFrom": "fff6e0",
+      "colorTo": "ff5a1e",
+      "lifetime": 55
+    },
+    "dynamicExplosion"
+  ],
+  "description": "[#ff8a2c]Boss.[] A gigantic burning eye ringed by orbiting rings of watching eyes. Its great eye never stops looking at [accent]you[]. Six eyes on its rings each pick the nearest of your units or buildings and burn it with a lance; everything close to it catches fire. Now and then its pupil narrows to a thread - then comes [accent]the Gaze[], a beam that melts whatever it touches.",
+  "weapons": [
+    {
+      "name": "burning-god-gaze",
+      "x": 0,
+      "y": 0,
+      "mirror": false,
+      "rotate": false,
+      "reload": 540,
+      "shootY": 0,
+      "shootCone": 8,
+      "shake": 8,
+      "shoot": {
+        "firstShotDelay": 110
+      },
+      "chargeSound": "chargeCorvus",
+      "shootSound": "shootForeshadow",
+      "minWarmup": 0,
+      "bullet": {
+        "type": "LaserBulletType",
+        "damage": 110000,
+        "length": 760,
+        "width": 90,
+        "lifetime": 40,
+        "colors": [
+          "ff3c1e66",
+          "ff8a3c",
+          "ffe0a0",
+          "ffffff"
+        ],
+        "status": "melting",
+        "statusDuration": 600,
+        "buildingDamageMultiplier": 0.6,
+        "largeHit": true,
+        "sideAngle": 30,
+        "sideWidth": 3,
+        "sideLength": 120,
+        "hitEffect": "massiveExplosion",
+        "collidesAir": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Mammoth Copper Wall",
+  "size": 8,
+  "category": "defense",
+  "research": "synapse-colossal-copper-wall",
+  "requirements": [
+    "copper/599",
+    "identitum/16"
+  ],
+  "health": 61440,
+  "armor": 17,
+  "buildCostMultiplier": 0.383,
+  "description": "A 8\u00d78 copper wall. Lines up with two 4\u00d74-size walls of the same material."
+}

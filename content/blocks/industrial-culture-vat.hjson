@@ -1,0 +1,39 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Culture Vat",
+  "description": "Industrial Culture Vat: 4×4. 5× output for 4× the input. Rots spore pods in warm water into Spar Pus, for maps without a Spar colony to pump it from. Built from the same materials as the Culture Vat, plus Multimetal.",
+  "size": 4,
+  "category": "crafting",
+  "buildVisibility": "shown",
+  "health": 3072,
+  "craftTime": 60,
+  "hasPower": true,
+  "hasLiquids": true,
+  "hasItems": true,
+  "consumes": {
+    "items": {
+      "items": [
+        "spore-pod/4"
+      ]
+    },
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.8
+    },
+    "power": 2.4
+  },
+  "research": "synapse-culture-vat",
+  "itemCapacity": 20,
+  "liquidCapacity": 240,
+  "updateEffect": "none",
+  "craftEffect": "none",
+  "requirements": [
+    "copper/264",
+    "lead/220",
+    "silicon/176",
+    "graphite/132",
+    "multimetal/100"
+  ],
+  "outputLiquid": "synapse-spar-pus/0.8",
+  "armor": 2
+}

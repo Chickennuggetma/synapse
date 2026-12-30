@@ -1,0 +1,25 @@
+{
+  "type": "PayloadDeconstructor",
+  "name": "Titan Payload Deconstructor",
+  "size": 8,
+  "category": "units",
+  "research": "synapse-heavy-payload-deconstructor",
+  "requirements": [
+    "silicon/202",
+    "titanium/202",
+    "thorium/151",
+    "plastanium/76"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 6.4
+  },
+  "maxPayloadSize": 8,
+  "deconstructSpeed": 5,
+  "itemCapacity": 12000,
+  "itemBuffer": 11950,
+  "dumpRate": 10,
+  "scaledHealth": 120,
+  "armor": 4,
+  "description": "Takes apart any unit or block up to 8\u00d78 fed in as a payload and refunds everything it cost to build, including the materials of every reconstructor upgrade. Outputs the items to adjacent conveyors."
+}

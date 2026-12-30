@@ -1,0 +1,17 @@
+{
+  "type": "Junction",
+  "name": "Hyper Junction",
+  "category": "distribution",
+  "research": "junction",
+  "requirements": [
+    "titanium/2",
+    "silicon/2",
+    "plastanium/1"
+  ],
+  "speed": 12,
+  "capacity": 6,
+  "displayedSpeed": 30,
+  "health": 120,
+  "description": "A junction for the Hyper Conveyor: items cross at 30 per second on each side, so it never slows the line down.",
+  "armor": 3
+}

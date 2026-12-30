@@ -1,0 +1,14 @@
+{
+  "name": "Canister Filler",
+  "size": 2,
+  "category": "crafting",
+  "research": "kiln",
+  "requirements": [
+    "copper/60",
+    "lead/40",
+    "metaglass/40",
+    "graphite/30"
+  ],
+  "scaledHealth": 60,
+  "description": "Seals any liquid piped into it in a metaglass canister: 20 units of liquid and 1 metaglass make 1 canister, up to 2 a second. Canisters are items - put them on conveyors, in containers and launch pads, and send liquid to other sectors. A Canister Emptier opens them again."
+}

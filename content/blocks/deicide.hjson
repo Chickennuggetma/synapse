@@ -1,0 +1,236 @@
+{
+  "type": "ItemTurret",
+  "name": "Deicide",
+  "research": "synapse-longinus",
+  "requirements": [
+    "silicon/6000",
+    "plastanium/2400",
+    "surge-alloy/2200",
+    "phase-fabric/1400",
+    "neutronium/900",
+    "singularium/400",
+    "identitum/400",
+    "titan-core/4"
+  ],
+  "range": 1800,
+  "reload": 300,
+  "recoil": 12,
+  "recoilTime": 260,
+  "cooldownTime": 300,
+  "shake": 14,
+  "rotateSpeed": 0.9,
+  "shootCone": 2,
+  "unitSort": "strongest",
+  "targetAir": true,
+  "shootY": 90,
+  "shootSound": "deicide-fire",
+  "ammoPerShot": 4,
+  "maxAmmo": 40,
+  "scaledHealth": 1700,
+  "armor": 30,
+  "coolantMultiplier": 0.25,
+  "consumes": {
+    "power": 60.0,
+    "coolant": {
+      "amount": 2.0
+    }
+  },
+  "heatColor": "ffd6a0",
+  "outlineColor": "3f414c",
+  "ammoTypes": {
+    "singularium": {
+      "type": "RailBulletType",
+      "damage": 650000,
+      "length": 1800,
+      "pierceArmor": true,
+      "pierceDamageFactor": 0.15,
+      "splashDamage": 9000,
+      "splashDamageRadius": 60,
+      "buildingDamageMultiplier": 2e-05,
+      "hitShake": 10,
+      "status": "synapse-breached",
+      "statusDuration": 300,
+      "shootEffect": [
+        "instShoot",
+        {
+          "type": "WaveEffect",
+          "sizeFrom": 0,
+          "sizeTo": 70,
+          "strokeFrom": 4,
+          "strokeTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "ffe0b0",
+          "lifetime": 24,
+          "interp": "pow3Out"
+        },
+        {
+          "type": "ParticleEffect",
+          "line": true,
+          "particles": 22,
+          "length": 120,
+          "lifetime": 30,
+          "strokeFrom": 2,
+          "strokeTo": 0,
+          "lenFrom": 10,
+          "lenTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "ffe0b0",
+          "cone": 16,
+          "interp": "pow5Out"
+        }
+      ],
+      "smokeEffect": "smokeCloud",
+      "pointEffect": "instTrail",
+      "pointEffectSpace": 24,
+      "pierceEffect": [
+        "railHit",
+        {
+          "type": "WaveEffect",
+          "sizeFrom": 0,
+          "sizeTo": 90,
+          "strokeFrom": 4,
+          "strokeTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "ffe0b0",
+          "lifetime": 30,
+          "interp": "pow3Out"
+        },
+        {
+          "type": "ExplosionEffect",
+          "waveColor": "ffe0b0",
+          "sparkColor": "d6a25a",
+          "smokeColor": "6e7080",
+          "waveRad": 36.0,
+          "waveStroke": 4,
+          "sparkRad": 60,
+          "sparkLen": 9,
+          "sparkStroke": 2,
+          "smokeRad": 48.0,
+          "smokeSize": 5.0,
+          "smokes": 6,
+          "sparks": 12,
+          "lifetime": 50
+        }
+      ],
+      "hitEffect": [
+        "instHit",
+        {
+          "type": "ExplosionEffect",
+          "waveColor": "ffe0b0",
+          "sparkColor": "d6a25a",
+          "smokeColor": "6e7080",
+          "waveRad": 42.0,
+          "waveStroke": 4,
+          "sparkRad": 70,
+          "sparkLen": 9,
+          "sparkStroke": 2,
+          "smokeRad": 56.0,
+          "smokeSize": 5.833333333333333,
+          "smokes": 6,
+          "sparks": 12,
+          "lifetime": 50
+        }
+      ],
+      "endEffect": "instBomb"
+    },
+    "neutronium": {
+      "type": "RailBulletType",
+      "damage": 420000,
+      "length": 1800,
+      "pierceArmor": true,
+      "pierceDamageFactor": 0.15,
+      "splashDamage": 9000,
+      "splashDamageRadius": 60,
+      "buildingDamageMultiplier": 2e-05,
+      "hitShake": 10,
+      "status": "synapse-breached",
+      "statusDuration": 300,
+      "shootEffect": [
+        "instShoot",
+        {
+          "type": "WaveEffect",
+          "sizeFrom": 0,
+          "sizeTo": 70,
+          "strokeFrom": 4,
+          "strokeTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "bfe0ff",
+          "lifetime": 24,
+          "interp": "pow3Out"
+        },
+        {
+          "type": "ParticleEffect",
+          "line": true,
+          "particles": 22,
+          "length": 120,
+          "lifetime": 30,
+          "strokeFrom": 2,
+          "strokeTo": 0,
+          "lenFrom": 10,
+          "lenTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "bfe0ff",
+          "cone": 16,
+          "interp": "pow5Out"
+        }
+      ],
+      "smokeEffect": "smokeCloud",
+      "pointEffect": "instTrail",
+      "pointEffectSpace": 24,
+      "pierceEffect": [
+        "railHit",
+        {
+          "type": "WaveEffect",
+          "sizeFrom": 0,
+          "sizeTo": 90,
+          "strokeFrom": 4,
+          "strokeTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "bfe0ff",
+          "lifetime": 30,
+          "interp": "pow3Out"
+        },
+        {
+          "type": "ExplosionEffect",
+          "waveColor": "bfe0ff",
+          "sparkColor": "86b4e6",
+          "smokeColor": "6e7080",
+          "waveRad": 36.0,
+          "waveStroke": 4,
+          "sparkRad": 60,
+          "sparkLen": 9,
+          "sparkStroke": 2,
+          "smokeRad": 48.0,
+          "smokeSize": 5.0,
+          "smokes": 6,
+          "sparks": 12,
+          "lifetime": 50
+        }
+      ],
+      "hitEffect": [
+        "instHit",
+        {
+          "type": "ExplosionEffect",
+          "waveColor": "bfe0ff",
+          "sparkColor": "86b4e6",
+          "smokeColor": "6e7080",
+          "waveRad": 42.0,
+          "waveStroke": 4,
+          "sparkRad": 70,
+          "sparkLen": 9,
+          "sparkStroke": 2,
+          "smokeRad": 56.0,
+          "smokeSize": 5.833333333333333,
+          "smokes": 6,
+          "sparks": 12,
+          "lifetime": 50
+        }
+      ],
+      "endEffect": "instBomb"
+    }
+  },
+  "description": "Built for the Ascendants. A twin-rail lance that reaches 225 blocks and ignores armour: every unit in its line loses [accent]3% of its maximum health[] (1.5% with Neutronium). Five seconds between shots; it barely scratches buildings. Ablative plating: no hit takes more than 4% of it, and it loses at most 12% a second.",
+  "size": 7,
+  "category": "turret",
+  "shootSoundVolume": 0.51
+}

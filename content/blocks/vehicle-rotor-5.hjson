@@ -1,0 +1,14 @@
+{
+ "name": "Giant Helicopter Blades",
+ "description": "Lifts the vehicle: [accent]take off and land[] with G or its button. Lift counts where the blades sit, so keep the weight in the middle of them or it leans, drifts and crashes. Needs energy. [lightgray]Uses up to 125 power a second.[]",
+ "size": 5,
+ "requirements": [
+  "titanium/425",
+  "silicon/325",
+  "plastanium/100",
+  "surge-alloy/100"
+ ],
+ "health": 2000,
+ "category": "units",
+ "research": "synapse-vehicle-rotor"
+}

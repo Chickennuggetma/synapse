@@ -1,0 +1,45 @@
+{
+  "name": "Tidecrab",
+  "description": "A big shore crab that potters about in shallow water. Harmless unless cornered (it is never cornered). Drops titanium when killed.",
+  "health": 700,
+  "armor": 8,
+  "speed": 0.55,
+  "hitSize": 14.4,
+  "outlineColor": "1c1410",
+  "healColor": "9ee08a",
+  "deathSound": "explosionCrawler",
+  "immunities": [],
+  "weapons": [],
+  "targetAir": true,
+  "targetGround": true,
+  "abilities": [
+    {
+      "type": "RegenAbility",
+      "percentAmount": 0.012
+    }
+  ],
+  "canBoost": false,
+  "useUnitCap": false,
+  "itemCapacity": 0,
+  "mineTier": -1,
+  "deathExplosionEffect": [
+    {
+      "type": "ParticleEffect",
+      "particles": 10,
+      "length": 20.16,
+      "lifetime": 45,
+      "sizeFrom": 2.8800000000000003,
+      "sizeTo": 0,
+      "colorFrom": "8a1c28",
+      "colorTo": "3a1218",
+      "cone": 360
+    }
+  ],
+  "type": "naval",
+  "rotateSpeed": 2.6,
+  "drag": 0.14,
+  "accel": 0.2,
+  "trailLength": 12,
+  "waveTrailX": 5.8,
+  "waveTrailY": -8.6
+}

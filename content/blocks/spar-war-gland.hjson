@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "War Gland",
+  "size": 2,
+  "health": 5500,
+  "armor": 14,
+  "description": "Puffs spores that drive nearby Spar into a Frenzy: they hit harder, move faster and attack sooner.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

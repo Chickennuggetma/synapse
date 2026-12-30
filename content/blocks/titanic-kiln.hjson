@@ -1,0 +1,94 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Kiln",
+  "size": 8,
+  "category": "crafting",
+  "research": "kiln",
+  "requirements": [
+    "copper/1296",
+    "graphite/648",
+    "lead/648",
+    "plastanium/900",
+    "thorium/900",
+    "phase-fabric/540",
+    "surge-alloy/540"
+  ],
+  "craftTime": 30,
+  "consumes": {
+    "items": {
+      "items": [
+        "lead/16",
+        "sand/16"
+      ]
+    },
+    "power": 5.184
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 114,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffc099",
+        "flameX": 0,
+        "flameY": 0,
+        "lightRadius": 32.0,
+        "flameRadius": 6.7,
+        "flameRadiusIn": 4.3,
+        "flameRadiusMag": 1.3
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffc099",
+        "flameX": 0.0,
+        "flameY": 21.76,
+        "lightRadius": 8,
+        "flameRadius": 3.4,
+        "flameRadiusIn": 2.0,
+        "flameRadiusMag": 0.7
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffc099",
+        "flameX": 0.0,
+        "flameY": -21.76,
+        "lightRadius": 8,
+        "flameRadius": 3.4,
+        "flameRadiusIn": 2.0,
+        "flameRadiusMag": 0.7
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffc099",
+        "flameX": 21.76,
+        "flameY": 0.0,
+        "lightRadius": 8,
+        "flameRadius": 3.4,
+        "flameRadiusIn": 2.0,
+        "flameRadiusMag": 0.7
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffc099",
+        "flameX": -21.76,
+        "flameY": 0.0,
+        "lightRadius": 8,
+        "flameRadius": 3.4,
+        "flameRadiusIn": 2.0,
+        "flameRadiusMag": 0.7
+      }
+    ]
+  },
+  "scaledHealth": 135,
+  "armor": 6,
+  "outputItem": "metaglass/56",
+  "craftEffect": "smeltsmoke",
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.1,
+  "description": "A metaglass furnace complex. Its central kiln never cools. Consumes 16 lead, 16 sand per cycle and produces 56 metaglass: 3.50× the output of 16 kilns. The only upgraded tier of this factory, built to be far more efficient than anything before it."
+}

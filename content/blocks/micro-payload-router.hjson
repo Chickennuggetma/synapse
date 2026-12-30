@@ -1,0 +1,19 @@
+{
+  "size": 1,
+  "category": "units",
+  "hasPower": false,
+  "scaledHealth": 30,
+  "type": "PayloadRouter",
+  "name": "Micro Payload Router",
+  "research": "synapse-light-payload-router",
+  "requirements": [
+    "copper/4",
+    "graphite/4",
+    "lead/2"
+  ],
+  "payloadLimit": 1,
+  "moveTime": 25,
+  "canOverdrive": false,
+  "underBullets": true,
+  "description": "Moves 1\u00d71 payloads (small blocks and units) one tile at a time. Needs no power. Routes them to the sides, configurable by item filter."
+}

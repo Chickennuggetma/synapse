@@ -1,0 +1,7 @@
+{
+  "name": "Fractured",
+  "color": "b6f0ff",
+  "healthMultiplier": 0.88,
+  "description": "Its structure is cracked along perfect geometric planes: takes about 43% more damage.",
+  "effect": "none"
+}

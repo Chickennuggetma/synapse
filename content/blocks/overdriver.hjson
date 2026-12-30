@@ -1,0 +1,27 @@
+{
+  "type": "OverdriveProjector",
+  "name": "Overdriver",
+  "size": 1,
+  "category": "effect",
+  "research": "overdrive-projector",
+  "requirements": [
+    "lead/9",
+    "silicon/7",
+    "plastanium/5",
+    "thorium/5",
+    "surge-alloy/3"
+  ],
+  "speedBoost": 3,
+  "reload": 30,
+  "range": 72,
+  "hasBoost": false,
+  "consumes": {
+    "power": 0.4
+  },
+  "health": 120,
+  "configurable": true,
+  "baseColor": "feb380",
+  "description": "A tiny overdrive relay. Tap it, then tap up to four buildings within 9 tiles to link them, like a power node. Linked buildings run 200% faster (3x speed). It boosts nothing else nearby.",
+  "ambientSound": "overdrive-hum",
+  "ambientSoundVolume": 0.05
+}

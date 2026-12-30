@@ -1,0 +1,49 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Wreck Recaster",
+  "category": "crafting",
+  "research": "synapse-wreck-recaster",
+  "requirements": [
+    "copper/1320",
+    "lead/1100",
+    "graphite/704",
+    "titanium/816",
+    "silicon/528",
+    "multimetal/250"
+  ],
+  "craftTime": 150,
+  "outputItem": "warscrap/5",
+  "itemCapacity": 52,
+  "hasPower": true,
+  "craftEffect": "pulverizeMedium",
+  "updateEffect": "pulverizeSmall",
+  "consumes": {
+    "power": 12.0,
+    "items": {
+      "items": [
+        "scrap/24",
+        "thorium/4"
+      ]
+    }
+  },
+  "description": "Industrial Wreck Recaster: 6×6. 5× output for 4× the input. Shreds scrap and casts it round a thorium spine: a poor copy of real Warscrap, and slow. The battlefield pays far better - every enemy machine you destroy sends its wreckage straight to your core. Built from the same materials as the Wreck Recaster, plus Multimetal.",
+  "size": 6,
+  "scaledHealth": 110,
+  "armor": 2,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "ffb070",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  }
+}

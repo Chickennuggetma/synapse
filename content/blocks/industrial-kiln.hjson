@@ -1,0 +1,51 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Kiln",
+  "size": 4,
+  "category": "crafting",
+  "research": "kiln",
+  "requirements": [
+    "copper/360",
+    "graphite/180",
+    "lead/180",
+    "multimetal/100"
+  ],
+  "craftTime": 30,
+  "consumes": {
+    "items": {
+      "items": [
+        "lead/4",
+        "sand/4"
+      ]
+    },
+    "power": 1.728
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 12,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffc099",
+        "flameX": 0,
+        "flameY": 0,
+        "lightRadius": 16.0,
+        "flameRadius": 4.3,
+        "flameRadiusIn": 2.8,
+        "flameRadiusMag": 0.8
+      }
+    ]
+  },
+  "scaledHealth": 85,
+  "armor": 2,
+  "outputItem": "metaglass/5",
+  "craftEffect": "smeltsmoke",
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.1,
+  "description": "Four Kilns in one 4x4 housing: four times the input per cycle for 1.25x their output. The affordable step between the vanilla machine and its Titanic version. Built from the same materials as the vanilla Kiln, plus Multimetal."
+}

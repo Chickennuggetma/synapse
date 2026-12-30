@@ -1,0 +1,93 @@
+{
+  "type": "ItemTurret",
+  "name": "Event Horizon",
+  "research": "synapse-longinus",
+  "requirements": [
+    "silicon/3000",
+    "plastanium/1600",
+    "surge-alloy/1400",
+    "phase-fabric/900",
+    "neutronium/400",
+    "singularium/180",
+    "identitum/200"
+  ],
+  "range": 640,
+  "minRange": 120,
+  "reload": 600,
+  "recoil": 9,
+  "recoilTime": 300,
+  "cooldownTime": 400,
+  "shake": 12,
+  "rotateSpeed": 1.2,
+  "unitSort": "strongest",
+  "targetAir": true,
+  "shootY": 30,
+  "shootSound": "event-horizon-fire",
+  "ammoPerShot": 2,
+  "maxAmmo": 12,
+  "scaledHealth": 300,
+  "armor": 20,
+  "consumes": {
+    "power": 40.0
+  },
+  "heatColor": "b48cff",
+  "outlineColor": "3f414c",
+  "ammoTypes": {
+    "singularium": {
+      "type": "ArtilleryBulletType",
+      "speed": 2.6,
+      "lifetime": 250,
+      "damage": 0,
+      "splashDamage": 2400,
+      "splashDamageRadius": 70,
+      "width": 26,
+      "height": 26,
+      "collidesTiles": false,
+      "collidesAir": true,
+      "ammoMultiplier": 1,
+      "backColor": "3c2470",
+      "frontColor": "16101f",
+      "trailColor": "7a4dff",
+      "trailLength": 22,
+      "trailWidth": 5,
+      "shrinkY": 0.1,
+      "hitShake": 8,
+      "hitSound": "explosionTitan",
+      "buildingDamageMultiplier": 0.2,
+      "hitEffect": [
+        {
+          "type": "WaveEffect",
+          "sizeFrom": 0,
+          "sizeTo": 120,
+          "strokeFrom": 4,
+          "strokeTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "b48cff",
+          "lifetime": 40,
+          "interp": "pow3Out"
+        },
+        {
+          "type": "ParticleEffect",
+          "line": true,
+          "particles": 24,
+          "length": 110,
+          "lifetime": 40,
+          "strokeFrom": 2,
+          "strokeTo": 0,
+          "lenFrom": 10,
+          "lenTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "b48cff",
+          "cone": 360,
+          "interp": "pow5Out"
+        }
+      ],
+      "despawnEffect": "none",
+      "sprite": "synapse-proj-shell"
+    }
+  },
+  "description": "Throws a caged singularity. Where it lands a gravity well opens for six seconds: every enemy within 24 blocks - walkers, ships and aircraft alike - is dragged toward the centre and loses 3.5% of its health a second; then the well collapses and takes another 5% of their maximum health with it. Burns two Singularium a shot. Bosses resist most of the pull.",
+  "size": 6,
+  "category": "turret",
+  "shootSoundVolume": 0.69
+}

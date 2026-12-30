@@ -1,0 +1,12 @@
+{
+  "name": "Spar Ichor",
+  "color": "7a1e2a",
+  "viscosity": 0.85,
+  "temperature": 0.45,
+  "flammability": 0.4,
+  "heatCapacity": 0.3,
+  "effect": "wither",
+  "lightColor": "b8413f22",
+  "hidden": false,
+  "description": "The thick, sour fluid that leaks from a Spar Gargantua's steps. It Withers whatever wades through it."
+}

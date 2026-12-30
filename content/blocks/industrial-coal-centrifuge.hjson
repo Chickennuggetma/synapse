@@ -1,0 +1,29 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Coal Centrifuge",
+  "size": 4,
+  "category": "crafting",
+  "research": "coal-centrifuge",
+  "requirements": [
+    "titanium/120",
+    "graphite/240",
+    "lead/180",
+    "multimetal/100"
+  ],
+  "craftTime": 30,
+  "outputItem": "coal/5",
+  "itemCapacity": 20,
+  "liquidCapacity": 24.0,
+  "hasLiquids": true,
+  "hasPower": true,
+  "craftEffect": "smeltsmoke",
+  "scaledHealth": 60,
+  "consumes": {
+    "liquid": {
+      "liquid": "oil",
+      "amount": 0.4
+    },
+    "power": 2.5
+  },
+  "description": "Spins 24 oil a second into 10 coal a second. Built from the same materials as the vanilla Coal Centrifuge, plus Multimetal."
+}

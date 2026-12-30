@@ -1,0 +1,10 @@
+{
+  "name": "Quartet",
+  "category": "turret",
+  "research": "duo",
+  "requirements": [
+    "copper/70",
+    "graphite/25"
+  ],
+  "description": "Quartet of the Duo line: the Duo's own ammo at 1.5x damage and 1.5x fire rate, 165 range, 1.5x health. Ammo bonuses (fire rate, ammo per item, extra range) are 2x as large. Turns a little slower."
+}

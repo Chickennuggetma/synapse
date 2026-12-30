@@ -1,0 +1,9 @@
+{
+  "name": "Stasis Lock",
+  "color": "c8f4ff",
+  "speedMultiplier": 0,
+  "reloadMultiplier": 0,
+  "disarm": true,
+  "effect": "none",
+  "description": "Frozen in an Annihilator's stasis field: it cannot move or fire. Units of the Annihilator's tier and up, and bosses, are immune."
+}

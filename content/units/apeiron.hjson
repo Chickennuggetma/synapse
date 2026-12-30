@@ -1,0 +1,129 @@
+{
+ "type": "payload",
+ "mineTier": 4,
+ "mineSpeed": 8,
+ "speed": 0.55,
+ "rotateSpeed": 1.329,
+ "health": 1058000,
+ "armor": 56,
+ "hitSize": 344.6,
+ "buildSpeed": 14,
+ "abilities": [
+  {
+   "type": "ForceFieldAbility",
+   "radius": 1600,
+   "regen": 50,
+   "max": 2500000,
+   "cooldown": 1200,
+   "sides": 48
+  },
+  {
+   "type": "StatusFieldAbility",
+   "effect": "overclock",
+   "duration": 400,
+   "reload": 300,
+   "range": 398.6
+  },
+  {
+   "type": "RepairFieldAbility",
+   "amount": 896.0,
+   "reload": 120,
+   "range": 398.6
+  }
+ ],
+ "weapons": [
+  {
+   "name": "apeiron-crane",
+   "x": 0,
+   "y": -27.36,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 0,
+   "reload": 99999,
+   "top": true,
+   "controllable": false,
+   "autoTarget": false,
+   "useAttackRange": false,
+   "shootWarmupSpeed": 0,
+   "recoil": 0,
+   "shadow": 24,
+   "bullet": {
+    "type": "BulletType",
+    "damage": 0,
+    "speed": 0,
+    "lifetime": 40,
+    "collides": false,
+    "collidesTiles": false,
+    "hittable": false,
+    "absorbable": false,
+    "reflectable": false,
+    "keepVelocity": false,
+    "rangeOverride": 880,
+    "hitEffect": "none",
+    "despawnEffect": "none",
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   },
+   "shootY": 16.0,
+   "shootSound": "battle-rifle-shot"
+  }
+ ],
+ "name": "Apeiron",
+ "description": "[lightgray]Role:[] [#84f491]Utility[] - builds, repairs and supports from the air. [lightgray]Weak:[] weak guns; lasers.\n\nThe boundless, aloft on colossal lift engines. Its Boundless Aegis is a force field 200 tiles across; when that breaks, it wraps every ally nearby in a personal shield until the big one recovers. Its Storm Projector fans out chain lightning, twin Barrage mortars rain shells, Mobius beams sweep a full circle, and its crane lifts allies across the battlefield.\n\n[accent]Signature:[] Prism Lattice - strings burning laser lines between itself and nearby allies.\n[green]Strength:[] Its crane ferries allies; the lattice controls space.\n[scarlet]Weakness:[] Overload: +35% damage from lasers.",
+ "research": "synapse-chiliagon",
+ "deathExplosionEffect": [
+  {
+   "type": "ExplosionEffect",
+   "waveColor": "7cf2c7",
+   "sparkColor": "45b394",
+   "smokeColor": "6e7080",
+   "waveRad": 178.36800000000002,
+   "waveStroke": 4,
+   "sparkRad": 327.00800000000004,
+   "sparkLen": 29.728,
+   "sparkStroke": 2,
+   "smokeRad": 237.82400000000004,
+   "smokeSize": 21.234285714285715,
+   "smokes": 3,
+   "sparks": 10,
+   "lifetime": 90
+  },
+  {
+   "type": "WaveEffect",
+   "sizeFrom": 0,
+   "sizeTo": 371.6,
+   "strokeFrom": 8,
+   "strokeTo": 0,
+   "colorFrom": "ecfff8",
+   "colorTo": "7cf2c7",
+   "lifetime": 40,
+   "interp": "pow3Out",
+   "lightOpacity": 0.6
+  },
+  {
+   "type": "ParticleEffect",
+   "particles": 30,
+   "length": 297.28000000000003,
+   "lifetime": 90,
+   "sizeFrom": 10,
+   "sizeTo": 0,
+   "colorFrom": "7cf2c7",
+   "colorTo": "45b394",
+   "cone": 360,
+   "interp": "pow3Out"
+  },
+  "dynamicExplosion"
+ ],
+ "drawShields": false,
+ "controller": "DefenderAI",
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.05,
+ "drag": 0.05,
+ "engineColor": "7cf2c7",
+ "loopSound": "loopHover",
+ "engineOffset": 200.0,
+ "engineSize": 11.0,
+ "payloadCapacity": 193213,
+ "deathSound": "explosion-medium"
+}

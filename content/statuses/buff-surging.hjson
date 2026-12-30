@@ -1,0 +1,11 @@
+{
+  "name": "Surging",
+  "color": "c0f7ff",
+  "permanent": false,
+  "effect": "overclocked",
+  "effectChance": 0.08,
+  "description": "[#c0f7ff]Support buff, tier 9.[] +12% speed, +12% fire rate, +12% build speed. Only allies smaller than the support unit receive it, and a unit keeps only its strongest buff.",
+  "speedMultiplier": 1.125,
+  "reloadMultiplier": 1.125,
+  "buildSpeedMultiplier": 1.125
+}

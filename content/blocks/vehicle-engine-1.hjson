@@ -1,0 +1,14 @@
+{
+ "name": "Small Vehicle Engine",
+ "description": "Makes 15 power a second per tile while the vehicle is out, for the moving parts and for every block on board. Standing still on the ground it idles and gives [accent]3[] power a second to whatever it is wired to, like a solar panel, with no fuel. [scarlet]Explodes when it is destroyed.[]",
+ "size": 1,
+ "requirements": [
+  "copper/20",
+  "titanium/13",
+  "silicon/13",
+  "metaglass/5"
+ ],
+ "health": 130,
+ "category": "units",
+ "research": "synapse-vehicle-core"
+}

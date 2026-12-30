@@ -1,0 +1,18 @@
+{
+  "type": "StorageBlock",
+  "name": "Megavault",
+  "size": 9,
+  "itemCapacity": 12000,
+  "category": "effect",
+  "coreMerge": true,
+  "scaledHealth": 55,
+  "research": "synapse-treasury",
+  "requirements": [
+    "titanium/1800",
+    "thorium/900",
+    "plastanium/360",
+    "surge-alloy/180"
+  ],
+  "description": "Holds 12000 of each item. Next to a core it adds to the core's storage, like a vault.",
+  "placeSound": "vault-door"
+}

@@ -1,0 +1,16 @@
+{
+ "name": "Extinction Mine",
+ "size": 12,
+ "category": "effect",
+ "health": 9000,
+ "description": "A mine the size of a base. The first enemy worth it that steps on it sets off one [accent]enormous explosion[] with a shockwave that crosses the map: enough to bring any tier 11 unit down to its last few percent. No radiation, no lightning, just force. Enemies cannot see it or aim at it, and it does not harm your own side.",
+ "requirements": [
+  "lead/6000",
+  "silicon/4000",
+  "thorium/5000",
+  "plastanium/1800",
+  "surge-alloy/900",
+  "blast-compound/2500"
+ ],
+ "research": "synapse-nuclear-shock-mine"
+}

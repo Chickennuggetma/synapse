@@ -1,0 +1,99 @@
+{
+ "name": "Culmination Segment",
+ "hidden": true,
+ "flying": true,
+ "lowAltitude": true,
+ "health": 30000000,
+ "armor": 200,
+ "hitSize": 123.5,
+ "speed": 0,
+ "engineSize": 0,
+ "itemCapacity": 0,
+ "useUnitCap": false,
+ "targetAir": true,
+ "targetGround": true,
+ "range": 504,
+ "maxRange": 504,
+ "outlineColor": "565666",
+ "drawCell": true,
+ "createWreck": false,
+ "description": "A healing segment of the Culmination.",
+ "weapons": [
+  {
+   "name": "cul-heal",
+   "x": 58.75,
+   "y": 0,
+   "mirror": true,
+   "alternate": false,
+   "rotate": true,
+   "rotateSpeed": 6,
+   "reload": 30,
+   "shootY": 17.0,
+   "shootSound": "repair-beam-zap",
+   "inaccuracy": 2,
+   "shootCone": 12,
+   "bullet": {
+    "type": "LaserBoltBulletType",
+    "speed": 7,
+    "lifetime": 72,
+    "damage": 450.0,
+    "healPercent": 6,
+    "collidesTeam": true,
+    "width": 4,
+    "height": 16,
+    "backColor": "62ae7f",
+    "frontColor": "c8ffd8",
+    "hitEffect": "hitLaserColor",
+    "hitColor": "98ffa9"
+   }
+  },
+  {
+   "name": "cul-healbeam",
+   "type": "RepairBeamWeapon",
+   "x": 58.75,
+   "y": 33.75,
+   "mirror": true,
+   "rotate": true,
+   "reload": 1,
+   "repairSpeed": 900,
+   "fractionRepairSpeed": 0,
+   "beamWidth": 1.8,
+   "laserColor": "98ffa9",
+   "healColor": "98ffa9",
+   "targetBuildings": true,
+   "shootY": 6,
+   "bullet": {
+    "type": "BulletType",
+    "maxRange": 504
+   }
+  }
+ ],
+ "abilities": [
+  {
+   "type": "ShieldArcAbility",
+   "radius": 106.05,
+   "angle": 69.5,
+   "angleOffset": 90,
+   "width": 16.5,
+   "max": 120000,
+   "regen": 66.67,
+   "cooldown": 1800,
+   "whenShooting": false,
+   "pushUnits": false,
+   "drawArc": false
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 106.05,
+   "angle": 69.5,
+   "angleOffset": -90,
+   "width": 16.5,
+   "max": 120000,
+   "regen": 66.67,
+   "cooldown": 1800,
+   "whenShooting": false,
+   "pushUnits": false,
+   "drawArc": false
+  }
+ ]
+}

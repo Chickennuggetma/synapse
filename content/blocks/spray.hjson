@@ -1,0 +1,11 @@
+{
+  "name": "Spray",
+  "category": "turret",
+  "research": "scatter",
+  "requirements": [
+    "copper/120",
+    "lead/80",
+    "graphite/30"
+  ],
+  "description": "Spray of the Scatter line: the Scatter's own ammo at 1.5x damage and 1.5x fire rate, 330 range, 1.5x health. Ammo bonuses (fire rate, ammo per item, extra range) are 2x as large. Turns a little slower."
+}

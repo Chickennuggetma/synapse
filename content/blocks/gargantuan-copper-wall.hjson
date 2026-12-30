@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Gargantuan Copper Wall",
+  "size": 10,
+  "category": "defense",
+  "research": "synapse-mammoth-copper-wall",
+  "requirements": [
+    "copper/1008",
+    "identitum/50"
+  ],
+  "health": 96000,
+  "armor": 20,
+  "buildCostMultiplier": 0.367,
+  "description": "A 10\u00d710 copper wall. One size under the Titanic wall, for gaps it does not fit."
+}

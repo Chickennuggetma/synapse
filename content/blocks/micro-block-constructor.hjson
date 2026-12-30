@@ -1,0 +1,18 @@
+{
+  "size": 1,
+  "category": "units",
+  "hasPower": false,
+  "scaledHealth": 30,
+  "type": "Constructor",
+  "name": "Micro Block Constructor",
+  "research": "synapse-light-block-constructor",
+  "requirements": [
+    "copper/11",
+    "graphite/8",
+    "lead/5"
+  ],
+  "minBlockSize": 1,
+  "maxBlockSize": 1,
+  "buildSpeed": 0.4,
+  "description": "Builds any 1\u00d71 block as a payload from that block's build materials. Tap it to pick the block. Needs no power."
+}

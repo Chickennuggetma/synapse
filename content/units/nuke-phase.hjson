@@ -1,0 +1,142 @@
+{
+  "template": "MissileUnitType",
+  "name": "Phase Warhead",
+  "description": "Ragnarok warhead: armoured and wrapped in a phase shield so it survives the flight.",
+  "speed": 5.0,
+  "lifetime": 800,
+  "maxRange": 8,
+  "health": 9000,
+  "armor": 24,
+  "hitSize": 22,
+  "rotateSpeed": 1.1,
+  "missileAccelTime": 90,
+  "lowAltitude": false,
+  "targetAir": true,
+  "engineSize": 6,
+  "engineOffset": 26,
+  "trailLength": 40,
+  "outlineColor": "565666",
+  "loopSound": "loopMissileTrail",
+  "loopSoundVolume": 1.2,
+  "deathSound": "explosionMissile",
+  "fogRadius": 10,
+  "abilities": [
+    {
+      "type": "ForceFieldAbility",
+      "radius": 52,
+      "regen": 3,
+      "max": 6000,
+      "cooldown": 300,
+      "sides": 8
+    }
+  ],
+  "weapons": [
+    {
+      "name": "",
+      "shootCone": 360,
+      "mirror": false,
+      "reload": 1,
+      "shootOnDeath": true,
+      "shake": 30,
+      "bullet": {
+        "type": "ExplosionBulletType",
+        "splashDamage": 10450.0,
+        "splashDamageRadius": 170,
+        "killShooter": true,
+        "buildingDamageMultiplier": 1.0,
+        "hitEffect": [
+          "reactorExplosion",
+          {
+            "type": "WaveEffect",
+            "sizeFrom": 0,
+            "sizeTo": 230,
+            "strokeFrom": 10,
+            "strokeTo": 0,
+            "colorFrom": "fff6cc",
+            "colorTo": "ffd37f",
+            "lifetime": 50,
+            "interp": "pow3Out",
+            "lightOpacity": 0.6
+          },
+          {
+            "type": "ExplosionEffect",
+            "waveColor": "ffd37f",
+            "sparkColor": "d09a50",
+            "smokeColor": "6e7080",
+            "waveRad": 120.0,
+            "waveStroke": 4,
+            "sparkRad": 220.00000000000003,
+            "sparkLen": 20.0,
+            "sparkStroke": 2,
+            "smokeRad": 160.0,
+            "smokeSize": 14.285714285714286,
+            "smokes": 3,
+            "sparks": 10,
+            "lifetime": 120
+          },
+          {
+            "type": "ParticleEffect",
+            "particles": 40,
+            "length": 200,
+            "lifetime": 100,
+            "sizeFrom": 20,
+            "sizeTo": 0,
+            "colorFrom": "ffd37f",
+            "colorTo": "d09a50",
+            "cone": 360,
+            "interp": "pow3Out"
+          },
+          {
+            "type": "ParticleEffect",
+            "particles": 30,
+            "length": 220,
+            "lifetime": 200,
+            "sizeFrom": 24,
+            "sizeTo": 0,
+            "colorFrom": "6e7080cc",
+            "colorTo": "3f414c00",
+            "cone": 360,
+            "interp": "pow2Out",
+            "layer": 99
+          }
+        ],
+        "hitShake": 30,
+        "shootEffect": "reactorExplosion",
+        "collidesAir": true,
+        "fragBullets": 12,
+        "fragBullet": {
+          "type": "LaserBulletType",
+          "damage": 855.0,
+          "length": 220,
+          "width": 17,
+          "lifetime": 18,
+          "colors": [
+            "d09a50aa",
+            "ffd37f",
+            "ffffff"
+          ],
+          "hitColor": "ffd37f",
+          "hitEffect": "hitLancer",
+          "collidesAir": true,
+          "buildingDamageMultiplier": 0.6,
+          "shootEffect": "none",
+          "smokeEffect": "none",
+          "sideAngle": 25,
+          "sideLength": 55.0,
+          "sideWidth": 1.2,
+          "laserAbsorb": false,
+          "lightColor": "ffd37f"
+        },
+        "status": "blasted",
+        "statusDuration": 300,
+        "fragSpread": 30.0,
+        "fragRandomSpread": 0,
+        "fragAngle": 0,
+        "fragOnHit": true
+      }
+    }
+  ],
+  "hidden": true,
+  "engineColor": "ffd37f",
+  "trailColor": "ffd37f"
+}

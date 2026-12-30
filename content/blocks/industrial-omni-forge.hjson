@@ -1,0 +1,58 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Omni Forge",
+  "size": 6,
+  "category": "crafting",
+  "research": "synapse-omni-forge",
+  "requirements": [
+    "multimetal/660",
+    "lead/880",
+    "silicon/660",
+    "thorium/460",
+    "plastanium/280",
+    "surge-alloy/190"
+  ],
+  "craftTime": 180,
+  "outputItem": "omnimetal/20",
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 68,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "fireSmoke",
+  "updateEffectChance": 0.03,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.06,
+  "scaledHealth": 80,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "f0e6ff",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  },
+  "consumes": {
+    "power": 20,
+    "items": {
+      "items": [
+        "copper/32",
+        "lead/32",
+        "titanium/24",
+        "thorium/16",
+        "plastanium/8",
+        "surge-alloy/8",
+        "multimetal-block/4"
+      ]
+    }
+  },
+  "description": "The larger the furnace, the less is lost: five times the OmniMetal of the Omni Forge for four times the materials.",
+  "armor": 2
+}

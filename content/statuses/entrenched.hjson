@@ -1,0 +1,8 @@
+{
+  "name": "Entrenched",
+  "speedMultiplier": 0,
+  "healthMultiplier": 2.5,
+  "show": true,
+  "color": "86bd62",
+  "description": "Landed and locked down: it cannot move but takes far less damage."
+}

@@ -1,0 +1,13 @@
+{
+ "name": "Medium Helicopter Blades",
+ "description": "Lifts the vehicle: [accent]take off and land[] with G or its button. Lift counts where the blades sit, so keep the weight in the middle of them or it leans, drifts and crashes. Needs energy. [lightgray]Uses up to 20 power a second.[]",
+ "size": 2,
+ "requirements": [
+  "titanium/68",
+  "silicon/52",
+  "plastanium/16"
+ ],
+ "health": 320,
+ "category": "units",
+ "research": "synapse-vehicle-rotor-1"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Frenzy",
+  "description": "Driven wild by War Gland spores: more damage, speed and fire rate.",
+  "damageMultiplier": 1.25,
+  "speedMultiplier": 1.15,
+  "reloadMultiplier": 1.2,
+  "color": "d0ea6a",
+  "show": true
+}

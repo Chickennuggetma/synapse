@@ -1,0 +1,59 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Omni Forge",
+  "size": 12,
+  "category": "crafting",
+  "research": "synapse-industrial-omni-forge",
+  "requirements": [
+    "multimetal/3000",
+    "lead/4000",
+    "silicon/3000",
+    "thorium/2000",
+    "plastanium/1200",
+    "surge-alloy/800",
+    "omnimetal/400"
+  ],
+  "craftTime": 180,
+  "outputItem": "omnimetal/112",
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 260,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "fireSmoke",
+  "updateEffectChance": 0.03,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.06,
+  "scaledHealth": 110,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "f0e6ff",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  },
+  "consumes": {
+    "power": 60,
+    "items": {
+      "items": [
+        "copper/128",
+        "lead/128",
+        "titanium/96",
+        "thorium/64",
+        "plastanium/32",
+        "surge-alloy/32",
+        "multimetal-block/16"
+      ]
+    }
+  },
+  "description": "The larger the furnace, the less is lost: twenty-eight times the OmniMetal of the Omni Forge for sixteen times the materials.",
+  "armor": 6
+}

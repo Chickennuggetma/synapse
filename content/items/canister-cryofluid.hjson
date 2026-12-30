@@ -1,0 +1,6 @@
+{
+  "name": "Cryofluid Canister",
+  "color": "6ecdec",
+  "cost": 0.6,
+  "description": "A metaglass vial holding 20 units of cryofluid. Filled in a Canister Filler, opened in a Canister Emptier. Travels like any item, launch pads included."
+}

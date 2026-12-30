@@ -1,0 +1,53 @@
+{
+  "type": "ItemTurret",
+  "name": "Ammo library (ripple)",
+  "size": 1,
+  "category": "turret",
+  "buildVisibility": "hidden",
+  "inEditor": false,
+  "hideDatabase": true,
+  "range": 1,
+  "ammoTypes": {
+    "surge-alloy": {
+      "type": "ArtilleryBulletType",
+      "speed": 3,
+      "damage": 20,
+      "splashDamage": 55,
+      "splashDamageRadius": 25,
+      "width": 12,
+      "height": 12,
+      "knockback": 0.8,
+      "collidesTiles": false,
+      "backColor": "d4b03c",
+      "frontColor": "ffffff",
+      "hitColor": "f3e979",
+      "trailColor": "f3e979",
+      "hitEffect": "blastExplosion",
+      "lifetime": 80,
+      "lightning": 3,
+      "lightningLength": 7,
+      "lightningDamage": 18,
+      "ammoMultiplier": 2
+    },
+    "phase-fabric": {
+      "type": "ArtilleryBulletType",
+      "speed": 3.4,
+      "damage": 20,
+      "splashDamage": 60,
+      "splashDamageRadius": 25,
+      "width": 12,
+      "height": 12,
+      "knockback": 0.8,
+      "collidesTiles": false,
+      "backColor": "d09a50",
+      "frontColor": "fff6cc",
+      "hitColor": "ffd37f",
+      "trailColor": "ffd37f",
+      "hitEffect": "blastExplosion",
+      "lifetime": 96,
+      "rangeChange": 80,
+      "ammoMultiplier": 2
+    }
+  },
+  "description": "Internal: extra ammo for the vanilla ripple."
+}

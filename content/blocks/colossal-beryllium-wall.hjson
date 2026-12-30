@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Colossal Beryllium Wall",
+  "size": 6,
+  "category": "defense",
+  "research": "synapse-giant-beryllium-wall",
+  "requirements": [
+    "beryllium/311"
+  ],
+  "health": 56160,
+  "armor": 15,
+  "buildCostMultiplier": 0.4,
+  "description": "A 6\u00d76 beryllium wall."
+}

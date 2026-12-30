@@ -1,0 +1,19 @@
+{
+  "type": "Wall",
+  "name": "Large Warden Wall",
+  "size": 4,
+  "category": "defense",
+  "research": "synapse-warden-wall",
+  "requirements": [
+    "synapse-neutronium/96",
+    "plastanium/96",
+    "surge-alloy/64"
+  ],
+  "health": 240000,
+  "armor": 70,
+  "insulated": true,
+  "absorbLasers": true,
+  "flashHit": true,
+  "buildCostMultiplier": 1.2,
+  "description": "A 4\u00d74 Warden Wall: no hit takes more than [accent]0.6% of it[], at most [accent]5% a second[]. Absorbs lasers."
+}

@@ -1,0 +1,21 @@
+{
+  "type": "PayloadRouter",
+  "name": "Colossal Payload Router",
+  "size": 12,
+  "category": "units",
+  "research": "synapse-titan-payload-router",
+  "requirements": [
+    "silicon/252",
+    "thorium/189",
+    "plastanium/126",
+    "phase-fabric/50",
+    "surge-alloy/63"
+  ],
+  "payloadLimit": 12,
+  "moveTime": 33,
+  "canOverdrive": false,
+  "scaledHealth": 130,
+  "armor": 6,
+  "underBullets": true,
+  "description": "A 12x12 turntable for buildings and giant units. Filterable."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Multifactory",
+  "size": 1,
+  "category": "crafting",
+  "research": "synapse-multimetal-smelter",
+  "requirements": [
+    "multimetal/30",
+    "lead/25",
+    "graphite/15"
+  ],
+  "scaledHealth": 70,
+  "description": "One tile that can be any small factory. Tap it and pick what it makes: it needs no items or liquids, only power, and both its speed and its power use follow the product you pick. Only products whose full-size factory you have unlocked are offered."
+}

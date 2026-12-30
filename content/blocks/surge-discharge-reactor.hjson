@@ -1,0 +1,47 @@
+{
+  "type": "ConsumeGenerator",
+  "name": "Surge Discharge Reactor",
+  "size": 5,
+  "category": "power",
+  "research": "thorium-reactor",
+  "description": "Shorts surge alloy across a ring of capacitors, discharging its stored energy all at once. Produces 9,600 power per second from 1.5 surge alloy per second. Explodes violently if destroyed.",
+  "requirements": [
+    "lead/1080",
+    "silicon/810",
+    "titanium/630",
+    "thorium/450",
+    "plastanium/270",
+    "surge-alloy/360",
+    "metaglass/270"
+  ],
+  "powerProduction": 160,
+  "itemDuration": 40,
+  "itemCapacity": 30,
+  "consumes": {
+    "item": "surge-alloy"
+  },
+  "generateEffect": "hitLancer",
+  "effectChance": 0.35,
+  "explosionRadius": 14,
+  "explosionDamage": 2400,
+  "explodeEffect": "reactorExplosion",
+  "explodeSound": "explosionReactor",
+  "ambientSound": "loopElectricHum",
+  "ambientSoundVolume": 0.3,
+  "scaledHealth": 90,
+  "armor": 6,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "color": "f3e979",
+        "alpha": 0.8,
+        "glowScale": 6
+      }
+    ]
+  }
+}

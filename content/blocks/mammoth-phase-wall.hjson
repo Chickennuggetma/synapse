@@ -1,0 +1,17 @@
+{
+  "type": "Wall",
+  "name": "Mammoth Phase Wall",
+  "size": 8,
+  "category": "defense",
+  "research": "synapse-colossal-phase-wall",
+  "requirements": [
+    "phase-fabric/599",
+    "identitum/16"
+  ],
+  "health": 115200,
+  "armor": 31,
+  "buildCostMultiplier": 0.383,
+  "chanceDeflect": 10,
+  "flashHit": true,
+  "description": "A 8\u00d78 phase wall. Lines up with two 4\u00d74-size walls of the same material. Deflects some bullets."
+}

@@ -1,0 +1,40 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Pyratite Mixer",
+  "size": 4,
+  "category": "crafting",
+  "research": "pyratite-mixer",
+  "requirements": [
+    "copper/300",
+    "lead/150",
+    "multimetal/100"
+  ],
+  "craftTime": 80,
+  "consumes": {
+    "items": {
+      "items": [
+        "coal/4",
+        "lead/8",
+        "sand/8"
+      ]
+    },
+    "power": 0.576
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 16,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      }
+    ]
+  },
+  "scaledHealth": 85,
+  "armor": 2,
+  "outputItem": "pyratite/5",
+  "ambientSound": "loopMachineSpin",
+  "ambientSoundVolume": 0.12,
+  "description": "Four Pyratite Mixers in one 4x4 housing: four times the input per cycle for 1.25x their output. The affordable step between the vanilla machine and its Titanic version. Built from the same materials as the vanilla Pyratite Mixer, plus Multimetal."
+}

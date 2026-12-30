@@ -1,0 +1,83 @@
+{
+ "type": "legs",
+ "name": "Spar Broodsac",
+ "speed": 0.4,
+ "hitSize": 32,
+ "health": 7700,
+ "armor": 3,
+ "rotateSpeed": 3,
+ "legCount": 8,
+ "legLength": 39.5,
+ "legBaseOffset": 6.2,
+ "legMoveSpace": 1.2,
+ "legSpeed": 0.3,
+ "legExtension": -2.1,
+ "legPairOffset": 2,
+ "hovering": true,
+ "allowLegStep": true,
+ "drag": 0.1,
+ "groundLayer": 75,
+ "stepSound": "spar-step",
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "spar-death",
+ "description": "A wolf spider with its young on its back, under a skin one can see through. Killing it bursts it into a swarm of mites.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 44,
+   "rotate": false,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 58.0,
+    "damage": 231.0,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "spar-mite",
+   "spawnTime": 420,
+   "spawnX": 0,
+   "spawnY": -8
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 40.8,
+   "lifetime": 50,
+   "sizeFrom": 5.44,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "stepSoundVolume": 0.25,
+ "stepSoundPitch": 1.0,
+ "stepSoundPitchRange": 0.2,
+ "engineSize": 0
+}

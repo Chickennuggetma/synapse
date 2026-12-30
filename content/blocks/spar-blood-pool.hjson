@@ -1,0 +1,15 @@
+{
+  "type": "Floor",
+  "variants": 0,
+  "isLiquid": true,
+  "cacheLayer": "water",
+  "albedo": 0.7,
+  "supportsOverlay": false,
+  "inEditor": true,
+  "name": "Blood Pool",
+  "liquidDrop": "spar-ichor",
+  "status": "wet",
+  "statusDuration": 90,
+  "speedMultiplier": 0.55,
+  "description": "A pool of blood dug by Spar workers. Spar standing in it heal; pumps draw Spar Ichor from it."
+}

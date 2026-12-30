@@ -1,0 +1,8 @@
+{
+  "name": "Shell-Shocked",
+  "color": "d8b070",
+  "reloadMultiplier": 0.55,
+  "speedMultiplier": 0.8,
+  "description": "Rattled by heavy shells: fires far slower and moves slower.",
+  "effect": "none"
+}

@@ -1,0 +1,15 @@
+{
+  "type": "Floor",
+  "variants": 0,
+  "isLiquid": true,
+  "cacheLayer": "water",
+  "albedo": 0.7,
+  "supportsOverlay": false,
+  "inEditor": true,
+  "name": "Pus Pool",
+  "liquidDrop": "spar-pus",
+  "status": "synapse-infected",
+  "statusDuration": 240,
+  "speedMultiplier": 0.4,
+  "description": "A pool of pus dug by Spar workers around their colony. Enemies wading through it become Infected."
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Bulwark",
+  "type": "flying",
+  "flying": false,
+  "hovering": true,
+  "canDrown": false,
+  "health": 260000,
+  "armor": 60,
+  "hitSize": 29.7,
+  "speed": 1.7,
+  "accel": 0.1,
+  "drag": 0.1,
+  "rotateSpeed": 4,
+  "engineSize": 0,
+  "itemCapacity": 0,
+  "useUnitCap": false,
+  "createWreck": false,
+  "outlineColor": "565666",
+  "hidden": true,
+  "targetable": true,
+  "physics": false,
+  "description": "Launched by the Paramount: a walking tower shield that puts itself between its allies and the enemy for 25 seconds, shooting down projectiles with two point-defence turrets.",
+  "weapons": [
+    {
+      "name": "paramount-bulwark-pd",
+      "type": "PointDefenseWeapon",
+      "x": 12,
+      "y": -4,
+      "mirror": true,
+      "reload": 6,
+      "targetInterval": 7,
+      "targetSwitchInterval": 9,
+      "rotateSpeed": 14,
+      "bullet": {
+        "type": "BulletType",
+        "shootEffect": "sparkShoot",
+        "hitEffect": "pointHit",
+        "maxRange": 130,
+        "damage": 260
+      }
+    }
+  ]
+}

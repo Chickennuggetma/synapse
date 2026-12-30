@@ -1,0 +1,27 @@
+{
+  "type": "PayloadDeconstructor",
+  "name": "Gargantuan Payload Deconstructor",
+  "size": 16,
+  "category": "units",
+  "research": "synapse-colossal-payload-deconstructor",
+  "requirements": [
+    "silicon/1386",
+    "thorium/1008",
+    "plastanium/756",
+    "phase-fabric/378",
+    "surge-alloy/504",
+    "titanium/1134"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 40.0
+  },
+  "maxPayloadSize": 40,
+  "deconstructSpeed": 24,
+  "itemCapacity": 400000,
+  "itemBuffer": 399950,
+  "dumpRate": 60,
+  "scaledHealth": 180,
+  "armor": 8,
+  "description": "Takes apart any unit or block up to 40\u00d740 fed in as a payload and refunds everything it cost to build, including the materials of every reconstructor upgrade. Outputs the items to adjacent conveyors."
+}

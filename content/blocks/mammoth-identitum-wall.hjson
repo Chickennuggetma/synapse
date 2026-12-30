@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Mammoth Identitum Wall",
+  "size": 8,
+  "category": "defense",
+  "research": "synapse-colossal-identitum-wall",
+  "requirements": [
+    "identitum/507"
+  ],
+  "health": 109226,
+  "armor": 39,
+  "buildCostMultiplier": 0.383,
+  "insulated": true,
+  "absorbLasers": true,
+  "chanceDeflect": 12,
+  "flashHit": true,
+  "description": "A 8\u00d78 identitum wall. Lines up with two 4\u00d74-size walls of the same material. Absorbs lasers and blocks power links. Deflects some bullets."
+}

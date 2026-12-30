@@ -1,0 +1,39 @@
+{
+  "template": "MissileUnitType",
+  "name": "Bastion Beacon",
+  "hidden": true,
+  "description": "A stationary beacon dropped by the Thalassa hyper railgun. Very tough; projects a large shield for 30 seconds.",
+  "speed": 0,
+  "lifetime": 1800,
+  "health": 90000,
+  "armor": 40,
+  "hitSize": 36,
+  "targetable": true,
+  "hittable": true,
+  "killable": true,
+  "lowAltitude": true,
+  "drawCell": true,
+  "outlineColor": "565666",
+  "engineSize": 0,
+  "trailLength": 0,
+  "rotateSpeed": 0,
+  "missileAccelTime": 0,
+  "deathSound": "explosionArtillery",
+  "isEnemy": false,
+  "abilities": [
+    {
+      "type": "ForceFieldAbility",
+      "radius": 190,
+      "regen": 3,
+      "max": 24000,
+      "cooldown": 300,
+      "sides": 8
+    },
+    {
+      "type": "RepairFieldAbility",
+      "amount": 300,
+      "reload": 120,
+      "range": 190
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "type": "Drill",
+  "name": "Tectonic Drill",
+  "size": 8,
+  "category": "production",
+  "research": "synapse-seismic-drill",
+  "description": "Rips whole ore seams out of the crust. Mines any ore (tier 5) over its 8x8 footprint.",
+  "requirements": [
+    "copper/1080",
+    "silicon/900",
+    "titanium/810",
+    "thorium/900",
+    "plastanium/450",
+    "surge-alloy/360",
+    "phase-fabric/180",
+    "identitum/180"
+  ],
+  "tier": 5,
+  "drillTime": 38,
+  "drawRim": true,
+  "hasPower": true,
+  "rotateSpeed": 12,
+  "warmupSpeed": 0.01,
+  "itemCapacity": 220,
+  "liquidBoostIntensity": 2.5999999999999996,
+  "hardnessDrillMultiplier": 10,
+  "updateEffect": "pulverizeRed",
+  "updateEffectChance": 0.04,
+  "drillEffect": "mineHuge",
+  "scaledHealth": 120,
+  "armor": 6,
+  "consumes": {
+    "power": 20.8,
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.55,
+      "booster": true,
+      "optional": true
+    }
+  }
+}

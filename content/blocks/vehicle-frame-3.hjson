@@ -1,0 +1,12 @@
+{
+ "name": "Large Vehicle Frame",
+ "description": "A light plate to build on. Weighs a third of a wall and joins the other parts together.",
+ "size": 3,
+ "requirements": [
+  "copper/36",
+  "titanium/18"
+ ],
+ "health": 810,
+ "category": "units",
+ "research": "synapse-vehicle-frame-2"
+}

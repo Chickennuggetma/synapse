@@ -1,0 +1,32 @@
+{
+ "type": "hover",
+ "flying": false,
+ "name": "Haze",
+ "description": "[lightgray]Role:[] [#b8f05a]Plague[] - corroding clouds and darts that weaken whatever they touch. [lightgray]Weak:[] fire; low damage of its own.\n\nCorrosive bolts that eat armour, and a freezing mist. Its jaws give a weak, corroding nip.\n\n[accent]Basic move:[] Spore Puff - slows enemies right next to it every few seconds.\n[green]Strength:[] Regrows inside its own spore clouds.\n[scarlet]Weakness:[] Flammable: +80% damage while burning.",
+ "health": 2400,
+ "armor": 4,
+ "speed": 1.235,
+ "hitSize": 19.3,
+ "rotateSpeed": 3.5,
+ "accel": 0.08,
+ "drag": 0.07,
+ "lowAltitude": false,
+ "circleTarget": true,
+ "faceTarget": false,
+ "engineColor": "b6e04a",
+ "outlineColor": "565666",
+ "itemCapacity": 0,
+ "research": "synapse-wisp",
+ "weapons": [],
+ "targetAir": true,
+ "requirements": {
+  "block": "multiplicative-reconstructor",
+  "previous": "wisp"
+ },
+ "trailLength": 0,
+ "deathSound": "explosion-small",
+ "hovering": true,
+ "canDrown": false,
+ "shadowElevation": 0.12,
+ "range": 46
+}

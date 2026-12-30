@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Gargantuan Identitum Wall",
+  "size": 10,
+  "category": "defense",
+  "research": "synapse-mammoth-identitum-wall",
+  "requirements": [
+    "identitum/720"
+  ],
+  "health": 181333,
+  "armor": 47,
+  "buildCostMultiplier": 0.367,
+  "insulated": true,
+  "absorbLasers": true,
+  "chanceDeflect": 12,
+  "flashHit": true,
+  "description": "A 10\u00d710 identitum wall. One size under the Titanic wall, for gaps it does not fit. Absorbs lasers and blocks power links. Deflects some bullets."
+}

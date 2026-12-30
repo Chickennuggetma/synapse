@@ -1,0 +1,62 @@
+{
+ "name": "Forgeking",
+ "description": "[lightgray]Role:[] [#ffb44d]Warrior[] - melee, mechanical arms carrying shields that turn bullets aside and stop lasers for the allies behind them; cannot heal. [accent]Shift[] (or Block on mobile) raises the shield.\n\nA walking colossus in a crowned shell. Its ancient stone sword hits harder the faster it swings and sinks into the ground, turning it to magma; a gargantuan shield flies before it on thrusters, wide enough to cover a small base. It locks down to forge warriors of every lower tier - fire pouring out of it - and opens its chest to let them out.\n\n[accent]Kindled:[] fighting up close heats it until a ring of embers burns everything around it. Water puts it out.",
+ "health": 1400000,
+ "armor": 80,
+ "speed": 0.25,
+ "hitSize": 410.8,
+ "rotateSpeed": 1.447,
+ "mechFrontSway": 1.6800000000000002,
+ "mechSideSway": 0.5700000000000001,
+ "mechStepParticles": true,
+ "stepShake": 1.8,
+ "stepSound": "step-giant",
+ "canDrown": true,
+ "drownTimeMultiplier": 3.8999999999999995,
+ "outlineColor": "565666",
+ "research": "synapse-caldera",
+ "immunities": [
+  "burning",
+  "melting",
+  "synapse-chilled",
+  "synapse-frozen"
+ ],
+ "weapons": [
+  {
+   "name": "vulcan-aim",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 20,
+   "reload": 90,
+   "shootCone": 30,
+   "shootSound": "none",
+   "display": false,
+   "bullet": {
+    "type": "BulletType",
+    "speed": 0.1,
+    "lifetime": 2,
+    "damage": 0,
+    "rangeOverride": 624.0,
+    "collides": false,
+    "collidesTiles": false,
+    "collidesGround": false,
+    "hittable": false,
+    "absorbable": false,
+    "keepVelocity": false,
+    "shootEffect": "none",
+    "smokeEffect": "none",
+    "hitEffect": "none",
+    "despawnEffect": "none"
+   }
+  }
+ ],
+ "itemCapacity": 0,
+ "mechStride": 217.36,
+ "abilities": [],
+ "deathSound": "explosion-medium",
+ "stepSoundVolume": 0.8,
+ "range": 624.0,
+ "drawShields": false
+}

@@ -1,0 +1,17 @@
+{
+  "type": "Wall",
+  "name": "Spar Bastion",
+  "size": 1,
+  "health": 5000,
+  "armor": 22,
+  "description": "A hive thickened with bone by a nearby elder node. Its wet, layered tissue soaks up lasers and stops them dead.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false,
+  "absorbLasers": true,
+  "insulated": true
+}

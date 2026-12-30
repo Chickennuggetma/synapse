@@ -1,0 +1,14 @@
+{
+  "name": "Exalted",
+  "color": "ffe9a8",
+  "permanent": false,
+  "effect": "overdriven",
+  "effectChance": 0.16,
+  "description": "[#ffe9a8]Support buff, tier 10.[] +7% speed, +20% toughness, +15% damage, +12% fire rate, +12% build speed, repairs 15 health a second. Only allies smaller than the support unit receive it, and a unit keeps only its strongest buff.",
+  "speedMultiplier": 1.075,
+  "healthMultiplier": 1.2,
+  "damageMultiplier": 1.15,
+  "reloadMultiplier": 1.125,
+  "buildSpeedMultiplier": 1.125,
+  "damage": -0.25
+}

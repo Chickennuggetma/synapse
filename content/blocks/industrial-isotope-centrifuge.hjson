@@ -1,0 +1,47 @@
+{
+  "type": "Separator",
+  "name": "Industrial Isotope Centrifuge",
+  "category": "crafting",
+  "research": "synapse-isotope-centrifuge",
+  "requirements": [
+    "titanium/1740",
+    "silicon/1320",
+    "thorium/1304",
+    "plastanium/648",
+    "metaglass/660",
+    "multimetal/250"
+  ],
+  "craftTime": 15.0,
+  "itemCapacity": 40,
+  "hasPower": true,
+  "hasLiquids": true,
+  "liquidCapacity": 240,
+  "results": [
+    "scrap/14",
+    "titanium/18",
+    "graphite/10",
+    "thorium/14",
+    "synapse-neutronium/24",
+    "plastanium/10",
+    "phase-fabric/7",
+    "surge-alloy/4"
+  ],
+  "ambientSound": "centrifuge-genesis",
+  "ambientSoundVolume": 0.07,
+  "consumes": {
+    "power": 19.2,
+    "items": {
+      "items": [
+        "thorium/2"
+      ]
+    },
+    "liquid": {
+      "liquid": "cryofluid",
+      "amount": 0.8
+    }
+  },
+  "description": "Industrial Isotope Centrifuge: 6×6. Rolls 4× as many results for 4× the input, and its finer spin turns far more of them into rare items: about a third Neutronium, plus plastanium, phase fabric and some surge alloy. Sort the outputs, or it clogs. Built from the same materials as the Isotope Centrifuge, plus Multimetal.",
+  "size": 6,
+  "scaledHealth": 110,
+  "armor": 2
+}

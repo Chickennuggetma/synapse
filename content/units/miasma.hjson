@@ -1,0 +1,44 @@
+{
+ "type": "flying",
+ "flying": true,
+ "name": "Miasma",
+ "description": "[lightgray]Role:[] [#b8f05a]Plague[] - corroding clouds and darts that weaken whatever they touch. [lightgray]Weak:[] fire; low damage of its own.\n\nShock darts that leave targets electrified, and spore shells that slow everything they splash. Its jaws nip and its tongue lashes prey.\n\n[accent]Basic move:[] Spore Puff - slows enemies right next to it every few seconds.\n[green]Strength:[] Regrows inside its own spore clouds.\n[scarlet]Weakness:[] Flammable: +80% damage while burning.",
+ "health": 7400,
+ "armor": 7,
+ "speed": 2.5,
+ "hitSize": 23.1,
+ "rotateSpeed": 5.2,
+ "accel": 0.06,
+ "drag": 0.03,
+ "lowAltitude": false,
+ "circleTarget": true,
+ "faceTarget": false,
+ "engineSize": 0,
+ "engineColor": "b6e04a",
+ "outlineColor": "565666",
+ "itemCapacity": 0,
+ "research": "synapse-haze",
+ "weapons": [],
+ "targetAir": true,
+ "requirements": {
+  "block": "exponential-reconstructor",
+  "previous": "haze"
+ },
+ "trailLength": 0,
+ "engines": [
+  {
+   "x": 2.46,
+   "y": -14.9,
+   "radius": 1.5,
+   "rotation": -90
+  },
+  {
+   "x": -2.46,
+   "y": -14.9,
+   "radius": 1.5,
+   "rotation": -90
+  }
+ ],
+ "deathSound": "explosion-small",
+ "range": 160
+}

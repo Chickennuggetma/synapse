@@ -1,0 +1,17 @@
+{
+  "type": "Floor",
+  "name": "Charged Shallows",
+  "variants": 0,
+  "isLiquid": true,
+  "shallow": true,
+  "liquidDrop": "charged-water",
+  "liquidMultiplier": 0.5,
+  "cacheLayer": "water",
+  "status": "shocked",
+  "statusDuration": 90,
+  "speedMultiplier": 0.85,
+  "supportsOverlay": false,
+  "inEditor": true,
+  "albedo": 0.6,
+  "description": "Shallow water humming with charge. Pumps draw Charged Water from it."
+}

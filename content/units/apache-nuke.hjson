@@ -1,0 +1,58 @@
+{
+  "template": "MissileUnitType",
+  "name": "Apache Nuke",
+  "description": "A small homing nuke from the Apache's chaingun. It steers towards wherever the Apache is aiming.",
+  "hidden": true,
+  "speed": 10,
+  "lifetime": 182,
+  "homingDelay": 6,
+  "maxRange": 8,
+  "health": 420,
+  "armor": 2,
+  "hitSize": 6,
+  "rotateSpeed": 9,
+  "missileAccelTime": 8,
+  "lowAltitude": false,
+  "targetAir": true,
+  "outlineColor": "565666",
+  "engineSize": 3.2,
+  "engineOffset": 10.5,
+  "engineColor": "ffd37f",
+  "trailLength": 12,
+  "trailColor": "ffd37f",
+  "deathSound": "explosion",
+  "fogRadius": 4,
+  "weapons": [
+    {
+      "name": "",
+      "shootCone": 360,
+      "mirror": false,
+      "reload": 1,
+      "shootOnDeath": true,
+      "shake": 1.2,
+      "bullet": {
+        "type": "ExplosionBulletType",
+        "splashDamage": 220,
+        "splashDamageRadius": 88,
+        "killShooter": true,
+        "buildingDamageMultiplier": 0.6,
+        "collidesAir": true,
+        "hitShake": 1.2,
+        "hitEffect": [
+          {
+            "type": "WaveEffect",
+            "sizeFrom": 0,
+            "sizeTo": 90,
+            "strokeFrom": 5,
+            "strokeTo": 0,
+            "colorFrom": "fff6cc",
+            "colorTo": "ffd37f",
+            "lifetime": 24,
+            "interp": "pow3Out"
+          },
+          "blastExplosion"
+        ]
+      }
+    }
+  ]
+}

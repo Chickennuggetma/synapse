@@ -1,0 +1,76 @@
+{
+ "type": "legs",
+ "name": "Spar Siphon",
+ "speed": 0.55,
+ "hitSize": 16,
+ "health": 600,
+ "armor": 5,
+ "rotateSpeed": 3,
+ "legCount": 6,
+ "legLength": 18.2,
+ "legBaseOffset": 2.9,
+ "legMoveSpace": 1.2,
+ "legSpeed": 0.3,
+ "legExtension": -1.0,
+ "legPairOffset": 2,
+ "hovering": true,
+ "allowLegStep": true,
+ "drag": 0.1,
+ "groundLayer": 75,
+ "stepSound": "spar-step",
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "spar-death",
+ "description": "Hunts like an assassin bug: a long beak that drinks its prey dry. What it drinks heals the Spar around it.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 90,
+   "rotate": true,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 180,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 101.6,
+    "damage": 141.8,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 18.0,
+   "lifetime": 50,
+   "sizeFrom": 2.4,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "stepSoundVolume": 0.25,
+ "stepSoundPitch": 1.3,
+ "stepSoundPitchRange": 0.2,
+ "engineSize": 0
+}

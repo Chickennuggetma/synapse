@@ -1,0 +1,6 @@
+{
+  "name": "Cracked",
+  "color": "c8e8ff",
+  "description": "Building status. Split along stress lines: takes 20% more damage from bullets. Dealt by the Dodeca and Sniper lines.",
+  "effect": "none"
+}

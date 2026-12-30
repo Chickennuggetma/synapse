@@ -1,0 +1,16 @@
+{
+  "type": "StorageBlock",
+  "name": "Depot",
+  "size": 4,
+  "itemCapacity": 1800,
+  "category": "effect",
+  "coreMerge": true,
+  "scaledHealth": 55,
+  "research": "vault",
+  "requirements": [
+    "titanium/355",
+    "thorium/177"
+  ],
+  "description": "Holds 1800 of each item. Next to a core it adds to the core's storage, like a vault.",
+  "placeSound": "vault-door"
+}

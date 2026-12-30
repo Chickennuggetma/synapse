@@ -1,0 +1,33 @@
+{
+  "type": "GenericCrafter",
+  "name": "Slag Reclaimer",
+  "size": 2,
+  "category": "crafting",
+  "research": "melter",
+  "requirements": [
+    "copper/60",
+    "lead/45",
+    "graphite/30",
+    "silicon/25"
+  ],
+  "craftTime": 30,
+  "outputItem": "scrap/1",
+  "itemCapacity": 10,
+  "liquidCapacity": 12.0,
+  "hasLiquids": true,
+  "hasPower": true,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "fireballsmoke",
+  "updateEffectChance": 0.02,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.05,
+  "scaledHealth": 60,
+  "consumes": {
+    "power": 0.5,
+    "liquid": {
+      "liquid": "slag",
+      "amount": 0.2
+    }
+  },
+  "description": "Cools slag back into scrap: 2 scrap a second from 12 slag a second (6 slag per scrap)."
+}

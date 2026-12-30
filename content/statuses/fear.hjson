@@ -1,0 +1,20 @@
+{
+  "name": "Fear",
+  "description": "Panic: the unit runs 40% faster, but takes double damage.",
+  "speedMultiplier": 1.4,
+  "healthMultiplier": 0.85,
+  "color": "bf92f9",
+  "effect": {
+    "type": "ParticleEffect",
+    "particles": 2,
+    "length": 10,
+    "lifetime": 30,
+    "sizeFrom": 1.6,
+    "sizeTo": 0,
+    "colorFrom": "f6e6ff",
+    "colorTo": "bf92f9",
+    "cone": 360
+  },
+  "effectChance": 0.12,
+  "permanent": false
+}

@@ -1,0 +1,736 @@
+{
+"synapse-warhammer-cell": [
+"lazy/units/warhammer-cell.png",
+1028,
+1068,
+"warhammer",
+"cell"
+],
+"synapse-nyxarach-cell": [
+"lazy/units/nyxarach-cell.png",
+748,
+768,
+"nyxarach",
+"cell"
+],
+"synapse-tiamat": [
+"lazy/units/tiamat.png",
+1284,
+2048,
+"tiamat",
+"body",
+1
+],
+"synapse-apache": [
+"lazy/units/apache.png",
+2220,
+2762,
+"apache",
+"body",
+1
+],
+"synapse-harbinger-cell": [
+"lazy/units/harbinger-cell.png",
+920,
+1260,
+"harbinger",
+"cell"
+],
+"synapse-crownwork": [
+"lazy/units/crownwork.png",
+1740,
+1740,
+"crownwork",
+"body",
+1
+],
+"synapse-apeiron": [
+"lazy/units/apeiron.png",
+1688,
+1724,
+"apeiron",
+"body",
+1
+],
+"synapse-totality": [
+"lazy/units/totality.png",
+864,
+1066,
+"totality",
+"body",
+1
+],
+"synapse-vulcan-cell": [
+"lazy/units/vulcan-cell.png",
+2310,
+1444,
+"vulcan",
+"cell"
+],
+"synapse-totality-cell": [
+"lazy/units/totality-cell.png",
+864,
+1066,
+"totality",
+"cell"
+],
+"synapse-pandemic": [
+"lazy/units/pandemic.png",
+736,
+738,
+"pandemic",
+"body",
+1
+],
+"synapse-pangaea": [
+"lazy/units/pangaea.png",
+760,
+760,
+"pangaea",
+"body",
+1
+],
+"synapse-titanus-cell": [
+"lazy/units/titanus-cell.png",
+716,
+716,
+"titanus",
+"cell"
+],
+"synapse-autarch-cell": [
+"lazy/units/autarch-cell.png",
+796,
+720,
+"autarch",
+"cell"
+],
+"synapse-donjon-cell": [
+"lazy/units/donjon-cell.png",
+840,
+840,
+"donjon",
+"cell"
+],
+"synapse-citadel": [
+"lazy/units/citadel.png",
+2000,
+2000,
+"citadel",
+"body",
+1
+],
+"synapse-genesis-cell": [
+"lazy/units/genesis-cell.png",
+1532,
+1342,
+"genesis",
+"cell"
+],
+"synapse-apache-cell": [
+"lazy/units/apache-cell.png",
+2220,
+2762,
+"apache",
+"cell"
+],
+"synapse-occultation-cell": [
+"lazy/units/occultation-cell.png",
+1214,
+1518,
+"occultation",
+"cell"
+],
+"synapse-nyxarach": [
+"lazy/units/nyxarach.png",
+748,
+768,
+"nyxarach",
+"body",
+1
+],
+"synapse-progenitor-cell": [
+"lazy/units/progenitor-cell.png",
+774,
+754,
+"progenitor",
+"cell"
+],
+"synapse-myriad": [
+"lazy/units/myriad.png",
+956,
+860,
+"myriad",
+"body",
+1
+],
+"synapse-atropos-cell": [
+"lazy/units/atropos-cell.png",
+1040,
+1300,
+"atropos",
+"cell"
+],
+"synapse-simurgh": [
+"lazy/units/simurgh.png",
+898,
+1012,
+"simurgh",
+"body",
+1
+],
+"synapse-paramount-cell": [
+"lazy/units/paramount-cell.png",
+1204,
+1174,
+"paramount",
+"cell"
+],
+"synapse-oblivion-cell": [
+"lazy/units/oblivion-cell.png",
+2226,
+2978,
+"oblivion",
+"cell"
+],
+"synapse-myriad-cell": [
+"lazy/units/myriad-cell.png",
+956,
+860,
+"myriad",
+"cell"
+],
+"synapse-hexabranch-cell": [
+"lazy/units/hexabranch-cell.png",
+688,
+954,
+"hexabranch",
+"cell"
+],
+"synapse-leviathan": [
+"lazy/units/leviathan.png",
+538,
+1030,
+"leviathan",
+"body",
+1
+],
+"synapse-syzygy-cell": [
+"lazy/units/syzygy-cell.png",
+672,
+796,
+"syzygy",
+"cell"
+],
+"synapse-vulcan": [
+"lazy/units/vulcan.png",
+2310,
+1444,
+"vulcan",
+"body",
+1
+],
+"synapse-progenitor": [
+"lazy/units/progenitor.png",
+774,
+754,
+"progenitor",
+"body",
+1
+],
+"synapse-simurgh-cell": [
+"lazy/units/simurgh-cell.png",
+898,
+1012,
+"simurgh",
+"cell"
+],
+"synapse-pandemic-cell": [
+"lazy/units/pandemic-cell.png",
+736,
+738,
+"pandemic",
+"cell"
+],
+"synapse-caldera-cell": [
+"lazy/units/caldera-cell.png",
+1384,
+944,
+"caldera",
+"cell"
+],
+"synapse-hypernova": [
+"lazy/units/hypernova.png",
+1224,
+894,
+"hypernova",
+"body",
+1
+],
+"synapse-atropos": [
+"lazy/units/atropos.png",
+1040,
+1300,
+"atropos",
+"body",
+1
+],
+"synapse-tiamat-cell": [
+"lazy/units/tiamat-cell.png",
+1284,
+2048,
+"tiamat",
+"cell"
+],
+"synapse-autarch": [
+"lazy/units/autarch.png",
+796,
+720,
+"autarch",
+"body",
+1
+],
+"synapse-apeiron-cell": [
+"lazy/units/apeiron-cell.png",
+1688,
+1724,
+"apeiron",
+"cell"
+],
+"synapse-radiance-cell": [
+"lazy/units/radiance-cell.png",
+1164,
+1284,
+"radiance",
+"cell"
+],
+"synapse-elysium-cell": [
+"lazy/units/elysium-cell.png",
+1044,
+576,
+"elysium",
+"cell"
+],
+"synapse-demiurge": [
+"lazy/units/demiurge.png",
+968,
+878,
+"demiurge",
+"body",
+1
+],
+"synapse-culmination-cell": [
+"lazy/units/culmination-cell.png",
+960,
+1160,
+"culmination",
+"cell"
+],
+"synapse-caldera": [
+"lazy/units/caldera.png",
+1384,
+944,
+"caldera",
+"body",
+1
+],
+"synapse-hornwork": [
+"lazy/units/hornwork.png",
+1460,
+1460,
+"hornwork",
+"body",
+1
+],
+"synapse-paramount": [
+"lazy/units/paramount.png",
+1204,
+1174,
+"paramount",
+"body",
+1
+],
+"synapse-syzygy": [
+"lazy/units/syzygy.png",
+672,
+796,
+"syzygy",
+"body",
+1
+],
+"synapse-radiance": [
+"lazy/units/radiance.png",
+1164,
+1284,
+"radiance",
+"body",
+1
+],
+"synapse-kraken-cell": [
+"lazy/units/kraken-cell.png",
+994,
+1386,
+"kraken",
+"cell"
+],
+"synapse-oblivion": [
+"lazy/units/oblivion.png",
+2226,
+2978,
+"oblivion",
+"body",
+1
+],
+"synapse-harbinger": [
+"lazy/units/harbinger.png",
+920,
+1260,
+"harbinger",
+"body",
+1
+],
+"synapse-chromodoris": [
+"lazy/units/chromodoris.png",
+1024,
+1290,
+"chromodoris",
+"body",
+1
+],
+"synapse-oblivion-hull": [
+"lazy/units/oblivion-hull.png",
+1230,
+2978,
+"oblivion",
+"part"
+],
+"synapse-acropolis": [
+"lazy/units/acropolis.png",
+2360,
+2360,
+"acropolis",
+"body",
+1
+],
+"synapse-paragrim-cell": [
+"lazy/units/paragrim-cell.png",
+1060,
+1008,
+"paragrim",
+"cell"
+],
+"synapse-crownwork-cell": [
+"lazy/units/crownwork-cell.png",
+1740,
+1740,
+"crownwork",
+"cell"
+],
+"synapse-oblivion-hull-cell": [
+"lazy/units/oblivion-hull-cell.png",
+1230,
+2978,
+"oblivion",
+"part"
+],
+"synapse-culmination": [
+"lazy/units/culmination.png",
+960,
+1160,
+"culmination",
+"body",
+1
+],
+"synapse-thalassa": [
+"lazy/units/thalassa.png",
+1330,
+1780,
+"thalassa",
+"body",
+1
+],
+"synapse-casemate-cell": [
+"lazy/units/casemate-cell.png",
+1240,
+1240,
+"casemate",
+"cell"
+],
+"synapse-genesis": [
+"lazy/units/genesis.png",
+1532,
+1342,
+"genesis",
+"body",
+1
+],
+"synapse-err": [
+"lazy/units/err.png",
+1400,
+1400,
+"err",
+"body",
+1
+],
+"synapse-armageddon-cell": [
+"lazy/units/armageddon-cell.png",
+946,
+906,
+"armageddon",
+"cell"
+],
+"synapse-amalgam": [
+"lazy/units/amalgam.png",
+2754,
+2922,
+"amalgam",
+"body",
+1
+],
+"synapse-hexabranch": [
+"lazy/units/hexabranch.png",
+688,
+954,
+"hexabranch",
+"body",
+1
+],
+"synapse-pangaea-cell": [
+"lazy/units/pangaea-cell.png",
+760,
+760,
+"pangaea",
+"cell"
+],
+"synapse-amalgam-cell": [
+"lazy/units/amalgam-cell.png",
+2754,
+2922,
+"amalgam",
+"cell"
+],
+"synapse-stronghold": [
+"lazy/units/stronghold.png",
+1080,
+1080,
+"stronghold",
+"body",
+1
+],
+"synapse-warhammer": [
+"lazy/units/warhammer.png",
+1028,
+1068,
+"warhammer",
+"body",
+1
+],
+"synapse-acropolis-cell": [
+"lazy/units/acropolis-cell.png",
+2360,
+2360,
+"acropolis",
+"cell"
+],
+"synapse-chiliagon": [
+"lazy/units/chiliagon.png",
+1282,
+1242,
+"chiliagon",
+"body",
+1
+],
+"synapse-chromodoris-cell": [
+"lazy/units/chromodoris-cell.png",
+1024,
+1290,
+"chromodoris",
+"cell"
+],
+"synapse-kraken": [
+"lazy/units/kraken.png",
+994,
+1386,
+"kraken",
+"body",
+1
+],
+"synapse-occultation": [
+"lazy/units/occultation.png",
+1214,
+1518,
+"occultation",
+"body",
+1
+],
+"synapse-hurricane": [
+"lazy/units/hurricane.png",
+838,
+920,
+"hurricane",
+"body",
+1
+],
+"synapse-hurricane-cell": [
+"lazy/units/hurricane-cell.png",
+838,
+920,
+"hurricane",
+"cell"
+],
+"synapse-hypernova-cell": [
+"lazy/units/hypernova-cell.png",
+1224,
+894,
+"hypernova",
+"cell"
+],
+"synapse-donjon": [
+"lazy/units/donjon.png",
+840,
+840,
+"donjon",
+"body",
+1
+],
+"synapse-culmination-tail": [
+"lazy/units/culmination-tail.png",
+870,
+928,
+"culmination-tail",
+"body",
+1
+],
+"synapse-titanus": [
+"lazy/units/titanus.png",
+716,
+716,
+"titanus",
+"body",
+1
+],
+"synapse-worldforge": [
+"lazy/units/worldforge.png",
+1164,
+1030,
+"worldforge",
+"body",
+1
+],
+"synapse-warmonger": [
+"lazy/units/warmonger.png",
+1192,
+1094,
+"warmonger",
+"body",
+1
+],
+"synapse-chiliagon-cell": [
+"lazy/units/chiliagon-cell.png",
+1282,
+1242,
+"chiliagon",
+"cell"
+],
+"synapse-casemate": [
+"lazy/units/casemate.png",
+1240,
+1240,
+"casemate",
+"body",
+1
+],
+"synapse-leviathan-cell": [
+"lazy/units/leviathan-cell.png",
+538,
+1030,
+"leviathan",
+"cell"
+],
+"synapse-culmination-tail-cell": [
+"lazy/units/culmination-tail-cell.png",
+870,
+928,
+"culmination-tail",
+"cell"
+],
+"synapse-stronghold-cell": [
+"lazy/units/stronghold-cell.png",
+1080,
+1080,
+"stronghold",
+"cell"
+],
+"synapse-paragrim": [
+"lazy/units/paragrim.png",
+1060,
+1008,
+"paragrim",
+"body",
+1
+],
+"synapse-hornwork-cell": [
+"lazy/units/hornwork-cell.png",
+1460,
+1460,
+"hornwork",
+"cell"
+],
+"synapse-citadel-cell": [
+"lazy/units/citadel-cell.png",
+2000,
+2000,
+"citadel",
+"cell"
+],
+"synapse-warmonger-cell": [
+"lazy/units/warmonger-cell.png",
+1192,
+1094,
+"warmonger",
+"cell"
+],
+"synapse-worldforge-cell": [
+"lazy/units/worldforge-cell.png",
+1164,
+1030,
+"worldforge",
+"cell"
+],
+"synapse-oblivion-spines": [
+"lazy/units/oblivion-spines.png",
+2836,
+2055,
+"oblivion",
+"part"
+],
+"synapse-elysium": [
+"lazy/units/elysium.png",
+1044,
+576,
+"elysium",
+"body",
+1
+],
+"synapse-thalassa-cell": [
+"lazy/units/thalassa-cell.png",
+1330,
+1780,
+"thalassa",
+"cell"
+],
+"synapse-armageddon": [
+"lazy/units/armageddon.png",
+946,
+906,
+"armageddon",
+"body",
+1
+],
+"synapse-demiurge-cell": [
+"lazy/units/demiurge-cell.png",
+968,
+878,
+"demiurge",
+"cell"
+]
+}

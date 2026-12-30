@@ -1,0 +1,56 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Titan Core Synthesiser",
+  "category": "crafting",
+  "research": "synapse-titan-core-synthesiser",
+  "requirements": [
+    "silicon/7040",
+    "plastanium/4062",
+    "surge-alloy/3470",
+    "phase-fabric/2252",
+    "neutronium/844",
+    "singularium/338",
+    "identitum/564",
+    "multimetal/500"
+  ],
+  "craftTime": 3600,
+  "outputItem": "titan-core/3",
+  "itemCapacity": 618,
+  "hasPower": true,
+  "craftEffect": "impactReactorExplosion",
+  "updateEffect": "hitLancer",
+  "updateEffectChance": 0.03,
+  "ambientSound": "loopPulse",
+  "ambientSoundVolume": 0.12,
+  "consumes": {
+    "power": 153.6,
+    "items": {
+      "items": [
+        "identitum/102",
+        "singularium/64",
+        "warscrap/307",
+        "surge-alloy/154"
+      ]
+    }
+  },
+  "description": "Industrial Titan Core Synthesiser: 8×8. 3.2× output for 2.56× the input. Builds a Titan Core the hard way: 40 Identitum, 25 Singularium, 120 Warscrap and 60 surge alloy, a minute each. Killing a boss is quicker. Built from the same materials as the Titan Core Synthesiser, plus Multimetal.",
+  "size": 8,
+  "scaledHealth": 110,
+  "armor": 2,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "ffb27a",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  }
+}

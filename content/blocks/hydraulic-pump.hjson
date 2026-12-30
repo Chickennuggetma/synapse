@@ -1,0 +1,21 @@
+{
+  "type": "Pump",
+  "name": "Hydraulic Pump",
+  "size": 4,
+  "pumpAmount": 0.26,
+  "liquidCapacity": 355,
+  "category": "liquid",
+  "consumes": {
+    "power": 2.6
+  },
+  "research": "impulse-pump",
+  "scaledHealth": 60,
+  "requirements": [
+    "copper/142",
+    "metaglass/160",
+    "silicon/53",
+    "titanium/71",
+    "thorium/62"
+  ],
+  "description": "Pumps up to 250 liquid per second when every tile stands in liquid."
+}

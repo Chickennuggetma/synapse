@@ -1,0 +1,30 @@
+{
+  "type": "TractorBeamTurret",
+  "name": "Precession",
+  "size": 4,
+  "category": "turret",
+  "research": "synapse-huge-parallax",
+  "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "plastanium/250",
+    "thorium/150"
+  ],
+  "hasPower": true,
+  "targetAir": true,
+  "targetGround": false,
+  "range": 760,
+  "force": 64,
+  "scaledForce": 30,
+  "damage": 4,
+  "laserWidth": 1.0,
+  "rotateSpeed": 6,
+  "shootLength": 14.4,
+  "scaledHealth": 240,
+  "laserColor": "bfe0ff",
+  "consumes": {
+    "power": 15
+  },
+  "description": "A 4\u00d74 tractor-beam turret, the Parallax grown up: pulls air units in from 95 blocks with 5.3\u00d7 the force of a Parallax and burns them while it holds them.",
+  "shootSound": "parallax-tractor"
+}

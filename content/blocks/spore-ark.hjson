@@ -1,0 +1,56 @@
+{
+  "type": "AttributeCrafter",
+  "name": "Spore Ark",
+  "size": 8,
+  "category": "production",
+  "research": "cultivator",
+  "requirements": [
+    "lead/2700",
+    "silicon/2250",
+    "titanium/1800",
+    "plastanium/1080",
+    "thorium/1080",
+    "phase-fabric/540",
+    "surge-alloy/450"
+  ],
+  "outputItem": "spore-pod/80",
+  "craftTime": 100,
+  "attribute": "spores",
+  "hasLiquids": false,
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 162,
+  "craftEffect": "none",
+  "ambientSound": "loopCultivator",
+  "ambientSoundVolume": 0.1,
+  "consumes": {
+    "power": 24.0
+  },
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawRegion",
+        "suffix": "-bottom"
+      },
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawCultivator",
+        "spread": 24,
+        "bubbles": 96,
+        "radius": 7.0,
+        "recurrence": 6
+      },
+      {
+        "type": "DrawRegion",
+        "suffix": "-top"
+      }
+    ]
+  },
+  "scaledHealth": 110,
+  "armor": 6,
+  "description": "A sealed spore biosphere. Needs no water at all: it recycles its own, running on a large amount of power (1,800/s) to grow 80 spore pods every 1.7 s (48.0 per second). Grows faster on spore moss. The only upgraded tier of this factory, built to be far more efficient than anything before it.",
+  "envRequired": 0
+}

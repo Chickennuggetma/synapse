@@ -1,0 +1,20 @@
+{
+  "name": "Liquid Vault",
+  "size": 3,
+  "category": "liquid",
+  "research": "liquid-tank",
+  "hasLiquids": true,
+  "liquidCapacity": 1800,
+  "solid": true,
+  "update": false,
+  "destructible": true,
+  "scaledHealth": 60,
+  "requirements": [
+    "titanium/120",
+    "metaglass/150",
+    "plastanium/40",
+    "thorium/60"
+  ],
+  "description": "Stores up to 1800 units of EVERY liquid at once, each kept apart in its own cell. Anything can pipe liquids in, but nothing comes out on its own: use Liquid Unloaders to draw out the liquid you pick.",
+  "placeSound": "liquid-slosh"
+}

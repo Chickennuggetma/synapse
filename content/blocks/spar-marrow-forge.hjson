@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Marrow Forge",
+  "size": 3,
+  "health": 60000,
+  "armor": 22,
+  "description": "A frame of bone that grows marrow. The colony's largest organisms and bone turrets need it.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

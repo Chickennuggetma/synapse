@@ -1,0 +1,53 @@
+{
+  "type": "Separator",
+  "name": "Genesis Centrifuge",
+  "category": "crafting",
+  "research": "synapse-titanic-isotope-centrifuge",
+  "requirements": [
+    "thorium/12000",
+    "plastanium/6000",
+    "phase-fabric/4000",
+    "surge-alloy/4000",
+    "synapse-neutronium/2000",
+    "synapse-singularium/600"
+  ],
+  "craftTime": 1.25,
+  "itemCapacity": 60,
+  "hasPower": true,
+  "hasLiquids": true,
+  "liquidCapacity": 960,
+  "results": [
+    "thorium/10",
+    "plastanium/10",
+    "phase-fabric/10",
+    "surge-alloy/10",
+    "synapse-neutronium/10",
+    "synapse-blastanium/8",
+    "synapse-identitum/8",
+    "synapse-magmatite/8",
+    "synapse-hemocrystal/6",
+    "synapse-warscrap/6",
+    "synapse-singularium/5",
+    "synapse-titan-core/2",
+    "synapse-duranium/6",
+    "synapse-quadanium/3"
+  ],
+  "ambientSound": "centrifuge-genesis",
+  "ambientSoundVolume": 0.07,
+  "consumes": {
+    "power": 150,
+    "items": {
+      "items": [
+        "thorium/3"
+      ]
+    },
+    "liquid": {
+      "liquid": "cryofluid",
+      "amount": 8
+    }
+  },
+  "description": "The last centrifuge: 14x14. Spins thorium so hard that every batch is something expensive, in a fixed order from the most valuable down: Titan Cores, Quadanium and Duranium (found nowhere else), singularium, neutronium, identitum and the rest, then round again. 48 batches a second. Sort the outputs, or it clogs.",
+  "size": 14,
+  "scaledHealth": 170,
+  "armor": 4
+}

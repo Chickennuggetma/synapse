@@ -1,0 +1,8 @@
+{
+  "name": "Charred",
+  "color": "2a2320",
+  "speedMultiplier": 0.9,
+  "healthMultiplier": 0.9,
+  "effect": "none",
+  "description": "Roasted by a Foundry's flame cannon: blackened, slower and easier to hurt for a while."
+}

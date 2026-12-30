@@ -1,0 +1,17 @@
+{
+  "type": "LiquidRouter",
+  "name": "Ocean Tank",
+  "size": 9,
+  "liquidCapacity": 21000,
+  "category": "liquid",
+  "solid": true,
+  "health": 4500,
+  "research": "synapse-deluge-tank",
+  "liquidPadding": 4.5,
+  "requirements": [
+    "titanium/270",
+    "metaglass/360",
+    "plastanium/108"
+  ],
+  "description": "Stores 21000 units of one liquid and outputs it to all sides."
+}

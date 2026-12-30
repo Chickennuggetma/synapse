@@ -1,0 +1,42 @@
+{
+  "type": "Separator",
+  "name": "Isotope Centrifuge",
+  "category": "crafting",
+  "research": "separator",
+  "requirements": [
+    "titanium/350",
+    "silicon/300",
+    "thorium/260",
+    "plastanium/120",
+    "metaglass/150"
+  ],
+  "craftTime": 60,
+  "itemCapacity": 20,
+  "hasPower": true,
+  "hasLiquids": true,
+  "liquidCapacity": 60,
+  "results": [
+    "scrap/30",
+    "titanium/26",
+    "graphite/16",
+    "thorium/14",
+    "neutronium/14"
+  ],
+  "ambientSound": "loopMachineSpin",
+  "ambientSoundVolume": 0.06,
+  "consumes": {
+    "power": 6.0,
+    "items": {
+      "items": [
+        "thorium/2"
+      ]
+    },
+    "liquid": {
+      "liquid": "cryofluid",
+      "amount": 0.2
+    }
+  },
+  "description": "Spins thorium apart under cryofluid. Most batches throw out scrap, titanium, graphite or the thorium back; about one in seven leaves a pellet of Neutronium. Sort the outputs, or it clogs.",
+  "size": 3,
+  "scaledHealth": 90
+}

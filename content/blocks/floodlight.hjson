@@ -1,0 +1,21 @@
+{
+  "type": "LightBlock",
+  "name": "Floodlight",
+  "size": 3,
+  "category": "effect",
+  "research": "illuminator",
+  "requirements": [
+    "graphite/16",
+    "silicon/11",
+    "lead/16",
+    "metaglass/5"
+  ],
+  "radius": 420,
+  "brightness": 0.9,
+  "consumes": {
+    "power": 0.048
+  },
+  "buildCostMultiplier": 0.5,
+  "scaledHealth": 30,
+  "description": "A huge, cheap lamp. Lights a 52-block radius for only 3.6 power per second. Configure its colour like an Illuminator."
+}

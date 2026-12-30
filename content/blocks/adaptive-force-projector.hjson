@@ -1,0 +1,28 @@
+{
+  "category": "effect",
+  "name": "Adaptive Force Projector",
+  "size": 3,
+  "research": "force-projector",
+  "description": "A force projector whose shield size you choose: tap it and type a radius from 3 to 60 blocks. Bigger shields hold more damage but draw far more power (power and strength grow with the area). Phase fabric boosts it.",
+  "requirements": [
+    "lead/150",
+    "titanium/120",
+    "silicon/180",
+    "plastanium/40"
+  ],
+  "radius": 100,
+  "shieldHealth": 750,
+  "cooldownNormal": 1.75,
+  "cooldownLiquid": 1.5,
+  "cooldownBrokenBase": 0.35,
+  "phaseRadiusBoost": 80,
+  "phaseShieldBoost": 400,
+  "scaledHealth": 70,
+  "consumes": {
+    "itemsBoost": {
+      "items": [
+        "phase-fabric/1"
+      ]
+    }
+  }
+}

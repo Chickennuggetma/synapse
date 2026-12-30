@@ -1,0 +1,48 @@
+{
+ "name": "Minnow",
+ "description": "A darting pocket boat. [accent]School:[] every other Minnow within 10 blocks makes it fire 8% faster, up to 40%.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Naval Reconstructor.[]",
+ "type": "naval",
+ "health": 130,
+ "speed": 1.35,
+ "accel": 0.2,
+ "drag": 0.14,
+ "hitSize": 6.5,
+ "rotateSpeed": 4,
+ "trailLength": 10,
+ "trailScl": 0.8,
+ "waveTrailX": 1.8,
+ "waveTrailY": -3,
+ "weapons": [
+  {
+   "name": "micro-pea",
+   "x": 2.4,
+   "y": 1,
+   "reload": 14,
+   "mirror": true,
+   "top": false,
+   "shootY": 2,
+   "recoil": 0.6,
+   "shootSound": "shootDuo",
+   "shootSoundVolume": 0.5,
+   "ejectEffect": "casing1",
+   "bullet": {
+    "type": "BasicBulletType",
+    "damage": 7,
+    "speed": 2.8,
+    "lifetime": 21,
+    "width": 5,
+    "height": 7,
+    "hitEffect": "hitBulletColor",
+    "shootEffect": "shootSmall",
+    "smokeEffect": "shootSmallSmoke"
+   }
+  }
+ ],
+ "outlineColor": "565666",
+ "research": "synapse-micro-fabricator",
+ "researchCostMultiplier": 0.5,
+ "outlineRadius": 2,
+ "deathSound": "explosion-small",
+ "softShadowScl": 0.45,
+ "itemCapacity": 0
+}

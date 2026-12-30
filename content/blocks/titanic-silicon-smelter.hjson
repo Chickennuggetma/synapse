@@ -1,0 +1,98 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Silicon Smelter",
+  "size": 8,
+  "category": "crafting",
+  "research": "silicon-smelter",
+  "requirements": [
+    "copper/648",
+    "lead/540",
+    "plastanium/900",
+    "thorium/900",
+    "phase-fabric/540",
+    "surge-alloy/540"
+  ],
+  "craftTime": 40,
+  "consumes": {
+    "items": {
+      "items": [
+        "coal/16",
+        "sand/32",
+        "synapse-blastanium/2"
+      ]
+    },
+    "power": 4.32
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 400,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffef99",
+        "flameX": 0,
+        "flameY": 0,
+        "lightRadius": 32.0,
+        "flameRadius": 7.0,
+        "flameRadiusIn": 4.5,
+        "flameRadiusMag": 1.4
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffef99",
+        "flameX": 19.84,
+        "flameY": 19.84,
+        "lightRadius": 8,
+        "flameRadius": 3.8,
+        "flameRadiusIn": 2.3,
+        "flameRadiusMag": 0.8
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffef99",
+        "flameX": 19.84,
+        "flameY": -19.84,
+        "lightRadius": 8,
+        "flameRadius": 3.8,
+        "flameRadiusIn": 2.3,
+        "flameRadiusMag": 0.8
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffef99",
+        "flameX": -19.84,
+        "flameY": 19.84,
+        "lightRadius": 8,
+        "flameRadius": 3.8,
+        "flameRadiusIn": 2.3,
+        "flameRadiusMag": 0.8
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffef99",
+        "flameX": -19.84,
+        "flameY": -19.84,
+        "lightRadius": 8,
+        "flameRadius": 3.8,
+        "flameRadiusIn": 2.3,
+        "flameRadiusMag": 0.8
+      }
+    ]
+  },
+  "scaledHealth": 135,
+  "armor": 6,
+  "craftEffect": "smeltsmoke",
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.1,
+  "description": "Nine crucibles burning blastanium. Each cycle turns 16 coal, 32 sand and 2 blastanium into 120 silicon - seven times four Industrial smelters - with 16 metaglass and 4 surge alloy as byproducts. Sort its outputs, or the byproducts clog it.",
+  "outputItems": [
+    "silicon/120",
+    "metaglass/16",
+    "surge-alloy/4"
+  ]
+}

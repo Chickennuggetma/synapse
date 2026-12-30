@@ -1,0 +1,6 @@
+{
+  "name": "Molten",
+  "color": "ff7a2a",
+  "description": "Building status. Melting: loses 1.5% of its health a second and repairs at half strength. Dealt by the Forge and Corona lines.",
+  "effect": "none"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Fortified",
+  "color": "8fc8ff",
+  "permanent": false,
+  "effect": "overclocked",
+  "effectChance": 0.08,
+  "description": "[#8fc8ff]Support buff, tier 3.[] +6% toughness. Only allies smaller than the support unit receive it, and a unit keeps only its strongest buff.",
+  "healthMultiplier": 1.062
+}

@@ -1,0 +1,19 @@
+{
+  "size": 1,
+  "category": "units",
+  "hasPower": false,
+  "scaledHealth": 30,
+  "type": "PayloadConveyor",
+  "name": "Micro Payload Conveyor",
+  "research": "synapse-light-payload-conveyor",
+  "requirements": [
+    "copper/4",
+    "graphite/3",
+    "lead/2"
+  ],
+  "payloadLimit": 1,
+  "moveTime": 25,
+  "canOverdrive": false,
+  "underBullets": true,
+  "description": "Moves 1\u00d71 payloads (small blocks and units) one tile at a time. Needs no power."
+}

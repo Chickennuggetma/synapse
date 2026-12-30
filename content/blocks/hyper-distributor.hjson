@@ -1,0 +1,16 @@
+{
+  "type": "Router",
+  "name": "Hyper Distributor",
+  "size": 2,
+  "category": "distribution",
+  "speed": 3,
+  "research": "distributor",
+  "requirements": [
+    "titanium/6",
+    "silicon/6",
+    "plastanium/3"
+  ],
+  "health": 480,
+  "description": "Passes 20 items a second to its neighbours (a Distributor moves 7.5).",
+  "armor": 3
+}

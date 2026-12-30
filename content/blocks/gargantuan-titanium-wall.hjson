@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Gargantuan Titanium Wall",
+  "size": 10,
+  "category": "defense",
+  "research": "synapse-mammoth-titanium-wall",
+  "requirements": [
+    "titanium/1008",
+    "identitum/50"
+  ],
+  "health": 132000,
+  "armor": 27,
+  "buildCostMultiplier": 0.367,
+  "description": "A 10\u00d710 titanium wall. One size under the Titanic wall, for gaps it does not fit."
+}

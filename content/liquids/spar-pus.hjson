@@ -1,0 +1,12 @@
+{
+  "name": "Spar Pus",
+  "color": "c9b84a",
+  "viscosity": 0.92,
+  "temperature": 0.5,
+  "flammability": 0.2,
+  "heatCapacity": 0.35,
+  "effect": "synapse-infected",
+  "lightColor": "d8c95a22",
+  "hidden": false,
+  "description": "Thick, warm, yellow-green pus from the pools that Spar workers dig. It Infects whatever wades through it."
+}

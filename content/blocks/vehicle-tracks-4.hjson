@@ -1,0 +1,15 @@
+{
+ "name": "Huge Tank Tracks",
+ "description": "As tough as a wall, slow, and very stable: tracks sit low, slide rather than tip, and turn on the spot. They turn away many of the bullets that hit them. [lightgray]Uses up to 320 power a second.[]",
+ "size": 4,
+ "requirements": [
+  "titanium/240",
+  "graphite/160",
+  "silicon/80",
+  "thorium/96"
+ ],
+ "health": 12800,
+ "category": "units",
+ "armor": 10,
+ "research": "synapse-vehicle-tracks-3"
+}

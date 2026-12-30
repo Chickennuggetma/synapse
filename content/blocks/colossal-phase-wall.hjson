@@ -1,0 +1,16 @@
+{
+  "type": "Wall",
+  "name": "Colossal Phase Wall",
+  "size": 6,
+  "category": "defense",
+  "research": "synapse-giant-phase-wall",
+  "requirements": [
+    "phase-fabric/311"
+  ],
+  "health": 64800,
+  "armor": 27,
+  "buildCostMultiplier": 0.4,
+  "chanceDeflect": 10,
+  "flashHit": true,
+  "description": "A 6\u00d76 phase wall, half the side of a Titanic wall: two of them line up with one. Deflects some bullets."
+}

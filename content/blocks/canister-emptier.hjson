@@ -1,0 +1,14 @@
+{
+  "name": "Canister Emptier",
+  "size": 2,
+  "category": "crafting",
+  "research": "synapse-canister-filler",
+  "requirements": [
+    "copper/50",
+    "lead/40",
+    "metaglass/30",
+    "graphite/20"
+  ],
+  "scaledHealth": 60,
+  "description": "Opens canisters: each gives back its 20 units of liquid, which flow out into conduits, and its metaglass. Handles one liquid at a time, up to 4 canisters a second."
+}

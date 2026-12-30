@@ -1,0 +1,88 @@
+{
+ "template": "MissileUnitType",
+ "name": "Culmination Missile",
+ "hidden": true,
+ "description": "A guided missile from the Culmination. It steers towards wherever the firing segment is aiming, and a small turret on its back shoots at anything it passes.",
+ "speed": 7.2,
+ "lifetime": 250,
+ "homingDelay": 10,
+ "maxRange": 8,
+ "health": 3000,
+ "armor": 10,
+ "hitSize": 9,
+ "rotateSpeed": 4.5,
+ "missileAccelTime": 14,
+ "lowAltitude": false,
+ "targetAir": true,
+ "outlineColor": "565666",
+ "engineSize": 4,
+ "engineOffset": 13,
+ "engineColor": "ffa665",
+ "trailLength": 14,
+ "trailColor": "ffa665",
+ "deathSound": "explosion",
+ "fogRadius": 4,
+ "weapons": [
+  {
+   "name": "",
+   "shootCone": 360,
+   "mirror": false,
+   "reload": 1,
+   "shootOnDeath": true,
+   "shake": 2,
+   "bullet": {
+    "type": "ExplosionBulletType",
+    "splashDamage": 4800.0,
+    "splashDamageRadius": 96,
+    "killShooter": true,
+    "buildingDamageMultiplier": 0.7,
+    "collidesAir": true,
+    "hitShake": 2,
+    "hitEffect": [
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 100,
+      "strokeFrom": 6,
+      "strokeTo": 0,
+      "colorFrom": "fff6cc",
+      "colorTo": "ffa665",
+      "lifetime": 26,
+      "interp": "pow3Out"
+     },
+     "blastExplosion"
+    ]
+   }
+  },
+  {
+   "name": "culmination-missile-gun",
+   "x": 0,
+   "y": 2,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 30,
+   "reload": 12,
+   "shootY": 3.5,
+   "shootCone": 20,
+   "inaccuracy": 2,
+   "shootSound": "autocannon-shot-q17",
+   "soundPitchMin": 1.5,
+   "soundPitchMax": 1.8,
+   "bullet": {
+    "type": "BasicBulletType",
+    "speed": 16,
+    "lifetime": 18,
+    "damage": 225.0,
+    "width": 5,
+    "height": 12,
+    "sprite": "synapse-proj-tracer",
+    "backColor": "c98a2e",
+    "frontColor": "fff4d6",
+    "hitEffect": "hitBulletColor",
+    "hitColor": "ffcf6b",
+    "collidesAir": true
+   },
+   "shootSoundVolume": 0.36
+  }
+ ]
+}

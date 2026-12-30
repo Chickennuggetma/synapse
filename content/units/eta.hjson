@@ -1,0 +1,222 @@
+{
+ "type": "flying",
+ "flying": true,
+ "controller": "BuilderAI",
+ "isEnemy": false,
+ "targetBuildingsMobile": false,
+ "lowAltitude": true,
+ "drag": 0.05,
+ "accel": 0.11,
+ "fogRadius": 0,
+ "outlineColor": "565666",
+ "engineColor": "ffd37f",
+ "name": "Eta",
+ "health": 3200,
+ "armor": 8,
+ "hitSize": 26.3,
+ "speed": 3.3,
+ "rotateSpeed": 12,
+ "mineTier": 5,
+ "mineSpeed": 15,
+ "buildSpeed": 3.2,
+ "itemCapacity": 220,
+ "engineOffset": 13.92,
+ "abilities": [
+  {
+   "type": "RepairFieldAbility",
+   "amount": 6,
+   "reload": 180,
+   "range": 50
+  }
+ ],
+ "weapons": [
+  {
+   "name": "eta-mender",
+   "x": 4.2,
+   "y": 13,
+   "reload": 18,
+   "rotate": true,
+   "shootSound": "shootLaser",
+   "bullet": {
+    "type": "LaserBoltBulletType",
+    "speed": 5,
+    "damage": 52.25,
+    "width": 2,
+    "height": 6,
+    "lifetime": 70,
+    "backColor": "84f491",
+    "frontColor": "ffffff",
+    "hitColor": "84f491",
+    "trailColor": "84f491",
+    "trailWidth": 1.4,
+    "trailLength": 5,
+    "homingPower": 0.03,
+    "buildingDamageMultiplier": 0.01,
+    "hitEffect": [
+     "hitBulletColor",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 20.854166666666668,
+      "strokeFrom": 4.1,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 25,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 12,
+      "length": 22.749999999999996,
+      "lifetime": 29,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "lenFrom": 8.2,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 360,
+      "interp": "pow5Out"
+     }
+    ],
+    "despawnEffect": [
+     "hitBulletColor",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 15.166666666666666,
+      "strokeFrom": 3,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 16,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     }
+    ],
+    "healPercent": 2.4,
+    "collidesTeam": true,
+    "shootEffect": [
+     "shootBig",
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 8,
+      "length": 24.4,
+      "lifetime": 18,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "lenFrom": 5.75,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 22,
+      "interp": "pow5Out"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 13.799999999999999,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 14,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6,
+      "sides": 4
+     }
+    ]
+   },
+   "shootY": 2.1
+  },
+  {
+   "name": "eta-rockets",
+   "x": 13.5,
+   "y": -2,
+   "reload": 40,
+   "rotate": true,
+   "shootSound": "shootMissile",
+   "shoot": {
+    "shots": 3,
+    "shotDelay": 5
+   },
+   "bullet": {
+    "type": "MissileBulletType",
+    "speed": 3.8,
+    "damage": 57,
+    "splashDamage": 66.5,
+    "splashDamageRadius": 22,
+    "lifetime": 64,
+    "width": 8,
+    "height": 10,
+    "homingPower": 0.08,
+    "buildingDamageMultiplier": 0.05,
+    "backColor": "ffd37f",
+    "frontColor": "ffffff",
+    "hitEffect": [
+     "hitBulletColor",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 24.200000000000003,
+      "strokeFrom": 4.1,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 25,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 12,
+      "length": 26.4,
+      "lifetime": 29,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "lenFrom": 8.2,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 360,
+      "interp": "pow5Out"
+     }
+    ],
+    "trailLength": 15,
+    "trailWidth": 1.78,
+    "trailColor": "ffd37f",
+    "lightColor": "ffd37f",
+    "lightRadius": 46,
+    "lightOpacity": 0.7,
+    "shootEffect": [
+     "shootBig",
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 8,
+      "length": 24.4,
+      "lifetime": 18,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "lenFrom": 5.75,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 22,
+      "interp": "pow5Out"
+     }
+    ],
+    "sprite": "synapse-proj-swarm"
+   },
+   "shootY": 1.4
+  }
+ ],
+ "description": "The Paragon core's builder. Mines every ore, repairs units around it and heals blocks with its bolts.\n\n[accent]Basic move:[] Patch - mends itself a little every few seconds.\n[green]Strength:[] Keeps the base standing.\n[scarlet]Weakness:[] Light frame: +20% damage taken.",
+ "hidden": false,
+ "engineSize": 1.92
+}

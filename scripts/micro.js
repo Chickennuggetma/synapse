@@ -1,0 +1,76 @@
+// v16.0: what the fifteen tier 1 units can do (tools/microkit.py has their numbers and art). One light pass: movement tricks run every
+// tick, everything that searches for units or buildings runs every 12 ticks per unit.
+(function(){
+const vis = require("vis"), kit = require("kit");
+const N = Object.keys(require("micro-data"));
+let T = {}, UT = [], S = {}, ROTOR = null, STATS = {};
+const hit = k => { STATS[k] = (STATS[k] || 0) + 1; };
+const st = u => S[u.id] || (S[u.id] = {t: Math.random() * 12, cd: 0});
+const server = () => !Vars.net.client();
+Events.on(EventType.ContentInitEvent, () => { N.forEach(n => { let t = Vars.content.unit("synapse-" + n); if(t != null){ T[n] = t; UT.push(t); } }); });
+Events.on(EventType.ClientLoadEvent, () => { ROTOR = Core.atlas.find("synapse-wren-rotor"); });
+Events.on(EventType.WorldLoadEvent, () => { S = {}; });
+
+const FAST = {      // every tick
+    stiletto(u, s){
+        s.cd -= Time.delta;
+        if(s.leap > 0){ s.leap -= Time.delta; let e = s.e; if(e != null && !e.dead && u.within(e, u.hitSize / 2 + e.hitSize / 2 + 5)){ s.leap = 0; if(server()) e.damage(24); Fx.hitBulletColor.at(e.x, e.y, u.rotation, Pal.accent); Sounds.shootDuo.at(u.x, u.y, 1.6, 0.4); hit("lunge"); } }
+    },
+    skitter(u, s){ s.cd -= Time.delta; },
+    midge(u, s){ s.cd -= Time.delta; let h = u.health; if(s.h != null && h < s.h - 0.5 && s.cd <= 0){ s.cd = 300; u.apply(StatusEffects.invincible, 30); Fx.smoke.at(u.x, u.y); hit("flicker"); } s.h = h; },
+    twinkle(u, s){
+        if(!s.used && server() && u.health < u.maxHealth * 0.5 && u.health > 0){
+            s.used = true; let e = Units.closestEnemy(u.team, u.x, u.y, 160, boolf(x => true)), a = e != null ? u.angleTo(e) + 180 : u.rotation + 180;
+            for(let k = 0; k < 8; k++){ let q = a + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 40, x = u.x + Angles.trnsx(q, 48), y = u.y + Angles.trnsy(q, 48), t = Vars.world.tileWorld(x, y); if(t == null || t.solid()) continue; Fx.healWave.at(u.x, u.y); u.set(x, y); u.snapInterpolation(); break; }
+            u.heal(u.maxHealth * 0.4); Fx.healWave.at(u.x, u.y); hit("blink");
+        }
+    }
+};
+const ally = (u, r, f) => Units.nearby(u.team, u.x, u.y, r, cons(o => { if(!o.dead) f(o); }));
+const foes = (u, r, f) => Units.nearbyEnemies(u.team, u.x - r, u.y - r, r * 2, r * 2, cons(o => { if(!o.dead && u.within(o, r + o.hitSize / 2)) f(o); }));
+const SLOW = {      // every 12 ticks
+    stiletto(u, s){ if(s.cd > 0) return; let e = Units.closestEnemy(u.team, u.x, u.y, 44, boolf(x => x.isGrounded())); if(e != null){ s.cd = 240; s.leap = 14; s.e = e; let a = u.angleTo(e); u.impulse(Angles.trnsx(a, u.mass() * 5), Angles.trnsy(a, u.mass() * 5)); } },
+    skitter(u, s){ if(s.cd > 0) return; let e = Units.closestTarget(u.team, u.x, u.y, 48, boolf(x => x.isGrounded()), boolf(b => true)); if(e != null && !u.within(e, 14)){ s.cd = 120; let a = u.angleTo(e); u.impulse(Angles.trnsx(a, u.mass() * 6), Angles.trnsy(a, u.mass() * 6)); Fx.landShock.at(u.x, u.y); hit("pounce"); } },
+    nibbler(u, s){ let b = Vars.indexer.findTile(u.team, u.x, u.y, 64, boolf(x => x.block instanceof Drill)); if(b != null){ b.applyBoost(1.25, 30); hit("whet"); } },
+    sprat(u, s){ s.m = (s.m || 0) + 12; if(s.m >= 360 && server() && Units.closestEnemy(u.team, u.x, u.y, 240, boolf(x => true)) != null){ s.m = 0; MINE.create(u, u.team, u.x, u.y, u.rotation + 180); hit("mine"); } },
+    dinghy(u, s){ if(u.vel.len() < 0.3) return; ally(u, 40, o => { if(o != u && o.isGrounded() && Angles.within(u.vel.angle() + 180, u.angleTo(o), 60)) { o.apply(SLIP, 30); hit("slip"); } }); },
+    wren(u, s){ s.c = (s.c || 0) + 12; if(s.c < 120 || !server()) return; let best = null, bd = 60; Groups.bullet.intersect(u.x - 60, u.y - 60, 120, 120, cons(b => { let d = u.dst(b); if(b.team != u.team && b.type.hittable && d < bd){ bd = d; best = b; } })); if(best != null){ s.c = 0; Fx.pointHit.at(best.x, best.y); Fx.pointBeam.at(u.x, u.y, 0, Pal.accent, best); best.remove(); hit("chaff"); } },
+    matchstick(u, s){ if(u.health < u.maxHealth * 0.5){ u.apply(WIND, 30); hit("wind"); } },
+    crib(u, s){}
+};
+let MINE = null, SLIP = null, WIND = null;
+(function(){
+    MINE = new BasicBulletType(0, 0, "mine-bullet"); MINE.width = MINE.height = 6; MINE.lifetime = 1200; MINE.layer = Layer.scorch; MINE.splashDamage = 30; MINE.splashDamageRadius = 24; MINE.collideFloor = false; MINE.collidesTiles = false; MINE.collidesAir = false; MINE.backColor = Color.valueOf("62ae7f"); MINE.frontColor = Color.valueOf("84f491"); MINE.hitEffect = Fx.flakExplosion; MINE.despawnEffect = Fx.none; MINE.shrinkY = 0; MINE.keepVelocity = false; MINE.mixColorTo = Color.white;
+    SLIP = extend(StatusEffect, "slipstream", {}); SLIP.speedMultiplier = 1.25; SLIP.color = Color.valueOf("a3c8ff"); SLIP.localizedName = "Slipstream"; SLIP.show = false;
+    WIND = extend(StatusEffect, "second-wind", {}); WIND.speedMultiplier = 1.4; WIND.reloadMultiplier = 2; WIND.color = Color.valueOf("ffd37f"); WIND.localizedName = "Second Wind"; WIND.show = false;
+})();
+SLOW.minnow = (u, s) => { let n = 0; ally(u, 80, o => { if(o != u && o.type == T.minnow) n++; }); n = Math.min(5, n); if(n > 0){ u.apply(SCHOOL[n - 1], 30); hit("school"); } };
+const SCHOOL = [1, 2, 3, 4, 5].map(k => { let e = extend(StatusEffect, "school-" + k, {}); e.reloadMultiplier = 1 + 0.08 * k; e.show = false; e.localizedName = "School"; e.color = Color.valueOf("ffa664"); return e; });
+
+Events.run(Trigger.update, () => {
+    if(!Vars.state.isPlaying()) return;
+    try{
+        vis.ofTypes(UT, u => {
+            if(u.dead) return; let s = st(u), n = String(u.type.name).substring(8);
+            let f = FAST[n]; if(f !== undefined) f(u, s);
+            s.t -= Time.delta; if(s.t > 0) return; s.t = 12;
+            let g = SLOW[n]; if(g !== undefined) g(u, s);
+        });
+    }catch(e){ if(Math.random() < 0.02) Log.err("[Synapse] micro: " + e); }
+});
+Events.on(EventType.UnitDestroyEvent, e => {
+    let u = e.unit; if(u == null || S[u.id] === undefined) return;
+    delete S[u.id];
+    if(u.type == T.speck){ hit("burst"); Fx.sporeSlowed.at(u.x, u.y); for(let k = 0; k < 6; k++) Fx.titanSmokeSmall.at(u.x + Mathf.range(16), u.y + Mathf.range(16), 0, Color.valueOf("7a9e5a")); if(server()) foes(u, 32, o => { o.damage(12); o.apply(StatusEffects.sporeSlowed, 240); }); }
+    else if(u.type == T.dab){ hit("dose"); Fx.healWaveDynamic.at(u.x, u.y, 56); if(server()) ally(u, 56, o => o.heal(40)); }
+});
+// the Bodkin's sloped front plate
+Events.on(EventType.ClientLoadEvent, () => { try{ let bk = new ObjectSet(); bk.add(T.bodkin); kit.onDamageF("bodkin", {units: bk}, (e, b, u) => { if(b == null || !Angles.within(b.rotation() + 180, u.rotation, 60)) return; u.heal(Math.max(0, b.damage * 0.5)); hit("slope"); }); }catch(x){ Log.err("[Synapse] bodkin: " + x); } });
+let rot = 0;
+Events.run(Trigger.draw, () => {
+    if(Vars.headless || T.wren == null || ROTOR == null) return;
+    if(!Vars.state.isPaused()) rot += 26 * Time.delta;
+    vis.each(u => { if(u.type != T.wren) return; Draw.z(u.elevation > 0.5 ? Layer.flyingUnitLow + 0.01 : Layer.groundUnit); Draw.alpha(0.85); Draw.rect(ROTOR, u.x + Angles.trnsx(u.rotation, 1.6), u.y + Angles.trnsy(u.rotation, 1.6), rot + u.id * 40); Draw.reset(); });
+});
+module.exports = {T: () => T, stats: () => STATS};
+})();

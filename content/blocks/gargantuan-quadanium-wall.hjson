@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Gargantuan Quadanium Wall",
+  "size": 10,
+  "category": "defense",
+  "research": "synapse-mammoth-quadanium-wall",
+  "requirements": [
+    "synapse-quadanium/600"
+  ],
+  "health": 260000,
+  "armor": 27,
+  "buildCostMultiplier": 6,
+  "description": "Quadanium: a lattice wall. Absorbs lasers, turns 40% of bullets back, and slowly regrows when left alone.",
+  "absorbLasers": true,
+  "chanceDeflect": 40,
+  "flashHit": true,
+  "insulated": true
+}

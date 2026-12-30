@@ -1,0 +1,30 @@
+{
+  "name": "Rebirth Cannon",
+  "size": 5,
+  "category": "effect",
+  "research": "synapse-renewal-projector",
+  "description": "The Renewal Beam's larger sister, over 70 blocks. Beside the beam it throws healing orbs at other damaged blocks. An orb mends 6% where it lands and splits into six small ones that seek damage and mend 3% each.",
+  "requirements": [
+    "lead/1260",
+    "titanium/630",
+    "silicon/810",
+    "plastanium/360",
+    "surge-alloy/225",
+    "phase-fabric/90",
+    "identitum/270"
+  ],
+  "scaledHealth": 140,
+  "consumes": {
+    "power": 12.0,
+    "items": {
+      "items": [
+        "phase-fabric/1"
+      ],
+      "optional": true,
+      "booster": true
+    }
+  },
+  "itemCapacity": 10,
+  "hasPower": true,
+  "hasItems": true
+}

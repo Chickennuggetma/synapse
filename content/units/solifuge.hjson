@@ -1,0 +1,109 @@
+{
+ "name": "Solifuge",
+ "type": "legs",
+ "drag": 0.1,
+ "hovering": true,
+ "allowLegStep": true,
+ "useUnitCap": false,
+ "shadowElevation": 0.3,
+ "groundLayer": 74.5,
+ "outlineColor": "565666",
+ "deathSound": "explosion-medium",
+ "itemCapacity": 0,
+ "stepShake": 0.5,
+ "legSplashRange": 30,
+ "legPhysicsLayer": false,
+ "physics": true,
+ "description": "[lightgray]Role:[] [#bf92f9]Biter[] - one of the three beasts from the Puppeteer's throat.\n\nVery fast and nearly all jaw. It runs its prey down and chews through armor, and every bite heals it. Goes for whoever hangs on Nyxarach's thread.",
+ "speed": 2.3,
+ "rotateSpeed": 5,
+ "hitSize": 40,
+ "health": 92000,
+ "armor": 30,
+ "legCount": 8,
+ "legLength": 70,
+ "legBaseOffset": 11,
+ "legMoveSpace": 1.2,
+ "legPairOffset": 3,
+ "legExtension": -5,
+ "legSpeed": 0.28,
+ "legSplashDamage": 120,
+ "rippleScale": 1.6,
+ "range": 40,
+ "maxRange": 40,
+ "targetAir": false,
+ "weapons": [
+  {
+   "name": "solifuge-jaw",
+   "x": 9,
+   "y": 21,
+   "mirror": true,
+   "alternate": false,
+   "rotate": false,
+   "top": false,
+   "layerOffset": -0.001,
+   "reload": 22,
+   "shootCone": 60,
+   "shootY": 6,
+   "recoil": 0,
+   "shootSound": "shootSap",
+   "shootSoundVolume": 0.35,
+   "soundPitchMin": 0.45,
+   "soundPitchMax": 0.55,
+   "parts": [
+    {
+     "type": "RegionPart",
+     "suffix": "-blade",
+     "outline": false,
+     "rotation": -34,
+     "moveRot": 52,
+     "progress": {
+      "type": "reload",
+      "op": "curve",
+      "interp": "pow3In"
+     }
+    }
+   ],
+   "bullet": {
+    "type": "SapBulletType",
+    "sapStrength": 0.8,
+    "length": 44,
+    "damage": 1500,
+    "width": 0.5,
+    "lifetime": 16,
+    "color": "bf92f9",
+    "hitColor": "bf92f9",
+    "despawnEffect": "none",
+    "shootEffect": "none",
+    "hitEffect": [
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 2,
+      "sizeTo": 24,
+      "strokeFrom": 3,
+      "strokeTo": 0,
+      "colorFrom": "f3eaff",
+      "colorTo": "bf92f9",
+      "lifetime": 14,
+      "interp": "pow3Out"
+     },
+     {
+      "type": "ParticleEffect",
+      "particles": 6,
+      "length": 26,
+      "lifetime": 16,
+      "sizeFrom": 4,
+      "sizeTo": 0,
+      "colorFrom": "bf92f9",
+      "colorTo": "665c9f",
+      "cone": 360,
+      "interp": "pow3Out"
+     }
+    ],
+    "status": "sapped",
+    "statusDuration": 60,
+    "knockback": -1
+   }
+  }
+ ]
+}

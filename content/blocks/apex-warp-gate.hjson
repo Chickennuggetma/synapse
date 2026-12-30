@@ -1,0 +1,545 @@
+{
+ "type": "UnitFactory",
+ "name": "Apex Warp Gate",
+ "size": 9,
+ "category": "units",
+ "buildVisibility": "shown",
+ "research": "synapse-greater-warp-gate",
+ "requirements": [
+  "lead/2200",
+  "silicon/2000",
+  "thorium/1100",
+  "plastanium/600",
+  "surge-alloy/400",
+  "phase-fabric/300",
+  "warscrap/400",
+  "neutronium/150",
+  "synapse-omnimetal/300",
+  "synapse-duranium/200"
+ ],
+ "plans": [
+  {
+   "unit": "synapse-titanus",
+   "time": 12600,
+   "requirements": [
+    "silicon/3500",
+    "phase-fabric/520",
+    "warscrap/500",
+    "neutronium/180",
+    "singularium/60",
+    "identitum/75",
+    "synapse-duranium/125"
+   ]
+  },
+  {
+   "unit": "synapse-orogen",
+   "time": 12600,
+   "requirements": [
+    "silicon/3500",
+    "phase-fabric/520",
+    "warscrap/500",
+    "neutronium/180",
+    "singularium/60",
+    "identitum/75",
+    "synapse-duranium/125"
+   ]
+  },
+  {
+   "unit": "synapse-caldera",
+   "time": 12600,
+   "requirements": [
+    "silicon/2800",
+    "phase-fabric/420",
+    "warscrap/400",
+    "neutronium/140",
+    "singularium/50",
+    "identitum/60",
+    "synapse-duranium/100"
+   ]
+  },
+  {
+   "unit": "synapse-haven",
+   "time": 12600,
+   "requirements": [
+    "silicon/2500",
+    "phase-fabric/380",
+    "warscrap/360",
+    "neutronium/130",
+    "singularium/45",
+    "identitum/55",
+    "synapse-duranium/90"
+   ]
+  },
+  {
+   "unit": "synapse-annihilator",
+   "time": 12600,
+   "requirements": [
+    "silicon/2800",
+    "phase-fabric/420",
+    "warscrap/400",
+    "neutronium/140",
+    "singularium/50",
+    "identitum/60",
+    "synapse-duranium/100"
+   ]
+  },
+  {
+   "unit": "synapse-roc",
+   "time": 12600,
+   "requirements": [
+    "silicon/2800",
+    "phase-fabric/420",
+    "warscrap/400",
+    "neutronium/140",
+    "singularium/50",
+    "identitum/60",
+    "synapse-duranium/100"
+   ]
+  },
+  {
+   "unit": "synapse-contagion",
+   "time": 12600,
+   "requirements": [
+    "silicon/2500",
+    "phase-fabric/380",
+    "warscrap/360",
+    "neutronium/130",
+    "singularium/45",
+    "identitum/55",
+    "blood/800",
+    "synapse-duranium/90"
+   ]
+  },
+  {
+   "unit": "synapse-autarch",
+   "time": 12600,
+   "requirements": [
+    "silicon/2800",
+    "phase-fabric/420",
+    "warscrap/400",
+    "neutronium/140",
+    "singularium/50",
+    "identitum/60",
+    "synapse-duranium/100"
+   ]
+  },
+  {
+   "unit": "synapse-hypernova",
+   "time": 12600,
+   "requirements": [
+    "silicon/2800",
+    "phase-fabric/420",
+    "warscrap/400",
+    "neutronium/140",
+    "singularium/50",
+    "identitum/60",
+    "synapse-duranium/100"
+   ]
+  },
+  {
+   "unit": "synapse-broodmother",
+   "time": 12600,
+   "requirements": [
+    "silicon/2800",
+    "phase-fabric/420",
+    "warscrap/400",
+    "neutronium/140",
+    "singularium/50",
+    "identitum/60",
+    "synapse-duranium/100"
+   ]
+  },
+  {
+   "unit": "synapse-occultation",
+   "time": 12600,
+   "requirements": [
+    "silicon/2800",
+    "phase-fabric/420",
+    "warscrap/400",
+    "neutronium/140",
+    "singularium/50",
+    "identitum/60",
+    "synapse-duranium/100"
+   ]
+  },
+  {
+   "unit": "synapse-chiliagon",
+   "time": 12600,
+   "requirements": [
+    "silicon/2800",
+    "phase-fabric/420",
+    "warscrap/400",
+    "neutronium/140",
+    "singularium/50",
+    "identitum/60",
+    "synapse-duranium/100"
+   ]
+  },
+  {
+   "unit": "synapse-kraken",
+   "time": 12600,
+   "requirements": [
+    "silicon/2800",
+    "phase-fabric/420",
+    "warscrap/400",
+    "neutronium/140",
+    "singularium/50",
+    "identitum/60",
+    "synapse-duranium/100"
+   ]
+  },
+  {
+   "unit": "synapse-chromodoris",
+   "time": 12600,
+   "requirements": [
+    "silicon/2800",
+    "phase-fabric/420",
+    "warscrap/400",
+    "neutronium/140",
+    "singularium/50",
+    "identitum/60",
+    "synapse-duranium/100"
+   ]
+  },
+  {
+   "unit": "synapse-armageddon",
+   "time": 16200,
+   "requirements": [
+    "silicon/6500",
+    "phase-fabric/1100",
+    "neutronium/420",
+    "singularium/200",
+    "identitum/260",
+    "titan-core/3",
+    "synapse-duranium/290",
+    "synapse-quadanium/105"
+   ]
+  },
+  {
+   "unit": "synapse-pangaea",
+   "time": 16200,
+   "requirements": [
+    "silicon/6500",
+    "phase-fabric/1100",
+    "neutronium/420",
+    "singularium/200",
+    "identitum/260",
+    "titan-core/3",
+    "synapse-duranium/290",
+    "synapse-quadanium/105"
+   ]
+  },
+  {
+   "unit": "synapse-vulcan",
+   "time": 16200,
+   "requirements": [
+    "silicon/4000",
+    "phase-fabric/700",
+    "neutronium/260",
+    "singularium/120",
+    "identitum/160",
+    "titan-core/2",
+    "synapse-duranium/180",
+    "synapse-quadanium/65"
+   ]
+  },
+  {
+   "unit": "synapse-elysium",
+   "time": 16200,
+   "requirements": [
+    "silicon/3600",
+    "phase-fabric/630",
+    "neutronium/230",
+    "singularium/110",
+    "identitum/140",
+    "titan-core/2",
+    "synapse-duranium/160",
+    "synapse-quadanium/60"
+   ]
+  },
+  {
+   "unit": "synapse-hurricane",
+   "time": 16200,
+   "requirements": [
+    "silicon/4000",
+    "phase-fabric/700",
+    "neutronium/260",
+    "singularium/120",
+    "identitum/160",
+    "titan-core/2",
+    "synapse-duranium/180",
+    "synapse-quadanium/65"
+   ]
+  },
+  {
+   "unit": "synapse-simurgh",
+   "time": 16200,
+   "requirements": [
+    "silicon/4000",
+    "phase-fabric/700",
+    "neutronium/260",
+    "singularium/120",
+    "identitum/160",
+    "titan-core/2",
+    "synapse-duranium/180",
+    "synapse-quadanium/65"
+   ]
+  },
+  {
+   "unit": "synapse-pandemic",
+   "time": 16200,
+   "requirements": [
+    "silicon/3600",
+    "phase-fabric/630",
+    "neutronium/230",
+    "singularium/110",
+    "identitum/140",
+    "titan-core/2",
+    "blood/1200",
+    "synapse-duranium/160",
+    "synapse-quadanium/60"
+   ]
+  },
+  {
+   "unit": "synapse-paramount",
+   "time": 16200,
+   "requirements": [
+    "silicon/5200",
+    "phase-fabric/910",
+    "neutronium/340",
+    "singularium/160",
+    "identitum/210",
+    "titan-core/3",
+    "synapse-duranium/240",
+    "synapse-quadanium/85"
+   ]
+  },
+  {
+   "unit": "synapse-genesis",
+   "time": 16200,
+   "requirements": [
+    "silicon/4000",
+    "phase-fabric/700",
+    "neutronium/260",
+    "singularium/120",
+    "identitum/160",
+    "titan-core/2",
+    "synapse-duranium/180",
+    "synapse-quadanium/65"
+   ]
+  },
+  {
+   "unit": "synapse-nyxarach",
+   "time": 16200,
+   "requirements": [
+    "silicon/4000",
+    "phase-fabric/700",
+    "neutronium/260",
+    "singularium/120",
+    "identitum/160",
+    "titan-core/2",
+    "synapse-duranium/180",
+    "synapse-quadanium/65"
+   ]
+  },
+  {
+   "unit": "synapse-oblivion",
+   "time": 16200,
+   "requirements": [
+    "silicon/4000",
+    "phase-fabric/700",
+    "neutronium/260",
+    "singularium/120",
+    "identitum/160",
+    "titan-core/2",
+    "synapse-duranium/180",
+    "synapse-quadanium/65"
+   ]
+  },
+  {
+   "unit": "synapse-apeiron",
+   "time": 16200,
+   "requirements": [
+    "silicon/4000",
+    "phase-fabric/700",
+    "neutronium/260",
+    "singularium/120",
+    "identitum/160",
+    "titan-core/2",
+    "synapse-duranium/180",
+    "synapse-quadanium/65"
+   ]
+  },
+  {
+   "unit": "synapse-tiamat",
+   "time": 16200,
+   "requirements": [
+    "silicon/5200",
+    "phase-fabric/910",
+    "neutronium/340",
+    "singularium/160",
+    "identitum/210",
+    "titan-core/3",
+    "synapse-duranium/240",
+    "synapse-quadanium/85"
+   ]
+  },
+  {
+   "unit": "synapse-thalassa",
+   "time": 16200,
+   "requirements": [
+    "silicon/5200",
+    "phase-fabric/910",
+    "neutronium/340",
+    "singularium/160",
+    "identitum/210",
+    "titan-core/3",
+    "synapse-duranium/240",
+    "synapse-quadanium/85"
+   ]
+  },
+  {
+   "unit": "synapse-progenitor",
+   "time": 16380,
+   "requirements": [
+    "silicon/4200",
+    "phase-fabric/630",
+    "warscrap/600",
+    "neutronium/210",
+    "singularium/75",
+    "identitum/90",
+    "synapse-duranium/145"
+   ]
+  },
+  {
+   "unit": "synapse-demiurge",
+   "time": 40950,
+   "requirements": [
+    "silicon/16000",
+    "phase-fabric/2800",
+    "neutronium/1000",
+    "singularium/480",
+    "identitum/640",
+    "titan-core/8",
+    "synapse-duranium/700",
+    "synapse-quadanium/250"
+   ]
+  },
+  {
+   "unit": "synapse-donjon",
+   "time": 17100,
+   "requirements": [
+    "silicon/1200",
+    "plastanium/1900",
+    "surge-alloy/3400",
+    "synapse-duranium/4300",
+    "synapse-quadanium/1360",
+    "phase-fabric/600",
+    "synapse-neutronium/400",
+    "synapse-singularium/120"
+   ]
+  },
+  {
+   "unit": "synapse-stronghold",
+   "time": 23400,
+   "requirements": [
+    "silicon/1200",
+    "plastanium/1900",
+    "surge-alloy/5400",
+    "synapse-duranium/6700",
+    "synapse-quadanium/2260",
+    "phase-fabric/600",
+    "synapse-neutronium/800",
+    "synapse-singularium/240"
+   ]
+  },
+  {
+   "unit": "synapse-casemate",
+   "time": 32400,
+   "requirements": [
+    "silicon/1200",
+    "plastanium/1900",
+    "surge-alloy/9400",
+    "synapse-duranium/12700",
+    "synapse-quadanium/4760",
+    "phase-fabric/600",
+    "synapse-neutronium/800",
+    "synapse-singularium/540",
+    "synapse-identitum/600"
+   ]
+  },
+  {
+   "unit": "synapse-hornwork",
+   "time": 41400,
+   "requirements": [
+    "silicon/1200",
+    "plastanium/1900",
+    "surge-alloy/13400",
+    "synapse-duranium/18700",
+    "synapse-quadanium/7260",
+    "phase-fabric/600",
+    "synapse-neutronium/800",
+    "synapse-singularium/840",
+    "synapse-identitum/1200"
+   ]
+  },
+  {
+   "unit": "synapse-crownwork",
+   "time": 54000,
+   "requirements": [
+    "silicon/1200",
+    "plastanium/1900",
+    "surge-alloy/20400",
+    "synapse-duranium/29700",
+    "synapse-quadanium/12260",
+    "phase-fabric/600",
+    "synapse-neutronium/800",
+    "synapse-singularium/1440",
+    "synapse-identitum/1200",
+    "synapse-titan-core/2"
+   ]
+  },
+  {
+   "unit": "synapse-citadel",
+   "time": 66600,
+   "requirements": [
+    "silicon/1200",
+    "plastanium/1900",
+    "surge-alloy/27400",
+    "synapse-duranium/40700",
+    "synapse-quadanium/17260",
+    "phase-fabric/600",
+    "synapse-neutronium/800",
+    "synapse-singularium/2040",
+    "synapse-identitum/1200",
+    "synapse-titan-core/4"
+   ]
+  },
+  {
+   "unit": "synapse-acropolis",
+   "time": 84600,
+   "requirements": [
+    "silicon/1200",
+    "plastanium/1900",
+    "surge-alloy/39400",
+    "synapse-duranium/58700",
+    "synapse-quadanium/26260",
+    "phase-fabric/600",
+    "synapse-neutronium/800",
+    "synapse-singularium/3040",
+    "synapse-identitum/1200",
+    "synapse-titan-core/8"
+   ]
+  }
+ ],
+ "consumes": {
+  "power": 30.0
+ },
+ "scaledHealth": 120,
+ "armor": 10,
+ "configurable": true,
+ "ambientSound": "loopPulse",
+ "ambientSoundVolume": 0.08,
+ "payloadSpeed": 0,
+ "description": "Summons units of tier 9, 10 through a warp portal. Tap it to pick a unit, deliver the resources shown and give it power: once the unit has formed it warps in just outside the gate, in the first free spot (naval units need water nearby). Includes the vanilla trees and every Synapse line."
+}

@@ -1,0 +1,17 @@
+{
+  "type": "Wall",
+  "name": "Titanic Phase Wall",
+  "description": "A 12\u00d712 phase barrier that reflects most incoming bullets. Holds 3\u00d7 the health of the same area of vanilla walls, with heavy armour. At this size and height it also stops anti-air fire: bullets that can only hit air units are absorbed when they pass over it.",
+  "size": 12,
+  "category": "defense",
+  "research": "synapse-gargantuan-phase-wall",
+  "requirements": [
+    "phase-fabric/1555",
+    "identitum/108"
+  ],
+  "health": 259200,
+  "armor": 38,
+  "buildCostMultiplier": 0.35,
+  "chanceDeflect": 14,
+  "flashHit": true
+}

@@ -1,0 +1,47 @@
+{
+  "type": "GenericCrafter",
+  "name": "Oil Skimmer",
+  "size": 1,
+  "category": "production",
+  "research": "oil-extractor",
+  "description": "A compact drill placed on open water. It bores through the seabed and pumps up crude oil: only 3 oil per second, but it needs no sand, and a field of them adds up. Uses a fair amount of power (66 per second). Can only be built on water.",
+  "requirements": [
+    "copper/54",
+    "graphite/36",
+    "metaglass/27",
+    "silicon/27",
+    "titanium/18"
+  ],
+  "craftTime": 60,
+  "outputLiquid": {
+    "liquid": "oil",
+    "amount": 0.05
+  },
+  "outputsLiquid": true,
+  "hasLiquids": true,
+  "liquidCapacity": 30,
+  "hasPower": true,
+  "hasItems": false,
+  "requiresWater": true,
+  "floating": true,
+  "placeableLiquid": true,
+  "envRequired": 0,
+  "craftEffect": "none",
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawRegion",
+        "suffix": "-rotator",
+        "spinSprite": true,
+        "rotateSpeed": 2.5
+      }
+    ]
+  },
+  "consumes": {
+    "power": 0.88
+  }
+}

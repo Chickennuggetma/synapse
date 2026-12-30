@@ -1,0 +1,13 @@
+{
+ "name": "Mobile Core: Foundation",
+ "description": "A core for home-made vehicles. It can only be built inside a vehicle yard, touching the vehicle. Once launched it is still your core: [accent]units spawn on it, items go to it and the game goes on for as long as it isn't destroyed[]. Any other core that stands inside the yard and touches the vehicle comes along the same way.",
+ "size": 4,
+ "requirements": [
+  "copper/3000",
+  "lead/3000",
+  "silicon/2000"
+ ],
+ "health": 3500,
+ "category": "units",
+ "research": "core-foundation"
+}

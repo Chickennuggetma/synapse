@@ -1,0 +1,15 @@
+{
+  "type": "Unloader",
+  "name": "Trickle Unloader",
+  "category": "distribution",
+  "research": "router",
+  "requirements": [
+    "copper/25",
+    "lead/30",
+    "graphite/15"
+  ],
+  "speed": 12,
+  "health": 60,
+  "group": "transportation",
+  "description": "A slow, early Unloader built without titanium or silicon: takes 5 items per second out of adjacent cores, containers and vaults and passes them to adjacent conveyors. Set an item to filter it."
+}

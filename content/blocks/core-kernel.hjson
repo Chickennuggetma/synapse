@@ -1,0 +1,21 @@
+{
+  "name": "Core: Kernel",
+  "size": 2,
+  "category": "effect",
+  "research": "synapse-core-spark",
+  "requirements": [
+    "copper/1500",
+    "lead/1200",
+    "silicon/500",
+    "graphite/300",
+    "titanium/200"
+  ],
+  "unitType": "glimmer",
+  "health": 1100,
+  "armor": 3,
+  "itemCapacity": 1500,
+  "unitCapModifier": 4,
+  "thrusterLength": 4.0,
+  "researchCostMultiplier": 0.1,
+  "description": "A 2\u00d72 core you can build anywhere or over a Core: Spark. Stores 1,500 of each item, respawns you as a Glimmer and adds 4 to the unit cap."
+}

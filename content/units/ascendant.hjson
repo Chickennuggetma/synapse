@@ -1,0 +1,891 @@
+{
+ "type": "flying",
+ "flying": true,
+ "controller": "BuilderAI",
+ "isEnemy": false,
+ "targetBuildingsMobile": false,
+ "lowAltitude": true,
+ "drag": 0.05,
+ "accel": 0.11,
+ "fogRadius": 0,
+ "outlineColor": "565666",
+ "engineColor": "ffd37f",
+ "name": "Ascendant",
+ "health": 72000,
+ "armor": 34,
+ "hitSize": 39.0,
+ "speed": 3.0,
+ "rotateSpeed": 6,
+ "mineTier": 5,
+ "mineSpeed": 30,
+ "buildSpeed": 9,
+ "itemCapacity": 600,
+ "engineOffset": 21.1,
+ "engineSize": 2.16,
+ "lightRadius": 160,
+ "lightColor": "ffd37f",
+ "abilities": [
+  {
+   "type": "ForceFieldAbility",
+   "radius": 110,
+   "regen": 3,
+   "max": 12000,
+   "cooldown": 300,
+   "sides": 8
+  },
+  {
+   "type": "RepairFieldAbility",
+   "amount": 160.0,
+   "reload": 90,
+   "range": 220,
+   "healPercent": 2.4
+  },
+  {
+   "type": "StatusFieldAbility",
+   "effect": "overclock",
+   "duration": 360,
+   "reload": 300,
+   "range": 220
+  },
+  {
+   "type": "ShieldRegenFieldAbility",
+   "amount": 120.0,
+   "max": 1200.0,
+   "reload": 60,
+   "range": 220,
+   "sound": "none"
+  }
+ ],
+ "weapons": [
+  {
+   "name": "ascendant-sunlance",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 6,
+   "reload": 140,
+   "shootY": 3.64,
+   "shake": 4,
+   "recoil": 4,
+   "shootSound": "shootLaser",
+   "bullet": {
+    "type": "LaserBulletType",
+    "damage": 2470.0,
+    "length": 360,
+    "width": 26,
+    "healPercent": 4.0,
+    "collidesTeam": true,
+    "colors": [
+     "ffd37f55",
+     "ffd37f",
+     "ffffff"
+    ],
+    "hitColor": "ffd37f",
+    "buildingDamageMultiplier": 0.25,
+    "lightningSpacing": 40,
+    "lightningLength": 6,
+    "lightningDamage": 76.0,
+    "lightningDelay": 1.1,
+    "lightningColor": "ffd37f",
+    "hitEffect": [
+     "hitBulletColor",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 44.183333333333344,
+      "strokeFrom": 4.1,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 25,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 12,
+      "length": 48.2,
+      "lifetime": 29,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 8.2,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 360,
+      "interp": "pow5Out"
+     }
+    ],
+    "shootEffect": [
+     "shootBig",
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 8,
+      "length": 24.4,
+      "lifetime": 18,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 5.75,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 22,
+      "interp": "pow5Out"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 13.799999999999999,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 14,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6,
+      "sides": 4
+     }
+    ]
+   },
+   "parts": [
+    {
+     "type": "RegionPart",
+     "outline": false,
+     "suffix": "-prong",
+     "mirror": true,
+     "progress": {
+      "type": "warmup",
+      "op": "curve",
+      "interp": "smoother"
+     },
+     "moveRot": -16,
+     "moveX": 0.35
+    }
+   ]
+  },
+  {
+   "name": "ascendant-cannon",
+   "x": 30,
+   "y": 6,
+   "rotate": true,
+   "rotateSpeed": 5,
+   "reload": 8,
+   "shootY": 4.4,
+   "inaccuracy": 3,
+   "shootSound": "shootDuo-q17",
+   "ejectEffect": "casing2",
+   "bullet": {
+    "type": "BasicBulletType",
+    "speed": 14,
+    "damage": 399.0,
+    "width": 16,
+    "height": 32,
+    "lifetime": 17,
+    "pierce": true,
+    "pierceCap": 12,
+    "pierceBuilding": true,
+    "splashDamage": 66.5,
+    "splashDamageRadius": 22,
+    "hitEffect": [
+     "massiveExplosion",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 24.200000000000003,
+      "strokeFrom": 3.8,
+      "strokeTo": 0,
+      "colorFrom": "fff0b8",
+      "colorTo": "ffa665",
+      "lifetime": 24,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 11,
+      "length": 26.4,
+      "lifetime": 28,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 7.6,
+      "lenTo": 0,
+      "colorFrom": "fff0b8",
+      "colorTo": "ffa665",
+      "cone": 360,
+      "interp": "pow5Out"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 24.200000000000003,
+      "strokeFrom": 4.1,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 25,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 12,
+      "length": 26.4,
+      "lifetime": 29,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 8.2,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 360,
+      "interp": "pow5Out"
+     }
+    ],
+    "shootEffect": [
+     "shootBig2",
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 7,
+      "length": 22.0,
+      "lifetime": 18,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 5.0,
+      "lenTo": 0,
+      "colorFrom": "fff0b8",
+      "colorTo": "ffa665",
+      "cone": 22,
+      "interp": "pow5Out"
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 8,
+      "length": 24.4,
+      "lifetime": 18,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 5.75,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 22,
+      "interp": "pow5Out"
+     }
+    ],
+    "smokeEffect": "shootBigSmoke2",
+    "hitShake": 2,
+    "backColor": "d06b53",
+    "frontColor": "fff0b8",
+    "fragBullets": 5,
+    "fragRandomSpread": 40,
+    "fragVelocityMin": 0.5,
+    "despawnSound": "explosion",
+    "fragBullet": {
+     "type": "BasicBulletType",
+     "speed": 9,
+     "damage": 42.75,
+     "width": 9,
+     "height": 12,
+     "lifetime": 18,
+     "pierce": true,
+     "pierceCap": 3,
+     "splashDamage": 28.5,
+     "splashDamageRadius": 14,
+     "hitEffect": [
+      "flakExplosion",
+      {
+       "type": "WaveEffect",
+       "sizeFrom": 0,
+       "sizeTo": 15.400000000000002,
+       "strokeFrom": 3.8,
+       "strokeTo": 0,
+       "colorFrom": "fff0b8",
+       "colorTo": "ffa665",
+       "lifetime": 24,
+       "interp": "pow3Out",
+       "lightOpacity": 0.6
+      },
+      {
+       "type": "ParticleEffect",
+       "line": true,
+       "particles": 11,
+       "length": 16.8,
+       "lifetime": 28,
+       "strokeFrom": 2.0,
+       "strokeTo": 0,
+       "lenFrom": 7.6,
+       "lenTo": 0,
+       "colorFrom": "fff0b8",
+       "colorTo": "ffa665",
+       "cone": 360,
+       "interp": "pow5Out"
+      },
+      {
+       "type": "WaveEffect",
+       "sizeFrom": 0,
+       "sizeTo": 15.400000000000002,
+       "strokeFrom": 4.1,
+       "strokeTo": 0,
+       "colorFrom": "fffbe0",
+       "colorTo": "ffd37f",
+       "lifetime": 25,
+       "interp": "pow3Out",
+       "lightOpacity": 0.6
+      },
+      {
+       "type": "ParticleEffect",
+       "line": true,
+       "particles": 12,
+       "length": 16.8,
+       "lifetime": 29,
+       "strokeFrom": 2.0,
+       "strokeTo": 0,
+       "lenFrom": 8.2,
+       "lenTo": 0,
+       "colorFrom": "fffbe0",
+       "colorTo": "ffd37f",
+       "cone": 360,
+       "interp": "pow5Out"
+      }
+     ],
+     "backColor": "d06b53",
+     "frontColor": "fff0b8",
+     "trailLength": 4,
+     "trailWidth": 2,
+     "trailColor": "ffa665",
+     "lightColor": "ffa665",
+     "lightRadius": 42,
+     "lightOpacity": 0.7,
+     "sprite": "synapse-proj-tracer"
+    },
+    "trailLength": 7,
+    "trailWidth": 4,
+    "trailColor": "ffa665",
+    "lightColor": "ffa665",
+    "lightRadius": 42,
+    "lightOpacity": 0.7,
+    "buildingDamageMultiplier": 0.05,
+    "sprite": "synapse-proj-slug"
+   },
+   "minWarmup": 0,
+   "linearWarmup": true,
+   "shootWarmupSpeed": 0.005555555555555556,
+   "parts": [
+    {
+     "type": "RegionPart",
+     "outline": false,
+     "suffix": "-b0",
+     "progress": {
+      "type": "warmup",
+      "ops": [
+       {
+        "op": "mul",
+        "other": {
+         "type": "life",
+         "op": "sin",
+         "offset": 0,
+         "scl": 2.2,
+         "mag": 1
+        }
+       }
+      ]
+     },
+     "clampProgress": true,
+     "moveX": -0.36
+    },
+    {
+     "type": "RegionPart",
+     "outline": false,
+     "suffix": "-b1",
+     "progress": {
+      "type": "warmup",
+      "ops": [
+       {
+        "op": "mul",
+        "other": {
+         "type": "life",
+         "op": "sin",
+         "offset": 6.9,
+         "scl": 2.2,
+         "mag": 1
+        }
+       }
+      ]
+     },
+     "clampProgress": true,
+     "moveX": 0.36
+    },
+    {
+     "type": "RegionPart",
+     "outline": false,
+     "suffix": "-shroud",
+     "progress": {
+      "type": "warmup",
+      "op": "curve",
+      "interp": "smoother"
+     },
+     "moveY": -1.4
+    }
+   ],
+   "shootSoundVolume": 0.36
+  },
+  {
+   "name": "ascendant-hive",
+   "x": 22,
+   "y": -24,
+   "rotate": true,
+   "reload": 70,
+   "shootSound": "shootMissile-q17",
+   "shoot": {
+    "shots": 5,
+    "shotDelay": 4
+   },
+   "inaccuracy": 8,
+   "bullet": {
+    "type": "MissileBulletType",
+    "speed": 4.5,
+    "damage": 304.0,
+    "splashDamage": 570.0,
+    "splashDamageRadius": 40,
+    "lifetime": 80,
+    "width": 10,
+    "height": 14,
+    "homingPower": 0.1,
+    "buildingDamageMultiplier": 0.05,
+    "backColor": "ffd37f",
+    "frontColor": "ffffff",
+    "trailColor": "ffd37f",
+    "trailLength": 8,
+    "hitShake": 5.333333333333334,
+    "hitEffect": [
+     "hitBulletColor",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 44.0,
+      "strokeFrom": 4.1,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 25,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 12,
+      "length": 48.0,
+      "lifetime": 29,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 8.2,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 360,
+      "interp": "pow5Out"
+     },
+     {
+      "type": "ExplosionEffect",
+      "waveColor": "ffd37f",
+      "sparkColor": "c99b2e",
+      "smokeColor": "6e7080",
+      "waveRad": 24.0,
+      "waveStroke": 4,
+      "sparkRad": 44.0,
+      "sparkLen": 4,
+      "sparkStroke": 2,
+      "smokeRad": 32.0,
+      "smokeSize": 3,
+      "smokes": 3,
+      "sparks": 10,
+      "lifetime": 60
+     },
+     {
+      "type": "ParticleEffect",
+      "particles": 17,
+      "length": 36.0,
+      "lifetime": 50,
+      "sizeFrom": 5.800000000000001,
+      "sizeTo": 0,
+      "colorFrom": "ffd37f",
+      "colorTo": "c99b2e",
+      "cone": 360,
+      "interp": "pow3Out"
+     }
+    ],
+    "lightColor": "ffd37f",
+    "lightRadius": 46,
+    "lightOpacity": 0.7,
+    "shootEffect": [
+     "shootBig",
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 8,
+      "length": 24.4,
+      "lifetime": 18,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 5.75,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 22,
+      "interp": "pow5Out"
+     }
+    ],
+    "sprite": "synapse-proj-hornet"
+   },
+   "shootY": 1.96,
+   "parts": [
+    {
+     "type": "RegionPart",
+     "outline": false,
+     "suffix": "-rack",
+     "progress": {
+      "type": "reload",
+      "ops": [
+       {
+        "op": "inv"
+       },
+       {
+        "op": "curve",
+        "interp": "pow2Out"
+       }
+      ]
+     },
+     "moveY": 0.84
+    }
+   ],
+   "shootSoundVolume": 0.5
+  },
+  {
+   "name": "ascendant-ward",
+   "type": "PointDefenseWeapon",
+   "x": 0,
+   "y": 30,
+   "mirror": false,
+   "reload": 5,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 180,
+    "damage": 114.0
+   },
+   "shootY": 2.02,
+   "parts": [
+    {
+     "type": "RegionPart",
+     "outline": false,
+     "suffix": "-barrel",
+     "progress": "recoil",
+     "moveY": -0.45
+    }
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "type": "RegionPart",
+   "outline": false,
+   "clampProgress": false,
+   "rotation": 0,
+   "progress": {
+    "type": "time",
+    "op": "loop",
+    "time": 257
+   },
+   "moveRot": 360,
+   "growProgress": {
+    "type": "life",
+    "op": "sin",
+    "offset": 0,
+    "scl": 48,
+    "mag": 1
+   },
+   "yScl": 0.6,
+   "growY": 0.4,
+   "name": "synapse-ascendant-ring0-back-glow",
+   "layerOffset": -0.51,
+   "blending": "additive",
+   "color": "ffd37f88"
+  },
+  {
+   "type": "RegionPart",
+   "outline": false,
+   "clampProgress": false,
+   "rotation": 0,
+   "progress": {
+    "type": "time",
+    "op": "loop",
+    "time": 257
+   },
+   "moveRot": 360,
+   "growProgress": {
+    "type": "life",
+    "op": "sin",
+    "offset": 0,
+    "scl": 48,
+    "mag": 1
+   },
+   "yScl": 0.6,
+   "growY": 0.4,
+   "name": "synapse-ascendant-ring0-back",
+   "layerOffset": -0.5
+  },
+  {
+   "type": "RegionPart",
+   "outline": false,
+   "clampProgress": false,
+   "rotation": 0,
+   "progress": {
+    "type": "time",
+    "op": "loop",
+    "time": 257
+   },
+   "moveRot": 360,
+   "growProgress": {
+    "type": "life",
+    "op": "sin",
+    "offset": 0,
+    "scl": 48,
+    "mag": 1
+   },
+   "yScl": 0.6,
+   "growY": 0.4,
+   "name": "synapse-ascendant-ring0-front-glow",
+   "layerOffset": 0.49,
+   "blending": "additive",
+   "color": "ffd37f88"
+  },
+  {
+   "type": "RegionPart",
+   "outline": false,
+   "clampProgress": false,
+   "rotation": 0,
+   "progress": {
+    "type": "time",
+    "op": "loop",
+    "time": 257
+   },
+   "moveRot": 360,
+   "growProgress": {
+    "type": "life",
+    "op": "sin",
+    "offset": 0,
+    "scl": 48,
+    "mag": 1
+   },
+   "yScl": 0.6,
+   "growY": 0.4,
+   "name": "synapse-ascendant-ring0-front",
+   "layerOffset": 0.5
+  },
+  {
+   "type": "RegionPart",
+   "outline": false,
+   "clampProgress": false,
+   "rotation": 60,
+   "progress": {
+    "type": "time",
+    "op": "loop",
+    "time": 380
+   },
+   "moveRot": -360,
+   "growProgress": {
+    "type": "life",
+    "op": "sin",
+    "offset": 90,
+    "scl": 62,
+    "mag": 1
+   },
+   "yScl": 0.6,
+   "growY": 0.4,
+   "name": "synapse-ascendant-ring1-back-glow",
+   "layerOffset": -0.51,
+   "blending": "additive",
+   "color": "ffd37f88"
+  },
+  {
+   "type": "RegionPart",
+   "outline": false,
+   "clampProgress": false,
+   "rotation": 60,
+   "progress": {
+    "type": "time",
+    "op": "loop",
+    "time": 380
+   },
+   "moveRot": -360,
+   "growProgress": {
+    "type": "life",
+    "op": "sin",
+    "offset": 90,
+    "scl": 62,
+    "mag": 1
+   },
+   "yScl": 0.6,
+   "growY": 0.4,
+   "name": "synapse-ascendant-ring1-back",
+   "layerOffset": -0.499
+  },
+  {
+   "type": "RegionPart",
+   "outline": false,
+   "clampProgress": false,
+   "rotation": 60,
+   "progress": {
+    "type": "time",
+    "op": "loop",
+    "time": 380
+   },
+   "moveRot": -360,
+   "growProgress": {
+    "type": "life",
+    "op": "sin",
+    "offset": 90,
+    "scl": 62,
+    "mag": 1
+   },
+   "yScl": 0.6,
+   "growY": 0.4,
+   "name": "synapse-ascendant-ring1-front-glow",
+   "layerOffset": 0.49,
+   "blending": "additive",
+   "color": "ffd37f88"
+  },
+  {
+   "type": "RegionPart",
+   "outline": false,
+   "clampProgress": false,
+   "rotation": 60,
+   "progress": {
+    "type": "time",
+    "op": "loop",
+    "time": 380
+   },
+   "moveRot": -360,
+   "growProgress": {
+    "type": "life",
+    "op": "sin",
+    "offset": 90,
+    "scl": 62,
+    "mag": 1
+   },
+   "yScl": 0.6,
+   "growY": 0.4,
+   "name": "synapse-ascendant-ring1-front",
+   "layerOffset": 0.501
+  },
+  {
+   "type": "RegionPart",
+   "outline": false,
+   "clampProgress": false,
+   "rotation": -60,
+   "progress": {
+    "type": "time",
+    "op": "loop",
+    "time": 600
+   },
+   "moveRot": 360,
+   "growProgress": {
+    "type": "life",
+    "op": "sin",
+    "offset": 200,
+    "scl": 83,
+    "mag": 1
+   },
+   "yScl": 0.6,
+   "growY": 0.4,
+   "name": "synapse-ascendant-ring2-back-glow",
+   "layerOffset": -0.51,
+   "blending": "additive",
+   "color": "ffd37f88"
+  },
+  {
+   "type": "RegionPart",
+   "outline": false,
+   "clampProgress": false,
+   "rotation": -60,
+   "progress": {
+    "type": "time",
+    "op": "loop",
+    "time": 600
+   },
+   "moveRot": 360,
+   "growProgress": {
+    "type": "life",
+    "op": "sin",
+    "offset": 200,
+    "scl": 83,
+    "mag": 1
+   },
+   "yScl": 0.6,
+   "growY": 0.4,
+   "name": "synapse-ascendant-ring2-back",
+   "layerOffset": -0.498
+  },
+  {
+   "type": "RegionPart",
+   "outline": false,
+   "clampProgress": false,
+   "rotation": -60,
+   "progress": {
+    "type": "time",
+    "op": "loop",
+    "time": 600
+   },
+   "moveRot": 360,
+   "growProgress": {
+    "type": "life",
+    "op": "sin",
+    "offset": 200,
+    "scl": 83,
+    "mag": 1
+   },
+   "yScl": 0.6,
+   "growY": 0.4,
+   "name": "synapse-ascendant-ring2-front-glow",
+   "layerOffset": 0.49,
+   "blending": "additive",
+   "color": "ffd37f88"
+  },
+  {
+   "type": "RegionPart",
+   "outline": false,
+   "clampProgress": false,
+   "rotation": -60,
+   "progress": {
+    "type": "time",
+    "op": "loop",
+    "time": 600
+   },
+   "moveRot": 360,
+   "growProgress": {
+    "type": "life",
+    "op": "sin",
+    "offset": 200,
+    "scl": 83,
+    "mag": 1
+   },
+   "yScl": 0.6,
+   "growY": 0.4,
+   "name": "synapse-ascendant-ring2-front",
+   "layerOffset": 0.502
+  }
+ ],
+ "description": "The Apotheosis core's unit: a six-winged seraph wrapped in spinning rings of eyes, its great eye always watching where you aim. It builds nine times faster than a Gamma, mines every ore and carries a force field, repair, overclock and shield fields. Its eye fires a healing Sunlance; its wings hold spin-up autocannons, missile hives and a point-defence ward.\n\n[accent]Signature:[] Nanite Burst - a vast nanite swarm that repairs blocks and allies around it.\n[green]Strength:[] Every defence at once.\n[scarlet]Weakness:[] None that anyone has found.",
+ "hidden": false
+}

@@ -1,0 +1,31 @@
+{
+  "type": "ItemTurret",
+  "name": "Ammo library (cyclone)",
+  "size": 1,
+  "category": "turret",
+  "buildVisibility": "hidden",
+  "inEditor": false,
+  "hideDatabase": true,
+  "range": 1,
+  "ammoTypes": {
+    "phase-fabric": {
+      "type": "FlakBulletType",
+      "speed": 4.6,
+      "damage": 8,
+      "splashDamage": 50,
+      "splashDamageRadius": 30,
+      "width": 6,
+      "height": 8,
+      "explodeRange": 20,
+      "collidesGround": true,
+      "backColor": "d09a50",
+      "frontColor": "fff6cc",
+      "hitColor": "ffd37f",
+      "hitEffect": "flakExplosion",
+      "lifetime": 80,
+      "rangeChange": 60,
+      "ammoMultiplier": 4
+    }
+  },
+  "description": "Internal: extra ammo for the vanilla cyclone."
+}

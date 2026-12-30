@@ -1,0 +1,23 @@
+{
+  "size": 1,
+  "category": "units",
+  "hasPower": false,
+  "scaledHealth": 30,
+  "type": "PayloadLoader",
+  "name": "Micro Payload Loader",
+  "research": "synapse-light-payload-loader",
+  "requirements": [
+    "copper/8",
+    "graphite/6",
+    "lead/4"
+  ],
+  "itemCapacity": 20,
+  "liquidCapacity": 50,
+  "maxBlockSize": 1,
+  "itemsLoaded": 4,
+  "liquidsLoaded": 20,
+  "loadTime": 2,
+  "loadPowerDynamic": false,
+  "maxPowerConsumption": 0.8,
+  "description": "Loads items and liquids into 1\u00d71 blocks brought in as payloads, and charges them so they keep running on payload conveyors. Needs no power."
+}

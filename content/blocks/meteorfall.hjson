@@ -1,0 +1,14 @@
+{
+  "name": "Meteorfall",
+  "category": "turret",
+  "research": "synapse-bombard",
+  "requirements": [
+    "copper/1200",
+    "graphite/700",
+    "titanium/500",
+    "thorium/400",
+    "plastanium/300",
+    "surge-alloy/200"
+  ],
+  "description": "Meteorfall of the Hail line: the Ripple's own ammo at 2.2x damage and 2.2x fire rate, 652 range, 2.2x health. Ammo bonuses (fire rate, ammo per item, extra range) are 3x as large. Turns a little slower."
+}

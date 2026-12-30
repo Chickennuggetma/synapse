@@ -1,0 +1,39 @@
+{
+  "type": "Drill",
+  "name": "Seismic Drill",
+  "size": 6,
+  "category": "production",
+  "research": "synapse-fracture-drill",
+  "description": "Shakes ore loose with seismic charges. Mines any ore (tier 5) over its 6x6 footprint.",
+  "requirements": [
+    "copper/450",
+    "silicon/378",
+    "titanium/342",
+    "thorium/405",
+    "plastanium/180",
+    "surge-alloy/108"
+  ],
+  "tier": 5,
+  "drillTime": 70,
+  "drawRim": true,
+  "hasPower": true,
+  "rotateSpeed": 10,
+  "warmupSpeed": 0.01,
+  "itemCapacity": 160,
+  "liquidBoostIntensity": 2.3,
+  "hardnessDrillMultiplier": 18,
+  "updateEffect": "pulverizeRed",
+  "updateEffectChance": 0.04,
+  "drillEffect": "mineHuge",
+  "scaledHealth": 100,
+  "armor": 4,
+  "consumes": {
+    "power": 9.6,
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.3,
+      "booster": true,
+      "optional": true
+    }
+  }
+}

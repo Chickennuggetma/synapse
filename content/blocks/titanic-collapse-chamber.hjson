@@ -1,0 +1,53 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Collapse Chamber",
+  "category": "crafting",
+  "research": "synapse-collapse-chamber",
+  "requirements": [
+    "silicon/10550",
+    "thorium/7030",
+    "plastanium/5280",
+    "surge-alloy/4110",
+    "phase-fabric/2350",
+    "neutronium/710"
+  ],
+  "craftTime": 300,
+  "outputItem": "singularium/32",
+  "itemCapacity": 68,
+  "hasPower": true,
+  "craftEffect": "reactorsmoke",
+  "updateEffect": "hitLancer",
+  "updateEffectChance": 0.02,
+  "ambientSound": "loopPulse",
+  "ambientSoundVolume": 0.1,
+  "consumes": {
+    "power": 607.5,
+    "items": {
+      "items": [
+        "neutronium/9",
+        "phase-fabric/27",
+        "magmatite/18"
+      ]
+    }
+  },
+  "description": "Titanic Collapse Chamber: 12×12. 31.5× output for 9× the input, at a quarter less power per input. Crushes a pellet of Neutronium, wrapped in phase fabric and jacketed in Magmatite, until it folds in on itself. Draws 5,400 power units a second - most of an Impact Reactor - for every chamber.",
+  "size": 12,
+  "scaledHealth": 150,
+  "armor": 6,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "a88bff",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  }
+}

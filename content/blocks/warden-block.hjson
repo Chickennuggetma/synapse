@@ -1,0 +1,19 @@
+{
+  "type": "Wall",
+  "name": "Warden Block",
+  "size": 1,
+  "category": "defense",
+  "research": "synapse-titanic-identitum-wall",
+  "requirements": [
+    "synapse-neutronium/6",
+    "plastanium/6",
+    "surge-alloy/4"
+  ],
+  "health": 15000,
+  "armor": 55,
+  "insulated": true,
+  "absorbLasers": true,
+  "flashHit": true,
+  "buildCostMultiplier": 1.2,
+  "description": "A 1\u00d71 Warden Wall: no hit takes more than [accent]1.6% of it[], at most [accent]7% a second[]. Absorbs lasers."
+}

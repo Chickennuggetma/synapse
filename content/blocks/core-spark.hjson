@@ -1,0 +1,19 @@
+{
+  "name": "Core: Spark",
+  "size": 1,
+  "category": "effect",
+  "research": "core-shard",
+  "requirements": [
+    "copper/600",
+    "lead/400",
+    "silicon/150"
+  ],
+  "unitType": "flicker",
+  "health": 400,
+  "armor": 2,
+  "itemCapacity": 300,
+  "unitCapModifier": 2,
+  "thrusterLength": 2.0,
+  "researchCostMultiplier": 0.1,
+  "description": "The smallest core. Build it anywhere: it stores 300 of each item for your team, you can respawn at it as a Flicker, and it adds 2 to the unit cap. Place a Core: Kernel over it to upgrade."
+}

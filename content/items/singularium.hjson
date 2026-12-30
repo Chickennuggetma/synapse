@@ -1,0 +1,11 @@
+{
+  "name": "Singularium",
+  "color": "7a4dff",
+  "cost": 3.4,
+  "hardness": 7,
+  "radioactivity": 2.5,
+  "explosiveness": 3.2,
+  "charge": 1.6,
+  "research": "synapse-neutronium",
+  "description": "A caged point of nothing wrapped in phase fabric. A Collapse Chamber needs the output of a power station to make it. [scarlet]Volatile:[] a container of it that is destroyed goes up like a reactor - keep it in the core.\n\n[accent]Earned by:[] raw power. Needed from tier 9."
+}

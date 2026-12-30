@@ -1,0 +1,23 @@
+{
+  "type": "PayloadDeconstructor",
+  "name": "Light Payload Deconstructor",
+  "size": 2,
+  "category": "units",
+  "research": "payload-router",
+  "requirements": [
+    "copper/25",
+    "graphite/19",
+    "silicon/14"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 0.8
+  },
+  "maxPayloadSize": 2,
+  "deconstructSpeed": 1,
+  "itemCapacity": 300,
+  "itemBuffer": 270,
+  "dumpRate": 2,
+  "scaledHealth": 50,
+  "description": "Takes apart any unit or block up to 2\u00d72 fed in as a payload and refunds everything it cost to build. Outputs the items to adjacent conveyors."
+}

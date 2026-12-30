@@ -1,0 +1,20 @@
+{
+  "type": "Battery",
+  "name": "Colossal Battery",
+  "size": 6,
+  "category": "power",
+  "research": "synapse-huge-battery",
+  "requirements": [
+    "titanium/400",
+    "lead/600",
+    "silicon/400",
+    "surge-alloy/120",
+    "phase-fabric/40"
+  ],
+  "consumes": {
+    "powerBuffered": 1200000
+  },
+  "baseExplosiveness": 3,
+  "scaledHealth": 40,
+  "description": "Stores 1,200,000 power."
+}

@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Mammoth Thorium Wall",
+  "size": 8,
+  "category": "defense",
+  "research": "synapse-colossal-thorium-wall",
+  "requirements": [
+    "thorium/599",
+    "identitum/16"
+  ],
+  "health": 153600,
+  "armor": 33,
+  "buildCostMultiplier": 0.383,
+  "description": "A 8\u00d78 thorium wall. Lines up with two 4\u00d74-size walls of the same material."
+}

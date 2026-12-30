@@ -1,0 +1,45 @@
+{
+ "type": "naval",
+ "name": "Proteus",
+ "speed": 0.95,
+ "health": 1100,
+ "armor": 3,
+ "hitSize": 14,
+ "rotateSpeed": 3.4,
+ "range": 220,
+ "targetAir": true,
+ "itemCapacity": 0,
+ "outlineColor": "565666",
+ "engineSize": 0,
+ "canDrown": false,
+ "physics": false,
+ "useUnitCap": false,
+ "emitWalkEffect": false,
+ "weapons": [
+  {
+   "name": "proteus-w-gun-0",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 6,
+   "reload": 10,
+   "shootCone": 20,
+   "shootSound": "shootDuo-q17",
+   "bullet": {
+    "type": "BasicBulletType",
+    "damage": 16,
+    "speed": 4.5,
+    "lifetime": 38,
+    "width": 6,
+    "height": 8,
+    "frontColor": "ffd37f",
+    "backColor": "d06b53"
+   },
+   "shootSoundVolume": 0.36
+  }
+ ],
+ "description": "Proteus, evolved onto a new body. It keeps every part it grew.",
+ "hidden": true,
+ "faceTarget": false
+}

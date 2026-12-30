@@ -1,0 +1,25 @@
+{
+  "type": "CoreBlock",
+  "name": "Core: Paragon",
+  "size": 8,
+  "category": "effect",
+  "research": "synapse-core-monolith",
+  "requirements": [
+    "copper/27000",
+    "lead/27000",
+    "silicon/21600",
+    "titanium/18000",
+    "thorium/18000",
+    "plastanium/10800",
+    "phase-fabric/5400",
+    "surge-alloy/7200"
+  ],
+  "unitType": "eta",
+  "health": 40000,
+  "armor": 16,
+  "itemCapacity": 60000,
+  "unitCapModifier": 52,
+  "thrusterLength": 16.0,
+  "researchCostMultiplier": 0.05,
+  "description": "The last conventional core, built over a Monolith. Holds 60,000 of each item and launches the Eta, a combat builder with a repair field."
+}

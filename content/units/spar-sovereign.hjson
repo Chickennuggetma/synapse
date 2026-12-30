@@ -1,0 +1,108 @@
+{
+ "type": "legs",
+ "name": "Spar Sovereign",
+ "speed": 0.24,
+ "hitSize": 120,
+ "health": 220000,
+ "armor": 30,
+ "rotateSpeed": 3,
+ "legCount": 6,
+ "legLength": 144.4,
+ "legBaseOffset": 22.8,
+ "legMoveSpace": 1.2,
+ "legSpeed": 0.3,
+ "legExtension": -7.6,
+ "legPairOffset": 2,
+ "hovering": true,
+ "allowLegStep": true,
+ "drag": 0.1,
+ "groundLayer": 75,
+ "stepSound": "spar-step",
+ "outlineColor": "1c080c",
+ "healColor": "e07a6a",
+ "deathSound": "explosionCrawler",
+ "description": "The colony's queen: a head, and a belly that never stops. She drinks from everything in reach, squirts glue like a soldier termite, and gives birth to stingers.\n\n[accent]Signature:[] Death Burst - sprays acid over nearby enemies when it dies.\n[green]Strength:[] Regenerates after 4 seconds without being hurt.\n[scarlet]Weakness:[] Organic: +50% damage while burning.",
+ "weapons": [
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 110,
+   "rotate": true,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 180,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 346.0,
+    "damage": 12520.2,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  },
+  {
+   "name": "spar-mandible",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 160,
+   "rotate": true,
+   "rotateSpeed": 12,
+   "shootSound": "none",
+   "shootCone": 50,
+   "shootY": 0,
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 574.0,
+    "damage": 18211.2,
+    "width": 1,
+    "status": "none",
+    "collidesAir": true,
+    "shootEffect": "none",
+    "smokeEffect": "none"
+   }
+  }
+ ],
+ "immunities": [
+  "synapse-infected",
+  "wither"
+ ],
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.025
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "spar-stinger",
+   "spawnTime": 480,
+   "spawnX": 0,
+   "spawnY": -30
+  }
+ ],
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 14,
+   "length": 120.0,
+   "lifetime": 50,
+   "sizeFrom": 16.0,
+   "sizeTo": 0,
+   "colorFrom": "b8413f",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "legSplashDamage": 2000,
+ "legSplashRange": 100,
+ "stepShake": 4,
+ "stepSoundVolume": 0.45,
+ "stepSoundPitch": 0.7,
+ "stepSoundPitchRange": 0.2,
+ "engineSize": 0
+}

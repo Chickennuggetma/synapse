@@ -1,0 +1,49 @@
+{
+  "type": "ItemTurret",
+  "name": "Ammo library (salvo)",
+  "size": 1,
+  "category": "turret",
+  "buildVisibility": "hidden",
+  "inEditor": false,
+  "hideDatabase": true,
+  "range": 1,
+  "ammoTypes": {
+    "surge-alloy": {
+      "type": "BasicBulletType",
+      "speed": 4,
+      "damage": 34,
+      "width": 10,
+      "height": 13,
+      "backColor": "d4b03c",
+      "frontColor": "ffffff",
+      "hitColor": "f3e979",
+      "trailColor": "f3e979",
+      "hitEffect": "hitBulletColor",
+      "despawnEffect": "hitBulletColor",
+      "lifetime": 60,
+      "lightning": 2,
+      "lightningLength": 6,
+      "lightningDamage": 14,
+      "ammoMultiplier": 2
+    },
+    "blastanium": {
+      "type": "BasicBulletType",
+      "speed": 3.4,
+      "damage": 24,
+      "width": 10,
+      "height": 13,
+      "backColor": "8e1f2a",
+      "frontColor": "fff0c8",
+      "hitColor": "e23b3b",
+      "trailColor": "e23b3b",
+      "hitEffect": "blastExplosion",
+      "despawnEffect": "hitBulletColor",
+      "lifetime": 66,
+      "splashDamage": 60,
+      "splashDamageRadius": 26,
+      "status": "blasted",
+      "ammoMultiplier": 2
+    }
+  },
+  "description": "Internal: extra ammo for the vanilla salvo."
+}

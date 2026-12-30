@@ -1,0 +1,29 @@
+{
+  "type": "Drill",
+  "name": "Surge Drill",
+  "size": 4,
+  "category": "production",
+  "research": "pneumatic-drill",
+  "requirements": [
+    "copper/81",
+    "graphite/54",
+    "silicon/36",
+    "surge-alloy/27"
+  ],
+  "tier": 4,
+  "drillTime": 110,
+  "hardnessDrillMultiplier": 25,
+  "itemCapacity": 30,
+  "rotateSpeed": 4.5,
+  "scaledHealth": 60,
+  "liquidBoostIntensity": 1.6,
+  "consumes": {
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.1,
+      "optional": true,
+      "booster": true
+    }
+  },
+  "description": "A 4x4 pneumatic drill rebuilt around a surge-alloy rotor. Each ore tile under it is mined about three times as fast as under a pneumatic drill, so one drill yields as much as twelve pneumatic drills. Mines up to thorium, needs no power, and is boosted by water."
+}

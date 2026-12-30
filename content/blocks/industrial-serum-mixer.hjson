@@ -1,0 +1,40 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Serum Mixer",
+  "description": "Industrial Serum Mixer: 4×4. 5× output for 4× the input. Brews Regen Serum from Spar Ichor, Hemocrystal and silicon. Built from the same materials as the Serum Mixer, plus Multimetal.",
+  "size": 4,
+  "category": "crafting",
+  "buildVisibility": "shown",
+  "health": 3072,
+  "craftTime": 90,
+  "hasPower": true,
+  "hasLiquids": true,
+  "hasItems": true,
+  "consumes": {
+    "items": {
+      "items": [
+        "synapse-hemocrystal/4",
+        "silicon/4"
+      ]
+    },
+    "liquid": {
+      "liquid": "synapse-spar-ichor",
+      "amount": 0.8
+    },
+    "power": 4.0
+  },
+  "research": "synapse-serum-mixer",
+  "itemCapacity": 20,
+  "liquidCapacity": 240,
+  "updateEffect": "none",
+  "craftEffect": "none",
+  "requirements": [
+    "copper/264",
+    "lead/220",
+    "silicon/176",
+    "graphite/132",
+    "multimetal/100"
+  ],
+  "outputLiquid": "synapse-regen-serum/1.0",
+  "armor": 2
+}

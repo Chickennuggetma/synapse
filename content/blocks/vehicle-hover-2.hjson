@@ -1,0 +1,13 @@
+{
+ "name": "Medium Hover Pad",
+ "description": "Floats over ground and deep water on an air cushion. Hardly any grip: it glides, drifts, and is easily pushed about by its own guns. Needs energy. [lightgray]Uses up to 80 power a second.[]",
+ "size": 2,
+ "requirements": [
+  "titanium/100",
+  "silicon/80",
+  "metaglass/40"
+ ],
+ "health": 520,
+ "category": "units",
+ "research": "synapse-vehicle-hover"
+}

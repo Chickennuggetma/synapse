@@ -1,0 +1,8 @@
+{
+  "name": "Concussed",
+  "color": "ffe0a0",
+  "reloadMultiplier": 0.5,
+  "speedMultiplier": 0.8,
+  "description": "Dazed by a blast from above: fires at half speed.",
+  "effect": "none"
+}

@@ -1,0 +1,39 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Graphite Press",
+  "size": 8,
+  "category": "crafting",
+  "research": "graphite-press",
+  "requirements": [
+    "copper/1620",
+    "lead/648",
+    "plastanium/900",
+    "thorium/900",
+    "phase-fabric/540",
+    "surge-alloy/540"
+  ],
+  "craftTime": 90,
+  "consumes": {
+    "items": {
+      "items": [
+        "coal/32"
+      ]
+    }
+  },
+  "hasPower": false,
+  "hasItems": true,
+  "itemCapacity": 114,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      }
+    ]
+  },
+  "scaledHealth": 135,
+  "armor": 6,
+  "outputItem": "graphite/56",
+  "craftEffect": "pulverizeMedium",
+  "description": "A graphite foundry the size of a city block. Eight satellite presses feed the central ram. Consumes 32 coal per cycle and produces 56 graphite: 3.50× the output of 16 graphite presss. The only upgraded tier of this factory, built to be far more efficient than anything before it."
+}

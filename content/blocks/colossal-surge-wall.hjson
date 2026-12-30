@@ -1,0 +1,17 @@
+{
+  "type": "Wall",
+  "name": "Colossal Surge Wall",
+  "size": 6,
+  "category": "defense",
+  "research": "synapse-giant-surge-wall",
+  "requirements": [
+    "surge-alloy/311"
+  ],
+  "health": 99360,
+  "armor": 34,
+  "buildCostMultiplier": 0.4,
+  "lightningChance": 0.05,
+  "lightningDamage": 30,
+  "lightningLength": 20,
+  "description": "A 6\u00d76 surge wall, half the side of a Titanic wall: two of them line up with one. Releases arcs of lightning when hit."
+}

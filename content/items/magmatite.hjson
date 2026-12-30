@@ -1,0 +1,9 @@
+{
+  "name": "Magmatite",
+  "color": "ff8a3c",
+  "cost": 1.6,
+  "hardness": 4,
+  "flammability": 0.4,
+  "research": "thorium",
+  "description": "Rock that never cooled: a crust of basalt round a core that still glows. Forged in a Magma Forge from titanium and sand - it works anywhere, but runs five times faster on hot rock, magma rock or heat vents. Also a hot ammo for many turrets: their rounds hit harder, melt and set fires.\n\n[accent]Earned by:[] location. Needed from tier 6."
+}

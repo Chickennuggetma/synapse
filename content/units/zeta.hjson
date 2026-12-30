@@ -1,0 +1,213 @@
+{
+ "type": "flying",
+ "flying": true,
+ "controller": "BuilderAI",
+ "isEnemy": false,
+ "targetBuildingsMobile": false,
+ "lowAltitude": true,
+ "drag": 0.05,
+ "accel": 0.11,
+ "fogRadius": 0,
+ "outlineColor": "565666",
+ "engineColor": "ffd37f",
+ "name": "Zeta",
+ "health": 1400,
+ "armor": 5,
+ "hitSize": 20.3,
+ "speed": 3.5,
+ "rotateSpeed": 15,
+ "mineTier": 4,
+ "mineSpeed": 12,
+ "buildSpeed": 2.3,
+ "itemCapacity": 150,
+ "engineOffset": 10.75,
+ "weapons": [
+  {
+   "name": "zeta-blaster",
+   "x": 4,
+   "y": 11,
+   "reload": 10,
+   "top": false,
+   "shootSound": "shootAlpha-q17",
+   "bullet": {
+    "type": "LaserBoltBulletType",
+    "speed": 4,
+    "damage": 28.5,
+    "width": 2,
+    "height": 6,
+    "lifetime": 70,
+    "backColor": "ffd37f",
+    "frontColor": "ffffff",
+    "hitColor": "ffd37f",
+    "trailColor": "ffd37f",
+    "trailWidth": 1.4,
+    "trailLength": 5,
+    "homingPower": 0.04,
+    "buildingDamageMultiplier": 0.01,
+    "hitEffect": [
+     "hitBulletColor",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 20.625,
+      "strokeFrom": 4.1,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 25,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 12,
+      "length": 22.5,
+      "lifetime": 29,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "lenFrom": 8.2,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 360,
+      "interp": "pow5Out"
+     }
+    ],
+    "despawnEffect": [
+     "hitBulletColor",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 15,
+      "strokeFrom": 3,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 16,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     }
+    ],
+    "shootEffect": [
+     "shootBig",
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 8,
+      "length": 24.4,
+      "lifetime": 18,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "lenFrom": 5.75,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 22,
+      "interp": "pow5Out"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 13.799999999999999,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 14,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6,
+      "sides": 4
+     }
+    ]
+   },
+   "shootY": 2.58,
+   "shootSoundVolume": 0.36
+  },
+  {
+   "name": "zeta-rockets",
+   "x": 9.5,
+   "y": -3,
+   "reload": 50,
+   "rotate": true,
+   "shootSound": "shootMissile",
+   "shoot": {
+    "shots": 2,
+    "shotDelay": 6
+   },
+   "bullet": {
+    "type": "MissileBulletType",
+    "speed": 3.6,
+    "damage": 38,
+    "splashDamage": 38,
+    "splashDamageRadius": 18,
+    "lifetime": 60,
+    "width": 7,
+    "height": 9,
+    "homingPower": 0.08,
+    "buildingDamageMultiplier": 0.05,
+    "backColor": "ffd37f",
+    "frontColor": "ffffff",
+    "hitEffect": [
+     "hitBulletColor",
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 19.8,
+      "strokeFrom": 4.1,
+      "strokeTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "lifetime": 25,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 12,
+      "length": 21.599999999999998,
+      "lifetime": 29,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "lenFrom": 8.2,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 360,
+      "interp": "pow5Out"
+     }
+    ],
+    "trailLength": 15,
+    "trailWidth": 1.6,
+    "trailColor": "ffd37f",
+    "lightColor": "ffd37f",
+    "lightRadius": 46,
+    "lightOpacity": 0.7,
+    "shootEffect": [
+     "shootBig",
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 8,
+      "length": 24.4,
+      "lifetime": 18,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "lenFrom": 5.75,
+      "lenTo": 0,
+      "colorFrom": "fffbe0",
+      "colorTo": "ffd37f",
+      "cone": 22,
+      "interp": "pow5Out"
+     }
+    ],
+    "sprite": "synapse-proj-swarm"
+   },
+   "shootY": 1.26
+  }
+ ],
+ "description": "The Monolith core's builder. Mines thorium and defends itself with homing missiles.\n\n[accent]Basic move:[] Patch - mends itself a little every few seconds.\n[green]Strength:[] Keeps the base standing.\n[scarlet]Weakness:[] Light frame: +20% damage taken.",
+ "hidden": false,
+ "engineSize": 1.68
+}

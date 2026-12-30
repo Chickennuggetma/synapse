@@ -1,0 +1,27 @@
+{
+  "type": "PayloadLoader",
+  "name": "Titan Payload Loader",
+  "size": 8,
+  "category": "units",
+  "research": "synapse-heavy-payload-loader",
+  "requirements": [
+    "silicon/173",
+    "titanium/173",
+    "thorium/130",
+    "plastanium/65"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 12.0
+  },
+  "scaledHealth": 120,
+  "armor": 4,
+  "itemCapacity": 150,
+  "liquidCapacity": 750.0,
+  "maxBlockSize": 8,
+  "itemsLoaded": 60,
+  "liquidsLoaded": 300.0,
+  "loadTime": 1.33,
+  "maxPowerConsumption": 240.0,
+  "description": "Fills blocks up to 8x8 that pass through it (60 items or 300 liquid per load)."
+}

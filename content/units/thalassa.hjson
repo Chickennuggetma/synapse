@@ -1,0 +1,728 @@
+{
+ "type": "naval",
+ "drag": 0.16,
+ "accel": 0.2,
+ "faceTarget": false,
+ "moveSoundVolume": 1.1,
+ "moveSound": "shipMoveBig",
+ "trailScl": 4,
+ "controller": "DefenderAI",
+ "buildSpeed": 4,
+ "health": 1104000,
+ "speed": 0.451,
+ "hitSize": 289.8,
+ "armor": 62,
+ "rotateSpeed": 0.784,
+ "trailLength": 90,
+ "waveTrailX": 75.68,
+ "waveTrailY": -178.88,
+ "abilities": [
+  {
+   "type": "ForceFieldAbility",
+   "radius": 315.0,
+   "regen": 2.4,
+   "max": 96000.0,
+   "cooldown": 420
+  },
+  {
+   "type": "ShieldRegenFieldAbility",
+   "amount": 197.12,
+   "max": 7680.0,
+   "reload": 60,
+   "range": 458.2,
+   "sound": "none"
+  },
+  {
+   "type": "StatusFieldAbility",
+   "effect": "overclock",
+   "duration": 400,
+   "reload": 300,
+   "range": 458.2
+  },
+  {
+   "type": "UnitSpawnAbility",
+   "unit": "oxynoe",
+   "spawnTime": 1500,
+   "spawnX": 0,
+   "spawnY": -107.5
+  }
+ ],
+ "weapons": [
+  {
+   "name": "thalassa-chorus",
+   "x": 0.0,
+   "y": 23.68,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 4,
+   "reload": 420,
+   "shootY": 0,
+   "recoil": 2.0,
+   "shootCone": 30,
+   "inaccuracy": 26,
+   "velocityRnd": 0.1,
+   "controllable": false,
+   "autoTarget": false,
+   "shootSound": "shootMissileSmall-q17",
+   "alternate": true,
+   "shoot": {
+    "type": "ShootAlternate",
+    "shots": 6,
+    "shotDelay": 4,
+    "barrels": 3,
+    "spread": 3
+   },
+   "bullet": {
+    "type": "BulletType",
+    "speed": 0,
+    "damage": 0,
+    "keepVelocity": false,
+    "collidesAir": false,
+    "spawnUnit": "seraph-missile",
+    "rangeOverride": 426.168,
+    "healPercent": 0.24,
+    "shootEffect": [
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 6,
+      "length": 18,
+      "lifetime": 18,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 6.0,
+      "lenTo": 0,
+      "colorFrom": "efffd8",
+      "colorTo": "84f491",
+      "cone": 30,
+      "interp": "pow5Out"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 10,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "colorFrom": "efffd8",
+      "colorTo": "84f491",
+      "lifetime": 14,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     }
+    ],
+    "smokeEffect": "shootSmallSmoke"
+   },
+   "shootWarmupSpeed": 0.06,
+   "minWarmup": 0.8,
+   "shootSoundVolume": 0.5
+  },
+  {
+   "name": "thalassa-hive",
+   "x": 41.8,
+   "y": 31.28,
+   "mirror": true,
+   "rotate": true,
+   "rotateSpeed": 4,
+   "reload": 120,
+   "shootY": 11.85,
+   "recoil": 2.0,
+   "shootCone": 30,
+   "inaccuracy": 24,
+   "velocityRnd": 0.1,
+   "controllable": false,
+   "autoTarget": false,
+   "shootSound": "shootMissileSmall-q17",
+   "alternate": true,
+   "shoot": {
+    "type": "ShootAlternate",
+    "shots": 10,
+    "shotDelay": 3,
+    "barrels": 3,
+    "spread": 3
+   },
+   "bullet": {
+    "type": "BulletType",
+    "speed": 0,
+    "damage": 0,
+    "keepVelocity": false,
+    "collidesAir": false,
+    "spawnUnit": "seraph-missile",
+    "rangeOverride": 426.168,
+    "healPercent": 0.24,
+    "shootEffect": [
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 6,
+      "length": 18,
+      "lifetime": 18,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 6.0,
+      "lenTo": 0,
+      "colorFrom": "efffd8",
+      "colorTo": "84f491",
+      "cone": 30,
+      "interp": "pow5Out"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 10,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "colorFrom": "efffd8",
+      "colorTo": "84f491",
+      "lifetime": 14,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     }
+    ],
+    "smokeEffect": "shootSmallSmoke"
+   },
+   "shootWarmupSpeed": 0.06,
+   "minWarmup": 0.8,
+   "shootSoundVolume": 0.5
+  },
+  {
+   "name": "thalassa-repair",
+   "x": 45.6,
+   "y": -25.73,
+   "type": "RepairBeamWeapon",
+   "rotate": true,
+   "reload": 1,
+   "repairSpeed": 2.4,
+   "fractionRepairSpeed": 0.04,
+   "beamWidth": 1.2,
+   "laserColor": "84f491",
+   "healColor": "84f491",
+   "targetBuildings": true,
+   "shootY": 9.0,
+   "bullet": {
+    "type": "BulletType",
+    "maxRange": 220
+   }
+  },
+  {
+   "name": "thalassa-choir",
+   "x": 0.0,
+   "y": -71.32,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 4,
+   "reload": 200,
+   "shootY": 14.65,
+   "recoil": 2.0,
+   "shootCone": 30,
+   "inaccuracy": 30,
+   "velocityRnd": 0.1,
+   "controllable": false,
+   "autoTarget": false,
+   "shootSound": "shootMissileSmall-q12",
+   "alternate": true,
+   "shoot": {
+    "type": "ShootAlternate",
+    "shots": 24,
+    "shotDelay": 2,
+    "barrels": 3,
+    "spread": 3
+   },
+   "bullet": {
+    "type": "BulletType",
+    "speed": 0,
+    "damage": 0,
+    "keepVelocity": false,
+    "collidesAir": false,
+    "spawnUnit": "seraph-missile",
+    "rangeOverride": 426.168,
+    "healPercent": 0.24,
+    "shootEffect": [
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 6,
+      "length": 18,
+      "lifetime": 18,
+      "strokeFrom": 2.0,
+      "strokeTo": 0,
+      "lenFrom": 6.0,
+      "lenTo": 0,
+      "colorFrom": "efffd8",
+      "colorTo": "84f491",
+      "cone": 30,
+      "interp": "pow5Out"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 10,
+      "strokeFrom": 2,
+      "strokeTo": 0,
+      "colorFrom": "efffd8",
+      "colorTo": "84f491",
+      "lifetime": 14,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     }
+    ],
+    "smokeEffect": "shootSmallSmoke"
+   },
+   "shootWarmupSpeed": 0.06,
+   "minWarmup": 0.8,
+   "shootSoundVolume": 0.5
+  },
+  {
+   "name": "thalassa-silo",
+   "x": 70.3,
+   "y": 0.88,
+   "mirror": true,
+   "rotate": false,
+   "shootCone": 360,
+   "reload": 1440,
+   "shootY": 0,
+   "shake": 26,
+   "recoil": 0,
+   "shadow": 0,
+   "cooldownTime": 300,
+   "shootSound": "shootMissileLarge",
+   "chargeSound": "chargeVela",
+   "soundPitchMin": 0.5,
+   "soundPitchMax": 0.6,
+   "linearWarmup": true,
+   "shootWarmupSpeed": 0.0125,
+   "minWarmup": 0.97,
+   "heatColor": "62ae7f",
+   "shoot": {
+    "firstShotDelay": 110
+   },
+   "parentizeEffects": true,
+   "ignoreRotation": true,
+   "parts": [
+    {
+     "type": "RegionPart",
+     "suffix": "-warhead",
+     "outline": false,
+     "progress": "reload",
+     "growX": -1,
+     "growY": -1,
+     "growProgress": {
+      "type": "reload",
+      "ops": [
+       {
+        "op": "mul",
+        "other": {
+         "type": "charge",
+         "ops": [
+          {
+           "op": "curve",
+           "offset": 0,
+           "duration": 0.01
+          },
+          {
+           "op": "inv"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "moves": [
+      {
+       "progress": "charge",
+       "gx": 0.14,
+       "gy": 0.14,
+       "y": 4
+      }
+     ],
+     "x": 0,
+     "y": 0
+    },
+    {
+     "type": "RegionPart",
+     "suffix": "-door",
+     "mirror": true,
+     "outline": false,
+     "moveX": 12.16,
+     "moveRot": -3,
+     "progress": {
+      "type": "warmup",
+      "ops": [
+       {
+        "op": "min",
+        "other": {
+         "type": "reload",
+         "ops": [
+          {
+           "op": "inv"
+          },
+          {
+           "op": "compress",
+           "start": 0.9,
+           "end": 1
+          }
+         ]
+        }
+       },
+       {
+        "op": "add",
+        "other": {
+         "type": "charge",
+         "ops": [
+          {
+           "op": "curve",
+           "offset": 0,
+           "duration": 0.01
+          }
+         ]
+        }
+       },
+       {
+        "op": "add",
+        "other": {
+         "type": "reload",
+         "ops": [
+          {
+           "op": "compress",
+           "start": 0.8472,
+           "end": 0.9236
+          }
+         ]
+        }
+       },
+       {
+        "op": "clamp"
+       },
+       {
+        "op": "curve",
+        "interp": "smoother"
+       }
+      ],
+      "v48": true
+     },
+     "x": 9.88,
+     "y": 0
+    },
+    {
+     "type": "HaloPart",
+     "shapes": 4,
+     "tri": true,
+     "radius": 7.0,
+     "radiusTo": 7.0,
+     "triLength": 0,
+     "triLengthTo": 22,
+     "haloRadius": 104.0,
+     "haloRadiusTo": 92.0,
+     "haloRotateSpeed": 1.2,
+     "color": "62ae7f",
+     "progress": "warmup",
+     "layer": 110
+    },
+    {
+     "type": "ShapePart",
+     "circle": true,
+     "y": 42.0,
+     "radius": 0.0,
+     "radiusTo": 7.0,
+     "color": "84f491",
+     "colorTo": "ffffff",
+     "progress": {
+      "type": "charge",
+      "op": "curve",
+      "interp": "pow3In"
+     },
+     "layer": 110
+    },
+    {
+     "type": "ShapePart",
+     "circle": true,
+     "hollow": true,
+     "radius": 120.0,
+     "radiusTo": 44.0,
+     "stroke": 0,
+     "strokeTo": 5,
+     "color": "62ae7f",
+     "progress": "charge",
+     "layer": 110
+    },
+    {
+     "type": "HaloPart",
+     "shapes": 6,
+     "tri": true,
+     "radius": 4.0,
+     "radiusTo": 4.0,
+     "triLength": 0,
+     "triLengthTo": 14,
+     "haloRadius": 58.0,
+     "haloRadiusTo": 50.0,
+     "haloRotateSpeed": -4,
+     "color": "84f491",
+     "progress": "charge",
+     "layer": 110
+    }
+   ],
+   "bullet": {
+    "type": "BulletType",
+    "speed": 0,
+    "damage": 0,
+    "keepVelocity": false,
+    "collidesAir": false,
+    "spawnUnit": "covenant-warhead",
+    "rangeOverride": 3200,
+    "chargeEffect": [
+     {
+      "type": "ParticleEffect",
+      "particles": 40,
+      "baseLength": 150,
+      "length": -150,
+      "lifetime": 110,
+      "sizeFrom": 0,
+      "sizeTo": 7,
+      "colorFrom": "62ae7f",
+      "colorTo": "efffd8",
+      "cone": 360,
+      "interp": "pow2In"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 170,
+      "sizeTo": 0,
+      "strokeFrom": 0,
+      "strokeTo": 6,
+      "colorFrom": "62ae7f",
+      "colorTo": "efffd8",
+      "lifetime": 110,
+      "interp": "pow2In"
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 110,
+      "sizeTo": 0,
+      "strokeFrom": 0,
+      "strokeTo": 4,
+      "colorFrom": "84f491",
+      "colorTo": "ffffff",
+      "lifetime": 100,
+      "startDelay": 10,
+      "sides": 6,
+      "rotation": 30,
+      "interp": "pow2In"
+     }
+    ],
+    "shootEffect": [
+     {
+      "type": "ParticleEffect",
+      "particles": 46,
+      "length": 170,
+      "lifetime": 160,
+      "sizeFrom": 22,
+      "sizeTo": 0,
+      "colorFrom": "6e7080cc",
+      "colorTo": "3f414c00",
+      "cone": 360,
+      "interp": "pow2Out",
+      "layer": 99
+     },
+     {
+      "type": "ParticleEffect",
+      "particles": 20,
+      "length": 90,
+      "lifetime": 200,
+      "sizeFrom": 30,
+      "sizeTo": 0,
+      "colorFrom": "989aa4cc",
+      "colorTo": "3f414c00",
+      "cone": 360,
+      "interp": "pow2Out",
+      "layer": 99
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 190,
+      "strokeFrom": 8,
+      "strokeTo": 0,
+      "colorFrom": "efffd8",
+      "colorTo": "84f491",
+      "lifetime": 40,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6
+     },
+     {
+      "type": "WaveEffect",
+      "sizeFrom": 0,
+      "sizeTo": 120,
+      "strokeFrom": 5,
+      "strokeTo": 0,
+      "colorFrom": "efffd8",
+      "colorTo": "84f491",
+      "lifetime": 60,
+      "interp": "pow3Out",
+      "lightOpacity": 0.6,
+      "startDelay": 6
+     },
+     {
+      "type": "ParticleEffect",
+      "line": true,
+      "particles": 30,
+      "length": 160,
+      "lifetime": 40,
+      "strokeFrom": 3,
+      "strokeTo": 0,
+      "lenFrom": 18,
+      "lenTo": 0,
+      "colorFrom": "efffd8",
+      "colorTo": "84f491",
+      "cone": 360,
+      "interp": "pow5Out"
+     },
+     "massiveExplosion"
+    ],
+    "smokeEffect": "none"
+   },
+   "alternate": true,
+   "controllable": false,
+   "autoTarget": false
+  },
+  {
+   "name": "thalassa-hyperrail",
+   "x": 0.0,
+   "y": 211.78,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 0.9,
+   "shootY": 0,
+   "recoil": 10,
+   "shootCone": 3,
+   "cooldownTime": 240,
+   "parentizeEffects": true,
+   "parts": [
+    {
+     "type": "HaloPart",
+     "y": 0,
+     "shapes": 3,
+     "tri": true,
+     "radius": 6,
+     "radiusTo": 6,
+     "triLength": 0,
+     "triLengthTo": 18,
+     "haloRadius": 22,
+     "haloRadiusTo": 14,
+     "haloRotateSpeed": 4,
+     "color": "84f491",
+     "progress": "charge",
+     "layer": 110
+    },
+    {
+     "type": "ShapePart",
+     "circle": true,
+     "y": 0,
+     "radius": 0,
+     "radiusTo": 9,
+     "color": "84f491",
+     "colorTo": "ffffff",
+     "progress": {
+      "type": "charge",
+      "op": "curve",
+      "interp": "pow3In"
+     },
+     "layer": 110
+    }
+   ],
+   "heatColor": "84f491",
+   "controllable": true,
+   "layerOffset": 0.002,
+   "reload": 36,
+   "shootSound": "shootLaser",
+   "bullet": {
+    "type": "LaserBoltBulletType",
+    "speed": 6.5,
+    "lifetime": 241.2,
+    "damage": 363.3,
+    "width": 8.7,
+    "height": 23.2,
+    "frontColor": "e8fff6",
+    "backColor": "4ea8c8",
+    "hitEffect": "hitLaser",
+    "despawnEffect": "hitLaser",
+    "collidesAir": true
+   }
+  },
+  {
+   "name": "thalassa-sig",
+   "x": 38.0,
+   "y": -101.72,
+   "mirror": true,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 60,
+   "recoil": 2,
+   "shootY": 26.8,
+   "shake": 1,
+   "shootSound": "railgun-crack",
+   "bullet": {
+    "type": "RailBulletType",
+    "length": 1568.0,
+    "damage": 53.43,
+    "pierceDamageFactor": 0.6,
+    "shootEffect": "railShoot",
+    "hitEffect": "railHit",
+    "pointEffect": "railTrail",
+    "pointEffectSpace": 56.0,
+    "status": "burning",
+    "statusDuration": 300,
+    "incendChance": 0.4,
+    "incendAmount": 2,
+    "incendSpread": 10,
+    "makeFire": true
+   },
+   "alternate": true
+  }
+ ],
+ "name": "Thalassa",
+ "description": "[lightgray]Role:[] [#84f491]Naval support[] - repair beams and healing missiles. [lightgray]Weak:[] fire; almost no guns of its own.\n\nThe last of the Retusa line. Clawed tendrils fork apart to seize enemies, crushing small ones in three-pronged hands and punching big ones. Its hyper railgun opens, sounds an alarm and charges, then fires a shot that detonates at its tip as a healing nuke: it scatters healing sparks, teleports in a squad of allies and leaves a Bastion Beacon shielding the area.\n\n[accent]Signature:[] Biolume Cloud - glowing ink that disarms enemies and heals allies inside.\n[green]Strength:[] Shuts enemy weapons down.\n[scarlet]Weakness:[] Soft-bodied: +60% damage while burning.",
+ "research": "synapse-chromodoris",
+ "deathExplosionEffect": [
+  {
+   "type": "ExplosionEffect",
+   "waveColor": "84f491",
+   "sparkColor": "62ae7f",
+   "smokeColor": "6e7080",
+   "waveRad": 158.496,
+   "waveStroke": 4,
+   "sparkRad": 290.5760000000001,
+   "sparkLen": 26.416000000000004,
+   "sparkStroke": 2,
+   "smokeRad": 211.32800000000003,
+   "smokeSize": 18.868571428571432,
+   "smokes": 3,
+   "sparks": 10,
+   "lifetime": 90
+  },
+  {
+   "type": "WaveEffect",
+   "sizeFrom": 0,
+   "sizeTo": 330.2,
+   "strokeFrom": 8,
+   "strokeTo": 0,
+   "colorFrom": "efffd8",
+   "colorTo": "84f491",
+   "lifetime": 40,
+   "interp": "pow3Out",
+   "lightOpacity": 0.6
+  },
+  {
+   "type": "ParticleEffect",
+   "particles": 30,
+   "length": 264.16,
+   "lifetime": 90,
+   "sizeFrom": 10,
+   "sizeTo": 0,
+   "colorFrom": "84f491",
+   "colorTo": "62ae7f",
+   "cone": 360,
+   "interp": "pow3Out"
+  },
+  "dynamicExplosion"
+ ],
+ "deathSound": "explosion-medium"
+}

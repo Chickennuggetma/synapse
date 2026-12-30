@@ -1,0 +1,19 @@
+{
+  "type": "CoreBlock",
+  "name": "Ancient Spar Heart",
+  "size": 4,
+  "health": 400000,
+  "armor": 34,
+  "unitType": "mono",
+  "itemCapacity": 0,
+  "unitCapModifier": 90,
+  "isFirstTier": false,
+  "description": "The oldest heart of a colony, crowned with horns. It can birth sovereigns.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

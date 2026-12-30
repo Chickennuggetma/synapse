@@ -1,0 +1,238 @@
+{
+  "type": "ItemTurret",
+  "name": "Longinus",
+  "research": "foreshadow",
+  "requirements": [
+    "titanium/1800",
+    "silicon/1600",
+    "plastanium/900",
+    "surge-alloy/700",
+    "warscrap/400",
+    "neutronium/220"
+  ],
+  "range": 900,
+  "reload": 280,
+  "recoil": 8,
+  "recoilTime": 200,
+  "cooldownTime": 240,
+  "shake": 9,
+  "rotateSpeed": 1.4,
+  "shootCone": 2,
+  "unitSort": "strongest",
+  "targetAir": true,
+  "shootY": 60,
+  "shootSound": "longinus-rail",
+  "ammoPerShot": 4,
+  "maxAmmo": 40,
+  "scaledHealth": 260,
+  "armor": 16,
+  "coolantMultiplier": 0.3,
+  "consumes": {
+    "power": 24.0,
+    "coolant": {
+      "amount": 1.0
+    }
+  },
+  "heatColor": "bfe0ff",
+  "outlineColor": "3f414c",
+  "ammoTypes": {
+    "neutronium": {
+      "type": "RailBulletType",
+      "damage": 520000,
+      "length": 900,
+      "pierceArmor": true,
+      "pierceDamageFactor": 0.2,
+      "splashDamage": 5980.0,
+      "splashDamageRadius": 44,
+      "buildingDamageMultiplier": 0.0006,
+      "hitShake": 7,
+      "status": "synapse-breached",
+      "statusDuration": 240,
+      "shootEffect": [
+        "instShoot",
+        {
+          "type": "WaveEffect",
+          "sizeFrom": 0,
+          "sizeTo": 46,
+          "strokeFrom": 4,
+          "strokeTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "bfe0ff",
+          "lifetime": 24,
+          "interp": "pow3Out"
+        },
+        {
+          "type": "ParticleEffect",
+          "line": true,
+          "particles": 16,
+          "length": 80,
+          "lifetime": 26,
+          "strokeFrom": 2,
+          "strokeTo": 0,
+          "lenFrom": 10,
+          "lenTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "bfe0ff",
+          "cone": 18,
+          "interp": "pow5Out"
+        }
+      ],
+      "smokeEffect": "smokeCloud",
+      "pointEffect": "instTrail",
+      "pointEffectSpace": 22,
+      "pierceEffect": [
+        "railHit",
+        {
+          "type": "WaveEffect",
+          "sizeFrom": 0,
+          "sizeTo": 60,
+          "strokeFrom": 4,
+          "strokeTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "bfe0ff",
+          "lifetime": 30,
+          "interp": "pow3Out"
+        },
+        {
+          "type": "ExplosionEffect",
+          "waveColor": "bfe0ff",
+          "sparkColor": "86b4e6",
+          "smokeColor": "6e7080",
+          "waveRad": 26.4,
+          "waveStroke": 4,
+          "sparkRad": 44,
+          "sparkLen": 9,
+          "sparkStroke": 2,
+          "smokeRad": 35.2,
+          "smokeSize": 3.6666666666666665,
+          "smokes": 6,
+          "sparks": 12,
+          "lifetime": 50
+        }
+      ],
+      "hitEffect": [
+        "instHit",
+        {
+          "type": "ExplosionEffect",
+          "waveColor": "bfe0ff",
+          "sparkColor": "86b4e6",
+          "smokeColor": "6e7080",
+          "waveRad": 30.0,
+          "waveStroke": 4,
+          "sparkRad": 50,
+          "sparkLen": 9,
+          "sparkStroke": 2,
+          "smokeRad": 40.0,
+          "smokeSize": 4.166666666666667,
+          "smokes": 6,
+          "sparks": 12,
+          "lifetime": 50
+        }
+      ],
+      "endEffect": "instBomb"
+    },
+    "surge-alloy": {
+      "type": "RailBulletType",
+      "damage": 240000,
+      "length": 900,
+      "pierceArmor": true,
+      "pierceDamageFactor": 0.2,
+      "splashDamage": 2760.0,
+      "splashDamageRadius": 44,
+      "buildingDamageMultiplier": 0.0006,
+      "hitShake": 7,
+      "status": "synapse-breached",
+      "statusDuration": 240,
+      "shootEffect": [
+        "instShoot",
+        {
+          "type": "WaveEffect",
+          "sizeFrom": 0,
+          "sizeTo": 46,
+          "strokeFrom": 4,
+          "strokeTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "f3e979",
+          "lifetime": 24,
+          "interp": "pow3Out"
+        },
+        {
+          "type": "ParticleEffect",
+          "line": true,
+          "particles": 16,
+          "length": 80,
+          "lifetime": 26,
+          "strokeFrom": 2,
+          "strokeTo": 0,
+          "lenFrom": 10,
+          "lenTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "f3e979",
+          "cone": 18,
+          "interp": "pow5Out"
+        }
+      ],
+      "smokeEffect": "smokeCloud",
+      "pointEffect": "instTrail",
+      "pointEffectSpace": 22,
+      "pierceEffect": [
+        "railHit",
+        {
+          "type": "WaveEffect",
+          "sizeFrom": 0,
+          "sizeTo": 60,
+          "strokeFrom": 4,
+          "strokeTo": 0,
+          "colorFrom": "ffffff",
+          "colorTo": "f3e979",
+          "lifetime": 30,
+          "interp": "pow3Out"
+        },
+        {
+          "type": "ExplosionEffect",
+          "waveColor": "f3e979",
+          "sparkColor": "d4b03c",
+          "smokeColor": "6e7080",
+          "waveRad": 26.4,
+          "waveStroke": 4,
+          "sparkRad": 44,
+          "sparkLen": 9,
+          "sparkStroke": 2,
+          "smokeRad": 35.2,
+          "smokeSize": 3.6666666666666665,
+          "smokes": 6,
+          "sparks": 12,
+          "lifetime": 50
+        }
+      ],
+      "hitEffect": [
+        "instHit",
+        {
+          "type": "ExplosionEffect",
+          "waveColor": "f3e979",
+          "sparkColor": "d4b03c",
+          "smokeColor": "6e7080",
+          "waveRad": 30.0,
+          "waveStroke": 4,
+          "sparkRad": 50,
+          "sparkLen": 9,
+          "sparkStroke": 2,
+          "smokeRad": 40.0,
+          "smokeSize": 4.166666666666667,
+          "smokes": 6,
+          "sparks": 12,
+          "lifetime": 50
+        }
+      ],
+      "endEffect": "instBomb"
+    }
+  },
+  "description": "The giant-killer. Its lance ignores armour and strips [accent]4% of the target's maximum health[] from every unit in a 112-block line (1.8% with surge alloy), then bursts around each. Against a swarm of small units it is a waste of Neutronium; against tier 10, the great Spar and bosses nothing else comes close. Barely scratches buildings.",
+  "size": 5,
+  "category": "turret",
+  "shoot": {
+    "firstShotDelay": 45
+  },
+  "chargeSound": "rail-charge",
+  "shootSoundVolume": 0.87
+}

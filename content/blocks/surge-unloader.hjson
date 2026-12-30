@@ -1,0 +1,16 @@
+{
+  "type": "Unloader",
+  "name": "Surge Unloader",
+  "category": "distribution",
+  "research": "synapse-plastanium-unloader",
+  "requirements": [
+    "titanium/54",
+    "silicon/72",
+    "plastanium/27",
+    "surge-alloy/18"
+  ],
+  "speed": 0.6,
+  "health": 170,
+  "group": "transportation",
+  "description": "A faster Unloader: takes 100 items per second out of adjacent containers, vaults and cores and passes them to adjacent conveyors. Set an item to filter it."
+}

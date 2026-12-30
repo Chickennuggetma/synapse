@@ -1,0 +1,14 @@
+{
+ "name": "Medium Side Piston",
+ "description": "Punches out the way it points. Pushes units away, breaks blocks, and pushes your vehicle off from whatever it hits. O, or a Key Controller.",
+ "size": 2,
+ "requirements": [
+  "titanium/80",
+  "graphite/80",
+  "silicon/32"
+ ],
+ "health": 1040,
+ "category": "units",
+ "rotate": true,
+ "research": "synapse-vehicle-piston"
+}

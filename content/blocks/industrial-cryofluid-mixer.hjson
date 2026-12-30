@@ -1,0 +1,60 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Cryofluid Mixer",
+  "size": 4,
+  "category": "crafting",
+  "research": "cryofluid-mixer",
+  "requirements": [
+    "lead/390",
+    "silicon/240",
+    "titanium/360",
+    "multimetal/100"
+  ],
+  "craftTime": 120,
+  "consumes": {
+    "items": {
+      "items": [
+        "titanium/4"
+      ]
+    },
+    "power": 2.88,
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.8
+    }
+  },
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 10,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawRegion",
+        "suffix": "-bottom"
+      },
+      {
+        "type": "DrawLiquidTile",
+        "drawLiquid": "water"
+      },
+      {
+        "type": "DrawLiquidTile",
+        "drawLiquid": "cryofluid"
+      },
+      {
+        "type": "DrawDefault"
+      }
+    ]
+  },
+  "scaledHealth": 85,
+  "armor": 2,
+  "outputLiquid": {
+    "liquid": "cryofluid",
+    "amount": 1.0
+  },
+  "outputsLiquid": true,
+  "hasLiquids": true,
+  "lightLiquid": "cryofluid",
+  "liquidCapacity": 240,
+  "description": "Four Cryofluid Mixers in one 4x4 housing: four times the input for 1.25x their output. The affordable step between the vanilla machine and its Titanic version. Built from the same materials as the vanilla Cryofluid Mixer, plus Multimetal."
+}

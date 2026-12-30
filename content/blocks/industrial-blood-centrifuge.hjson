@@ -1,0 +1,34 @@
+{
+  "type": "GenericCrafter",
+  "name": "Industrial Blood Centrifuge",
+  "description": "Industrial Blood Centrifuge: 4×4. 5× output for 4× the input. Spins Spar Ichor until the blood crystallises into Hemocrystal. Built from the same materials as the Blood Centrifuge, plus Multimetal.",
+  "size": 4,
+  "category": "crafting",
+  "buildVisibility": "shown",
+  "health": 3072,
+  "craftTime": 60,
+  "hasPower": true,
+  "hasLiquids": true,
+  "hasItems": true,
+  "consumes": {
+    "liquid": {
+      "liquid": "synapse-spar-ichor",
+      "amount": 0.8
+    },
+    "power": 4.8
+  },
+  "research": "synapse-blood-centrifuge",
+  "itemCapacity": 20,
+  "liquidCapacity": 240,
+  "updateEffect": "none",
+  "craftEffect": "none",
+  "requirements": [
+    "copper/264",
+    "lead/220",
+    "silicon/176",
+    "graphite/132",
+    "multimetal/100"
+  ],
+  "outputItem": "synapse-hemocrystal/5",
+  "armor": 2
+}

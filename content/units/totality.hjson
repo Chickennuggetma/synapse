@@ -1,0 +1,230 @@
+{
+ "type": "flying",
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.04,
+ "drag": 0.04,
+ "loopSound": "loopHover",
+ "targetFlags": [
+  "reactor",
+  "battery",
+  "core",
+  null
+ ],
+ "speed": 0.46,
+ "rotateSpeed": 1.569,
+ "health": 310000,
+ "armor": 44,
+ "hitSize": 160,
+ "engineSize": 10.6,
+ "engineColor": "ffc35c",
+ "abilities": [
+  {
+   "type": "ForceFieldAbility",
+   "radius": 170,
+   "regen": 3,
+   "max": 22000,
+   "cooldown": 540
+  },
+  {
+   "type": "EnergyFieldAbility",
+   "damage": 80,
+   "reload": 40,
+   "range": 260,
+   "healPercent": 0.8,
+   "maxTargets": 30,
+   "statusDuration": 300,
+   "color": "ffc35c",
+   "status": "melting",
+   "sound": "none"
+  }
+ ],
+ "weapons": [
+  {
+   "name": "totality-lancet",
+   "x": 0.0,
+   "y": 66.47,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 4,
+   "reload": 45,
+   "recoil": 1.5,
+   "shootY": 33.0,
+   "shootSound": "shootMissileSmall",
+   "inaccuracy": 3,
+   "shoot": {
+    "shots": 3,
+    "shotDelay": 4
+   },
+   "alternate": false,
+   "bullet": {
+    "type": "MissileBulletType",
+    "speed": 15,
+    "lifetime": 44,
+    "damage": 200,
+    "width": 6,
+    "height": 13,
+    "homingPower": 0.12,
+    "homingRange": 120,
+    "sprite": "synapse-proj-javelin",
+    "backColor": "d06b53",
+    "frontColor": "ffd37f",
+    "trailColor": "ffa664",
+    "trailLength": 9,
+    "trailWidth": 1.8,
+    "pierce": false,
+    "hitEffect": "hitBulletColor",
+    "despawnEffect": "hitBulletColor",
+    "shootEffect": "shootSmallColor"
+   }
+  },
+  {
+   "name": "totality-lancet",
+   "x": 31.05,
+   "y": -74.98,
+   "mirror": true,
+   "rotate": true,
+   "rotateSpeed": 4,
+   "reload": 60,
+   "recoil": 1.5,
+   "shootY": 33.0,
+   "shootSound": "shootMissileSmall",
+   "inaccuracy": 3,
+   "shoot": {
+    "shots": 2,
+    "shotDelay": 4
+   },
+   "alternate": true,
+   "bullet": {
+    "type": "MissileBulletType",
+    "speed": 15,
+    "lifetime": 44,
+    "damage": 200,
+    "width": 6,
+    "height": 13,
+    "homingPower": 0.12,
+    "homingRange": 120,
+    "sprite": "synapse-proj-javelin",
+    "backColor": "d06b53",
+    "frontColor": "ffd37f",
+    "trailColor": "ffa664",
+    "trailLength": 9,
+    "trailWidth": 1.8,
+    "pierce": false,
+    "hitEffect": "hitBulletColor",
+    "despawnEffect": "hitBulletColor",
+    "shootEffect": "shootSmallColor"
+   }
+  },
+  {
+   "name": "totality-sunfall",
+   "x": 70.73,
+   "y": -1.65,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 150,
+   "shootY": 0,
+   "shadow": 10,
+   "shootSound": "shootMissileLarge",
+   "shoot": {
+    "shots": 2,
+    "shotDelay": 18
+   },
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "shootBig",
+    "smokeEffect": "shootBigSmoke2",
+    "speed": 0,
+    "keepVelocity": false,
+    "collidesAir": false,
+    "spawnUnit": "sunfall-missile"
+   },
+   "shootWarmupSpeed": 0.06,
+   "minWarmup": 0.8,
+   "useAttackRange": false
+  },
+  {
+   "name": "totality-sig",
+   "x": 0,
+   "y": 4,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 60,
+   "recoil": 2,
+   "shootY": 5,
+   "shake": 1,
+   "shootSound": "sonic-cannon-blast-q17",
+   "bullet": {
+    "type": "MissileBulletType",
+    "speed": 5.5,
+    "lifetime": 186.2,
+    "damage": 193.01,
+    "width": 31.466666666666665,
+    "height": 47.199999999999996,
+    "backColor": "d06b53",
+    "frontColor": "ffa665",
+    "homingPower": 0.08,
+    "trailColor": "d06b53",
+    "trailLength": 8,
+    "trailWidth": 6.293333333333333,
+    "knockback": 10,
+    "hitShake": 3,
+    "sprite": "synapse-proj-cruise"
+   },
+   "shoot": {
+    "shots": 4,
+    "shotDelay": 4
+   },
+   "shootSoundVolume": 0.5
+  }
+ ],
+ "name": "Totality",
+ "description": "[lightgray]Role:[] [#ffa665]Air assault[] - fast strike aircraft with beams, flak and missiles. [lightgray]Weak:[] cold and wet; dedicated anti-air.\n\nThe moment the sun goes out. A flying citadel wrapped in a force field and a searing corona. Its Annihilation Ray sweeps across entire bases, its Sunfall warheads reach far across the battlefield, and it marks targets for small orbital lasers that strike down from the sky. Its machine guns spin up, firing up to 4x faster after a few seconds of sustained fire.\n\n[accent]Signature:[] Solar Flare - a burst of homing sun-motes.\n[green]Strength:[] Fast, and its motes hunt targets down.\n[scarlet]Weakness:[] Frost-brittle: +50% damage while wet or freezing.",
+ "research": "synapse-syzygy",
+ "deathExplosionEffect": [
+  {
+   "type": "ExplosionEffect",
+   "waveColor": "ffc35c",
+   "sparkColor": "d08a3a",
+   "smokeColor": "6e7080",
+   "waveRad": 113.28,
+   "waveStroke": 4,
+   "sparkRad": 207.68000000000004,
+   "sparkLen": 18.880000000000003,
+   "sparkStroke": 2,
+   "smokeRad": 151.04000000000002,
+   "smokeSize": 13.485714285714286,
+   "smokes": 3,
+   "sparks": 10,
+   "lifetime": 90
+  },
+  {
+   "type": "WaveEffect",
+   "sizeFrom": 0,
+   "sizeTo": 236,
+   "strokeFrom": 8,
+   "strokeTo": 0,
+   "colorFrom": "fff6cc",
+   "colorTo": "ffc35c",
+   "lifetime": 40,
+   "interp": "pow3Out",
+   "lightOpacity": 0.6
+  },
+  {
+   "type": "ParticleEffect",
+   "particles": 30,
+   "length": 188.8,
+   "lifetime": 90,
+   "sizeFrom": 10,
+   "sizeTo": 0,
+   "colorFrom": "ffc35c",
+   "colorTo": "d08a3a",
+   "cone": 360,
+   "interp": "pow3Out"
+  },
+  "dynamicExplosion"
+ ],
+ "engineOffset": 108,
+ "deathSound": "explosion-medium"
+}

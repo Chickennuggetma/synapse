@@ -1,0 +1,93 @@
+{
+ "type": "flying",
+ "name": "Panacea",
+ "description": "[lightgray]Role:[] [#84f491]Medic[] - unarmed: heals units and blocks, carries shields. [lightgray]Weak:[] cannot fight at all.\n\nA larger bubble, stronger healing, and it overclocks allies around it.\n\n[accent]Support only:[] it has no weapons and never attacks.\n\n[accent]Flies and builds:[] it can construct and rebuild blocks like a Poly or a Mega.",
+ "health": 52000,
+ "armor": 21,
+ "speed": 1.52,
+ "hitSize": 36,
+ "rotateSpeed": 2.324,
+ "outlineColor": "565666",
+ "research": "synapse-buttress",
+ "weapons": [
+  {
+   "name": "panacea-sig",
+   "x": 15.6,
+   "y": 4.67,
+   "mirror": true,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 60,
+   "recoil": 1.6,
+   "shootY": 7.82,
+   "shake": 1,
+   "shootSound": "mortar-thump",
+   "bullet": {
+    "type": "ArtilleryBulletType",
+    "speed": 4,
+    "lifetime": 50.0,
+    "damage": 0,
+    "width": 9.6,
+    "height": 14.399999999999999,
+    "backColor": "62ae7f",
+    "frontColor": "84f491",
+    "splashDamage": 3.12,
+    "splashDamageRadius": 31.2,
+    "collidesTiles": false,
+    "hitEffect": "flakExplosion",
+    "suppressionRange": 80,
+    "suppressionDuration": 400,
+    "suppressionEffectChance": 50,
+    "sprite": "synapse-proj-shell"
+   },
+   "shoot": {
+    "shots": 3,
+    "shotDelay": 5
+   },
+   "alternate": true
+  }
+ ],
+ "targetAir": true,
+ "targetGround": true,
+ "itemCapacity": 0,
+ "abilities": [
+  {
+   "type": "RepairFieldAbility",
+   "amount": 197.0,
+   "reload": 150,
+   "range": 141.6
+  },
+  {
+   "type": "ShieldRegenFieldAbility",
+   "amount": 182.4,
+   "max": 1824,
+   "reload": 90,
+   "range": 141.6,
+   "sound": "none"
+  },
+  {
+   "type": "ForceFieldAbility",
+   "radius": 112.4,
+   "regen": 0.9,
+   "max": 1260,
+   "cooldown": 360
+  },
+  {
+   "type": "StatusFieldAbility",
+   "effect": "overclock",
+   "duration": 360,
+   "reload": 420,
+   "range": 141.6
+  }
+ ],
+ "healColor": "84f491",
+ "range": 226.6,
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.08,
+ "drag": 0.04,
+ "engineOffset": 14.85,
+ "engineSize": 4.0,
+ "buildSpeed": 2.45,
+ "deathSound": "explosion-medium"
+}

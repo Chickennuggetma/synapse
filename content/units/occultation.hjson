@@ -1,0 +1,289 @@
+{
+ "type": "flying",
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.04,
+ "drag": 0.04,
+ "loopSound": "loopHover",
+ "targetFlags": [
+  "reactor",
+  "battery",
+  "core",
+  null
+ ],
+ "speed": 0.414,
+ "rotateSpeed": 1.365,
+ "health": 682000,
+ "armor": 56,
+ "hitSize": 216,
+ "engineSize": 15.1,
+ "engineColor": "ffc35c",
+ "abilities": [
+  {
+   "type": "ForceFieldAbility",
+   "radius": 202.6,
+   "regen": 3,
+   "max": 39600.0,
+   "cooldown": 540
+  },
+  {
+   "type": "EnergyFieldAbility",
+   "damage": 144.0,
+   "reload": 40,
+   "range": 309.9,
+   "healPercent": 0.8,
+   "maxTargets": 30,
+   "statusDuration": 300,
+   "color": "ffc35c",
+   "status": "melting",
+   "sound": "none"
+  }
+ ],
+ "weapons": [
+  {
+   "name": "occultation-sunfall",
+   "x": 38.25,
+   "y": -55.88,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 150,
+   "shootY": 0,
+   "shadow": 10,
+   "shootSound": "shootMissileLarge",
+   "shoot": {
+    "shots": 2,
+    "shotDelay": 18
+   },
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "shootBig",
+    "smokeEffect": "shootBigSmoke2",
+    "speed": 0,
+    "keepVelocity": false,
+    "collidesAir": false,
+    "spawnUnit": "sunfall-missile"
+   },
+   "shootWarmupSpeed": 0.06,
+   "minWarmup": 0.8,
+   "useAttackRange": false
+  },
+  {
+   "name": "occultation-sig",
+   "x": 0,
+   "y": 74.5,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 60,
+   "recoil": 2,
+   "shootY": 8,
+   "shake": 1,
+   "shootSound": "needle-gun-shot",
+   "bullet": {
+    "type": "BasicBulletType",
+    "speed": 4,
+    "lifetime": 123.1,
+    "damage": 64.49,
+    "width": 120.0,
+    "height": 48.0,
+    "backColor": "d06b53",
+    "frontColor": "ffa665",
+    "pierce": true,
+    "pierceBuilding": true,
+    "pierceCap": 8,
+    "shrinkY": 0,
+    "status": "melting",
+    "statusDuration": 240,
+    "sprite": "synapse-proj-dart"
+   },
+   "shoot": {
+    "type": "ShootSine",
+    "shots": 3,
+    "scl": 4,
+    "mag": 2.5
+   }
+  },
+  {
+   "name": "occultation-pd",
+   "x": 124.65,
+   "y": -35.13,
+   "type": "PointDefenseWeapon",
+   "reload": 3,
+   "targetInterval": 4,
+   "targetSwitchInterval": 4,
+   "mirror": true,
+   "shootY": 12.5,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 300,
+    "damage": 3200
+   },
+   "shoot": {}
+  },
+  {
+   "name": "occultation-pd",
+   "x": 137.25,
+   "y": 14.37,
+   "type": "PointDefenseWeapon",
+   "reload": 3,
+   "targetInterval": 4,
+   "targetSwitchInterval": 4,
+   "mirror": true,
+   "shootY": 12.5,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 300,
+    "damage": 3200
+   },
+   "shoot": {}
+  },
+  {
+   "name": "occultation-pd",
+   "x": 0.0,
+   "y": -41.87,
+   "type": "PointDefenseWeapon",
+   "reload": 3,
+   "targetInterval": 4,
+   "targetSwitchInterval": 4,
+   "mirror": false,
+   "shootY": 12.5,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 300,
+    "damage": 3200
+   },
+   "shoot": {}
+  },
+  {
+   "name": "occultation-rack",
+   "x": 47.25,
+   "y": -8.62,
+   "mirror": true,
+   "alternate": true,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 120,
+   "shootY": 0,
+   "shootSound": "shootMissile-q17",
+   "inaccuracy": 6,
+   "shoot": {
+    "type": "ShootBarrel",
+    "shots": 6,
+    "shotDelay": 5,
+    "barrels": [
+     -21.4,
+     -5,
+     8,
+     21.4,
+     -5,
+     -8,
+     -17.6,
+     3,
+     5,
+     17.6,
+     3,
+     -5,
+     -9.6,
+     9.4,
+     2,
+     9.6,
+     9.4,
+     -2
+    ]
+   },
+   "bullet": {
+    "type": "MissileBulletType",
+    "speed": 7,
+    "lifetime": 80,
+    "damage": 300,
+    "width": 9,
+    "height": 15,
+    "homingPower": 0.07,
+    "sprite": "synapse-proj-hornet",
+    "backColor": "d06b53",
+    "frontColor": "ffd37f",
+    "trailColor": "ffa664",
+    "trailLength": 10,
+    "trailWidth": 2.4,
+    "splashDamage": 600,
+    "splashDamageRadius": 28,
+    "fragOnHit": true,
+    "fragBullets": 4,
+    "fragRandomSpread": 70,
+    "fragAngle": 0,
+    "fragBullet": {
+     "type": "LaserBulletType",
+     "damage": 1100,
+     "length": 130,
+     "width": 11,
+     "lifetime": 16,
+     "colors": [
+      "ffa66466",
+      "ffa664",
+      "ffffff"
+     ],
+     "hitEffect": "hitLaserBlast",
+     "laserEffect": "none",
+     "shootEffect": "none"
+    }
+   },
+   "shootSoundVolume": 0.5
+  }
+ ],
+ "name": "Occultation",
+ "description": "[lightgray]Role:[] [#ffa665]Air assault[] - fast strike aircraft with beams, flak and missiles. [lightgray]Weak:[] cold and wet; dedicated anti-air.\n\nRinged in floating metal and watched over by a dozen eyes. It opens portals beside its prey, and a great mechanical jaw lunges through to bite them in half. Long-range Sunfall missiles and spin-up machine guns cover the rest.\n\n[accent]Signature:[] Solar Flare - a burst of homing sun-motes.\n[green]Strength:[] Fast, and its motes hunt targets down.\n[scarlet]Weakness:[] Frost-brittle: +50% damage while wet or freezing.",
+ "research": "synapse-totality",
+ "deathExplosionEffect": [
+  {
+   "type": "ExplosionEffect",
+   "waveColor": "ffc35c",
+   "sparkColor": "d08a3a",
+   "smokeColor": "6e7080",
+   "waveRad": 149.568,
+   "waveStroke": 4,
+   "sparkRad": 274.208,
+   "sparkLen": 24.928000000000004,
+   "sparkStroke": 2,
+   "smokeRad": 199.42400000000004,
+   "smokeSize": 17.805714285714288,
+   "smokes": 3,
+   "sparks": 10,
+   "lifetime": 90
+  },
+  {
+   "type": "WaveEffect",
+   "sizeFrom": 0,
+   "sizeTo": 311.6,
+   "strokeFrom": 8,
+   "strokeTo": 0,
+   "colorFrom": "fff6cc",
+   "colorTo": "ffc35c",
+   "lifetime": 40,
+   "interp": "pow3Out",
+   "lightOpacity": 0.6
+  },
+  {
+   "type": "ParticleEffect",
+   "particles": 30,
+   "length": 249.28000000000003,
+   "lifetime": 90,
+   "sizeFrom": 10,
+   "sizeTo": 0,
+   "colorFrom": "ffc35c",
+   "colorTo": "d08a3a",
+   "cone": 360,
+   "interp": "pow3Out"
+  },
+  "dynamicExplosion"
+ ],
+ "range": 608.0,
+ "maxRange": 608.0,
+ "engineOffset": 97,
+ "deathSound": "explosion-medium"
+}

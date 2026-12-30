@@ -1,0 +1,13 @@
+{
+ "name": "Medium Gyroscope",
+ "description": "Fights every lean with a spinning mass. Works on wheels and in the air. Needs energy. [lightgray]Uses up to 16 power a second.[]",
+ "size": 2,
+ "requirements": [
+  "titanium/120",
+  "silicon/120",
+  "lead/80"
+ ],
+ "health": 560,
+ "category": "units",
+ "research": "synapse-vehicle-gyro"
+}

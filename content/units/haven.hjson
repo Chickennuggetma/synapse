@@ -1,0 +1,92 @@
+{
+ "type": "flying",
+ "name": "Haven",
+ "description": "[lightgray]Role:[] [#84f491]Medic[] - unarmed: heals units and blocks, carries shields. [lightgray]Weak:[] cannot fight at all.\n\nA cathedral on legs. Huge healing, huge shields, and every block around it is mended.\n\n[accent]Support only:[] it has no weapons and never attacks.\n\n[accent]Flies and builds:[] it can construct and rebuild blocks like a Poly or a Mega.",
+ "health": 500000,
+ "armor": 48,
+ "speed": 1.13,
+ "hitSize": 97.2,
+ "rotateSpeed": 1.651,
+ "outlineColor": "565666",
+ "research": "synapse-sanctum",
+ "weapons": [
+  {
+   "name": "haven-sig",
+   "x": 0.0,
+   "y": 9.53,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 60,
+   "recoil": 1.6,
+   "shootY": 18.35,
+   "shake": 1,
+   "shootSound": "plasma-bolt",
+   "bullet": {
+    "type": "SapBulletType",
+    "length": 200,
+    "damage": 15.0,
+    "sapStrength": 0.6,
+    "width": 1.426,
+    "color": "84f491",
+    "splashDamage": 10.0,
+    "splashDamageRadius": 118.83333333333333,
+    "hitShake": 6,
+    "hitEffect": "massiveExplosion"
+   }
+  }
+ ],
+ "targetAir": true,
+ "targetGround": true,
+ "itemCapacity": 0,
+ "abilities": [
+  {
+   "type": "RepairFieldAbility",
+   "amount": 1055.6,
+   "reload": 150,
+   "range": 198.8
+  },
+  {
+   "type": "ShieldRegenFieldAbility",
+   "amount": 1251.4,
+   "max": 12514,
+   "reload": 90,
+   "range": 198.8,
+   "sound": "none"
+  },
+  {
+   "type": "ForceFieldAbility",
+   "radius": 168.2,
+   "regen": 1.26,
+   "max": 7348,
+   "cooldown": 360
+  },
+  {
+   "type": "StatusFieldAbility",
+   "effect": "overclock",
+   "duration": 360,
+   "reload": 420,
+   "range": 198.8
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 127.9,
+   "angle": 100,
+   "regen": 2.2,
+   "max": 3400,
+   "cooldown": 300,
+   "width": 6,
+   "y": 32.1
+  }
+ ],
+ "healColor": "84f491",
+ "range": 318.1,
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.08,
+ "drag": 0.04,
+ "engineOffset": 45.77,
+ "engineSize": 7.8,
+ "buildSpeed": 3.62,
+ "deathSound": "explosion-medium"
+}

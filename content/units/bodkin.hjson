@@ -1,0 +1,60 @@
+{
+ "template": "TankUnitType",
+ "name": "Bodkin",
+ "description": "A one-crew tankette. [accent]Sloped plate:[] shots from the front do half damage.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Ground Reconstructor.[]",
+ "type": "tank",
+ "health": 150,
+ "armor": 2,
+ "speed": 0.7,
+ "hitSize": 7,
+ "rotateSpeed": 3,
+ "outlineColor": "565666",
+ "treadRects": [
+  {
+   "x": -15.0,
+   "y": -18.0,
+   "width": 7,
+   "height": 36
+  }
+ ],
+ "weapons": [
+  {
+   "name": "micro-cannon",
+   "x": 0,
+   "y": -0.4,
+   "reload": 45,
+   "mirror": false,
+   "top": false,
+   "shootY": 4.2,
+   "recoil": 0.6,
+   "shootSound": "shootDuo",
+   "shootSoundVolume": 0.5,
+   "ejectEffect": "casing1",
+   "bullet": {
+    "type": "BasicBulletType",
+    "damage": 17,
+    "speed": 4.4,
+    "lifetime": 16,
+    "width": 6,
+    "height": 9,
+    "hitEffect": "hitBulletColor",
+    "shootEffect": "shootSmall",
+    "smokeEffect": "shootSmallSmoke",
+    "collidesAir": false,
+    "pierceArmor": true
+   },
+   "rotate": true,
+   "rotateSpeed": 3,
+   "layerOffset": 0.0001
+  }
+ ],
+ "research": "synapse-micro-fabricator",
+ "researchCostMultiplier": 0.5,
+ "outlineRadius": 2,
+ "deathSound": "explosion-small",
+ "softShadowScl": 0.45,
+ "itemCapacity": 0,
+ "omniMovement": false,
+ "treadFrames": 6,
+ "treadPullOffset": 0
+}

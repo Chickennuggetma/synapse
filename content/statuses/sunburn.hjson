@@ -1,0 +1,8 @@
+{
+  "name": "Sunburnt",
+  "color": "ffb030",
+  "damage": 0.45,
+  "healthMultiplier": 0.9,
+  "description": "Seared by solar flare: burns steadily and is weakened.",
+  "effect": "none"
+}

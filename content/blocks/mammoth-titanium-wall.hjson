@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Mammoth Titanium Wall",
+  "size": 8,
+  "category": "defense",
+  "research": "synapse-colossal-titanium-wall",
+  "requirements": [
+    "titanium/599",
+    "identitum/16"
+  ],
+  "health": 84480,
+  "armor": 24,
+  "buildCostMultiplier": 0.383,
+  "description": "A 8\u00d78 titanium wall. Lines up with two 4\u00d74-size walls of the same material."
+}

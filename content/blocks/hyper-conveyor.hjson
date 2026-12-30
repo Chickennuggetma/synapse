@@ -1,0 +1,16 @@
+{
+  "type": "Conveyor",
+  "name": "Hyper Conveyor",
+  "category": "distribution",
+  "research": "titanium-conveyor",
+  "requirements": [
+    "titanium/1",
+    "plastanium/1",
+    "silicon/1"
+  ],
+  "health": 120,
+  "armor": 3,
+  "speed": 0.24,
+  "displayedSpeed": 30,
+  "description": "A plastanium-lined conveyor that moves 30 items per second, half again a titanium conveyor."
+}

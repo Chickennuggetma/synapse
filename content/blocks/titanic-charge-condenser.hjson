@@ -1,0 +1,50 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Charge Condenser",
+  "description": "Titanic Charge Condenser: 8×8. 56× output for 16× the input, at a quarter less power per input. Packs a heavy electric charge into water. Charged Water shocks whatever it soaks and fuels the Stormsurge.",
+  "size": 8,
+  "category": "crafting",
+  "buildVisibility": "shown",
+  "health": 16384,
+  "craftTime": 60,
+  "hasPower": true,
+  "hasLiquids": true,
+  "hasItems": true,
+  "consumes": {
+    "liquid": {
+      "liquid": "water",
+      "amount": 3.2
+    },
+    "power": 36.0
+  },
+  "research": "synapse-charge-condenser",
+  "itemCapacity": 20,
+  "liquidCapacity": 960,
+  "updateEffect": "none",
+  "craftEffect": "none",
+  "requirements": [
+    "copper/1200",
+    "lead/1000",
+    "silicon/800",
+    "graphite/600",
+    "surge-alloy/1280"
+  ],
+  "outputLiquid": "synapse-charged-water/11.2",
+  "armor": 6,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "9fe8ff",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  }
+}

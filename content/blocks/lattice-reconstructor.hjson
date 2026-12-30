@@ -1,0 +1,44 @@
+{
+  "type": "Reconstructor",
+  "name": "Lattice Reconstructor",
+  "size": 13,
+  "category": "units",
+  "requirements": [
+    "silicon/16000",
+    "surge-alloy/8000",
+    "phase-fabric/5000",
+    "synapse-singularium/600",
+    "synapse-titan-core/4",
+    "synapse-duranium/9000",
+    "synapse-quadanium/5000"
+  ],
+  "constructTime": 18000,
+  "upgrades": [
+    [
+      "synapse-stronghold",
+      "synapse-casemate"
+    ],
+    [
+      "synapse-casemate",
+      "synapse-hornwork"
+    ]
+  ],
+  "consumes": {
+    "power": 70,
+    "items": {
+      "items": [
+        "surge-alloy/4000",
+        "synapse-singularium/300",
+        "synapse-identitum/600",
+        "synapse-duranium/6000",
+        "synapse-quadanium/2500"
+      ]
+    }
+  },
+  "scaledHealth": 260,
+  "armor": 16,
+  "ambientSound": "loopUnitBuilding",
+  "ambientSoundVolume": 0.16,
+  "description": "Rebuilds a Stronghold into a Casemate, or a Casemate into a Hornwork (two full sets). A unit leaves after each step.",
+  "buildVisibility": "hidden"
+}

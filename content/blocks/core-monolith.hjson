@@ -1,0 +1,23 @@
+{
+  "type": "CoreBlock",
+  "name": "Core: Monolith",
+  "size": 7,
+  "category": "effect",
+  "research": "synapse-core-vanguard",
+  "requirements": [
+    "copper/16200",
+    "lead/16200",
+    "silicon/12600",
+    "titanium/10800",
+    "thorium/10800",
+    "plastanium/5400"
+  ],
+  "unitType": "zeta",
+  "health": 24000,
+  "armor": 12,
+  "itemCapacity": 32000,
+  "unitCapModifier": 40,
+  "thrusterLength": 14.0,
+  "researchCostMultiplier": 0.05,
+  "description": "A monolithic command core built over a Vanguard. Holds 32,000 of each item and launches the Zeta, which mines thorium and fires homing missiles."
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Quickened",
+  "color": "fff07a",
+  "permanent": false,
+  "effect": "overclocked",
+  "effectChance": 0.08,
+  "description": "[#fff07a]Support buff, tier 5.[] +4% speed, +7% fire rate. Only allies smaller than the support unit receive it, and a unit keeps only its strongest buff.",
+  "speedMultiplier": 1.038,
+  "reloadMultiplier": 1.075
+}

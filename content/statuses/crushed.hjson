@@ -1,0 +1,6 @@
+{
+  "name": "Crushed",
+  "color": "b8a890",
+  "description": "Building status. Its frame is crushed: it takes 35% more damage from bullets. Dealt by the Dominion and Pike lines and the Gravehorn.",
+  "effect": "none"
+}

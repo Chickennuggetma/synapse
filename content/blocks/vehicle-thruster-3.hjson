@@ -1,0 +1,14 @@
+{
+ "name": "Large Rocket Booster",
+ "description": "A burst of thrust the way it points (Shift, or the Boost button). It pushes where it sits: off to one side it spins the vehicle. A Key Controller can work it.",
+ "size": 3,
+ "requirements": [
+  "titanium/270",
+  "silicon/225",
+  "metaglass/90"
+ ],
+ "health": 1800,
+ "category": "units",
+ "rotate": true,
+ "research": "synapse-vehicle-thruster-2"
+}

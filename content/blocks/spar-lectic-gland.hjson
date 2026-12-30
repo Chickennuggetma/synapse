@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Lectic Gland",
+  "size": 2,
+  "health": 14000,
+  "armor": 18,
+  "description": "Brews lectic fluid, the colony's living electricity. Flying Spar and lectic turrets need it.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

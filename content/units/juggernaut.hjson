@@ -1,0 +1,133 @@
+{
+ "template": "TankUnitType",
+ "type": "tank",
+ "name": "Juggernaut",
+ "description": "[lightgray]Role:[] [#ffa665]Breakthrough[] - the thickest hull of any line; main guns that ignore armour. [lightgray]Weak:[] main guns cannot hit aircraft; slow; weak from behind.\n\nA heavy tank. Its long gun fires armour-piercing shells and a roof launcher salvos missiles. Tanks cost twice as much to upgrade, but are far tougher than anything else of their tier.\n\n[accent]Basic move:[] Shove - every few seconds it nudges and knocks the nearest ground enemy.\n[green]Strength:[] Frontal armour: -30% damage from the front.\n[scarlet]Weakness:[] Thin rear: +50% damage from behind.",
+ "health": 25000,
+ "armor": 24,
+ "speed": 0.56,
+ "hitSize": 36.0,
+ "rotateSpeed": 1.94,
+ "outlineColor": "565666",
+ "researchCostMultiplier": 1,
+ "envDisabled": 0,
+ "crushDamage": 2.3,
+ "treadRects": [
+  {
+   "x": -81.0,
+   "y": -73.0,
+   "width": 27,
+   "height": 168
+  }
+ ],
+ "treadFrames": 14,
+ "treadPullOffset": 0,
+ "itemCapacity": 0,
+ "drownTimeMultiplier": 2.7,
+ "tankMoveVolume": 0.76,
+ "research": "synapse-ironclad",
+ "weapons": [
+  {
+   "name": "juggernaut-railgun",
+   "x": 0.0,
+   "y": -1.5,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 2.4,
+   "shootY": 28.5,
+   "reload": 70,
+   "recoil": 2.5,
+   "shake": 2.5,
+   "shootSound": "railgun-crack",
+   "layerOffset": 0.0001,
+   "bullet": {
+    "backColor": "d06b53",
+    "frontColor": "fff0b8",
+    "hitColor": "ffa665",
+    "trailColor": "ffa665",
+    "type": "BasicBulletType",
+    "damage": 442.0,
+    "speed": 30,
+    "lifetime": 14.2,
+    "scaleLife": true,
+    "pierce": true,
+    "pierceCap": 6,
+    "pierceBuilding": true,
+    "width": 5,
+    "height": 26,
+    "trailLength": 14,
+    "trailWidth": 2.4,
+    "collidesAir": false,
+    "shootEffect": "shootBig2",
+    "smokeEffect": "shootBigSmoke2",
+    "hitEffect": "hitBulletColor",
+    "despawnHit": true,
+    "despawnEffect": "massiveExplosion",
+    "despawnShake": 4,
+    "splashDamage": 612.0,
+    "splashDamageRadius": 56,
+    "despawnSound": "explosion",
+    "sprite": "synapse-proj-tracer"
+   }
+  }
+ ],
+ "requirements": {
+  "block": "exponential-reconstructor",
+  "previous": "ironclad"
+ },
+ "deathSound": "explosion-medium",
+ "abilities": [
+  {
+   "type": "ShieldArcAbility",
+   "radius": 27.45,
+   "angle": 88.5,
+   "angleOffset": 0,
+   "width": 5.62,
+   "max": 6000,
+   "regen": 3.33,
+   "cooldown": 1800,
+   "whenShooting": false,
+   "pushUnits": false,
+   "drawArc": false
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 25.7,
+   "angle": 88.5,
+   "angleOffset": 180,
+   "width": 5.62,
+   "max": 6000,
+   "regen": 3.33,
+   "cooldown": 1800,
+   "whenShooting": false,
+   "pushUnits": false,
+   "drawArc": false
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 25.2,
+   "angle": 103.5,
+   "angleOffset": 90,
+   "width": 5.62,
+   "max": 6000,
+   "regen": 3.33,
+   "cooldown": 1800,
+   "whenShooting": false,
+   "pushUnits": false,
+   "drawArc": false
+  },
+  {
+   "type": "ShieldArcAbility",
+   "radius": 25.2,
+   "angle": 103.5,
+   "angleOffset": -90,
+   "width": 5.62,
+   "max": 6000,
+   "regen": 3.33,
+   "cooldown": 1800,
+   "whenShooting": false,
+   "pushUnits": false,
+   "drawArc": false
+  }
+ ]
+}

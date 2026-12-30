@@ -1,0 +1,111 @@
+{
+ "type": "flying",
+ "name": "Apeiron Orb",
+ "hidden": true,
+ "health": 320000,
+ "armor": 40,
+ "hitSize": 30,
+ "speed": 3,
+ "flying": true,
+ "lowAltitude": false,
+ "engineSize": 0,
+ "drawCell": false,
+ "playerControllable": false,
+ "logicControllable": false,
+ "createWreck": false,
+ "createScorch": false,
+ "targetable": true,
+ "useUnitCap": false,
+ "physics": false,
+ "rotateSpeed": 0,
+ "description": "One of the three orbs an Apeiron keeps around itself: five point-defence guns, and lightning that hurts enemies and heals allies.",
+ "weapons": [
+  {
+   "name": "apeiron-orb-pd",
+   "x": 0,
+   "y": 9,
+   "type": "PointDefenseWeapon",
+   "reload": 5,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "mirror": false,
+   "shootY": 3.0,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 220,
+    "damage": 700
+   },
+   "parts": [
+    {
+     "type": "RegionPart",
+     "outline": false,
+     "suffix": "-barrel",
+     "progress": "recoil",
+     "moveY": -1.0,
+     "x": 0.0,
+     "y": 0.0
+    }
+   ]
+  },
+  {
+   "name": "apeiron-orb-pd",
+   "x": 9,
+   "y": 2,
+   "type": "PointDefenseWeapon",
+   "reload": 5,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "mirror": true,
+   "shootY": 3.0,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 220,
+    "damage": 700
+   },
+   "parts": [
+    {
+     "type": "RegionPart",
+     "outline": false,
+     "suffix": "-barrel",
+     "progress": "recoil",
+     "moveY": -1.0,
+     "x": 0.0,
+     "y": 0.0
+    }
+   ]
+  },
+  {
+   "name": "apeiron-orb-pd",
+   "x": 6,
+   "y": -8,
+   "type": "PointDefenseWeapon",
+   "reload": 5,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "mirror": true,
+   "shootY": 3.0,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 220,
+    "damage": 700
+   },
+   "parts": [
+    {
+     "type": "RegionPart",
+     "outline": false,
+     "suffix": "-barrel",
+     "progress": "recoil",
+     "moveY": -1.0,
+     "x": 0.0,
+     "y": 0.0
+    }
+   ]
+  }
+ ]
+}

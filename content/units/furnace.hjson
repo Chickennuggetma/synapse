@@ -1,0 +1,62 @@
+{
+ "name": "Forgeguard",
+ "description": "[lightgray]Role:[] [#ffb44d]Warrior[] - melee, mechanical arms carrying shields that turn bullets aside and stop lasers for the allies behind them; cannot heal. [accent]Shift[] (or Block on mobile) raises the shield.\n\nA solid shell of armour and a spear held in both hands: thrown, thrust, or swung wide to knock enemies back. It keeps making guards (mostly Cinders, some Embers and Scorias) that stand round it in a shield wall. Shift braces the shell: everything glances off for a moment.\n\n[accent]Kindled:[] fighting up close heats it until a ring of embers burns everything around it. Water puts it out.",
+ "health": 70000,
+ "armor": 28,
+ "speed": 0.37,
+ "hitSize": 51.75,
+ "rotateSpeed": 2.324,
+ "mechFrontSway": 1.2,
+ "mechSideSway": 0.44999999999999996,
+ "mechStepParticles": true,
+ "stepShake": 1.0,
+ "stepSound": "step-heavy-mech",
+ "canDrown": true,
+ "drownTimeMultiplier": 2.7,
+ "outlineColor": "565666",
+ "research": "synapse-smelter",
+ "immunities": [
+  "burning",
+  "melting",
+  "synapse-chilled",
+  "synapse-frozen"
+ ],
+ "weapons": [
+  {
+   "name": "furnace-aim",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 20,
+   "reload": 90,
+   "shootCone": 30,
+   "shootSound": "none",
+   "display": false,
+   "bullet": {
+    "type": "BulletType",
+    "speed": 0.1,
+    "lifetime": 2,
+    "damage": 0,
+    "rangeOverride": 80.5,
+    "collides": false,
+    "collidesTiles": false,
+    "collidesGround": false,
+    "hittable": false,
+    "absorbable": false,
+    "keepVelocity": false,
+    "shootEffect": "none",
+    "smokeEffect": "none",
+    "hitEffect": "none",
+    "despawnEffect": "none"
+   }
+  }
+ ],
+ "itemCapacity": 0,
+ "mechStride": 37.26,
+ "deathSound": "explosion-medium",
+ "stepSoundVolume": 0.7,
+ "range": 80.5,
+ "abilities": [],
+ "drawShields": false
+}

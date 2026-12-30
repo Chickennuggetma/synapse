@@ -1,0 +1,10 @@
+{
+  "name": "Venting",
+  "color": "ff7a3c",
+  "disarm": true,
+  "speedMultiplier": 0.8,
+  "permanent": false,
+  "effect": "steam",
+  "effectChance": 0.35,
+  "description": "Emergency vent: an overheated weapon has shut the whole unit's guns down until it cools."
+}

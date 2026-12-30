@@ -1,0 +1,95 @@
+{
+  "type": "GenericCrafter",
+  "name": "Titanic Multimetal Smelter",
+  "size": 8,
+  "category": "crafting",
+  "research": "synapse-industrial-multimetal-smelter",
+  "requirements": [
+    "copper/2600",
+    "lead/2200",
+    "graphite/1400",
+    "titanium/1200",
+    "silicon/900",
+    "plastanium/400",
+    "multimetal/900"
+  ],
+  "craftTime": 60,
+  "outputItem": "multimetal/60",
+  "hasPower": true,
+  "hasItems": true,
+  "itemCapacity": 124,
+  "craftEffect": "smeltsmoke",
+  "updateEffect": "fireSmoke",
+  "updateEffectChance": 0.03,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.05,
+  "scaledHealth": 100,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      "DrawDefault",
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffb48a",
+        "flameX": 0,
+        "flameY": 0,
+        "lightRadius": 32.0,
+        "flameRadius": 2.2,
+        "flameRadiusIn": 1.4,
+        "flameRadiusMag": 0.4
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffb48a",
+        "flameX": 14.08,
+        "flameY": 14.08,
+        "lightRadius": 8,
+        "flameRadius": 5.3,
+        "flameRadiusIn": 3.2,
+        "flameRadiusMag": 1.1
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffb48a",
+        "flameX": 14.08,
+        "flameY": -14.08,
+        "lightRadius": 8,
+        "flameRadius": 5.3,
+        "flameRadiusIn": 3.2,
+        "flameRadiusMag": 1.1
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffb48a",
+        "flameX": -14.08,
+        "flameY": 14.08,
+        "lightRadius": 8,
+        "flameRadius": 5.3,
+        "flameRadiusIn": 3.2,
+        "flameRadiusMag": 1.1
+      },
+      {
+        "type": "DrawFlame",
+        "flameColor": "ffb48a",
+        "flameX": -14.08,
+        "flameY": -14.08,
+        "lightRadius": 8,
+        "flameRadius": 5.3,
+        "flameRadiusIn": 3.2,
+        "flameRadiusMag": 1.1
+      }
+    ]
+  },
+  "consumes": {
+    "power": 8,
+    "items": {
+      "items": [
+        "copper/40",
+        "lead/40",
+        "titanium/20"
+      ]
+    }
+  },
+  "description": "The larger the furnace, the less is lost: thirty times the Multimetal of the small smelter for twenty times the metal.",
+  "armor": 6
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Brinejaw",
+  "description": "A sea eel the length of a ship. It lurks in deep water and bites whatever floats or wades near it. Drops hemocrystal.",
+  "health": 2400,
+  "armor": 6,
+  "speed": 0.8,
+  "hitSize": 15.0,
+  "outlineColor": "1c1410",
+  "healColor": "9ee08a",
+  "deathSound": "explosionCrawler",
+  "immunities": [],
+  "weapons": [
+    {
+      "name": "wild-bite",
+      "x": 0,
+      "y": 0,
+      "mirror": false,
+      "reload": 50,
+      "rotate": false,
+      "shootCone": 40,
+      "shootSound": "shootSap",
+      "bullet": {
+        "type": "ShrapnelBulletType",
+        "length": 44,
+        "damage": 123.5,
+        "width": 8,
+        "serrations": 4,
+        "fromColor": "f2e2c8",
+        "toColor": "8a1c28",
+        "shootEffect": "shootSmall",
+        "hitEffect": "hitBulletColor",
+        "status": "synapse-bleeding",
+        "statusDuration": 180
+      }
+    }
+  ],
+  "targetAir": true,
+  "targetGround": true,
+  "abilities": [
+    {
+      "type": "RegenAbility",
+      "percentAmount": 0.012
+    }
+  ],
+  "canBoost": false,
+  "useUnitCap": false,
+  "itemCapacity": 0,
+  "mineTier": -1,
+  "deathExplosionEffect": [
+    {
+      "type": "ParticleEffect",
+      "particles": 10,
+      "length": 37.24,
+      "lifetime": 45,
+      "sizeFrom": 5.32,
+      "sizeTo": 0,
+      "colorFrom": "8a1c28",
+      "colorTo": "3a1218",
+      "cone": 360
+    }
+  ],
+  "type": "naval",
+  "rotateSpeed": 2.6,
+  "drag": 0.14,
+  "accel": 0.2,
+  "trailLength": 12,
+  "waveTrailX": 10.6,
+  "waveTrailY": -16.0
+}

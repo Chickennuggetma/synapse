@@ -1,0 +1,18 @@
+{
+  "type": "Wall",
+  "name": "Quadanium Wall",
+  "size": 1,
+  "category": "defense",
+  "research": "synapse-identitum-wall",
+  "requirements": [
+    "synapse-quadanium/6"
+  ],
+  "health": 2600,
+  "armor": 18,
+  "buildCostMultiplier": 6,
+  "description": "Quadanium: a lattice wall. Absorbs lasers, turns 40% of bullets back, and slowly regrows when left alone.",
+  "absorbLasers": true,
+  "chanceDeflect": 40,
+  "flashHit": true,
+  "insulated": true
+}

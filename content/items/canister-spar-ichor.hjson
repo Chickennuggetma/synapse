@@ -1,0 +1,6 @@
+{
+  "name": "Spar Ichor Canister",
+  "color": "7a1e2a",
+  "cost": 0.6,
+  "description": "A metaglass vial holding 20 units of spar ichor. Filled in a Canister Filler, opened in a Canister Emptier. Travels like any item, launch pads included."
+}

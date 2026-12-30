@@ -1,0 +1,20 @@
+{
+  "type": "Wall",
+  "name": "Spar Tendril",
+  "size": 1,
+  "health": 400,
+  "armor": 3,
+  "solid": false,
+  "underBullets": true,
+  "description": "A floating Spar vein that creeps across water.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false,
+  "floating": true,
+  "placeableLiquid": true,
+  "requiresWater": false
+}

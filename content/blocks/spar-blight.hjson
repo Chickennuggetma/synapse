@@ -1,0 +1,7 @@
+{
+  "type": "OverlayFloor",
+  "name": "Spar Blight",
+  "variants": 3,
+  "inEditor": true,
+  "description": "Ore the Spar have corrupted. It feeds their nodes and can no longer be mined."
+}

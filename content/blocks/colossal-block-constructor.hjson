@@ -1,0 +1,24 @@
+{
+  "type": "Constructor",
+  "name": "Colossal Block Constructor",
+  "size": 12,
+  "category": "units",
+  "research": "synapse-titan-block-constructor",
+  "requirements": [
+    "silicon/576",
+    "thorium/432",
+    "plastanium/288",
+    "phase-fabric/115",
+    "surge-alloy/144"
+  ],
+  "hasPower": true,
+  "consumes": {
+    "power": 36.0
+  },
+  "minBlockSize": 1,
+  "maxBlockSize": 12,
+  "buildSpeed": 10,
+  "scaledHealth": 160,
+  "armor": 6,
+  "description": "Assembles any block up to 12x12, including Titanic walls and factories, ready to ship by Orbital Payload Cannon."
+}

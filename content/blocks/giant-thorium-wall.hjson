@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Giant Thorium Wall",
+  "size": 5,
+  "category": "defense",
+  "research": "synapse-massive-thorium-wall",
+  "requirements": [
+    "thorium/199"
+  ],
+  "health": 47333,
+  "armor": 21,
+  "buildCostMultiplier": 0.533,
+  "description": "A 5\u00d75 thorium wall. The odd size between Massive and Colossal, for walls with a centre tile."
+}

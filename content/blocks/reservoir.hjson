@@ -1,0 +1,16 @@
+{
+  "type": "LiquidRouter",
+  "name": "Reservoir",
+  "size": 5,
+  "liquidCapacity": 5800,
+  "category": "liquid",
+  "solid": true,
+  "health": 1388,
+  "research": "synapse-cistern",
+  "liquidPadding": 2.5,
+  "requirements": [
+    "titanium/83",
+    "metaglass/111"
+  ],
+  "description": "Stores 5800 units of one liquid and outputs it to all sides."
+}

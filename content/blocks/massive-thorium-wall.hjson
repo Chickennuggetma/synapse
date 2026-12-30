@@ -1,0 +1,14 @@
+{
+  "type": "Wall",
+  "name": "Massive Thorium Wall",
+  "size": 4,
+  "category": "defense",
+  "research": "synapse-huge-thorium-wall",
+  "requirements": [
+    "thorium/116"
+  ],
+  "health": 22186,
+  "armor": 14,
+  "buildCostMultiplier": 0.667,
+  "description": "A 4\u00d74 thorium wall. Lines up with two 2\u00d72-size walls of the same material."
+}

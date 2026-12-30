@@ -1,0 +1,45 @@
+{
+  "type": "ConsumeGenerator",
+  "name": "Petroleum Turbine",
+  "size": 4,
+  "category": "power",
+  "research": "steam-generator",
+  "description": "Burns raw oil straight from the well in a high-pressure turbine. No coal or refining needed: pump oil in for a steady 1,560 power per second.",
+  "requirements": [
+    "copper/360",
+    "lead/270",
+    "graphite/198",
+    "silicon/216",
+    "metaglass/144",
+    "titanium/135"
+  ],
+  "powerProduction": 26,
+  "itemDuration": 60,
+  "hasLiquids": true,
+  "liquidCapacity": 120,
+  "consumes": {
+    "liquid": {
+      "liquid": "oil",
+      "amount": 0.6
+    }
+  },
+  "generateEffect": "generatespark",
+  "effectChance": 0.15,
+  "ambientSound": "loopSmelter",
+  "ambientSoundVolume": 0.1,
+  "scaledHealth": 70,
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "color": "ff9c5a",
+        "alpha": 0.8,
+        "glowScale": 6
+      }
+    ]
+  }
+}

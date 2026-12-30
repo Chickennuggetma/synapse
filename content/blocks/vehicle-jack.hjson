@@ -1,0 +1,13 @@
+{
+ "name": "Small Ground Piston",
+ "description": "Shoves a foot into the ground below it: lifts that side, tips the vehicle, sets it back on its wheels, or makes it hop. I works all of them, Key Controller for each one.",
+ "size": 1,
+ "requirements": [
+  "titanium/20",
+  "graphite/20",
+  "silicon/8"
+ ],
+ "health": 260,
+ "category": "units",
+ "research": "synapse-vehicle-controller"
+}

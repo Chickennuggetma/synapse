@@ -1,0 +1,29 @@
+{
+  "name": "Sanctum Star",
+  "size": 5,
+  "category": "effect",
+  "research": "synapse-rebirth-spire",
+  "requirements": [
+    "silicon/1200",
+    "plastanium/600",
+    "surge-alloy/500",
+    "phase-fabric/400",
+    "synapse-neutronium/200"
+  ],
+  "health": 60000,
+  "armor": 30,
+  "consumes": {
+    "power": 30.0,
+    "items": {
+      "items": [
+        "phase-fabric/1"
+      ],
+      "optional": true,
+      "booster": true
+    }
+  },
+  "description": "Sends a healing star to wherever the most damage is, up to 250 blocks away. The star ties itself to every damaged block it passes and mends them, then hangs over the worst place and bursts: 8% for everything within 26 blocks, and up to twelve destroyed blocks are built again with materials from your core. Ablative plating.",
+  "itemCapacity": 10,
+  "hasPower": true,
+  "hasItems": true
+}

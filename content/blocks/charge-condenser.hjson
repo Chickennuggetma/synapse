@@ -1,0 +1,48 @@
+{
+  "type": "GenericCrafter",
+  "name": "Charge Condenser",
+  "description": "Packs a heavy electric charge into water. Charged Water shocks whatever it soaks and fuels the Stormsurge.",
+  "size": 2,
+  "category": "crafting",
+  "buildVisibility": "shown",
+  "health": 640,
+  "craftTime": 60,
+  "hasPower": true,
+  "hasLiquids": true,
+  "hasItems": true,
+  "consumes": {
+    "liquid": {
+      "liquid": "water",
+      "amount": 0.2
+    },
+    "power": 3
+  },
+  "research": "cryofluid-mixer",
+  "itemCapacity": 20,
+  "liquidCapacity": 60,
+  "updateEffect": "none",
+  "craftEffect": "none",
+  "requirements": [
+    "copper/60",
+    "lead/50",
+    "silicon/40",
+    "graphite/30"
+  ],
+  "outputLiquid": "synapse-charged-water/0.2",
+  "drawer": {
+    "type": "DrawMulti",
+    "drawers": [
+      {
+        "type": "DrawDefault"
+      },
+      {
+        "type": "DrawGlowRegion",
+        "suffix": "-glow",
+        "color": "9fe8ff",
+        "alpha": 0.7,
+        "glowScale": 6,
+        "glowIntensity": 0.5
+      }
+    ]
+  }
+}

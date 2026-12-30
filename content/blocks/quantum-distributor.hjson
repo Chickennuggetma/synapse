@@ -1,0 +1,16 @@
+{
+  "type": "Router",
+  "name": "Quantum Distributor",
+  "size": 2,
+  "category": "distribution",
+  "speed": 1,
+  "research": "synapse-arc-distributor",
+  "requirements": [
+    "plastanium/6",
+    "surge-alloy/3",
+    "phase-fabric/3"
+  ],
+  "health": 1280,
+  "description": "Passes 60 items a second to its neighbours (a Distributor moves 7.5).",
+  "armor": 8
+}

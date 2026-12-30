@@ -1,0 +1,49 @@
+{
+ "name": "Wren",
+ "description": "A scout helicopter. [accent]Chaff:[] knocks one enemy bullet or missile out of the air nearby every 2 seconds.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Air Reconstructor.[]",
+ "type": "flying",
+ "flying": true,
+ "health": 80,
+ "speed": 1.7,
+ "accel": 0.07,
+ "drag": 0.06,
+ "hitSize": 4.8,
+ "engineSize": 0,
+ "rotateSpeed": 4.5,
+ "faceTarget": true,
+ "lowAltitude": true,
+ "weapons": [
+  {
+   "name": "",
+   "x": 1.8,
+   "y": 2,
+   "reload": 20,
+   "mirror": true,
+   "top": false,
+   "shootY": 2,
+   "recoil": 0.6,
+   "shootSound": "shootDuo",
+   "shootSoundVolume": 0.5,
+   "ejectEffect": "casing1",
+   "bullet": {
+    "type": "BasicBulletType",
+    "damage": 6,
+    "speed": 3.2,
+    "lifetime": 19,
+    "width": 5,
+    "height": 7,
+    "hitEffect": "hitBulletColor",
+    "shootEffect": "shootSmall",
+    "smokeEffect": "shootSmallSmoke"
+   },
+   "shootCone": 20
+  }
+ ],
+ "outlineColor": "565666",
+ "research": "synapse-micro-fabricator",
+ "researchCostMultiplier": 0.5,
+ "outlineRadius": 2,
+ "deathSound": "explosion-small",
+ "softShadowScl": 0.45,
+ "itemCapacity": 0
+}

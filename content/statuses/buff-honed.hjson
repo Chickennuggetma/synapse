@@ -1,0 +1,10 @@
+{
+  "name": "Honed",
+  "color": "ff9a5c",
+  "permanent": false,
+  "effect": "overclocked",
+  "effectChance": 0.08,
+  "description": "[#ff9a5c]Support buff, tier 7.[] +10% damage, +5% fire rate. Only allies smaller than the support unit receive it, and a unit keeps only its strongest buff.",
+  "damageMultiplier": 1.1,
+  "reloadMultiplier": 1.05
+}

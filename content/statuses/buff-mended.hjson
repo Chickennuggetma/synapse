@@ -1,0 +1,10 @@
+{
+  "name": "Mended",
+  "color": "84f491",
+  "permanent": false,
+  "effect": "overclocked",
+  "effectChance": 0.08,
+  "description": "[#84f491]Support buff, tier 6.[] +4% toughness, repairs 4.5 health a second. Only allies smaller than the support unit receive it, and a unit keeps only its strongest buff.",
+  "healthMultiplier": 1.038,
+  "damage": -0.075
+}

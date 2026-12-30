@@ -1,0 +1,20 @@
+{
+  "type": "PayloadRouter",
+  "name": "Heavy Payload Router",
+  "size": 5,
+  "category": "units",
+  "research": "payload-router",
+  "requirements": [
+    "silicon/38",
+    "titanium/38",
+    "graphite/25",
+    "copper/38"
+  ],
+  "payloadLimit": 5,
+  "moveTime": 41,
+  "canOverdrive": false,
+  "scaledHealth": 70,
+  "armor": 2,
+  "underBullets": true,
+  "description": "Turns 5x5 payloads to the sides. It can be filtered to sort them."
+}

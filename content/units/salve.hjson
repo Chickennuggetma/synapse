@@ -1,0 +1,81 @@
+{
+ "type": "flying",
+ "name": "Salve",
+ "description": "[lightgray]Role:[] [#84f491]Medic[] - unarmed: heals units and blocks, carries shields. [lightgray]Weak:[] cannot fight at all.\n\nA little field medic. It cannot fight; it patches up nearby units and mends damaged blocks.\n\n[accent]Support only:[] it has no weapons and never attacks.\n\n[accent]Flies and builds:[] it can construct and rebuild blocks like a Poly or a Mega.",
+ "health": 240,
+ "armor": 1,
+ "speed": 2.17,
+ "hitSize": 9.7,
+ "rotateSpeed": 3.4,
+ "outlineColor": "565666",
+ "research": "nova",
+ "weapons": [
+  {
+   "name": "salve-sig",
+   "x": 0.0,
+   "y": 3.28,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 3,
+   "reload": 60,
+   "recoil": 0.79,
+   "shootY": 4.68,
+   "shake": 1,
+   "shootSound": "tesla-zap-q17",
+   "bullet": {
+    "type": "MissileBulletType",
+    "speed": 5.5,
+    "lifetime": 36.4,
+    "damage": 2.73,
+    "width": 6.4,
+    "height": 9.600000000000001,
+    "backColor": "62ae7f",
+    "frontColor": "84f491",
+    "homingPower": 0.08,
+    "trailColor": "62ae7f",
+    "trailLength": 8,
+    "trailWidth": 1.2800000000000002,
+    "lightning": 3,
+    "lightningLength": 8,
+    "lightningDamage": 0.68,
+    "lightningColor": "84f491",
+    "sprite": "synapse-proj-swarm"
+   },
+   "shoot": {
+    "shots": 4,
+    "shotDelay": 4
+   },
+   "shootSoundVolume": 0.5
+  }
+ ],
+ "targetAir": true,
+ "targetGround": true,
+ "itemCapacity": 0,
+ "abilities": [
+  {
+   "type": "RepairFieldAbility",
+   "amount": 12.0,
+   "reload": 150,
+   "range": 64.8
+  }
+ ],
+ "healColor": "84f491",
+ "range": 103.7,
+ "requirements": {
+  "block": "ground-factory",
+  "requirements": [
+   "silicon/40",
+   "lead/30",
+   "titanium/10"
+  ],
+  "time": 1800
+ },
+ "flying": true,
+ "lowAltitude": true,
+ "accel": 0.08,
+ "drag": 0.04,
+ "engineOffset": 6.48,
+ "engineSize": 2.2,
+ "buildSpeed": 0.5,
+ "deathSound": "explosion-small"
+}

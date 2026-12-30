@@ -1,0 +1,36 @@
+{
+  "type": "ItemTurret",
+  "name": "Ammo library (fuse)",
+  "size": 1,
+  "category": "turret",
+  "buildVisibility": "hidden",
+  "inEditor": false,
+  "hideDatabase": true,
+  "range": 1,
+  "ammoTypes": {
+    "surge-alloy": {
+      "type": "ShrapnelBulletType",
+      "length": 100,
+      "damage": 140,
+      "ammoMultiplier": 4,
+      "width": 17,
+      "reloadMultiplier": 1.2,
+      "fromColor": "f3e979",
+      "toColor": "d4b03c",
+      "lightning": 2,
+      "lightningLength": 6,
+      "lightningDamage": 30
+    },
+    "phase-fabric": {
+      "type": "ShrapnelBulletType",
+      "length": 140,
+      "damage": 120,
+      "ammoMultiplier": 4,
+      "width": 17,
+      "rangeChange": 40,
+      "fromColor": "ffd37f",
+      "toColor": "d09a50"
+    }
+  },
+  "description": "Internal: extra ammo for the vanilla fuse."
+}

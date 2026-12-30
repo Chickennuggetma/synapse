@@ -1,0 +1,804 @@
+{
+ "type": "UnitFactory",
+ "name": "Greater Warp Gate",
+ "size": 7,
+ "category": "units",
+ "buildVisibility": "shown",
+ "research": "synapse-warp-gate",
+ "requirements": [
+  "lead/900",
+  "silicon/800",
+  "titanium/600",
+  "thorium/350",
+  "plastanium/250",
+  "magmatite/200",
+  "synapse-multimetal/300",
+  "synapse-omnimetal/60"
+ ],
+ "plans": [
+  {
+   "unit": "reign",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "corvus",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "toxopid",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "eclipse",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "oct",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "omura",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "navanax",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "synapse-colossus",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "synapse-chasm",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "synapse-smelter",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "synapse-buttress",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "synapse-reaver",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "synapse-peregrine",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "synapse-pall",
+   "time": 4500,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "blood/100",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "synapse-warden",
+   "time": 6000,
+   "requirements": [
+    "silicon/1100",
+    "titanium/620",
+    "plastanium/380",
+    "surge-alloy/190",
+    "magmatite/150",
+    "synapse-multimetal/200"
+   ]
+  },
+  {
+   "unit": "synapse-rift",
+   "time": 6000,
+   "requirements": [
+    "silicon/1100",
+    "titanium/620",
+    "plastanium/380",
+    "surge-alloy/190",
+    "magmatite/150",
+    "synapse-multimetal/200"
+   ]
+  },
+  {
+   "unit": "synapse-furnace",
+   "time": 6000,
+   "requirements": [
+    "silicon/900",
+    "titanium/500",
+    "plastanium/300",
+    "surge-alloy/150",
+    "magmatite/120",
+    "synapse-multimetal/160"
+   ]
+  },
+  {
+   "unit": "synapse-panacea",
+   "time": 6000,
+   "requirements": [
+    "silicon/810",
+    "titanium/450",
+    "plastanium/270",
+    "surge-alloy/140",
+    "magmatite/110",
+    "synapse-multimetal/145"
+   ]
+  },
+  {
+   "unit": "synapse-scourge",
+   "time": 6000,
+   "requirements": [
+    "silicon/900",
+    "titanium/500",
+    "plastanium/300",
+    "surge-alloy/150",
+    "magmatite/120",
+    "synapse-multimetal/160"
+   ]
+  },
+  {
+   "unit": "synapse-gyrfalcon",
+   "time": 6000,
+   "requirements": [
+    "silicon/900",
+    "titanium/500",
+    "plastanium/300",
+    "surge-alloy/150",
+    "magmatite/120",
+    "synapse-multimetal/160"
+   ]
+  },
+  {
+   "unit": "synapse-blight",
+   "time": 6000,
+   "requirements": [
+    "silicon/810",
+    "titanium/450",
+    "plastanium/270",
+    "surge-alloy/140",
+    "magmatite/110",
+    "blood/180",
+    "synapse-multimetal/145"
+   ]
+  },
+  {
+   "unit": "synapse-dominion",
+   "time": 6000,
+   "requirements": [
+    "silicon/900",
+    "titanium/500",
+    "plastanium/300",
+    "surge-alloy/150",
+    "magmatite/120",
+    "synapse-multimetal/160"
+   ]
+  },
+  {
+   "unit": "synapse-magnetar",
+   "time": 6000,
+   "requirements": [
+    "silicon/900",
+    "titanium/500",
+    "plastanium/300",
+    "surge-alloy/150",
+    "magmatite/120",
+    "synapse-multimetal/160"
+   ]
+  },
+  {
+   "unit": "synapse-theraphos",
+   "time": 6000,
+   "requirements": [
+    "silicon/900",
+    "titanium/500",
+    "plastanium/300",
+    "surge-alloy/150",
+    "magmatite/120",
+    "synapse-multimetal/160"
+   ]
+  },
+  {
+   "unit": "synapse-corona",
+   "time": 6000,
+   "requirements": [
+    "silicon/900",
+    "titanium/500",
+    "plastanium/300",
+    "surge-alloy/150",
+    "magmatite/120",
+    "synapse-multimetal/160"
+   ]
+  },
+  {
+   "unit": "synapse-dodeca",
+   "time": 6000,
+   "requirements": [
+    "silicon/900",
+    "titanium/500",
+    "plastanium/300",
+    "surge-alloy/150",
+    "magmatite/120",
+    "synapse-multimetal/160"
+   ]
+  },
+  {
+   "unit": "synapse-bowhead",
+   "time": 6000,
+   "requirements": [
+    "silicon/900",
+    "titanium/500",
+    "plastanium/300",
+    "surge-alloy/150",
+    "magmatite/120",
+    "synapse-multimetal/160"
+   ]
+  },
+  {
+   "unit": "synapse-glaucus",
+   "time": 6000,
+   "requirements": [
+    "silicon/900",
+    "titanium/500",
+    "plastanium/300",
+    "surge-alloy/150",
+    "magmatite/120",
+    "synapse-multimetal/160"
+   ]
+  },
+  {
+   "unit": "synapse-tyrant",
+   "time": 7800,
+   "requirements": [
+    "silicon/1800",
+    "plastanium/560",
+    "surge-alloy/320",
+    "magmatite/280",
+    "warscrap/150",
+    "synapse-omnimetal/55"
+   ]
+  },
+  {
+   "unit": "synapse-upheaval",
+   "time": 7800,
+   "requirements": [
+    "silicon/1800",
+    "plastanium/560",
+    "surge-alloy/320",
+    "magmatite/280",
+    "warscrap/150",
+    "synapse-omnimetal/55"
+   ]
+  },
+  {
+   "unit": "synapse-crucible",
+   "time": 7800,
+   "requirements": [
+    "silicon/1400",
+    "plastanium/450",
+    "surge-alloy/260",
+    "magmatite/220",
+    "warscrap/120",
+    "synapse-omnimetal/40"
+   ]
+  },
+  {
+   "unit": "synapse-aegis",
+   "time": 7800,
+   "requirements": [
+    "silicon/1300",
+    "plastanium/400",
+    "surge-alloy/230",
+    "magmatite/200",
+    "warscrap/110",
+    "synapse-omnimetal/40"
+   ]
+  },
+  {
+   "unit": "synapse-ravager",
+   "time": 7800,
+   "requirements": [
+    "silicon/1400",
+    "plastanium/450",
+    "surge-alloy/260",
+    "magmatite/220",
+    "warscrap/120",
+    "synapse-omnimetal/40"
+   ]
+  },
+  {
+   "unit": "synapse-condor",
+   "time": 7800,
+   "requirements": [
+    "silicon/1400",
+    "plastanium/450",
+    "surge-alloy/260",
+    "magmatite/220",
+    "warscrap/120",
+    "synapse-omnimetal/40"
+   ]
+  },
+  {
+   "unit": "synapse-pestis",
+   "time": 7800,
+   "requirements": [
+    "silicon/1300",
+    "plastanium/400",
+    "surge-alloy/230",
+    "magmatite/200",
+    "warscrap/110",
+    "blood/320",
+    "synapse-omnimetal/40"
+   ]
+  },
+  {
+   "unit": "synapse-hegemon",
+   "time": 7800,
+   "requirements": [
+    "silicon/1400",
+    "plastanium/450",
+    "surge-alloy/260",
+    "magmatite/220",
+    "warscrap/120",
+    "synapse-omnimetal/40"
+   ]
+  },
+  {
+   "unit": "synapse-blazar",
+   "time": 7800,
+   "requirements": [
+    "silicon/1400",
+    "plastanium/450",
+    "surge-alloy/260",
+    "magmatite/220",
+    "warscrap/120",
+    "synapse-omnimetal/40"
+   ]
+  },
+  {
+   "unit": "synapse-nephilos",
+   "time": 7800,
+   "requirements": [
+    "silicon/1400",
+    "plastanium/450",
+    "surge-alloy/260",
+    "magmatite/220",
+    "warscrap/120",
+    "synapse-omnimetal/40"
+   ]
+  },
+  {
+   "unit": "synapse-syzygy",
+   "time": 7800,
+   "requirements": [
+    "silicon/1400",
+    "plastanium/450",
+    "surge-alloy/260",
+    "magmatite/220",
+    "warscrap/120",
+    "synapse-omnimetal/40"
+   ]
+  },
+  {
+   "unit": "synapse-icosa",
+   "time": 7800,
+   "requirements": [
+    "silicon/1400",
+    "plastanium/450",
+    "surge-alloy/260",
+    "magmatite/220",
+    "warscrap/120",
+    "synapse-omnimetal/40"
+   ]
+  },
+  {
+   "unit": "synapse-cachalot",
+   "time": 7800,
+   "requirements": [
+    "silicon/1400",
+    "plastanium/450",
+    "surge-alloy/260",
+    "magmatite/220",
+    "warscrap/120",
+    "synapse-omnimetal/40"
+   ]
+  },
+  {
+   "unit": "synapse-tethys",
+   "time": 7800,
+   "requirements": [
+    "silicon/1400",
+    "plastanium/450",
+    "surge-alloy/260",
+    "magmatite/220",
+    "warscrap/120",
+    "synapse-omnimetal/40"
+   ]
+  },
+  {
+   "unit": "synapse-goliath",
+   "time": 9900,
+   "requirements": [
+    "silicon/2500",
+    "surge-alloy/520",
+    "phase-fabric/320",
+    "magmatite/400",
+    "warscrap/280",
+    "neutronium/75",
+    "synapse-omnimetal/75"
+   ]
+  },
+  {
+   "unit": "synapse-seismarch",
+   "time": 9900,
+   "requirements": [
+    "silicon/2500",
+    "surge-alloy/520",
+    "phase-fabric/320",
+    "magmatite/400",
+    "warscrap/280",
+    "neutronium/75",
+    "synapse-omnimetal/75"
+   ]
+  },
+  {
+   "unit": "synapse-foundry",
+   "time": 9900,
+   "requirements": [
+    "silicon/2000",
+    "surge-alloy/420",
+    "phase-fabric/260",
+    "magmatite/320",
+    "warscrap/220",
+    "neutronium/60",
+    "synapse-omnimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-sanctum",
+   "time": 9900,
+   "requirements": [
+    "silicon/1800",
+    "surge-alloy/380",
+    "phase-fabric/230",
+    "magmatite/290",
+    "warscrap/200",
+    "neutronium/55",
+    "synapse-omnimetal/55"
+   ]
+  },
+  {
+   "unit": "synapse-devastator",
+   "time": 9900,
+   "requirements": [
+    "silicon/2000",
+    "surge-alloy/420",
+    "phase-fabric/260",
+    "magmatite/320",
+    "warscrap/220",
+    "neutronium/60",
+    "synapse-omnimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-lammergeier",
+   "time": 9900,
+   "requirements": [
+    "silicon/2000",
+    "surge-alloy/420",
+    "phase-fabric/260",
+    "magmatite/320",
+    "warscrap/220",
+    "neutronium/60",
+    "synapse-omnimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-plague",
+   "time": 9900,
+   "requirements": [
+    "silicon/1800",
+    "surge-alloy/380",
+    "phase-fabric/230",
+    "magmatite/290",
+    "warscrap/200",
+    "neutronium/55",
+    "blood/500",
+    "synapse-omnimetal/55"
+   ]
+  },
+  {
+   "unit": "synapse-imperator",
+   "time": 9900,
+   "requirements": [
+    "silicon/2000",
+    "surge-alloy/420",
+    "phase-fabric/260",
+    "magmatite/320",
+    "warscrap/220",
+    "neutronium/60",
+    "synapse-omnimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-singularity",
+   "time": 9900,
+   "requirements": [
+    "silicon/2000",
+    "surge-alloy/420",
+    "phase-fabric/260",
+    "magmatite/320",
+    "warscrap/220",
+    "neutronium/60",
+    "synapse-omnimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-arachnarch",
+   "time": 9900,
+   "requirements": [
+    "silicon/2000",
+    "surge-alloy/420",
+    "phase-fabric/260",
+    "magmatite/320",
+    "warscrap/220",
+    "neutronium/60",
+    "synapse-omnimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-totality",
+   "time": 9900,
+   "requirements": [
+    "silicon/2000",
+    "surge-alloy/420",
+    "phase-fabric/260",
+    "magmatite/320",
+    "warscrap/220",
+    "neutronium/60",
+    "synapse-omnimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-myriad",
+   "time": 9900,
+   "requirements": [
+    "silicon/2000",
+    "surge-alloy/420",
+    "phase-fabric/260",
+    "magmatite/320",
+    "warscrap/220",
+    "neutronium/60",
+    "synapse-omnimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-leviathan",
+   "time": 9900,
+   "requirements": [
+    "silicon/2000",
+    "surge-alloy/420",
+    "phase-fabric/260",
+    "magmatite/320",
+    "warscrap/220",
+    "neutronium/60",
+    "synapse-omnimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-hexabranch",
+   "time": 9900,
+   "requirements": [
+    "silicon/2000",
+    "surge-alloy/420",
+    "phase-fabric/260",
+    "magmatite/320",
+    "warscrap/220",
+    "neutronium/60",
+    "synapse-omnimetal/60"
+   ]
+  },
+  {
+   "unit": "synapse-manufactory",
+   "time": 5850,
+   "requirements": [
+    "silicon/700",
+    "titanium/450",
+    "thorium/280",
+    "plastanium/200",
+    "surge-alloy/80",
+    "synapse-multimetal/125"
+   ]
+  },
+  {
+   "unit": "synapse-fabricator",
+   "time": 7800,
+   "requirements": [
+    "silicon/1400",
+    "titanium/750",
+    "plastanium/450",
+    "surge-alloy/220",
+    "magmatite/180",
+    "synapse-omnimetal/40"
+   ]
+  },
+  {
+   "unit": "synapse-hatchery",
+   "time": 7800,
+   "requirements": [
+    "silicon/2100",
+    "plastanium/680",
+    "surge-alloy/390",
+    "magmatite/330",
+    "warscrap/180",
+    "synapse-omnimetal/65"
+   ]
+  },
+  {
+   "unit": "synapse-matriarch",
+   "time": 7800,
+   "requirements": [
+    "silicon/3000",
+    "surge-alloy/630",
+    "phase-fabric/390",
+    "magmatite/480",
+    "warscrap/330",
+    "neutronium/90",
+    "synapse-omnimetal/90"
+   ]
+  },
+  {
+   "unit": "synapse-redoubt",
+   "time": 3600,
+   "requirements": [
+    "silicon/1200",
+    "plastanium/300",
+    "surge-alloy/200",
+    "synapse-duranium/300",
+    "synapse-quadanium/60"
+   ]
+  },
+  {
+   "unit": "synapse-ravelin",
+   "time": 7200,
+   "requirements": [
+    "silicon/1200",
+    "plastanium/1100",
+    "surge-alloy/800",
+    "synapse-duranium/1100",
+    "synapse-quadanium/260",
+    "phase-fabric/300"
+   ]
+  },
+  {
+   "unit": "synapse-barbican",
+   "time": 10800,
+   "requirements": [
+    "silicon/1200",
+    "plastanium/1900",
+    "surge-alloy/1400",
+    "synapse-duranium/1900",
+    "synapse-quadanium/460",
+    "phase-fabric/600"
+   ]
+  }
+ ],
+ "consumes": {
+  "power": 12.0
+ },
+ "scaledHealth": 95,
+ "armor": 6,
+ "configurable": true,
+ "ambientSound": "loopPulse",
+ "ambientSoundVolume": 0.08,
+ "payloadSpeed": 0,
+ "description": "Summons units of tier 5, 6, 7, 8 through a warp portal. Tap it to pick a unit, deliver the resources shown and give it power: once the unit has formed it warps in just outside the gate, in the first free spot (naval units need water nearby). Includes the vanilla trees and every Synapse line."
+}

@@ -1,0 +1,114 @@
+{
+ "name": "Pangaea",
+ "description": "[lightgray]Role:[] [#ffa1c6]Burrower[] - digs under walls and shots and breaks out below the enemy. [lightgray]Weak:[] aircraft; it stands still for a moment before it digs and after it comes up.\n\nSeven continents that agreed to walk together. [accent]Drift:[] it breaks apart into seven continents. Each fights on its own and can be hit, then they join again. [accent]Shift[] (or the Dig button on mobile) digs it in.",
+ "health": 3700000,
+ "armor": 116,
+ "speed": 0.32,
+ "hitSize": 165,
+ "rotateSpeed": 0.9,
+ "drag": 0.12,
+ "accel": 0.12,
+ "range": 400,
+ "maxRange": 400,
+ "outlineColor": "565666",
+ "outlineRadius": 3,
+ "omniMovement": true,
+ "rotateMoveFirst": false,
+ "squareShape": false,
+ "envDisabled": 0,
+ "itemCapacity": 0,
+ "crushDamage": 50,
+ "treadEffect": "none",
+ "tankMoveVolume": 0.6,
+ "softShadowScl": 0.9,
+ "weapons": [
+  {
+   "name": "",
+   "x": 0,
+   "y": 59.4,
+   "mirror": false,
+   "top": false,
+   "rotate": false,
+   "reload": 96,
+   "shootCone": 25,
+   "inaccuracy": 3,
+   "shootY": 0,
+   "recoil": 0,
+   "shake": 3.0,
+   "shootSound": "shootArtillery",
+   "shootSoundVolume": 0.6,
+   "bullet": {
+    "type": "BasicBulletType",
+    "sprite": "synapse-burrow-shard2",
+    "damage": 7600,
+    "speed": 8.8,
+    "lifetime": 45.5,
+    "width": 27,
+    "height": 52,
+    "shrinkY": 0,
+    "shrinkX": 0,
+    "hitSize": 19,
+    "frontColor": "ffffff",
+    "backColor": "ffffff",
+    "trailColor": "ffa1c6",
+    "trailLength": 10,
+    "trailWidth": 3.78,
+    "hitColor": "ffa1c6",
+    "hitEffect": [
+     {
+      "type": "ParticleEffect",
+      "particles": 9,
+      "length": 37,
+      "lifetime": 20,
+      "sizeFrom": 4.51,
+      "sizeTo": 0,
+      "colorFrom": "ffd9e8",
+      "colorTo": "b45b86",
+      "cone": 360,
+      "interp": "pow3Out"
+     }
+    ],
+    "despawnEffect": [
+     {
+      "type": "ParticleEffect",
+      "particles": 3,
+      "length": 21.5,
+      "lifetime": 16,
+      "sizeFrom": 3.7,
+      "sizeTo": 0,
+      "colorFrom": "ffd9e8",
+      "colorTo": "b45b86",
+      "cone": 360,
+      "interp": "pow3Out"
+     }
+    ],
+    "shootEffect": [
+     {
+      "type": "ParticleEffect",
+      "particles": 6,
+      "length": 22.2,
+      "lifetime": 14,
+      "sizeFrom": 3.7,
+      "sizeTo": 0,
+      "colorFrom": "ffd9e8",
+      "colorTo": "b45b86",
+      "cone": 360,
+      "interp": "pow3Out"
+     }
+    ],
+    "smokeEffect": "none",
+    "pierce": true,
+    "pierceCap": 2
+   },
+   "shoot": {
+    "type": "ShootSpread",
+    "shots": 4,
+    "spread": 6
+   }
+  }
+ ],
+ "abilities": [],
+ "deathSound": "explosion-medium",
+ "researchCostMultiplier": 1,
+ "research": "synapse-orogen"
+}

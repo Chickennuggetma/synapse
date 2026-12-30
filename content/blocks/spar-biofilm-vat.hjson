@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Biofilm Vat",
+  "size": 2,
+  "health": 16000,
+  "armor": 18,
+  "description": "Grows sheets of tough biofilm from biomass. Armoured Spar are grown from it.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}

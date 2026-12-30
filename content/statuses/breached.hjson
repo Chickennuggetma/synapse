@@ -1,0 +1,7 @@
+{
+  "name": "Armor Breached",
+  "color": "c8c8d0",
+  "healthMultiplier": 0.88,
+  "description": "Its armour is punched open: takes a third more damage.",
+  "effect": "none"
+}

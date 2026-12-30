@@ -1,0 +1,11 @@
+{
+ "name": "Rotor Stall",
+ "description": "A tractor beam has upset the air under the rotor. The helicopter crawls, shoots slowly and takes more damage.",
+ "color": "9fd6ff",
+ "speedMultiplier": 0.35,
+ "reloadMultiplier": 0.5,
+ "healthMultiplier": 0.6,
+ "dragMultiplier": 1.0,
+ "effectChance": 0.12,
+ "effect": "none"
+}

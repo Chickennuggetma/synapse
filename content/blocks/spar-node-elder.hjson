@@ -1,0 +1,15 @@
+{
+  "type": "Wall",
+  "name": "Elder Spar Node",
+  "size": 2,
+  "health": 30000,
+  "armor": 20,
+  "description": "An ancient node, crowned with bone. It can grow behemoths.",
+  "buildVisibility": "hidden",
+  "inEditor": true,
+  "hideDatabase": false,
+  "category": "defense",
+  "rebuildable": false,
+  "drawTeamOverlay": false,
+  "createRubble": false
+}
