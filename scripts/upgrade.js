@@ -82,18 +82,19 @@ function run(target, quiet){
     return n;
 }
 
+const corner = require("corner");
 Events.on(EventType.ClientLoadEvent, () => {
     try{
         let lastAuto = null;
         let run0 = () => { let b = Vars.control.input.block; if(b != null && eligible(b)) run(b, false); };
         Vars.ui.hudGroup.fill(cons(t => {
-            t.bottom().marginBottom(Vars.mobile ? 70 : 10);
+            if(Vars.mobile) corner.add(t, 0); else t.bottom().marginBottom(10);      // v23.2.2: phones: top right corner
             t.visibility = boolp(() => {
                 if(!Vars.state.isGame() || !Vars.ui.hudfrag.shown) return false;
                 let b = Vars.control.input.block;
-                return b != null && eligible(b);
+                return b != null && eligible(b) && !(Vars.mobile && corner.box.open());
             });
-            let btn = t.button("", Styles.flatBordert, run0).minWidth(160).height(44).pad(2).get();
+            let btn = t.button("", Styles.flatBordert, run0).minWidth(Vars.mobile ? 120 : 160).height(44).pad(2).get();
             btn.update(() => { let b = Vars.control.input.block; if(b != null) btn.setText(Core.bundle.format("synapse.upgrade.button", b.localizedName)); });
         }));
         Events.run(Trigger.update, () => {

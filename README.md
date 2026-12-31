@@ -41,6 +41,11 @@ The neural brains are saved to `synapse/brain.json` in your Mindustry data folde
 
 # Changelog
 
+## v23.2.2 - phone buttons and floating guns
+
+- **Phones.** On phones the Upgrade all, Walled and Sandbox buttons sit in the top right corner now, out of the way.
+- **Small units.** Seven of the smallest units (Dab, Twinkle, Stiletto, Matchstick, Minnow, Sprat, Dinghy) have no separate gun any more and shoot out of their body; guns that floated beside the Ascendant and the Hornwork sit on the hull.
+
 ## v23.2.1 - maps and campaign on phones
 
 - **Phones.** On Android the mod stopped halfway through loading, so maps and saves showed "corrupted or invalid map file" and the campaign crashed. Everything loads now.

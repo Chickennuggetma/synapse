@@ -156,7 +156,7 @@ function panel(){
 Events.on(EventType.ClientLoadEvent, () => {
     try{
         Vars.ui.hudGroup.fill(cons(t => {
-            t.left(); t.marginLeft(4);
+            t.left(); t.marginLeft(4); if(Vars.mobile){ let m0 = 4; t.update(run(() => { let m = Vars.control.input.block != null ? 134 : 4; if(m != m0){ m0 = m; t.marginLeft(m); t.invalidate(); } })); }      // v23.2.2: beside the size picker
             t.visibility = boolp(() => Vars.state.isGame() && isArena() && Vars.ui.hudfrag.shown);
             t.button("Arena", Styles.flatBordert, run(() => panel())).size(96, 46).row();
             let auto = t.button("Auto", Styles.flatBordert, run(() => { if(show != null) show.open(); })).size(96, 46).padTop(4).get(); auto.addListener(new Tooltip(cons(tt => tt.background(Styles.black6).margin(6).add("Auto battles")))); t.row();

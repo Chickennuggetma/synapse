@@ -123,7 +123,7 @@ Events.on(EventType.ClientLoadEvent, () => {
     let pan = false, at = (x, y) => { let v = Core.input.mouseWorld(Core.input.mouseX(), Core.input.mouseY()); return [v.x, v.y]; };
     hot.addListener(extend(InputListener, {touchDown(e, x, y, p, b){ if(b == KeyCode.mouseRight){ P.tool = null; return true; } if(p != 0){ if(Vars.mobile && stroke != null){ end(); last = null; pan = true; } return Vars.mobile; } if(b == KeyCode.mouseMiddle) return false; pan = false; let m = at(); begin(); try{ line(m[0], m[1], true); }catch(q){ Log.err("[Synapse] sandbox tool: " + q); } return true; }, touchDragged(e, x, y, p){ if(pan){ if(p == 0){ let s = Vars.renderer.getDisplayScale(); Core.camera.position.sub(Core.input.deltaX() / s, Core.input.deltaY() / s); } return; } if(stroke == null || p != 0) return; let m = at(); try{ line(m[0], m[1], false); }catch(q){ Log.err("[Synapse] sandbox tool: " + q); } }, touchUp(e, x, y, p, b){ if(p != 0) return; pan = false; end(); last = null; }}));
     Vars.ui.hudGroup.addChildAt(0, hot);
-    Vars.ui.hudGroup.fill(cons(t => { t.top().right().marginRight(Vars.mobile ? 175 : 165); t.visibility = boolp(() => on() && Vars.ui.hudfrag.shown); t.button("Sandbox", Icon.wrenchSmall === undefined ? Icon.settings : Icon.wrenchSmall, Styles.flatTogglet, run(() => { show(!open); })).size(150, 40).checked(boolf(b => open)); }));
+    Vars.ui.hudGroup.fill(cons(t => { t.top().right().marginRight(Vars.mobile ? (Core.settings.getBool("minimap", false) ? 175 : 4) : 165); t.visibility = boolp(() => on() && Vars.ui.hudfrag.shown); t.button("Sandbox", Icon.wrenchSmall === undefined ? Icon.settings : Icon.wrenchSmall, Styles.flatTogglet, run(() => { show(!open); })).size(150, 40).checked(boolf(b => open)); }));
     Vars.ui.hudGroup.fill(cons(t => { t.top().right().marginRight(Vars.mobile ? 4 : 330).marginTop(Vars.mobile ? 46 : 64); t.visibility = boolp(() => on() && Vars.ui.hudfrag.shown && open); body = new Table(Styles.black6); t.add(body); body.visibility = boolp(() => open); t.update(run(() => { if(dirty && open){ dirty = false; fill(); } })); }));
 });
 function show(v){ open = v; if(!v){ P.tool = null; if(body != null) body.clear(); } else dirty = true; }
@@ -143,5 +143,6 @@ Events.run(Trigger.draw, () => {
     else if(P.area > 0 || k == "boom") Lines.circle(x, y, Math.max(k == "boom" ? 2 : 0, P.area) * 8); else{ if(P.sec != 3) units(x, y, u => Lines.circle(u.x, u.y, u.hitSize * 0.7)); let b = P.sec == 2 && k != "damage" && k != "heal" ? null : Vars.world.buildWorld(x, y); if(b != null) Lines.square(b.x, b.y, b.block.size * 4 + 1); else Lines.circle(x, y, 3); }
     Draw.reset();
 });
+{ let c = require("corner").box; c.open = () => open && on(); c.shown = () => on(); }      // v23.2.2
 module.exports = {ghost: u => GH[u.id] === true, safeCore: () => coreOff === true, P: P, morph: morph, on: on, show: show, use: use, begin: begin, end: end, undo: undoIt, spawn: spawn, paint: paint, U: ON_U, B: ON_B, fill: fill, secs: SECS, body: () => body, speed: pace, port: port, join: join};
 })();

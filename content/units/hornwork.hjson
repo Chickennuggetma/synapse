@@ -245,8 +245,8 @@
     },
     {
       "name": "hornwork-mortar",
-      "x": 65.0,
-      "y": -110.5,
+      "x": 31.0,
+      "y": -80.0,
       "mirror": true,
       "alternate": true,
       "rotate": true,

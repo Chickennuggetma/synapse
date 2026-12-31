@@ -237,7 +237,7 @@ Events.on(EventType.ClientLoadEvent, () => {
     try{
         Vars.ui.hudGroup.fill(cons(t => {
             t.bottom().left(); t.marginBottom(170);
-            t.visibility = boolp(() => Vars.state.isGame() && Vars.ui.hudfrag.shown);
+            t.visibility = boolp(() => Vars.state.isGame() && Vars.ui.hudfrag.shown && !(Vars.mobile && Vars.control.input.block != null));      // v23.2.2: the size picker is there on phones
             let b = t.button(Icon.eye, Styles.clearNoneTogglei, run(() => Core.settings.put(KEY, java.lang.Boolean.valueOf(!on())))).size(46).get();
             b.update(run(() => b.setChecked(on())));
             b.addListener(new Tooltip(cons(tt => tt.background(Styles.black6).margin(6).add("Spectator camera"))));

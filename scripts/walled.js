@@ -61,14 +61,16 @@ const baseOf = b => b == null ? null : BASE[b.id] || b, wallOf = b => b == null 
 // ---------------------------------------------------------------- the switch
 function setOn(v){ on = v; let c = Vars.control.input.block; if(c == null) return; if(on && wallOf(c) != null) Vars.control.input.block = wallOf(c); else if(!on && isWalled(c)) Vars.control.input.block = baseOf(c); }
 let lit = null;
+const corner = require("corner");
 Events.on(EventType.ClientLoadEvent, () => {
     try{
         for(let id in BASE){ let b = Vars.content.block(+id), a = BASE[id]; copyFields(a, b, true); b.uiIcon = a.uiIcon; b.fullIcon = a.fullIcon; }
         rim = [null, Core.atlas.find("synapse-walled-rim-1"), Core.atlas.find("synapse-walled-rim-2")];
         Vars.ui.hudGroup.fill(cons(t => {
-            t.bottom(); let b = t.button("Walled", Icon.defense, Styles.togglet, run(() => setOn(!on))).size(150, 46).padBottom(Vars.mobile ? 210 : 12).get();
+            let M = Vars.mobile, b = null; if(M) corner.add(t, 1); else t.bottom();      // v23.2.2: phones: top right corner, under "Upgrade all"
+            b = t.button("Walled", Icon.defense, Styles.togglet, run(() => setOn(!on))).size(M ? 124 : 150, 46).padBottom(M ? 0 : 12).get();
             b.update(run(() => b.setChecked(on))); b.addListener(new Tooltip(cons(tt => tt.background(Styles.black6).margin(4).add("Build this transport block as a wall [accent](V)[]"))));
-            t.visibility = boolp(() => { let c = Vars.control.input.block; return Vars.ui.hudfrag.shown && !Vars.state.isMenu() && c != null && (wallOf(c) != null || isWalled(c)); });
+            t.visibility = boolp(() => { let c = Vars.control.input.block; return Vars.ui.hudfrag.shown && !Vars.state.isMenu() && !(Vars.mobile && corner.box.open()) && c != null && (wallOf(c) != null || isWalled(c)); });
         }));
     }catch(e){ Log.err("[Synapse] walled ui: " + e); }
 });

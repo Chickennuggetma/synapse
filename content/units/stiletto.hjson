@@ -7,7 +7,7 @@
  "hitSize": 6,
  "weapons": [
   {
-   "name": "micro-pea",
+   "name": "",
    "x": 3.6,
    "y": 0.6,
    "reload": 15,

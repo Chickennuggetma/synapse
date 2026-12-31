@@ -14,9 +14,9 @@
  "buildSpeed": 0.3,
  "weapons": [
   {
-   "name": "micro-heal",
+   "name": "",
    "x": 0.0,
-   "y": 6.08,
+   "y": 2.2,
    "reload": 34,
    "mirror": false,
    "top": false,
