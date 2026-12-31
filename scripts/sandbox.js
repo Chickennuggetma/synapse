@@ -26,7 +26,7 @@ function ghosts(){
 Events.run(Trigger.update, () => { try{ ghosts(); cores(); }catch(e){ if(!GH.err){ Log.err("[Synapse] untouchable: " + e); } GH.err = true; } });
 // ---------------------------------------------------------------- what the tools do
 const TOOLS = {
-    damage: ["Damage", "Hurts what you click"], heal: ["Heal", "Fully repairs what you click"], kill: ["Kill", "Destroys it, explosions and all"], erase: ["Delete", "Removes it without a trace"], clone: ["Copy", "Makes another one next to it"],
+    damage: ["Damage", "Hurts the units and buildings you click"], heal: ["Heal", "Fully repairs the units and buildings you click"], kill: ["Kill", "Destroys it, explosions and all"], erase: ["Delete", "Removes it without a trace"], clone: ["Copy", "Makes another one next to it"],
     team: ["Change team", "Moves it to the chosen team"], buff: ["Give effect", "For the time set below"], cure: ["Clear effects", "Takes every effect off"], control: ["Take over", "You become the unit you click"], spawn: ["Spawn", ""], brush: ["Paint", ""], boom: ["Explosion", "With the damage and area below"], move: ["Bring units", "Your selected units appear here"], drag: ["Drag", "Hold a unit and pull it anywhere. Selected units come along"], port: ["Teleport me", "You appear where you click. Alt + click works at any time"]};
 function units(x, y, f){ let l = []; if(P.area > 0) Groups.unit.each(cons(u => { if(u.within(x, y, P.area * 8 + u.hitSize / 2)) l.push(u); })); else{ let b = null, bd = 1e9; Groups.unit.each(cons(u => { let d = u.dst(x, y); if(d < Math.max(8, u.hitSize * 0.6) && d < bd){ bd = d; b = u; } })); if(b != null) l.push(b); } l.forEach(f); return l.length; }
 function builds(x, y, f){ let l = [], seen = {}; if(P.area > 0) eachTile(x, y, P.area, false, t => { let b = t.build; if(b != null && !seen[b.id]){ seen[b.id] = true; l.push(b); } }); else{ let b = Vars.world.buildWorld(x, y); if(b != null) l.push(b); } l.forEach(f); return l.length; }
@@ -44,7 +44,8 @@ function use(x, y, first){
     if(k == "move"){ let l = Vars.control.input.selectedUnits, n = l.size; l.each(cons(u => { u.set(x + Mathf.range(4 * Math.sqrt(n)), y + Mathf.range(4 * Math.sqrt(n))); u.vel.setZero(); })); if(n == 0){ let u = Vars.player.unit(); if(u != null) u.set(x, y); } return; }
     if(k == "drag"){ grab(x, y); return; }
     if(k == "port"){ port(x, y); return; }
-    if(P.sec != 3 && ON_U[k]) units(x, y, ON_U[k]); if(P.sec != 2 && ON_B[k]) builds(x, y, ON_B[k]); }
+    let n = 0, both = k == "damage" || k == "heal";      // v23.2: these two work on units and buildings alike, whichever menu they were picked in
+    if((P.sec != 3 || both) && ON_U[k]) n = units(x, y, ON_U[k]); if((P.sec != 2 || both && (P.area > 0 || n == 0)) && ON_B[k]) builds(x, y, ON_B[k]); }
 // v18.1: units held by the mouse. Whoever is held stands still where the pointer is, until it is let go
 let HELD = [];
 function grab(x, y){ let b = null, bd = 1e9; Groups.unit.each(cons(u => { let d = u.dst(x, y); if(d < Math.max(10, u.hitSize * 0.6) && d < bd){ bd = d; b = u; } })); HELD = []; if(b == null) return; let sel = Vars.control.input.selectedUnits, all = P.area > 0 ? [] : [b]; if(sel.contains(b)){ all = []; sel.each(cons(u => { if(!u.dead) all.push(u); })); }; if(P.area > 0) units(x, y, u => all.push(u)); if(all.indexOf(b) < 0) all.push(b); HELD = all.map(u => ({u: u, dx: u.x - x, dy: u.y - y})); }
@@ -139,7 +140,7 @@ Events.run(Trigger.draw, () => {
     if(Vars.headless || P.tool == null || !on() || !open) return; let m = Core.input.mouseWorld(), x = m.x, y = m.y, k = P.tool; Draw.z(Layer.overlayUI); Lines.stroke(1.4, Pal.accent);
     if(k == "brush"){ let b = P.brush, tx = Math.round(x / 8) * 8, ty = Math.round(y / 8) * 8; if(b == null){} else if(typeof b != "string" && b.size > 1){ let t = Vars.world.tileWorld(x - b.offset, y - b.offset); if(t != null){ Draw.alpha(0.6); Draw.color(); Draw.alpha(0.6); Draw.rect(b.fullIcon, t.worldx() + b.offset, t.worldy() + b.offset, b.rotate ? P.rot * 90 : 0); Lines.stroke(1.4, T().color); Lines.square(t.worldx() + b.offset, t.worldy() + b.offset, b.size * 4); } }else{ let r = Math.floor(P.r) * 8 + 4; if(P.square) Lines.square(tx, ty, r); else Lines.circle(tx, ty, r); } }
     else if(k == "spawn"){ let u = Vars.content.unit(P.unit); Draw.color(); Draw.alpha(0.55); Draw.rect(u.fullIcon, x, y); Lines.stroke(1.4, T().color); Lines.circle(x, y, u.hitSize * 0.6 * Math.max(1, Math.sqrt(P.count))); }
-    else if(P.area > 0 || k == "boom") Lines.circle(x, y, Math.max(k == "boom" ? 2 : 0, P.area) * 8); else{ if(P.sec != 3) units(x, y, u => Lines.circle(u.x, u.y, u.hitSize * 0.7)); let b = P.sec == 2 ? null : Vars.world.buildWorld(x, y); if(b != null) Lines.square(b.x, b.y, b.block.size * 4 + 1); else Lines.circle(x, y, 3); }
+    else if(P.area > 0 || k == "boom") Lines.circle(x, y, Math.max(k == "boom" ? 2 : 0, P.area) * 8); else{ if(P.sec != 3) units(x, y, u => Lines.circle(u.x, u.y, u.hitSize * 0.7)); let b = P.sec == 2 && k != "damage" && k != "heal" ? null : Vars.world.buildWorld(x, y); if(b != null) Lines.square(b.x, b.y, b.block.size * 4 + 1); else Lines.circle(x, y, 3); }
     Draw.reset();
 });
 module.exports = {ghost: u => GH[u.id] === true, safeCore: () => coreOff === true, P: P, morph: morph, on: on, show: show, use: use, begin: begin, end: end, undo: undoIt, spawn: spawn, paint: paint, U: ON_U, B: ON_B, fill: fill, secs: SECS, body: () => body, speed: pace, port: port, join: join};

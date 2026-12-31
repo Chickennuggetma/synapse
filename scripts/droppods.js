@@ -6,6 +6,7 @@ const FALL = 55, OPEN = 110, DEPLOY = 140, END = 230;
 const SAP = Color.valueOf("bf92f9"), SAPD = Color.valueOf("665c9f");
 let CARGO = null;
 let pods = [];
+Events.on(EventType.ResetEvent, () => { pods = []; });      // v23.2: nothing of it goes along to the next map
 let R = {}; let reg = n => R[n] || (R[n] = Core.atlas.find("synapse-" + n));
 let v1 = new Vec2();
 let strip = n => n.replace("synapse-", "");

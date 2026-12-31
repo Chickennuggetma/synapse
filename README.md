@@ -1,6 +1,6 @@
 # Synapse — Neural Enemy AI & Ascendant Tiers
 
-A Mindustry mod for **v8 (build 154+, tested on 160.8)**. Import `synapse.zip` from **Mods > Import Mod > Import File**.
+A Mindustry mod for **v8 (build 154+, tested on 160.8)**. It works on computers and phones: in the game, open **Mods > Mod Browser** and look for Synapse.
 In game, open the **Synapse Codex** from the main menu or the pause menu for a guide to everything below.
 
 ## What it is
@@ -40,6 +40,13 @@ The neural brains are saved to `synapse/brain.json` in your Mindustry data folde
 ---
 
 # Changelog
+
+## v23.2 - one mod for computers and phones, and fixes
+
+- **Phones.** Synapse is one download for computers and phones now. Phones load half-size sprites, a quarter of the memory, and the pictures of the giant units only when one appears; computers get the full-size sprites as before. On phones the 2000 x 2000 and 3000 x 3000 maps are hidden, because no phone has the memory for them, and maps from 900 x 800 up carry a warning. Vehicle parts are in the Units section there.
+- **Frozen shots.** A turret or shot that stops being updated by the game (seen once: a Fuse frozen in the middle of its shot) is started again or removed within a few seconds.
+- **Sandbox tools.** The damage and healing tools of the unit menu work on buildings too, with a click or over an area.
+- **Fixes.** The "Unit cap reached" sign of the Warp Gates no longer follows you into other saves and maps. Breaking blocks no longer crashes in changed versions of the game such as Foo's Client. Bombs, bolts and drop pods in flight, and Menders that a shutdown had switched off, are cleaned up when you change maps. Cliff shading and shockwaves are drawn precisely on phones.
 
 ## v23.1 - healing turrets, one tier 2 reconstructor, drills, bridges and walls redrawn
 

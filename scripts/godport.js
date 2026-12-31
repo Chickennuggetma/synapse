@@ -52,7 +52,7 @@ function beam(x0, y0, x1, y1, w, power, z, al){
 }
 /** a photograph out of god/, loaded when it is first asked for: {t: texture, w, h} in pixels of the full-size build */
 function pic(n){
-    let o = TX[n]; if(o !== undefined) return o; o = null; try{ let f = Vars.mods.getMod("synapse").root.child("god").child(n + ".png"); if(f.exists()){ let p = new Pixmap(f.readBytes()), t = new Texture(p, true); t.setFilter(Texture.TextureFilter.mipMapLinearLinear, Texture.TextureFilter.linear); let k = SIZE[n.replace(/\d+$/, "")]; o = {t: t, w: k ? k[0] : p.width, h: k ? k[1] : p.height, r: new TextureRegion(t)}; p.dispose(); stats.pics++; } }catch(e){ Log.err("[Synapse] god/" + n + ": " + e); } TX[n] = o; return o;
+    let o = TX[n]; if(o !== undefined) return o; o = null; try{ let f = require("hd").file("god", n + ".png"); if(f.exists()){ let p = new Pixmap(f.readBytes()), t = new Texture(p, true); t.setFilter(Texture.TextureFilter.mipMapLinearLinear, Texture.TextureFilter.linear); let k = SIZE[n.replace(/\d+$/, "")]; o = {t: t, w: k ? k[0] : p.width, h: k ? k[1] : p.height, r: new TextureRegion(t)}; p.dispose(); stats.pics++; } }catch(e){ Log.err("[Synapse] god/" + n + ": " + e); } TX[n] = o; return o;
 }
 const SIZE = {t: [532, 632], s: [532, 632], "arm-t": [252, 756], "arm-s": [252, 756], "eye-ball": [520, 520], "eye-iris": [300, 300], "eye-lid": [900, 620], face: [380, 560]};
 /** load a set of pictures one per frame, so that nothing stutters when the thing arrives */

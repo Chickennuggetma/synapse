@@ -107,6 +107,7 @@ function confusion(){
 // ---------------------------------------------------------------- giants
 const TEM = {range: 480, every: 300, bolts: 10, dmg: 4200};
 let bolts = [];
+Events.on(EventType.ResetEvent, () => { bolts = []; });      // v23.2: nothing of it goes along to the next map
 function tempest(u, s, server){
     if((s.storm -= Time.delta) > 0) return;
     s.storm = TEM.every;

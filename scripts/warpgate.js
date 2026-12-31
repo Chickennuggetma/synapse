@@ -6,6 +6,8 @@
 const NAMES = ["warp-gate", "greater-warp-gate", "apex-warp-gate", "boss-warp-gate", "ascendant-gate", "zenith-gate"];
 let BOSSGATE = null;
 const VOID = Color.valueOf("e270d6"), PALE = Color.valueOf("ffccf4");
+// v23.2: a gate of the map played before still counts as "valid" (its old tile still holds it), so "Unit cap reached" stayed on the screen in other saves and maps
+const here = b => b != null && b.isAdded() && Vars.world.build(b.tile.x, b.tile.y) == b && b.payload != null && b.payload.unit != null;
 let gates = new ObjectSet(), types = new ObjectSet(), capWait = new ObjectSet(), tick = 0;
 
 const warpFx = new Effect(50, 600, cons(e => {
@@ -22,8 +24,9 @@ const warpFx = new Effect(50, 600, cons(e => {
 }));
 
 Events.on(EventType.ContentInitEvent, () => { NAMES.forEach(n => { let b = Vars.content.block("synapse-" + n); if(b != null) types.add(b); }); BOSSGATE = Vars.content.block("synapse-boss-warp-gate"); });
-function rescan(){ gates.clear(); Groups.build.each(b => { if(types.contains(b.block)) gates.add(b); }); }
-Events.on(EventType.WorldLoadEvent, rescan);
+function rescan(){ gates.clear(); if(capWait.size > 0){ let gone = []; capWait.each(cons(b => { if(!here(b)) gone.push(b); })); gone.forEach(b => capWait.remove(b)); } Groups.build.each(b => { if(types.contains(b.block)) gates.add(b); }); }
+Events.on(EventType.WorldLoadEvent, () => { capWait.clear(); rescan(); });
+Events.on(EventType.ResetEvent, () => { capWait.clear(); gates.clear(); });
 Events.on(EventType.BlockBuildEndEvent, e => { if(e.tile.build != null && types.contains(e.tile.build.block)) gates.add(e.tile.build); });
 Events.on(EventType.TileChangeEvent, e => { let b = e.tile.build; if(b != null && types.contains(b.block)) gates.add(b); });
 let scanAcc = 0;
@@ -51,9 +54,9 @@ Events.run(Trigger.update, () => {
     try{
         let dead = [];
         gates.each(b => {
-            if(!b.isValid()){ dead.push(b); return; }
+            if(!b.isValid()){ dead.push(b); capWait.remove(b); return; }
             let p = b.payload;
-            if(p == null || p.unit == null) return;
+            if(p == null || p.unit == null){ capWait.remove(b); return; }
             let u = p.unit;
             // v9.6.2: never release over the unit cap (the game would delete the unit and the resources with it).
             // The finished unit waits inside the gate, which also stops the gate from building another.
@@ -81,7 +84,7 @@ Events.run(Trigger.draw, () => {
     if(capWait.size == 0 || Vars.headless) return;
     try{
         capWait.each(b => {
-            if(!b.isValid() || b.payload == null){ return; }
+            if(!here(b)) return;
             if(!Vars.state.isPaused() && Mathf.chance(0.02 * Time.delta)) Fx.unitCapKill.at(b.x, b.y);
             if(b.team != Vars.player.team()) return;
             let font = Fonts.outline, data = font.getData(), ints = font.usesIntegerPositions();
@@ -121,4 +124,4 @@ Events.run(Trigger.draw, () => {
     }catch(e){}
 });
 
-module.exports = {gates: gates};
+module.exports = {gates: gates, waiting: capWait};

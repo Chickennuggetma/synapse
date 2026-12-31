@@ -354,6 +354,7 @@ function drawArm(u, a){
 // ---------------------------------------------------------------- Oblivion: nuclear barrage from orbit
 const NK = {cd: 60 * 26, range: 820, count: 7, spread: 115, warn: 96, stagger: 11, fall: 34, radius: 84, dmg: 8500};
 let nukes = [];
+Events.on(EventType.ResetEvent, () => { nukes = []; });      // v23.2: nothing of it goes along to the next map
 function nukeThink(u, s){
     if((s.nukeCd -= Time.delta) > 0) return;
     let t = target(u, NK.range);

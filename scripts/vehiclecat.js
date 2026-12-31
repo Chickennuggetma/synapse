@@ -1,15 +1,16 @@
 // v16.1: a build-menu section of its own for vehicles. Category is a Java enum with ten fixed values, so an eleventh is made by hand:
 // an instance allocated without a constructor, given a name and a number, and put into Category.all, which the build menu goes through.
-// If any of it fails (a future game version), the parts simply stay in the Units section.
+// If any of it fails (a phone, a future game version), the parts simply stay in the Units section.
 (function(){
-const F = java.lang.Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe"); let CAT = null;
+let CAT = null;
 try{
-    F.setAccessible(true); let U = F.get(null), C = java.lang.Class.forName("mindustry.type.Category"), EN = java.lang.Class.forName("java.lang.Enum");
+    if(Vars.mobile) throw "not possible on phones, the parts are in the Units section";       // Android has no way to change Category.all
+    const F = java.lang.Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe"); F.setAccessible(true); let U = F.get(null), C = java.lang.Class.forName("mindustry.type.Category"), EN = java.lang.Class.forName("java.lang.Enum");
     let c = U.allocateInstance(C); U.putObject(c, U.objectFieldOffset(EN.getDeclaredField("name")), "vehicles"); U.putInt(c, U.objectFieldOffset(EN.getDeclaredField("ordinal")), Category.all.length);
     let n = Category.all.length, a = java.lang.reflect.Array.newInstance(C, n + 1); for(let i = 0; i < n; i++) a[i] = Category.all[i]; a[n] = c;
     let f = C.getDeclaredField("all"); U.putObject(U.staticFieldBase(f), U.staticFieldOffset(f), a);
     if(Category.all.length == n + 1) CAT = c;
-}catch(e){ Log.warn("[Synapse] vehicle section: " + e); }
+}catch(e){ Log.info("[Synapse] vehicle section: " + e); }
 function fixMenu(){
     try{
         if(Vars.headless || Vars.ui == null || Vars.ui.hudfrag == null) return; let p = Vars.ui.hudfrag.blockfrag, f = p.getClass().getDeclaredField("categoryEmpty"); f.setAccessible(true);

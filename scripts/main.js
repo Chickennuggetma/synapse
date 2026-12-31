@@ -5,6 +5,7 @@
 let PROF = require("profiler");       // v14.2: wraps Events so Dev.prof can time every script handler
 let REQ0 = require;
 require = function(n){ let k = PROF.cur; PROF.cur = n; try{ return REQ0(n); }finally{ PROF.cur = k == "main" ? "main" : k; } };
+require("hd");                         // v23.2: full-size sprites on computers, half-size ones on phones (before everything else)
 require("lazytex");                    // v15.08: big unit sprites load outside the atlas (first, before other ClientLoad handlers)
 require("softedge");                   // v19.1: smooths the outlines the game draws around our sprites
 let brainLib = require("brain");
@@ -979,6 +980,7 @@ require("teamicons");                 // v14.47: team colour in the icons of Syn
 require("supportbuffs");
 require("apache");                    // v14.48: the Apache gunship boss (500-round chaingun, helicopter escorts)
 require("err");
+require("lifeline");                  // v23.2: restarts turrets and takes away shots that the game has stopped updating
 require("autobattle");                // v18.6: nonstop battles in the Unit Arena
 require("calmfloor");                 // v18.7: far out, the floor is one calm color per tile
 require("rotorstall");                // v18.7: tractor beams stall helicopters

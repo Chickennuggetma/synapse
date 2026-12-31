@@ -54,7 +54,7 @@ Events.on(EventType.WorldLoadEvent, () => { CH = {}; if(!Vars.headless) Core.app
 const MUL = new Blending(Gl.dstColor, Gl.srcColor);       // the ground times twice the shade: grey leaves it as it is
 let CH = {}, pix = null, tex = null, sh = null, dead = false; const N = 256, C = 32;
 const dirty = (x, y) => { [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].forEach(q => { delete CH[(x + q[0] >> 5) + "," + (y + q[1] >> 5)]; }); }; T.listen(dirty);
-const FR = ["varying vec2 v_uv;", "uniform sampler2D u_texture; uniform vec4 u_view; uniform vec4 u_opt;",
+const FR = ["#define HIGHP", "varying vec2 v_uv;", "uniform sampler2D u_texture; uniform vec4 u_view; uniform vec4 u_opt;",
     "float hn(vec2 w){ return texture2D(u_texture, (floor(w) + 0.5) / 256.0).r * 5.0 - 2.0; }",
     "float hs(vec2 w){ vec2 q = w - 0.5, f = fract(q); f = f * f * (3.0 - 2.0 * f); vec2 b = floor(q); return mix(mix(hn(b + 0.5), hn(b + vec2(1.5, 0.5)), f.x), mix(hn(b + vec2(0.5, 1.5)), hn(b + 1.5), f.x), f.y); }",
     "float hb(vec2 w){ return (hs(w) * 2.0 + hs(w + vec2(0.7, 0.0)) + hs(w - vec2(0.7, 0.0)) + hs(w + vec2(0.0, 0.7)) + hs(w - vec2(0.0, 0.7))) / 6.0; }",

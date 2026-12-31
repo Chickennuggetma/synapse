@@ -22,6 +22,9 @@ Events.on(EventType.ContentInitEvent, () => {
     }catch(e){ Log.err("[Synapse] crawlers init: " + e); }
 });
 
+// v23.2: a mender that was saved while it was shut down stayed shut down for good
+Events.on(EventType.ResetEvent, () => disabled.clear());
+Events.on(EventType.WorldLoadEvent, () => { disabled.clear(); if(Vars.net.client()) return; Groups.build.each(cons(b => { if(!b.enabled && isMender(b)) b.enabled = true; })); });
 function isMender(bl){ return bl.block instanceof MendProjector || bl.block instanceof RegenProjector; }
 
 function blight(x, y, team){
