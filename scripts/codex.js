@@ -12,6 +12,7 @@
 const FLASH = require("flashwarn");      // v17.3: the what's-new window waits for the flash warning
 const VERSION = "14.0";
 const NEWS = [
+    ["Maps and campaign on phones (23.2.1)", "On Android the mod stopped halfway through loading, so maps and saves showed \"corrupted or invalid map file\" and the campaign crashed. Everything loads now."],
     ["Phones (23.2)", "Synapse is one download for computers and phones now. Phones load half-size sprites, a quarter of the memory, and the pictures of the giant units only when one appears; computers get the full-size sprites as before. On phones the 2000 x 2000 and 3000 x 3000 maps are hidden, because no phone has the memory for them, and maps from 900 x 800 up carry a warning. Vehicle parts are in the Units section there."],
     ["Frozen shots (23.2)", "A turret or shot that stops being updated by the game (seen once: a Fuse frozen in the middle of its shot) is started again or removed within a few seconds."],
     ["Sandbox tools (23.2)", "The damage and healing tools of the unit menu work on buildings too, with a click or over an area."],

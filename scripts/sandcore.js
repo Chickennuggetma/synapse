@@ -16,7 +16,7 @@ Events.on(EventType.ContentInitEvent, () => { Vars.content.blocks().each(cons(b 
 let t = 0;
 Events.run(Trigger.update, () => { if((t += Time.delta) < 20 || !Vars.state.isGame()) return; t = 0; if(sandbox() && !Vars.net.client()) (Vars.headless ? Vars.state.rules.defaultTeam : Vars.player.team()).cores().each(cons(c => { if(c.health < c.maxHealth) c.health = c.maxHealth; })); campaign(); });
 // ---------------------------------------------------------------- sandbox in the campaign: everything unlocked in memory only, nothing is written to your progress
-function field(){ let f = java.lang.Class.forName("mindustry.ctype.UnlockableContent").getDeclaredField("unlocked"); f.setAccessible(true); return f; }
+function field(){ let f = java.lang.Class.forName("mindustry.ctype.UnlockableContent", true, Vars.mods.getClass().getClassLoader()).getDeclaredField("unlocked"); f.setAccessible(true); return f; }
 function openAll(on){
     let f = field(); if(on && locks == null){ locks = []; Vars.content.each(cons(c => { if(c instanceof UnlockableContent && !f.getBoolean(c)){ locks.push(c); f.setBoolean(c, true); } })); }
     else if(!on && locks != null){ locks.forEach(c => f.setBoolean(c, Core.settings.getBool(c.name + "-unlocked", false))); locks = null; } else return; if(!Vars.headless) try{ Vars.ui.hudfrag.blockfrag.rebuild(); }catch(e){} }

@@ -5,7 +5,7 @@
 let CAT = null;
 try{
     if(Vars.mobile) throw "not possible on phones, the parts are in the Units section";       // Android has no way to change Category.all
-    const F = java.lang.Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe"); F.setAccessible(true); let U = F.get(null), C = java.lang.Class.forName("mindustry.type.Category"), EN = java.lang.Class.forName("java.lang.Enum");
+    const F = java.lang.Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe"); F.setAccessible(true); let U = F.get(null), C = java.lang.Class.forName("mindustry.type.Category", true, Vars.mods.getClass().getClassLoader()), EN = java.lang.Class.forName("java.lang.Enum");
     let c = U.allocateInstance(C); U.putObject(c, U.objectFieldOffset(EN.getDeclaredField("name")), "vehicles"); U.putInt(c, U.objectFieldOffset(EN.getDeclaredField("ordinal")), Category.all.length);
     let n = Category.all.length, a = java.lang.reflect.Array.newInstance(C, n + 1); for(let i = 0; i < n; i++) a[i] = Category.all[i]; a[n] = c;
     let f = C.getDeclaredField("all"); U.putObject(U.staticFieldBase(f), U.staticFieldOffset(f), a);

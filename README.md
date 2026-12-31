@@ -41,6 +41,10 @@ The neural brains are saved to `synapse/brain.json` in your Mindustry data folde
 
 # Changelog
 
+## v23.2.1 - maps and campaign on phones
+
+- **Phones.** On Android the mod stopped halfway through loading, so maps and saves showed "corrupted or invalid map file" and the campaign crashed. Everything loads now.
+
 ## v23.2 - one mod for computers and phones, and fixes
 
 - **Phones.** Synapse is one download for computers and phones now. Phones load half-size sprites, a quarter of the memory, and the pictures of the giant units only when one appears; computers get the full-size sprites as before. On phones the 2000 x 2000 and 3000 x 3000 maps are hidden, because no phone has the memory for them, and maps from 900 x 800 up carry a warning. Vehicle parts are in the Units section there.

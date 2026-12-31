@@ -9,7 +9,7 @@ const BOSSES = ["amalgam", "culmination", "warmonger", "harbinger", "worldforge"
 let F = null, TYPES = new ObjectSet();
 Events.on(EventType.ContentInitEvent, () => {
     try{
-        F = java.lang.Class.forName("mindustry.entities.abilities.UnitSpawnAbility").getDeclaredField("timer"); F.setAccessible(true);
+        F = java.lang.Class.forName("mindustry.entities.abilities.UnitSpawnAbility", true, Vars.mods.getClass().getClassLoader()).getDeclaredField("timer"); F.setAccessible(true);
         Vars.content.units().each(cons(t => {
             if(t.minfo == null || t.minfo.mod == null || t.minfo.mod.name != "synapse" || t.name.indexOf("synapse-spar-") == 0) return;     // v18.8: young Spar grow unseen, a flat outline does not go with their bodies
             let n = t.name.replace("synapse-", "");

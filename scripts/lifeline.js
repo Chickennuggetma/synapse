@@ -21,7 +21,7 @@ function shots(){
     bad.forEach(b => { stats.shots++; say("a shot of " + nameOf(b.owner) + " stood still at " + b.time + " of " + b.lifetime + ", in the game: " + b.isAdded()); drop(b); });
 }
 function turrets(){
-    let now = {}; if(field == null){ field = java.lang.Class.forName("mindustry.gen.Building").getDeclaredField("timeScaleDuration"); field.setAccessible(true); }      // counts down in every update of a building
+    let now = {}; if(field == null){ field = java.lang.Class.forName("mindustry.gen.Building", true, Vars.mods.getClass().getClassLoader()).getDeclaredField("timeScaleDuration"); field.setAccessible(true); }      // counts down in every update of a building
     Vars.state.teams.present.each(cons(d => { let l = Vars.indexer.getFlagged(d.team, BlockFlag.turret); for(let i = 0; i < l.size && i < 1500; i++){
         let b = l.get(i), id = b.id; if(b.block.update == false || b.dead || Vars.world.build(b.tile.x, b.tile.y) != b) continue;
         if(b.reloadCounter !== undefined && !isFinite(b.reloadCounter)){ b.reloadCounter = 0; stats.numbers++; say(nameOf(b) + " had lost count of its reload"); }

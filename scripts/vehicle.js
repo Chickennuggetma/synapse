@@ -20,7 +20,7 @@ const TAG = "synapse-vehicles", TS = Packages.mindustry.world.Tiles, PG = Packag
 const DATA = require("vehicle-data"), phys = require("vehphys"), kit = require("kit"), wt = require("turretwall"), cat = require("vehiclecat");
 let V = {}, markers = {}, cores = {}, REG = {}, STATS = {launched: 0, lost: 0, deflect: 0, parked: 0, boom: 0, tipped: 0, rams: 0, punch: 0}, TYPE = null, yard = {}, HIT = {}, KIND = {}, KEYS = {}, CTL = {};
 const v1 = new Vec2(), v2 = new Vec2(), M4 = new Mat();
-const fld = (c, n) => { let f = java.lang.Class.forName("mindustry.world." + c).getDeclaredField(n); f.setAccessible(true); return f; }, TB = fld("Tile", "block"), TF = fld("Tile", "floor"), TO = fld("Tile", "overlay");
+const fld = (c, n) => { let f = java.lang.Class.forName("mindustry.world." + c, true, Vars.mods.getClass().getClassLoader()).getDeclaredField(n); f.setAccessible(true); return f; }, TB = fld("Tile", "block"), TF = fld("Tile", "floor"), TO = fld("Tile", "overlay");
 const kindOf = b => { let k = KIND[b.id]; if(k === undefined){ let d = DATA[String(b.name).replace("synapse-vehicle-", "")]; k = KIND[b.id] = d === undefined ? null : d[0]; } return k; };      // (ids are only final once content is loaded)
 
 // ---------------------------------------------------------------- the parts
@@ -173,7 +173,7 @@ function unseat(s, b){ within(s, () => { cells(b, (x, y) => { let t = s.G.get(x,
 function wire(s){ let g = new PG(); s.P.forEach(p => { if(p.b.power != null){ p.b.power.init = false; g.add(p.b); } }); g.checkAdd(); s.g = g; }
 function links(b, c){ // connections kept as offsets, like a schematic: they survive the move onto the grid and back
     if(c == null) return; if(b.link !== undefined && !(b instanceof Packages.mindustry.world.blocks.distribution.StackConveyor.StackConveyorBuild)){ try{ b.link = -1; }catch(e){} } if(b.power != null) b.power.links.clear(); if(b.incoming !== undefined) try{ b.incoming.clear(); }catch(e){} try{ b.configured(null, c); }catch(e){ Log.warn("[Synapse] vehicle link " + b.block.name + ": " + e); } }
-const PT = java.lang.Class.forName("arc.math.geom.Point2"), PTS = java.lang.Class.forName("[Larc.math.geom.Point2;"), LINKS = {};
+const PT = java.lang.Class.forName("arc.math.geom.Point2", true, Vars.mods.getClass().getClassLoader()), PTS = java.lang.Class.forName("[Larc.math.geom.Point2;", true, Vars.mods.getClass().getClassLoader()), LINKS = {};
 const holdsLinks = bl => { let k = LINKS[bl.id]; if(k === undefined) k = LINKS[bl.id] = bl instanceof LogicBlock || bl.configurations.containsKey(PT) || bl.configurations.containsKey(PTS); return k; };       // blocks whose settings point at other places
 function linkOf(b){ if(!holdsLinks(b.block)) return null; try{ return b.config(); }catch(e){ return null; } }
 let tags = null;

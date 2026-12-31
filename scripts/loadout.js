@@ -32,7 +32,7 @@ Events.on(EventType.ClientLoadEvent, () => {
 });
 // v15.08: every core gets a default loadout (the core alone), so all cores can be picked when launching
 function defaults(S){
-    let made = 0, f = java.lang.Class.forName("mindustry.game.Schematics").getDeclaredField("defaultLoadouts");
+    let made = 0, f = java.lang.Class.forName("mindustry.game.Schematics", true, Vars.mods.getClass().getClassLoader()).getDeclaredField("defaultLoadouts");
     f.setAccessible(true);
     let dl = f.get(S);
     Vars.content.blocks().each(cons(b => {

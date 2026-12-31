@@ -24,7 +24,7 @@ Events.run(Trigger.draw, () => {
 let BF = null; const bf = (n, v) => { let f = BF[n]; return v === undefined ? f.get(Core.batch) : f.set(Core.batch, v); };
 function shrink(u, f){
     let s = SC[u.id], q0 = -1, v0 = 0;
-    try{ if(BF == null){ BF = {}; let c = java.lang.Class.forName("arc.graphics.g2d.SpriteBatch"); ["requestVerts", "requestVertOffset", "requests", "numRequests"].forEach(n => { let x = c.getDeclaredField(n); x.setAccessible(true); BF[n] = x; }); BF.run = java.lang.Class.forName("arc.graphics.g2d.SpriteBatch$DrawRequest").getDeclaredField("run"); BF.run.setAccessible(true); }
+    try{ if(BF == null){ BF = {}; let c = java.lang.Class.forName("arc.graphics.g2d.SpriteBatch", true, Vars.mods.getClass().getClassLoader()); ["requestVerts", "requestVertOffset", "requests", "numRequests"].forEach(n => { let x = c.getDeclaredField(n); x.setAccessible(true); BF[n] = x; }); BF.run = java.lang.Class.forName("arc.graphics.g2d.SpriteBatch$DrawRequest", true, Vars.mods.getClass().getClassLoader()).getDeclaredField("run"); BF.run.setAccessible(true); }
         q0 = Number(bf("numRequests")); v0 = Number(bf("requestVertOffset")); }catch(e){ once("shrink", e); }
     let x = u.x, y = u.y; f(u); if(q0 < 0) return;
     try{ let V = bf("requestVerts"), v1 = Number(bf("requestVertOffset")), q1 = Number(bf("numRequests")), R = Math.pow(u.hitSize * 2.5 + 10, 2);
@@ -38,7 +38,7 @@ let mine = [], baked = [], left = -1, age = 0; Events.on(EventType.WorldLoadEven
 const line = b => b instanceof Conveyor || b instanceof Conduit || b instanceof Duct || b instanceof StackConveyor;
 Events.run(Trigger.drawOver, () => {
     if(Vars.headless || !T.any()) return;
-    try{ if(tv == null){ let f = java.lang.Class.forName("mindustry.graphics.BlockRenderer").getDeclaredField("tileview"); f.setAccessible(true); br = f; } tv = br.get(Vars.renderer.blocks);
+    try{ if(tv == null){ let f = java.lang.Class.forName("mindustry.graphics.BlockRenderer", true, Vars.mods.getClass().getClassLoader()).getDeclaredField("tileview"); f.setAccessible(true); br = f; } tv = br.get(Vars.renderer.blocks);
         // the engine keeps this list until the camera moves or something changes: look through it again only when it is a new one
         if(tv.size != left || ++age > 20){ let fresh = []; for(let i = tv.size - 1; i >= 0; i--){ let b = tv.get(i).build; if(b == null || size(T.lap(b.tile, true)) == 1) continue; tv.remove(i); fresh.push(b); } if(fresh.length > 0) mine = fresh; left = tv.size; age = 0; }
         for(let i = mine.length - 1; i >= 0; i--){ let b = mine[i], s; if(!b.isAdded() || (s = size(T.lap(b.tile, true))) == 1){ mine.splice(i, 1); left = -1; continue; } one(b, s); }
@@ -47,7 +47,7 @@ Events.run(Trigger.drawOver, () => {
 function one(b, s){ let bl = b.block, me = Vars.player.team(), see = !b.inFogTo(me); if(!see && !b.wasVisible) return; stats.blocks++; if(see){ b.visibleFlags |= 1 << me.id; b.wasVisible = true; } let ln = line(bl);
     Draw.draw(Layer.block + 0.001, run(() => { scaled(b.x, b.y, ln ? 1 : s, s, ln ? b.rotation * 90 : 0, () => { if(bl.drawCached) b.drawCached(); b.draw(); if(b.damaged()) b.drawCracks(); if(b.team != me && bl.drawTeamOverlay) b.drawTeam(); }); })); }
 // walls and a few others are kept in a baked picture: leave the ones in holes out of it
-function unbake(b){ if(!b.block.drawCached || size(T.lap(b.tile, true)) == 1) return; try{ if(tree == null){ tree = java.lang.Class.forName("mindustry.graphics.BlockRenderer").getDeclaredField("blockCachedTree"); tree.setAccessible(true); } tree.get(Vars.renderer.blocks).remove(b.tile); b.recache(); if(baked.indexOf(b) < 0) baked.push(b); }catch(e){ once("bake", e); } }
+function unbake(b){ if(!b.block.drawCached || size(T.lap(b.tile, true)) == 1) return; try{ if(tree == null){ tree = java.lang.Class.forName("mindustry.graphics.BlockRenderer", true, Vars.mods.getClass().getClassLoader()).getDeclaredField("blockCachedTree"); tree.setAccessible(true); } tree.get(Vars.renderer.blocks).remove(b.tile); b.recache(); if(baked.indexOf(b) < 0) baked.push(b); }catch(e){ once("bake", e); } }
 Events.on(EventType.TileChangeEvent, e => { dirty(e.tile.x, e.tile.y); if(!Vars.headless && T.any() && e.tile.build != null) unbake(e.tile.build); });
 Events.on(EventType.WorldLoadEvent, () => { CH = {}; if(!Vars.headless) Core.app.post(run(() => { if(T.any()) Vars.world.tiles.eachTile(cons(t => { if(t.build != null && t.build.tile == t) unbake(t.build); })); })); });
 // ---------------------------------------------------------------- cliffs and slopes, painted on the floor

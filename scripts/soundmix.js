@@ -12,7 +12,7 @@ function tune(s, big){
     try{
         s.setMaxConcurrent(big ? LIMIT_BIG : LIMIT_GUN);
         s.setMinConcurrentInterrupt(INTERRUPT);
-        if(minField == null){ minField = java.lang.Class.forName("arc.audio.Sound").getDeclaredField("minInterval"); minField.setAccessible(true); }
+        if(minField == null){ minField = java.lang.Class.forName("arc.audio.Sound", true, Vars.mods.getClass().getClassLoader()).getDeclaredField("minInterval"); minField.setAccessible(true); }
         if(minField.getLong(s) < MIN_MS) minField.setLong(s, MIN_MS);
     }catch(e){}
 }

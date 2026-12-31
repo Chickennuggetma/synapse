@@ -9,7 +9,7 @@ Vars.maxSchematicSize = MAXS;
 
 let field = null, done = new java.util.HashSet();
 function previews(){
-    if(field == null){ field = java.lang.Class.forName("mindustry.game.Schematics").getDeclaredField("previews"); field.setAccessible(true); }   // v15.05: Vars.schematics is a subclass (loadout.js)
+    if(field == null){ field = java.lang.Class.forName("mindustry.game.Schematics", true, Vars.mods.getClass().getClassLoader()).getDeclaredField("previews"); field.setAccessible(true); }   // v15.05: Vars.schematics is a subclass (loadout.js)
     return field.get(Vars.schematics);
 }
 function lightPreview(s){
