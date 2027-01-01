@@ -1,3 +1,4 @@
+const $Vars = Vars, $Layer = Layer, $Log = Log, $Time = Time;
 let vis = require("vis");
 // v5.0: Nyxarach's wheels. Three great rings covered in eyes circle the fortress, each tumbling in its own plane
 // (the half facing away is drawn under the body, the half facing the viewer over it). Each ring hangs on its own
@@ -21,30 +22,12 @@ function state(u){
     return s;
 }
 
-Events.on(EventType.ContentInitEvent, () => { N = Vars.content.unit("synapse-nyxarach"); });
+Events.on(EventType.ContentInitEvent, () => { N = $Vars.content.unit("synapse-nyxarach"); });
 
 // physics in update so the lag is the same at any frame rate
 Events.run(Trigger.update, () => {
-    if(N == null || !Vars.state.isPlaying()) return;
-    try{
-        vis.ofType(N, u => {
-            if(u.type != N || u.dead) return;
-            let s = state(u);
-            s.boost = Mathf.lerpDelta(s.boost, u.isShooting ? 1 : 0, 0.02);
-            s.t += Time.delta * (1 + s.boost * 2);
-            for(let i = 0; i < 3; i++){
-                let r = s.rings[i], c = RINGS[i];
-                r.vx += (u.x - r.x) * c.k * Time.delta; r.vy += (u.y - r.y) * c.k * Time.delta;
-                let dm = Math.pow(c.damp, Time.delta);
-                r.vx *= dm; r.vy *= dm;
-                r.x += r.vx * Time.delta; r.y += r.vy * Time.delta;
-                // never let a ring drift off entirely (teleports, very fast moves)
-                let dx = r.x - u.x, dy = r.y - u.y, d = Math.sqrt(dx * dx + dy * dy), max = u.hitSize * 0.5;
-                if(d > max){ r.x = u.x + dx / d * max; r.y = u.y + dy / d * max; }
-            }
-        });
-        for(let id in st){ let s = st[id]; if(s.u == null || s.u.dead || !s.u.isAdded()) delete st[id]; }
-    }catch(err){ Log.err("[Synapse] ophanim: " + err); }
+    if(N == null || !$Vars.state.isPlaying()) return;
+    $t1();
 });
 
 // v5.1: the wheels are real geometry drawn by solid.js (no sprites): lit metal hoops with plate seams, gear teeth,
@@ -65,24 +48,48 @@ function drawRings(u, s, z){
         let specs = i == 2 ? [SPECS[2], SPECS[3], {r: 108, w: 2, t: 3, seg: 90, plate: 0}, {r: 94, w: 2, t: 3, seg: 90, plate: 0}] : [SPECS[i]];
         for(let k = 0; k < specs.length; k++){
             if(i == 2 && k == 0) continue;
-            solid.ring(p.x, p.y, z, specs[k], o, spin, {shadowLayer: Layer.groundUnit - 1, elevation: 14 + i * 3});
+            solid.ring(p.x, p.y, z, specs[k], o, spin, {shadowLayer: $Layer.groundUnit - 1, elevation: 14 + i * 3});
         }
     }
 }
 
 Events.run(Trigger.draw, () => {
-    if(N == null || Vars.headless) return;
-    try{
-        vis.ofType(N, u => {
-            if(u.type != N || u.dead || !u.isValid() || u.inFogTo(Vars.player.team())) return;
-            let s = state(u);
-            let z = u.elevation > 0.5 ? (N.lowAltitude ? Layer.flyingUnitLow : Layer.flyingUnit) : N.groundLayer;
-            drawRings(u, s, z);
-            if(!logged){ logged = true; Log.info("[Synapse] ophanim: drawing Nyxarach's rings (solid geometry) at layer " + z); }
-            Drawf.light(u.x, u.y, u.hitSize * 2, SAP, 0.35 + 0.2 * s.boost);
-        });
-        Draw.reset();
-    }catch(err){ Log.err("[Synapse] ophanim draw: " + err); }
+    if(N == null || $Vars.headless) return;
+    $t2();
 });
 
 module.exports = {};
+function $t1(){ try{ $b1(); }catch(err){ $Log.err("[Synapse] ophanim: " + err); } }
+function $b1(){
+        vis.ofType(N, $f3);
+        for(let id in st){ let s = st[id]; if(s.u == null || s.u.dead || !s.u.isAdded()) delete st[id]; }
+    }
+function $t2(){ try{ $b2(); }catch(err){ $Log.err("[Synapse] ophanim draw: " + err); } }
+function $b2(){
+        vis.ofType(N, $f4);
+        Draw.reset();
+    }
+function $f3(u){
+            if(u.type != N || u.dead) return;
+            let s = state(u);
+            s.boost = Mathf.lerpDelta(s.boost, u.isShooting ? 1 : 0, 0.02);
+            s.t += $Time.delta * (1 + s.boost * 2);
+            for(let i = 0; i < 3; i++){
+                let r = s.rings[i], c = RINGS[i];
+                r.vx += (u.x - r.x) * c.k * $Time.delta; r.vy += (u.y - r.y) * c.k * $Time.delta;
+                let dm = Math.pow(c.damp, $Time.delta);
+                r.vx *= dm; r.vy *= dm;
+                r.x += r.vx * $Time.delta; r.y += r.vy * $Time.delta;
+                // never let a ring drift off entirely (teleports, very fast moves)
+                let dx = r.x - u.x, dy = r.y - u.y, d = Math.sqrt(dx * dx + dy * dy), max = u.hitSize * 0.5;
+                if(d > max){ r.x = u.x + dx / d * max; r.y = u.y + dy / d * max; }
+            }
+        }
+function $f4(u){
+            if(u.type != N || u.dead || !u.isValid() || u.inFogTo($Vars.player.team())) return;
+            let s = state(u);
+            let z = u.elevation > 0.5 ? (N.lowAltitude ? $Layer.flyingUnitLow : $Layer.flyingUnit) : N.groundLayer;
+            drawRings(u, s, z);
+            if(!logged){ logged = true; $Log.info("[Synapse] ophanim: drawing Nyxarach's rings (solid geometry) at layer " + z); }
+            Drawf.light(u.x, u.y, u.hitSize * 2, SAP, 0.35 + 0.2 * s.boost);
+        }

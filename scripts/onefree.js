@@ -5,10 +5,18 @@
 const seen = new ObjectSet(); let list = null, stats = {twice: 0, alive: 0, who: {}}; const again = boolf(o => { if(!o.isAdded()) return false; stats.alive++; return true; });
 function check(){
     if(list == null || list.size == 0) return; list.removeAll(again); if(list.size < 2) return; seen.clear(4096); seen.addAll(list); if(seen.size == list.size) return;
-    stats.twice += list.size - seen.size; if(module.exports.watch){ let s = new ObjectSet(); list.each(cons(o => { if(!s.add(o) && o.type != null){ let n = o.type.getClass().getSimpleName() + " dmg " + o.damage + " of " + (o.owner && o.owner.type ? o.owner.type.name : o.owner); stats.who[n] = (stats.who[n] || 0) + 1; } })); }
-    list.clear(); seen.each(cons(o => { list.add(o); })); seen.clear();
+    stats.twice += list.size - seen.size; if(module.exports.watch){ let s = new ObjectSet(); list.each(cons($c3(s))); }
+    list.clear(); seen.each(cons($f4)); seen.clear();
 }
-Events.on(EventType.ClientLoadEvent, () => Core.app.post(run(() => { try{
-    list = Reflect.get(Packages.mindustry.gen.Groups, "freeQueue"); Events.run(Trigger.beforeGameUpdate, () => { try{ check(); }catch(e){ list = null; Log.err("[Synapse] onefree: " + e); } });
-}catch(e){ Log.err("[Synapse] onefree: " + e); } })));
+Events.on(EventType.ClientLoadEvent, () => Core.app.post(run($f5)));
 module.exports = {stats: stats, watch: false, check: check, ready: () => list != null};
+function $t1(){ try{ $b1(); }catch(e){ Log.err("[Synapse] onefree: " + e); } }
+function $b1(){
+    list = Reflect.get(Packages.mindustry.gen.Groups, "freeQueue"); Events.run(Trigger.beforeGameUpdate, $f6);
+}
+function $t2(){ try{ $b2(); }catch(e){ list = null; Log.err("[Synapse] onefree: " + e); } }
+function $b2(){ check(); }
+function $c3(s){ return o => { if(!s.add(o) && o.type != null){ let n = o.type.getClass().getSimpleName() + " dmg " + o.damage + " of " + (o.owner && o.owner.type ? o.owner.type.name : o.owner); stats.who[n] = (stats.who[n] || 0) + 1; } }; }
+function $f4(o){ list.add(o); }
+function $f5(){ $t1(); }
+function $f6(){ $t2(); }

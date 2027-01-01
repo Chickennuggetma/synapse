@@ -3,17 +3,18 @@
 // they can be built anywhere (not over another core, except a Kernel over a Spark) and deconstructed again.
 // The blocks are created here, before the json is parsed; content/blocks/core-spark.hjson / core-kernel.hjson (no "type")
 // fill in their stats. Sprites and units: tools/gen_v136.py.
+const $Vars = Vars;
 (function(){
 let tmp = new Seq();
 function make(name){
     let blk = extend(CoreBlock, name, {
         canPlaceOn(tile, team, rotation){
             if(tile == null) return false;
-            if(Vars.state.isEditor()) return true;
+            if($Vars.state.isEditor()) return true;
             if(tile.block() instanceof CoreBlock){                       // upgrading a smaller core: vanilla rule (pays up front)
                 let core = team.core();
                 if(core == null) return false;
-                if(!Vars.state.rules.infiniteResources && !core.items.has(this.requirements, Vars.state.rules.buildCostMultiplier)) return false;
+                if(!$Vars.state.rules.infiniteResources && !core.items.has(this.requirements, $Vars.state.rules.buildCostMultiplier)) return false;
                 return this.size > tile.block().size;
             }
             let ok = true;
@@ -23,9 +24,11 @@ function make(name){
         canBreak(tile){ return true; }
     });
     blk.buildVisibility = BuildVisibility.shown;
-    try{ blk.requiresCoreZone = false; }catch(e){}
+    $t1(blk);
     return blk;
 }
 let spark = make("core-spark"), kernel = make("core-kernel");
 module.exports = {spark: spark, kernel: kernel};
+function $t1(blk){ try{ $b1(blk); }catch(e){} }
+function $b1(blk){ blk.requiresCoreZone = false; }
 })();

@@ -1,4 +1,5 @@
 // Synapse — actor-critic "brain" shared by every enemy unit of one movement domain.
+const $Math = Math;
 let nn = require("nn");
 
 // v6.5: goal actions (choose a target or a place to go) and, for worker Spar, build actions
@@ -50,6 +51,7 @@ function Brain(domain){
     }
     this.net = grow(this.net);
     this.resetStats();
+    this.job = {samples: 0, updates: 0, avg: 0, on: false};       // v23.6: what the second thread counts (learnq.js)
     this.rewardSq = 1.0;      // running E[r^2] for reward normalisation
     this.dirty = false;
 }
@@ -76,7 +78,7 @@ function masked(p, m){
 Brain.prototype.act = function(x, temp, greedy, m){
     let acts = this.net.forward(x);
     let out = acts[acts.length - 1];
-    let p = masked(nn.softmax(out, NA, Math.max(0.05, temp)), m);
+    let p = masked(nn.softmax(out, NA, $Math.max(0.05, temp)), m);
     let a = greedy ? nn.argmax(p) : nn.sample(p);
     this.stats.decisions++;
     this.stats.actionCounts[a]++;
@@ -94,17 +96,18 @@ Brain.prototype.value = function(x){
  */
 Brain.prototype.learn = function(traj, bootstrap){
     if(traj.length === 0) return;
+    let J = this.job; if(!J.on){ J.on = true; J.avg = this.stats.rewardAvg; }
     // reward normalisation
     for(let i = 0; i < traj.length; i++){
         let r = traj[i].r;
         this.rewardSq = this.rewardSq * 0.999 + 0.001 * r * r;
-        this.stats.rewardAvg = this.stats.rewardAvg * 0.999 + 0.001 * r;
+        J.avg = J.avg * 0.999 + 0.001 * r;
     }
-    let scale = 1.0 / Math.max(0.05, Math.sqrt(this.rewardSq));
+    let scale = 1.0 / $Math.max(0.05, $Math.sqrt(this.rewardSq));
     let G = bootstrap;
     let returns = new Array(traj.length);
     for(let t = traj.length - 1; t >= 0; t--){
-        G = Math.max(-10, Math.min(10, traj[t].r * scale)) + GAMMA * G;
+        G = $Math.max(-10, $Math.min(10, traj[t].r * scale)) + GAMMA * G;
         returns[t] = G;
     }
     for(let t = 0; t < traj.length; t++){
@@ -114,24 +117,29 @@ Brain.prototype.learn = function(traj, bootstrap){
         let p = masked(nn.softmax(out, NA, 1.0), m);
         let V = out[NA];
         let adv = returns[t] - V;
-        adv = Math.max(-5, Math.min(5, adv));
+        adv = $Math.max(-5, $Math.min(5, adv));
         let H = 0;
-        for(let i = 0; i < NA; i++) if(p[i] > 1e-9) H -= p[i] * Math.log(p[i]);
+        for(let i = 0; i < NA; i++) if(p[i] > 1e-9) H -= p[i] * $Math.log(p[i]);
         let d = new Array(NA + 1);
         for(let i = 0; i < NA; i++){
-            let logp = Math.log(Math.max(1e-9, p[i]));
+            let logp = $Math.log($Math.max(1e-9, p[i]));
             // policy gradient (minimising -logpi * A) + entropy bonus (minimising -beta*H)
             d[i] = (m != null && !m[i]) ? 0 : (p[i] - (i === traj[t].a ? 1 : 0)) * adv + ENTROPY * p[i] * (logp + H);
         }
         d[NA] = VALUE_COEF * (V - returns[t]);
         this.net.backward(acts, d);
-        this.stats.samples++;
+        J.samples++;
     }
     if(this.net.gradCount >= BATCH){
         this.net.step(LR, CLIP);
-        this.stats.updates++;
-        this.dirty = true;
+        J.updates++;
     }
+};
+
+/** on the game's thread, after a learning job: its counts go into the statistics */
+Brain.prototype.settle = function(){
+    let J = this.job, s = this.stats; if(!J.on) return;
+    s.samples += J.samples; s.updates += J.updates; s.rewardAvg = J.avg; if(J.updates > 0) this.dirty = true; J.samples = J.updates = 0; J.on = false;
 };
 
 Brain.prototype.toJSON = function(){
@@ -161,11 +169,11 @@ Brain.fromJSON = function(o, domain){
 const EXTRA = 2, FEELS = [DREAD, CANT, HARM];
 function grow(net){
     for(;;){
-        let z = net.sizes; if(z.length != 4 || z[0] != NIN) return net; let g = (z[1] - HIDDEN[0]) / EXTRA; if(g != Math.floor(g) || g < 0 || g >= FEELS.length || z[2] != HIDDEN[1] + g * EXTRA) return net;
-        let H1 = z[1] + EXTRA, H2 = z[2] + EXTRA, SI = FEELS[g], wide = (W, i0, o0, i1, o1) => { let r = nn.zeros(i1 * o1); for(let o = 0; o < o0; o++) for(let i = 0; i < i0; i++) r[o * i1 + i] = W[o * i0 + i]; return r; };
+        let z = net.sizes; if(z.length != 4 || z[0] != NIN) return net; let g = (z[1] - HIDDEN[0]) / EXTRA; if(g != $Math.floor(g) || g < 0 || g >= FEELS.length || z[2] != HIDDEN[1] + g * EXTRA) return net;
+        let H1 = z[1] + EXTRA, H2 = z[2] + EXTRA, SI = FEELS[g], wide = $f1;
         let a = wide(net.W[0], z[0], z[1], z[0], H1), c = wide(net.W[1], z[1], z[2], H1, H2), d = wide(net.W[2], z[2], z[3], H2, z[3]);
         for(let k = 0; k < EXTRA; k++){ a[(z[1] + k) * z[0] + SI] = k == 0 ? 1.2 : 4; c[(z[2] + k) * H1 + z[1] + k] = 1.5; }
-        let pad = (v, n) => v.concat(nn.zeros(n)), n = nn.MLP.fromJSON({sizes: [z[0], H1, H2, z[3]], W: [a, c, d], b: [pad(net.b[0], EXTRA), pad(net.b[1], EXTRA), net.b[2].slice()]});
+        let pad = $f2, n = nn.MLP.fromJSON({sizes: [z[0], H1, H2, z[3]], W: [a, c, d], b: [pad(net.b[0], EXTRA), pad(net.b[1], EXTRA), net.b[2].slice()]});
         if(!n) return net; net = n;
     }
 }
@@ -212,3 +220,5 @@ function widen(o){
 }
 
 module.exports = {Brain: Brain, ACTIONS: ACTIONS, A: A, NA: NA, NIN: NIN, NSENSE: NSENSE, DREAD: DREAD, SHIELD: SHIELD, HIGH: HIGH, widen: widen, EXTRA: EXTRA, outlet: outlet, STEEP: STEEP, CANT: CANT, TILT: TILT, ABOVE: ABOVE, OUTSIDE: OUTSIDE, FOURTH: FOURTH, FAR: FAR, HARM: HARM};
+function $f1(W, i0, o0, i1, o1){ let r = nn.zeros(i1 * o1); for(let o = 0; o < o0; o++) for(let i = 0; i < i0; i++) r[o * i1 + i] = W[o * i0 + i]; return r; }
+function $f2(v, n){ return (v.concat(nn.zeros(n))); }

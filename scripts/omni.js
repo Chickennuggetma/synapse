@@ -6,6 +6,7 @@
 //    Block, five pressed into one by the Multimetal Packer (v23.0, user).
 // The factories simply accept the item (itemFilter); every STEP ticks one loop turns it into the missing inputs. What is
 // left of a piece stays in the building's bank. No per-building script code runs for factories that hold none.
+const $Math = Math, $Vars = Vars, $Log = Log;
 (function(){
 const VALUE = 7.5, MULTI = 8.5, LIQ = 0.02, STEP = 10;
 const C = Packages.mindustry.world.consumers, P = Packages.mindustry.world.blocks.production, U = Packages.mindustry.world.blocks.units;
@@ -15,8 +16,8 @@ const BANK = {}, MB = {};                                     // building id -> 
 const holds = (b, i) => b.items != null && b.items.get(i) > 0;
 
 // v23.0: some warp gate recipes ask for OmniMetal itself: that much is kept back for the unit and never turned into other things
-function kept(b, i){ if(!(b.block instanceof U.UnitFactory) || b.currentPlan < 0) return 0; let r = b.block.plans.get(b.currentPlan).requirements; for(let k = 0; k < r.length; k++) if(r[k].item == i) return Math.round(r[k].amount * Vars.state.rules.unitCost(b.team)); return 0; }
-const spare = (b, i) => Math.max(0, b.items.get(i) - kept(b, i));
+function kept(b, i){ if(!(b.block instanceof U.UnitFactory) || b.currentPlan < 0) return 0; let r = b.block.plans.get(b.currentPlan).requirements; for(let k = 0; k < r.length; k++) if(r[k].item == i) return $Math.round(r[k].amount * $Vars.state.rules.unitCost(b.team)); return 0; }
+const spare = (b, i) => $Math.max(0, b.items.get(i) - kept(b, i));
 function draw(b, item, bank, value, cost){                    // pays cost points from the bank / the stored item; false if it cannot
     let have = bank[b.id] || 0;
     if(have + spare(b, item) * value < cost - 0.001) return false;
@@ -26,20 +27,20 @@ function draw(b, item, bank, value, cost){                    // pays cost point
 }
 function items(b, list, item, bank, value, allow, mult){
     for(let i = 0; i < list.length; i++){
-        let it = list[i].item, need = Math.max(1, Math.round(list[i].amount * mult));
+        let it = list[i].item, need = $Math.max(1, $Math.round(list[i].amount * mult));
         if(allow != null && !allow(it)) continue;
         let miss = need - b.items.get(it);
         if(miss <= 0 || it == item) continue;
         if(!draw(b, item, bank, value, miss * it.cost)){      // not enough for all of it: turn what there is into part of it
-            let n = Math.floor(((bank[b.id] || 0) + spare(b, item) * value) / Math.max(0.01, it.cost));
-            if(n > 0 && draw(b, item, bank, value, n * it.cost)) b.items.add(it, Math.min(n, miss));
+            let n = $Math.floor(((bank[b.id] || 0) + spare(b, item) * value) / $Math.max(0.01, it.cost));
+            if(n > 0 && draw(b, item, bank, value, n * it.cost)) b.items.add(it, $Math.min(n, miss));
             return;
         }
         b.items.add(it, miss);
     }
 }
 function liquid(b, l, amount, w){
-    let cap = b.block.liquidCapacity, goal = Math.min(cap * 0.95, amount * STEP * 6), miss = goal - b.liquids.get(l);
+    let cap = b.block.liquidCapacity, goal = $Math.min(cap * 0.95, amount * STEP * 6), miss = goal - b.liquids.get(l);
     if(miss < goal * 0.4) return;
     if(draw(b, w.i, w.b, w.v, miss * LIQ)) b.liquids.add(l, miss);
 }
@@ -49,18 +50,29 @@ function feed(b, o){
 }
 function give(b, o, w){
     if(o.kind == "unit"){
-        if(b.currentPlan >= 0){ let p = b.block.plans.get(b.currentPlan); items(b, p.requirements, w.i, w.b, w.v, null, Vars.state.rules.unitCost(b.team)); }
+        if(b.currentPlan >= 0){ let p = b.block.plans.get(b.currentPlan); items(b, p.requirements, w.i, w.b, w.v, null, $Vars.state.rules.unitCost(b.team)); }
         return;
     }
-    let k = o.kind == "recon" ? Vars.state.rules.unitCost(b.team) : 1;
-    o.items.forEach(l => items(b, l, w.i, w.b, w.v, null, k));
-    if(b.liquids != null) o.liquids.forEach(l => liquid(b, l[0], l[1], w));
+    let k = o.kind == "recon" ? $Vars.state.rules.unitCost(b.team) : 1;
+    o.items.forEach($c4(b, w, k));
+    if(b.liquids != null) o.liquids.forEach($c5(b, w));
 }
 
 Events.on(EventType.ContentInitEvent, () => {
-    omni = Vars.content.item("synapse-omnimetal"); multi = Vars.content.item("synapse-multimetal-block");
+    omni = $Vars.content.item("synapse-omnimetal"); multi = $Vars.content.item("synapse-multimetal-block");
     if(omni == null) return;
-    Vars.content.blocks().each(cons(b => { try{
+    $Vars.content.blocks().each(cons($f6));
+    $Log.info("[Synapse] OmniMetal feeds " + FACT.length + " factories");
+});
+Events.on(EventType.WorldLoadEvent, () => { for(let k in BANK) delete BANK[k]; for(let k in MB) delete MB[k]; });
+Events.run(Trigger.update, () => {
+    if(omni == null || !$Vars.state.isPlaying() || $Vars.net.client() || (tick += Time.delta) < STEP) return;
+    tick = 0;
+    $t2();
+});
+module.exports = {VALUE: VALUE, fact: FACT};
+function $t1(b){ try{ return $b1(b); }catch(e){ $Log.err("[Synapse] omnimetal " + b.name + ": " + e); } }
+function $b1(b){
         let kind = b instanceof P.GenericCrafter ? "craft" : b instanceof P.Separator ? "sep" : b instanceof U.UnitFactory ? "unit" : b instanceof U.Reconstructor ? "recon" : null;
         if(kind == null || /omni-forge$/.test(b.name) || b.name == "synapse-scrap-crusher" || b.buildVisibility == BuildVisibility.hidden) return;
         let o = {b: b, kind: kind, items: [], liquids: [], multi: multi != null && !BIG.test(String(b.name)) && !/multimetal-/.test(String(b.name))};
@@ -75,26 +87,27 @@ Events.on(EventType.ContentInitEvent, () => {
         b.hasItems = true; b.acceptsItems = true;
         b.itemFilter[omni.id] = true;
         if(o.multi) b.itemFilter[multi.id] = true;
-        if(kind == "unit" || kind == "recon"){ try{ b.capacities[omni.id] = Math.max(20, b.capacities[omni.id] + 20); if(o.multi) b.capacities[multi.id] = 10; }catch(e){} }
+        if(kind == "unit" || kind == "recon"){ $t3(b, o); }
         // a Separator counts every stored item against its output space: let only a few in (Synapse centrifuges: duranium.js)
         if(kind == "sep" && String(b.buildType.get().getClass().getName()).indexOf("adapter") < 0)
-            b.buildType = prov(() => extend(P.Separator.SeparatorBuild, b, {acceptItem(s, i){ return i == omni || o.multi && i == multi ? this.items.get(i) < 4 : this.super$acceptItem(s, i); }}));
+            b.buildType = prov($c7(b, o));
         if(kind == "unit" && String(b.buildType.get().getClass().getName()).indexOf("adapter") < 0)
-            b.buildType = prov(() => extend(U.UnitFactory.UnitFactoryBuild, b, {acceptItem(s, i){ return i == omni || o.multi && i == multi ? this.currentPlan >= 0 && this.items.get(i) < 20 + kept(this, i) : this.super$acceptItem(s, i); }}));
+            b.buildType = prov($c8(b, o));
         FACT.push(o);
-    }catch(e){ Log.err("[Synapse] omnimetal " + b.name + ": " + e); } }));
-    Log.info("[Synapse] OmniMetal feeds " + FACT.length + " factories");
-});
-Events.on(EventType.WorldLoadEvent, () => { for(let k in BANK) delete BANK[k]; for(let k in MB) delete MB[k]; });
-Events.run(Trigger.update, () => {
-    if(omni == null || !Vars.state.isPlaying() || Vars.net.client() || (tick += Time.delta) < STEP) return;
-    tick = 0;
-    try{
-        Vars.state.teams.present.each(cons(d => { for(let k = 0; k < FACT.length; k++){
+    }
+function $t2(){ try{ $b2(); }catch(e){ if(!warned){ warned = true; $Log.err("[Synapse] omnimetal: " + e); } } }
+function $b2(){
+        $Vars.state.teams.present.each(cons($f9));
+    }
+function $t3(b, o){ try{ $b3(b, o); }catch(e){} }
+function $b3(b, o){ b.capacities[omni.id] = $Math.max(20, b.capacities[omni.id] + 20); if(o.multi) b.capacities[multi.id] = 10; }
+function $c4(b, w, k){ return l => items(b, l, w.i, w.b, w.v, null, k); }
+function $c5(b, w){ return l => liquid(b, l[0], l[1], w); }
+function $f6(b){ return $t1(b); }
+function $c7(b, o){ return () => extend(P.Separator.SeparatorBuild, b, {acceptItem(s, i){ return i == omni || o.multi && i == multi ? this.items.get(i) < 4 : this.super$acceptItem(s, i); }}); }
+function $c8(b, o){ return () => extend(U.UnitFactory.UnitFactoryBuild, b, {acceptItem(s, i){ return i == omni || o.multi && i == multi ? this.currentPlan >= 0 && this.items.get(i) < 20 + kept(this, i) : this.super$acceptItem(s, i); }}); }
+function $f9(d){ for(let k = 0; k < FACT.length; k++){
             let o = FACT[k], list = d.getBuildings(o.b);
             for(let i = 0; i < list.size; i++){ let b = list.get(i); if(b.items != null && (b.items.get(omni) > 0 || BANK[b.id] > 0 || (o.multi && (b.items.get(multi) > 0 || MB[b.id] > 0)))) feed(b, o); }
-        } }));
-    }catch(e){ if(!warned){ warned = true; Log.err("[Synapse] omnimetal: " + e); } }
-});
-module.exports = {VALUE: VALUE, fact: FACT};
+        } }
 })();

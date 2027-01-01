@@ -9,9 +9,11 @@
 //   War economy  the five earned materials and the giant-killer turrets (v11.0)
 //   World        maps, the Spar, wildlife
 // The first time a new version runs, a short "what's new" window offers to open the Codex.
+const $Color = Color, $Math = Math, $Vars = Vars, $Core = Core, $Draw = Draw, $EventType = EventType, $Log = Log;
 const FLASH = require("flashwarn");      // v17.3: the what's-new window waits for the flash warning
 const VERSION = "14.0";
 const NEWS = [
+    ["Smoother on phones (23.6)", "The mod needs about a third less time per frame on phones, with smaller hitches during fights. Scripts share one list of units, those of giant units sleep while there is none, and the enemies learn on a second processor core. Nothing about units, blocks or balance has changed."],
     ["First steps and nests (23.5)", "Four small beginner sectors around Ground Zero, a generator for 1 copper and 1 lead, and two lines of generators that live on nearby enemies or nearby cliffs. Stingflies have nests, a snake called Dunefang digs burrows in the sand, the Dinghy is very fast and rams, and there is a drill of 24 x 24 tiles. Settings > Synapse has a switch for all jokes."],
     ["Bases and prizes (23.4)", "The higher Crawlers and Novas have thicker legs. Ironvein Assembly is strong at the front and light inside, Cinder Forges is armed against aircraft and weak on the ground, and Overrun Foundry feeds its town from one corner through Wormhole Conveyors. Capturing the late sectors opens the research of tier VIII, IX and X units and of the last turrets; the text of each sector says which."],
     ["Five campaign levels (23.3)", "After the Planetary Launch Terminal come five late levels on Serpulo: Ironvein Assembly, Cinder Forges, Marrow Basin, Overrun Foundry and The Last Arsenal. Their factories feed their turrets, so cutting a supply line silences guns. Tier 0 units turn up in early enemy waves, computer teams open their Titanic Doors for their army, and building menus stay on the screen at every zoom."],
@@ -246,30 +248,24 @@ const BOSSES = [
     ["purple-francis", "The Long Scream", "The second joke boss: he cannot be built and turns up on wave 1500 of every map. A giant purple man in a leather vest; his scream throws everything in front of him back and leaves it reeling, and his fists finish the job."]
 ];
 const LEVELS = ["Newborn", "Fledgling", "Learning", "Trained", "Seasoned", "Hardened", "Expert", "Master", "Apex"];
-const ACC = Color.valueOf("ffd37f"), DIM = Color.valueOf("8a8d9a"), CARD = Color.valueOf("1c1d24"), BLUE = Color.valueOf("8ed1ff");
+const ACC = $Color.valueOf("ffd37f"), DIM = $Color.valueOf("8a8d9a"), CARD = $Color.valueOf("1c1d24"), BLUE = $Color.valueOf("8ed1ff");
 let api = null, dialog = null, body = null, page = "welcome";
 let hist = {};         // domain -> [avg reward per life, ...]
 
-function big(v){ return v >= 1e6 ? (Math.round(v / 1e5) / 10) + "M" : v >= 1e3 ? (Math.round(v / 100) / 10) + "k" : "" + Math.round(v); }
-function unit(n){ return Vars.content.unit("synapse-" + n); }
-function W(){ return Math.min(Core.graphics.getWidth() / Scl.scl(1) - 300, 760); }
+function big(v){ return v >= 1e6 ? ($Math.round(v / 1e5) / 10) + "M" : v >= 1e3 ? ($Math.round(v / 100) / 10) + "k" : "" + $Math.round(v); }
+function unit(n){ return $Vars.content.unit("synapse-" + n); }
+function W(){ return $Math.min($Core.graphics.getWidth() / Scl.scl(1) - 300, 760); }
 function head(t, text){ t.add("[accent]" + text).left().padTop(10).row(); t.image().color(ACC).height(3).growX().padBottom(8).row(); }
 function para(t, text){ t.add(text).wrap().width(W()).left().padBottom(8).row(); }
 function bullet(t, title, text){ t.add("[accent]" + title + "[]  " + text).wrap().width(W()).left().padBottom(6).row(); }
 function icons(t, names, size){
-    t.table(cons(r => {
-        r.left();
-        names.forEach(n => {
-            let u = unit(n); if(u == null) return;
-            r.button(new TextureRegionDrawable(u.uiIcon), Styles.cleari, size || 38, run(() => Vars.ui.content.show(u))).size((size || 38) + 10).pad(1).tooltip(u.localizedName);
-        });
-    })).left().padBottom(10).row();
+    t.table(cons($c8(names, size))).left().padBottom(10).row();
 }
 
 // ------------------------------------------------------------------ pages
 let pages = {};
 pages.welcome = t => {
-    head(t, "Synapse  [lightgray]v" + Vars.mods.getMod("synapse").meta.version);
+    head(t, "Synapse  [lightgray]v" + $Vars.mods.getMod("synapse").meta.version);
     para(t, "Every enemy combat unit the computer controls is driven by a [accent]neural network that learns[] from every fight. What it learns is saved outside your saves, so the enemy carries its experience into every map and campaign sector you play.");
     para(t, "Around that sits a much bigger war: [accent]tiers 6-10[] for all seven Serpulo unit trees, [accent]ten whole new unit lines[] of ten tiers each, bosses, a living faction (the Spar), wildlife, new turrets, cores, industry, large maps and five campaign levels of its own.");
     head(t, "Where to start");
@@ -278,7 +274,7 @@ pages.welcome = t => {
     bullet(t, "Mind the bosses.", "From wave 100 a boss arrives every hundred waves. They rage at half health (Bosses page).");
     bullet(t, "Watch it learn.", "The Neural brains page shows what the AI has learned so far.");
     head(t, "What's new");
-    NEWS.forEach(n => bullet(t, n[0] + ".", n[1]));
+    NEWS.forEach($c9(t));
 };
 
 function sparkline(key){
@@ -286,24 +282,24 @@ function sparkline(key){
         draw(){
             let h = hist[key];
             let x = this.x, y = this.y, w = this.width, ht = this.height;
-            Draw.color(CARD, this.parentAlpha); Fill.crect(x, y, w, ht);
+            $Draw.color(CARD, this.parentAlpha); Fill.crect(x, y, w, ht);
             if(h == null || h.length < 2){
-                Draw.reset();
+                $Draw.reset();
                 let f = Fonts.outline; f.getData().setScale(0.7); f.setColor(DIM);
                 f.draw("learning curve appears as you play", x + w / 2, y + ht / 2 + 6, Align.center);
-                f.setColor(Color.white); f.getData().setScale(1);
+                f.setColor($Color.white); f.getData().setScale(1);
                 return;
             }
             let lo = 1e9, hi = -1e9;
-            h.forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); });
+            h.forEach(v => { lo = $Math.min(lo, v); hi = $Math.max(hi, v); });
             if(hi - lo < 1e-6){ hi += 0.5; lo -= 0.5; }
-            Lines.stroke(Scl.scl(2)); Draw.color(BLUE, this.parentAlpha);
+            Lines.stroke(Scl.scl(2)); $Draw.color(BLUE, this.parentAlpha);
             for(let i = 0; i + 1 < h.length; i++){
                 let x1 = x + 4 + (w - 8) * i / (h.length - 1), x2 = x + 4 + (w - 8) * (i + 1) / (h.length - 1);
                 let y1 = y + 4 + (ht - 8) * (h[i] - lo) / (hi - lo), y2 = y + 4 + (ht - 8) * (h[i + 1] - lo) / (hi - lo);
                 Lines.line(x1, y1, x2, y2);
             }
-            Draw.reset();
+            $Draw.reset();
         }
     });
 }
@@ -316,57 +312,21 @@ pages.brain = t => {
     t.table(cons(grid => {
         for(let key in api.brains){
             let k = key, b = api.brains[k];
-            grid.table(Styles.black6, cons(c => {
-                c.margin(10); c.top().left();
-                c.label(prov(() => {
-                    let st = b.stats, lvl = Math.min(LEVELS.length - 1, Math.floor(Math.log(st.updates / 40 + 1) / Math.LN2 / 1.6));
-                    return "[accent]" + (DOMAIN_NAMES[k] || k) + "[]   [lightgray]" + LEVELS[lvl];
-                })).left().row();
-                c.label(prov(() => {
-                    let st = b.stats;
-                    return "[lightgray]lives [white]" + big(st.lives) + "[]   kills [white]" + big(st.kills) + "[]   deaths [white]" + big(st.deaths) + "[]\nlessons learned [white]" + big(st.updates);
-                })).left().padTop(4).row();
-                c.add(sparkline(k)).size(300, 54).padTop(6).left().row();
-                c.add("[lightgray]what it likes to do").left().padTop(6).row();
-                api.actions.forEach((name, i) => {
-                    c.add(new Bar(prov(() => name), prov(() => Pal.accent), floatp(() => {
-                        let st = b.stats, tot = 0, mx = 0;
-                        for(let j = 0; j < st.actionCounts.length; j++){ tot += st.actionCounts[j]; }
-                        return tot > 0 ? st.actionCounts[i] / tot : 0;
-                    }))).size(300, 18).padTop(2).left().row();
-                });
-            })).top().pad(6);
+            grid.table(Styles.black6, cons($c10(b, k))).top().pad(6);
             if(++n % cols == 0) grid.row();
         }
     })).left().row();
-    t.button("Brain tools (save, export, import, reset)", Icon.settings, run(() => { if(api.showPanel) api.showPanel(); })).size(380, 54).left().padTop(10).row();
+    t.button("Brain tools (save, export, import, reset)", Icon.settings, run($f11)).size(380, 54).left().padTop(10).row();
 };
 pages.lines = t => {
     head(t, "Unit lines");
     para(t, "Every line has a job, wears that job's colour as its markers, and has a weakness to exploit. Click any unit to open its database page. Each ten-tier line is built tier 1 at a unit factory, tiers 2-5 at the reconstructors, and any tier at a Warp Gate.");
-    LINES.forEach(l => {
-        t.add("[accent]" + l[0] + "[]  [lightgray]" + l[1]).wrap().width(W()).left().row();
-        let r = ROLE[l[2].split(" ")[0]];
-        if(r != null) t.add("[#" + r.color + "]" + r.role + "[] [lightgray]-[] " + r.good + ". [lightgray]Weak:[] " + r.bad + ".").wrap().width(W()).left().padTop(2).row();
-        icons(t, l[2].split(" "));
-    });
+    LINES.forEach($c12(t));
 };
 pages.bosses = t => {
     head(t, "Bosses");
     para(t, "Bosses join the waves of every map from wave 100, one every hundred waves, and can be summoned at the [accent]Boss Warp Gate[]. Each arrives as a Guardian. At half health a boss bursts and is [scarlet]Enraged[]: +20% damage, +20% fire rate, +15% speed, and every ten seconds a [scarlet]rage pulse[] hurls back everything near it (a closing ring warns you). Destroy an enemy boss and its wreck is salvaged into your core - including the [accent]Titan Cores[] that tier 10 is built from.");
-    BOSSES.forEach(b => {
-        let u = unit(b[0]); if(u == null) return;
-        t.table(Styles.black6, cons(c => {
-            c.margin(8).left();
-            c.button(new TextureRegionDrawable(u.uiIcon), Styles.cleari, 64, run(() => Vars.ui.content.show(u))).size(76).padRight(10);
-            c.table(cons(d => {
-                d.left();
-                d.add("[accent]" + u.localizedName + "[]  [lightgray]" + b[1]).left().row();
-                d.add(b[2]).wrap().width(W() - 120).left().padTop(4).row();
-                d.add("[lightgray]health [white]" + big(u.health) + "[]   armour [white]" + Math.round(u.armor)).left().padTop(4);
-            })).left();
-        })).left().growX().padBottom(8).row();
-    });
+    BOSSES.forEach($c13(t));
 };
 pages.command = t => {
     head(t, "Stances");
@@ -380,26 +340,12 @@ pages.command = t => {
     para(t, "[lightgray]Settings > Synapse > \"New friendly units\" can put every new unit under one of these automatically.");
     head(t, "Veterancy");
     para(t, "A unit earns experience for every unit or building it destroys with its own weapons; tougher victims are worth more. Ranks are kept in saves.");
-    t.table(cons(r => {
-        r.left();
-        [["veteran", "Veteran", "+8% damage, +8% toughness, +5% fire rate"], ["elite", "Elite", "+16% / +16% / +10%"], ["legend", "Legend", "+25% / +25% / +15%, self-repair"]].forEach(v => {
-            let s = Vars.content.statusEffect("synapse-" + v[0]);
-            if(s != null) r.image(s.uiIcon).size(28).padRight(6);
-            r.add("[accent]" + v[1] + "[]  " + v[2]).left().padRight(20).row();
-        });
-    })).left().row();
+    t.table(cons($f14)).left().row();
 };
 pages.production = t => {
     head(t, "Warp Gates");
     para(t, "A Warp Gate summons the unit you pick once its materials are delivered, then warps it in just outside. If you are at the unit cap the gate holds the unit until there is room.");
-    [["warp-gate", "tiers 1-4"], ["greater-warp-gate", "tiers 5-8, needs Magmatite"], ["apex-warp-gate", "tiers 9-10, needs Warscrap and Neutronium"], ["boss-warp-gate", "summons bosses, needs Singularium"]].forEach(g => {
-        let b = Vars.content.block("synapse-" + g[0]); if(b == null) return;
-        t.table(cons(r => {
-            r.left();
-            r.button(new TextureRegionDrawable(b.uiIcon), Styles.cleari, 34, run(() => Vars.ui.content.show(b))).size(44).padRight(8);
-            r.add("[accent]" + b.localizedName + "[]  [lightgray]" + g[1]).left();
-        })).left().row();
-    });
+    [["warp-gate", "tiers 1-4"], ["greater-warp-gate", "tiers 5-8, needs Magmatite"], ["apex-warp-gate", "tiers 9-10, needs Warscrap and Neutronium"], ["boss-warp-gate", "summons bosses, needs Singularium"]].forEach($c15(t));
     head(t, "Walking factories");
     para(t, "The Cradle line builds units in the field. Select a walker (or control it) and a panel at the top of the screen shows what it is building; [accent]Choose[] lists everything it can make. Each tier builds units up to one tier below its own, paid from your core. The Demiurge and the Worldforge build anything up to tier 10 for free.");
     icons(t, LINES[16][2].split(" ").concat(["worldforge"]));
@@ -431,29 +377,10 @@ const TURRETS = [
 pages.economy = t => {
     head(t, "The war economy");
     para(t, "Tiers 1-5 are built from Serpulo's ordinary materials. From tier 6 every tier needs one more material, and each of the five is [accent]earned a different way[] - you cannot simply mine more.");
-    MATERIALS.forEach(m => {
-        let it = Vars.content.item("synapse-" + m[0]), b = Vars.content.block("synapse-" + m[1]); if(it == null) return;
-        t.table(Styles.black6, cons(c => {
-            c.margin(8).left();
-            c.button(new TextureRegionDrawable(it.uiIcon), Styles.cleari, 40, run(() => Vars.ui.content.show(it))).size(52).padRight(4);
-            if(b != null) c.button(new TextureRegionDrawable(b.uiIcon), Styles.cleari, 40, run(() => Vars.ui.content.show(b))).size(52).padRight(10);
-            c.table(cons(d => {
-                d.left();
-                d.add("[accent]" + it.localizedName + "[]  [lightgray]earned by " + m[2].toLowerCase() + "  -  " + m[3]).left().row();
-                d.add(m[4]).wrap().width(W() - 170).left().padTop(4).row();
-            })).left();
-        })).left().growX().padBottom(8).row();
-    });
+    MATERIALS.forEach($c16(t));
     head(t, "Turrets against giants");
     para(t, "Five turrets built for the high tiers. Each does one thing no other turret does.");
-    TURRETS.forEach(m => {
-        let b = Vars.content.block("synapse-" + m[0]); if(b == null) return;
-        t.table(cons(r => {
-            r.left();
-            r.button(new TextureRegionDrawable(b.uiIcon), Styles.cleari, 40, run(() => Vars.ui.content.show(b))).size(52).padRight(8);
-            r.add("[accent]" + b.localizedName + "[]  " + m[1]).wrap().width(W() - 80).left();
-        })).left().padBottom(6).row();
-    });
+    TURRETS.forEach($c17(t));
 };
 pages.world = t => {
     head(t, "Maps");
@@ -468,7 +395,7 @@ pages.world = t => {
      ["Emberfall Ridge", "384 x 320 attack: four working Crux towns, from a river outpost to a volcanic citadel."],
      ["Proteus: Evolution", "600 x 600 wild basin: the roguelite mode. You are Proteus - survive the waves and choose what you evolve into every level."],
      ["Terrain Lab", "Test map for the height tiles: holes, hills, stairs, a canyon, sunken water and natural walls side by side with signs, plus a driving course for home-made vehicles. Sandbox."],
-     ["Proving Grounds", "900 x 600 sandbox arena with no cores: fields, badlands, a river with fords, lakes, ridges and ruins. You get an invincible flying builder; set up Unit Summoners and watch."]].forEach(m => bullet(t, m[0] + ".", m[1]));
+     ["Proving Grounds", "900 x 600 sandbox arena with no cores: fields, badlands, a river with fords, lakes, ridges and ruins. You get an invincible flying builder; set up Unit Summoners and watch."]].forEach($c18(t));
     head(t, "The Spar");
     para(t, "An organic faction that grows across the land, corrupts ore to breed its organisms and overgrows rock into hives. Its workers build and level up living structures; its organisms evolve up their own chains, and each of them hunts like a real animal: most have to get close, so guns with a long reach are the answer. Each colony learns with its own brain.");
     head(t, "Proteus and the Culmination");
@@ -485,79 +412,216 @@ function show(p){
     if(dialog == null) build();
     if(p) page = p;
     dialog.show();
-    try{ Vars.tree.loadSound("codex-open").play(0.6); }catch(e){}   // v14.50
+    $t1();   // v14.50
     rebuild();
 }
 function rebuild(){
     if(body == null) return;
     body.clear();
     body.top().left();
-    try{ pages[page](body); }catch(e){ body.add("[scarlet]" + e).wrap().width(W()); Log.err("[Synapse] codex page " + page + ": " + e); }
+    $t2();
 }
 function build(){
     dialog = new BaseDialog("Synapse Codex");
     dialog.addCloseButton();
-    dialog.cont.table(cons(side => {
-        side.top();
-        TABS.forEach(tb => {
-            let id = tb[0];
-            let ic = Icon[tb[2]] || Icon.book;
-            side.button(tb[1], ic, Styles.flatTogglet, run(() => { page = id; rebuild(); })).size(210, 52).padBottom(4).update(b => b.setChecked(page == id)).row();
-        });
-    })).top().padRight(14);
-    dialog.cont.pane(cons(p => { body = p; })).grow().top();
+    dialog.cont.table(cons($f19)).top().padRight(14);
+    dialog.cont.pane(cons($f20)).grow().top();
 }
 
 function welcome(){
     let d = new BaseDialog("Synapse " + VERSION);
-    d.cont.pane(cons(t => {
-        t.top().left();
-        let w = Math.min(Core.graphics.getWidth() / Scl.scl(1) - 80, 560);
-        t.add("[accent]What's new").left().row();
-        t.image().color(ACC).height(3).growX().padBottom(8).row();
-        NEWS.forEach(n => t.add("[accent]" + n[0] + ".[]  " + n[1]).wrap().width(w).left().padBottom(8).row());
-    })).grow();
-    d.buttons.button("Open the Codex", Icon.book, run(() => { d.hide(); show("welcome"); })).size(220, 60);
-    d.buttons.button("@close", Icon.ok, run(() => d.hide())).size(160, 60);
+    d.cont.pane(cons($f21)).grow();
+    d.buttons.button("Open the Codex", Icon.book, run($c22(d))).size(220, 60);
+    d.buttons.button("@close", Icon.ok, run($c23(d))).size(160, 60);
     d.show();
 }
 
 function init(a){
     api = a;
-    try{ hist = JSON.parse(Core.settings.getString("synapse-brain-history", "{}")); }catch(e){ hist = {}; }
+    $t3();
     // sample the learning curves every 20 s of play; keep the last 90 points per brain
     let acc = 0, dirty = false;
     Events.run(Trigger.update, () => {
-        if(!Vars.state.isPlaying() || (acc += Time.delta) < 1200) return;
+        if(!$Vars.state.isPlaying() || (acc += Time.delta) < 1200) return;
         acc = 0;
         try{
             for(let k in api.brains){
                 let st = api.brains[k].stats;
                 if(st.lives <= 0) continue;
                 let h = hist[k] || (hist[k] = []);
-                if(h.length == 0 || Math.abs(h[h.length - 1] - st.lifeRewardAvg) > 1e-5){ h.push(Math.round(st.lifeRewardAvg * 1000) / 1000); dirty = true; }
+                if(h.length == 0 || $Math.abs(h[h.length - 1] - st.lifeRewardAvg) > 1e-5){ h.push($Math.round(st.lifeRewardAvg * 1000) / 1000); dirty = true; }
                 while(h.length > 90) h.shift();
             }
         }catch(e){}
     });
-    let flush = () => { if(dirty){ dirty = false; try{ Core.settings.put("synapse-brain-history", JSON.stringify(hist)); }catch(e){} } };
-    Events.on(EventType.SaveWriteEvent, () => flush());
-    Events.on(EventType.StateChangeEvent, e => { if(e.to == GameState.State.menu) flush(); });
+    let flush = () => { if(dirty){ dirty = false; $t4(); } };
+    Events.on($EventType.SaveWriteEvent, $c24(flush));
+    Events.on($EventType.StateChangeEvent, $c25(flush));
 
-    Events.on(EventType.ClientLoadEvent, () => {
-        try{ Vars.ui.menufrag.addButton("Synapse Codex", Icon.book, run(() => show())); }catch(e){ Log.err("[Synapse] codex menu button: " + e); }
-        try{
-            Vars.ui.paused.shown(run(() => {
-                let c = Vars.ui.paused.cont;
-                c.row();
-                c.button("Synapse Codex", Icon.book, run(() => { Vars.ui.paused.hide(); show(); })).colspan(Vars.mobile ? Math.max(1, c.getColumns()) : 2).width(Vars.mobile ? 410 : 450).height(55).padTop(6);      // v23.3: phones have three or more columns there; over two of them the button pushed the menu out of the screen
-            }));
-        }catch(e){ Log.err("[Synapse] codex pause button: " + e); }
-        if(Core.settings.getString("synapse-welcome", "") != VERSION){
-            Core.settings.put("synapse-welcome", VERSION);
-            Time.runTask(40, () => FLASH.after(() => { try{ welcome(); }catch(e){ Log.err("[Synapse] welcome: " + e); } }));
-        }
-    });
+    Events.on($EventType.ClientLoadEvent, $f26);
 }
 
 module.exports = {init: init, show: show};
+function $t1(){ try{ $b1(); }catch(e){} }
+function $b1(){ $Vars.tree.loadSound("codex-open").play(0.6); }
+function $t2(){ try{ $b2(); }catch(e){ body.add("[scarlet]" + e).wrap().width(W()); $Log.err("[Synapse] codex page " + page + ": " + e); } }
+function $b2(){ pages[page](body); }
+function $t3(){ try{ $b3(); }catch(e){ hist = {}; } }
+function $b3(){ hist = JSON.parse($Core.settings.getString("synapse-brain-history", "{}")); }
+function $t4(){ try{ $b4(); }catch(e){} }
+function $b4(){ $Core.settings.put("synapse-brain-history", JSON.stringify(hist)); }
+function $t5(){ try{ $b5(); }catch(e){ $Log.err("[Synapse] codex menu button: " + e); } }
+function $b5(){ $Vars.ui.menufrag.addButton("Synapse Codex", Icon.book, run($f27)); }
+function $t6(){ try{ $b6(); }catch(e){ $Log.err("[Synapse] codex pause button: " + e); } }
+function $b6(){
+            $Vars.ui.paused.shown(run($f28));
+        }
+function $t7(){ try{ $b7(); }catch(e){ $Log.err("[Synapse] welcome: " + e); } }
+function $b7(){ welcome(); }
+function $c8(names, size){ return r => {
+        r.left();
+        names.forEach($c29(r, size));
+    }; }
+function $c9(t){ return n => bullet(t, n[0] + ".", n[1]); }
+function $c10(b, k){ return c => {
+                c.margin(10); c.top().left();
+                c.label(prov($c30(b, k))).left().row();
+                c.label(prov($c31(b))).left().padTop(4).row();
+                c.add(sparkline(k)).size(300, 54).padTop(6).left().row();
+                c.add("[lightgray]what it likes to do").left().padTop(6).row();
+                api.actions.forEach($c32(c, b));
+            }; }
+function $f11(){ if(api.showPanel) api.showPanel(); }
+function $c12(t){ return l => {
+        t.add("[accent]" + l[0] + "[]  [lightgray]" + l[1]).wrap().width(W()).left().row();
+        let r = ROLE[l[2].split(" ")[0]];
+        if(r != null) t.add("[#" + r.color + "]" + r.role + "[] [lightgray]-[] " + r.good + ". [lightgray]Weak:[] " + r.bad + ".").wrap().width(W()).left().padTop(2).row();
+        icons(t, l[2].split(" "));
+    }; }
+function $c13(t){ return b => {
+        let u = unit(b[0]); if(u == null) return;
+        t.table(Styles.black6, cons($c33(u, b))).left().growX().padBottom(8).row();
+    }; }
+function $f14(r){
+        r.left();
+        [["veteran", "Veteran", "+8% damage, +8% toughness, +5% fire rate"], ["elite", "Elite", "+16% / +16% / +10%"], ["legend", "Legend", "+25% / +25% / +15%, self-repair"]].forEach($c34(r));
+    }
+function $c15(t){ return g => {
+        let b = $Vars.content.block("synapse-" + g[0]); if(b == null) return;
+        t.table(cons($c35(b, g))).left().row();
+    }; }
+function $c16(t){ return m => {
+        let it = $Vars.content.item("synapse-" + m[0]), b = $Vars.content.block("synapse-" + m[1]); if(it == null) return;
+        t.table(Styles.black6, cons($c36(it, b, m))).left().growX().padBottom(8).row();
+    }; }
+function $c17(t){ return m => {
+        let b = $Vars.content.block("synapse-" + m[0]); if(b == null) return;
+        t.table(cons($c37(b, m))).left().padBottom(6).row();
+    }; }
+function $c18(t){ return m => bullet(t, m[0] + ".", m[1]); }
+function $f19(side){
+        side.top();
+        TABS.forEach($c38(side));
+    }
+function $f20(p){ body = p; }
+function $f21(t){
+        t.top().left();
+        let w = $Math.min($Core.graphics.getWidth() / Scl.scl(1) - 80, 560);
+        t.add("[accent]What's new").left().row();
+        t.image().color(ACC).height(3).growX().padBottom(8).row();
+        NEWS.forEach($c39(t, w));
+    }
+function $c22(d){ return () => { d.hide(); show("welcome"); }; }
+function $c23(d){ return () => d.hide(); }
+function $c24(flush){ return () => flush(); }
+function $c25(flush){ return e => { if(e.to == GameState.State.menu) flush(); }; }
+function $f26(){
+        $t5();
+        $t6();
+        if($Core.settings.getString("synapse-welcome", "") != VERSION){
+            $Core.settings.put("synapse-welcome", VERSION);
+            Time.runTask(40, $f40);
+        }
+    }
+function $f27(){ return (show()); }
+function $f28(){
+                let c = $Vars.ui.paused.cont;
+                c.row();
+                c.button("Synapse Codex", Icon.book, run($f41)).colspan($Vars.mobile ? $Math.max(1, c.getColumns()) : 2).width($Vars.mobile ? 410 : 450).height(55).padTop(6);      // v23.3: phones have three or more columns there; over two of them the button pushed the menu out of the screen
+            }
+function $c29(r, size){ return n => {
+            let u = unit(n); if(u == null) return;
+            r.button(new TextureRegionDrawable(u.uiIcon), Styles.cleari, size || 38, run($c42(u))).size((size || 38) + 10).pad(1).tooltip(u.localizedName);
+        }; }
+function $c30(b, k){ return () => {
+                    let st = b.stats, lvl = $Math.min(LEVELS.length - 1, $Math.floor($Math.log(st.updates / 40 + 1) / $Math.LN2 / 1.6));
+                    return "[accent]" + (DOMAIN_NAMES[k] || k) + "[]   [lightgray]" + LEVELS[lvl];
+                }; }
+function $c31(b){ return () => {
+                    let st = b.stats;
+                    return "[lightgray]lives [white]" + big(st.lives) + "[]   kills [white]" + big(st.kills) + "[]   deaths [white]" + big(st.deaths) + "[]\nlessons learned [white]" + big(st.updates);
+                }; }
+function $c32(c, b){ return (name, i) => {
+                    c.add(new Bar(prov($c43(name)), prov($f44), floatp($c45(b, i)))).size(300, 18).padTop(2).left().row();
+                }; }
+function $c33(u, b){ return c => {
+            c.margin(8).left();
+            c.button(new TextureRegionDrawable(u.uiIcon), Styles.cleari, 64, run($c46(u))).size(76).padRight(10);
+            c.table(cons($c47(u, b))).left();
+        }; }
+function $c34(r){ return v => {
+            let s = $Vars.content.statusEffect("synapse-" + v[0]);
+            if(s != null) r.image(s.uiIcon).size(28).padRight(6);
+            r.add("[accent]" + v[1] + "[]  " + v[2]).left().padRight(20).row();
+        }; }
+function $c35(b, g){ return r => {
+            r.left();
+            r.button(new TextureRegionDrawable(b.uiIcon), Styles.cleari, 34, run($c48(b))).size(44).padRight(8);
+            r.add("[accent]" + b.localizedName + "[]  [lightgray]" + g[1]).left();
+        }; }
+function $c36(it, b, m){ return c => {
+            c.margin(8).left();
+            c.button(new TextureRegionDrawable(it.uiIcon), Styles.cleari, 40, run($c49(it))).size(52).padRight(4);
+            if(b != null) c.button(new TextureRegionDrawable(b.uiIcon), Styles.cleari, 40, run($c50(b))).size(52).padRight(10);
+            c.table(cons($c51(it, m))).left();
+        }; }
+function $c37(b, m){ return r => {
+            r.left();
+            r.button(new TextureRegionDrawable(b.uiIcon), Styles.cleari, 40, run($c52(b))).size(52).padRight(8);
+            r.add("[accent]" + b.localizedName + "[]  " + m[1]).wrap().width(W() - 80).left();
+        }; }
+function $c38(side){ return tb => {
+            let id = tb[0];
+            let ic = Icon[tb[2]] || Icon.book;
+            side.button(tb[1], ic, Styles.flatTogglet, run($c53(id))).size(210, 52).padBottom(4).update($c54(id)).row();
+        }; }
+function $c39(t, w){ return n => t.add("[accent]" + n[0] + ".[]  " + n[1]).wrap().width(w).left().padBottom(8).row(); }
+function $f40(){ return (FLASH.after($f55)); }
+function $f41(){ $Vars.ui.paused.hide(); show(); }
+function $c42(u){ return () => $Vars.ui.content.show(u); }
+function $c43(name){ return () => name; }
+function $f44(){ return (Pal.accent); }
+function $c45(b, i){ return () => {
+                        let st = b.stats, tot = 0, mx = 0;
+                        for(let j = 0; j < st.actionCounts.length; j++){ tot += st.actionCounts[j]; }
+                        return tot > 0 ? st.actionCounts[i] / tot : 0;
+                    }; }
+function $c46(u){ return () => $Vars.ui.content.show(u); }
+function $c47(u, b){ return d => {
+                d.left();
+                d.add("[accent]" + u.localizedName + "[]  [lightgray]" + b[1]).left().row();
+                d.add(b[2]).wrap().width(W() - 120).left().padTop(4).row();
+                d.add("[lightgray]health [white]" + big(u.health) + "[]   armour [white]" + $Math.round(u.armor)).left().padTop(4);
+            }; }
+function $c48(b){ return () => $Vars.ui.content.show(b); }
+function $c49(it){ return () => $Vars.ui.content.show(it); }
+function $c50(b){ return () => $Vars.ui.content.show(b); }
+function $c51(it, m){ return d => {
+                d.left();
+                d.add("[accent]" + it.localizedName + "[]  [lightgray]earned by " + m[2].toLowerCase() + "  -  " + m[3]).left().row();
+                d.add(m[4]).wrap().width(W() - 170).left().padTop(4).row();
+            }; }
+function $c52(b){ return () => $Vars.ui.content.show(b); }
+function $c53(id){ return () => { page = id; rebuild(); }; }
+function $c54(id){ return b => b.setChecked(page == id); }
+function $f55(){ $t7(); }

@@ -13,10 +13,13 @@ function scale(b, k, seen){
 }
 function applyPower(){
     if(done > 0) return;
-    try{
-        let seen = new ObjectSet();
-        for(let n in POWER){ let t = Vars.content.unit("synapse-" + n); if(t == null) continue; t.weapons.each(cons(w => { scale(w.bullet, POWER[n], seen); })); }
-        Log.info("[Synapse] balance: " + done + " bullets");
-    }catch(e){ Log.err("[Synapse] balance: " + e); }
+    $t1();
 }
 module.exports = {power: POWER, count: () => done};
+function $t1(){ try{ $b1(); }catch(e){ Log.err("[Synapse] balance: " + e); } }
+function $b1(){
+        let seen = new ObjectSet();
+        for(let n in POWER){ let t = Vars.content.unit("synapse-" + n); if(t == null) continue; t.weapons.each(cons($c2(n, seen))); }
+        Log.info("[Synapse] balance: " + done + " bullets");
+    }
+function $c2(n, seen){ return w => { scale(w.bullet, POWER[n], seen); }; }

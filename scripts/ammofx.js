@@ -11,24 +11,28 @@ const MAP = {
 };
 let count = 0;
 Events.on(ContentInitEvent, () => {
-    try{
+    $t1();
+});
+module.exports = {count: () => count};
+function $t1(){ try{ $b1(); }catch(e){ Log.err("[Synapse] ammofx: " + e); } }
+function $b1(){
         let fx = {};
         for(let k in MAP){
             let it = Vars.content.item(k), st = null;
             try{ st = StatusEffects[MAP[k][0]]; }catch(e){}
             if(it != null && st != null) fx[it.id] = [st, MAP[k][1]];
         }
-        Vars.content.blocks().each(cons(b => {
+        Vars.content.blocks().each(cons($c2(fx)));
+        Log.info("[Synapse] ammo debuffs added to " + count + " rounds");
+    }
+function $c2(fx){ return b => {
             if(!(b instanceof ItemTurret) || b.buildVisibility == BuildVisibility.hidden) return;
-            b.ammoTypes.each((item, bt) => {
+            b.ammoTypes.each($c3(fx));
+        }; }
+function $c3(fx){ return (item, bt) => {
                 let f = fx[item.id];
                 if(f == null || bt == null || (bt.status != null && bt.status != StatusEffects.none)) return;
                 bt.status = f[0]; bt.statusDuration = Math.max(bt.statusDuration, f[1]);
                 count++;
-            });
-        }));
-        Log.info("[Synapse] ammo debuffs added to " + count + " rounds");
-    }catch(e){ Log.err("[Synapse] ammofx: " + e); }
-});
-module.exports = {count: () => count};
+            }; }
 })();

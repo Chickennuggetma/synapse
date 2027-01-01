@@ -3,9 +3,10 @@
 (function(){
 const PAIRS = [["hyper-conveyor", "hyper-junction"], ["arc-conveyor", "arc-junction"], ["quantum-conveyor", "quantum-junction"]];
 Events.on(ContentInitEvent, () => {
-    PAIRS.forEach(p => {
+    PAIRS.forEach($f1);
+});
+function $f1(p){
         let c = Vars.content.block("synapse-" + p[0]), j = Vars.content.block("synapse-" + p[1]);
         if(c != null && j != null) c.junctionReplacement = j;
-    });
-});
+    }
 })();

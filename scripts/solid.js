@@ -11,15 +11,16 @@
 //   solid.quad(x, y, zBase, pts, normal, tone)       any lit quad (pts = 4 local [x, y, z] after orientation)
 //   solid.shadow(x, y, pts, height)                  a quad's shadow on the ground
 // Heights are world units toward the viewer. Everything is drawn immediately (call from Trigger.draw).
+const $Math = Math, $Draw = Draw, $Fill = Fill;
 let S = {};
 const PAL = ["2d2f39", "4a4b53", "6e7080", "989aa4", "b0bac0", "d4dae0"].map(c => Color.valueOf(c));
 const DEPTH = 0.002, SH = Color.valueOf("00000040");
-let L = (() => { let x = -0.45, y = 0.55, z = 0.7, d = Math.sqrt(x * x + y * y + z * z); return [x / d, y / d, z / d]; })();
+let L = (() => { let x = -0.45, y = 0.55, z = 0.7, d = $Math.sqrt(x * x + y * y + z * z); return [x / d, y / d, z / d]; })();
 S.PAL = PAL;
 
 S.orient = (axisDeg, tilt) => {
     let a = axisDeg * Mathf.degRad;
-    return {ux: Math.cos(a), uy: Math.sin(a), c: Math.cos(tilt), s: Math.sin(tilt)};
+    return {ux: $Math.cos(a), uy: $Math.sin(a), c: $Math.cos(tilt), s: $Math.sin(tilt)};
 };
 // rotate (x, y, z) about the orient's in-plane axis (Rodrigues); returns into out = [x, y, z]
 S.rot = (o, x, y, z, out) => {
@@ -35,25 +36,25 @@ S.rot = (o, x, y, z, out) => {
 // light a normal: 0..5 index into the palette (bias shifts it, e.g. -1 for a plate gap)
 S.tone = (nx, ny, nz, bias) => {
     let d = nx * L[0] + ny * L[1] + nz * L[2];
-    let i = 0.28 + 0.78 * Math.max(0, d);
+    let i = 0.28 + 0.78 * $Math.max(0, d);
     // a hint of specular on faces turned straight at the light
     if(d > 0.93) i += 0.18;
-    return Mathf.clamp(Math.floor(i * 5.2) + (bias || 0), 0, 5);
+    return Mathf.clamp($Math.floor(i * 5.2) + (bias || 0), 0, 5);
 };
 
 let q = [0, 0, 0];
 S.quad = (x, y, zBase, p, n, tone, color) => {
     if(n[2] <= 0.001) return;                                   // back-facing: the viewer looks down
     let h = (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4;
-    Draw.z(zBase + h * DEPTH);
-    Draw.color(color != null ? color : PAL[tone]);
-    Fill.quad(x + p[0][0], y + p[0][1], x + p[1][0], y + p[1][1], x + p[2][0], y + p[2][1], x + p[3][0], y + p[3][1]);
+    $Draw.z(zBase + h * DEPTH);
+    $Draw.color(color != null ? color : PAL[tone]);
+    $Fill.quad(x + p[0][0], y + p[0][1], x + p[1][0], y + p[1][1], x + p[2][0], y + p[2][1], x + p[3][0], y + p[3][1]);
 };
 S.shadow = (x, y, p, height, layer) => {
     let ox = -0.9 * height, oy = -0.9 * height;
-    Draw.z(layer);
-    Draw.color(SH);
-    Fill.quad(x + p[0][0] + ox, y + p[0][1] + oy, x + p[1][0] + ox, y + p[1][1] + oy, x + p[2][0] + ox, y + p[2][1] + oy, x + p[3][0] + ox, y + p[3][1] + oy);
+    $Draw.z(layer);
+    $Draw.color(SH);
+    $Fill.quad(x + p[0][0] + ox, y + p[0][1] + oy, x + p[1][0] + ox, y + p[1][1] + oy, x + p[2][0] + ox, y + p[2][1] + oy, x + p[3][0] + ox, y + p[3][1] + oy);
 };
 
 // v7.9.2: pt/nrm hand out scratch vectors from a rotating pool instead of new arrays (a ring made tens of thousands of
@@ -62,7 +63,7 @@ const POOL = [];
 for(let i = 0; i < 64; i++) POOL.push([0, 0, 0]);
 let poolI = 0;
 function scratch(){ poolI = (poolI + 1) & 63; return POOL[poolI]; }
-function pt(o, r, a, z){ return S.rot(o, r * Math.cos(a), r * Math.sin(a), z, scratch()); }
+function pt(o, r, a, z){ return S.rot(o, r * $Math.cos(a), r * $Math.sin(a), z, scratch()); }
 function nrm(o, x, y, z){ return S.rot(o, x, y, z, scratch()); }
 
 // A hoop in its own plane (local z = axial), oriented by o, turned by spin (radians) about its own axis.
@@ -80,7 +81,7 @@ S.ring = function(x, y, zBase, sp, o, spin, opts){
         if(sp.skip && ((i % sp.skip.every) < sp.skip.gap)) continue;     // lattice openings
         let to0 = pt(o, r1, a0, ht), to1 = pt(o, r1, a1, ht), ti0 = pt(o, r0, a0, ht), ti1 = pt(o, r0, a1, ht);
         let bo0 = pt(o, r1, a0, -ht), bo1 = pt(o, r1, a1, -ht), bi0 = pt(o, r0, a0, -ht), bi1 = pt(o, r0, a1, -ht);
-        let radial = nrm(o, Math.cos(am), Math.sin(am), 0), inward = [-radial[0], -radial[1], -radial[2]];
+        let radial = nrm(o, $Math.cos(am), $Math.sin(am), 0), inward = [-radial[0], -radial[1], -radial[2]];
         // faces: top / bottom (axial), outer / inner walls
         S.quad(x, y, zBase, [ti0, to0, to1, ti1], up, S.tone(up[0], up[1], up[2], gap));
         S.quad(x, y, zBase, [bi0, bi1, bo1, bo0], down, S.tone(down[0], down[1], down[2], gap));
@@ -107,32 +108,34 @@ S.ring = function(x, y, zBase, sp, o, spin, opts){
                 let c = pt(o, sp.r, a, side * (ht + 0.05));
                 let rr = sp.w * 0.32;
                 // a small disc in the face plane, projected: tangent and radial directions
-                let tg = nrm(o, -Math.sin(a), Math.cos(a), 0), rd = nrm(o, Math.cos(a), Math.sin(a), 0);
-                Draw.z(zBase + c[2] * DEPTH + 0.0001);
+                let tg = nrm(o, -$Math.sin(a), $Math.cos(a), 0), rd = nrm(o, $Math.cos(a), $Math.sin(a), 0);
+                $Draw.z(zBase + c[2] * DEPTH + 0.0001);
                 for(let layer = 0; layer < 3; layer++){
                     let s = [1, 0.62, 0.3][layer];
-                    Draw.color(layer == 0 ? PAL[1] : layer == 1 ? (sp.lensColor || PAL[5]) : PAL[0]);
-                    Fill.polyBegin();
+                    $Draw.color(layer == 0 ? PAL[1] : layer == 1 ? (sp.lensColor || PAL[5]) : PAL[0]);
+                    $Fill.polyBegin();
                     for(let v = 0; v < 10; v++){
-                        let t = v * 6.2832 / 10, ex = Math.cos(t) * rr * 1.35 * s, ey = Math.sin(t) * rr * 0.8 * s;
-                        Fill.polyPoint(x + c[0] + tg[0] * ex + rd[0] * ey, y + c[1] + tg[1] * ex + rd[1] * ey);
+                        let t = v * 6.2832 / 10, ex = $Math.cos(t) * rr * 1.35 * s, ey = $Math.sin(t) * rr * 0.8 * s;
+                        $Fill.polyPoint(x + c[0] + tg[0] * ex + rd[0] * ey, y + c[1] + tg[1] * ex + rd[1] * ey);
                     }
-                    Fill.polyEnd();
+                    $Fill.polyEnd();
                 }
             }
         }
     }
-    Draw.color();
+    $Draw.color();
 };
 
 // a lit box (local axes after orientation), e.g. for hubs, pods or struts
 S.box = function(x, y, zBase, cx, cy, cz, hx, hy, hz, o, bias){
-    let c = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]].map(v => S.rot(o, cx + v[0] * hx, cy + v[1] * hy, cz + v[2] * hz, [0, 0, 0]));
+    let c = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]].map($c1(o, cx, hx, cy, hy, cz, hz));
     let F = [[[4, 5, 6, 7], [0, 0, 1]], [[0, 3, 2, 1], [0, 0, -1]], [[1, 2, 6, 5], [1, 0, 0]], [[0, 4, 7, 3], [-1, 0, 0]], [[3, 7, 6, 2], [0, 1, 0]], [[0, 1, 5, 4], [0, -1, 0]]];
     for(let f = 0; f < F.length; f++){
         let nn = S.rot(o, F[f][1][0], F[f][1][1], F[f][1][2], [0, 0, 0]);
-        S.quad(x, y, zBase, F[f][0].map(k => c[k]), nn, S.tone(nn[0], nn[1], nn[2], bias || 0));
+        S.quad(x, y, zBase, F[f][0].map($c2(c)), nn, S.tone(nn[0], nn[1], nn[2], bias || 0));
     }
 };
 
 module.exports = S;
+function $c1(o, cx, hx, cy, hy, cz, hz){ return v => S.rot(o, cx + v[0] * hx, cy + v[1] * hy, cz + v[2] * hz, [0, 0, 0]); }
+function $c2(c){ return k => c[k]; }

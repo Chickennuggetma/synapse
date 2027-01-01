@@ -3,6 +3,7 @@
 // "2147467.2". The info dialog is replaced by a subclass that remembers what it shows; after it is built, every label
 // with that capped number gets the real value (6,000,000 / 1.25B), looked up by the stat row it sits in.
 // (Replaces the v14.12 health-only fix in ascendants.js.)
+const $Vars = Vars;
 (function(){
 // (no regex here: Rhino's regex engine failed with "invalid bytecode" on some labels)
 function capped(t){                         // [start, end) of "21474xx[.yyy]" in t, or null
@@ -35,7 +36,7 @@ function real(stat, c){
 }
 let byName = null;
 function statOf(text){
-    if(byName == null){ byName = {}; Stat.all.each(cons(s => { byName[String(s.localized()).toLowerCase()] = s; })); }
+    if(byName == null){ byName = {}; Stat.all.each(cons($f3)); }
     let t = String(text).replace(/\[[^\]]*\]/g, "").replace(/:\s*$/, "").trim().toLowerCase();
     return byName[t] || null;
 }
@@ -55,7 +56,7 @@ function fix(el, c, row){
         return;
     }
     if(el instanceof ScrollPane && el.getWidget() != null){ fix(el.getWidget(), c, row); return; }
-    if(el instanceof Group) el.getChildren().each(cons(x => fix(x, c, row)));
+    if(el instanceof Group) el.getChildren().each(cons($c4(c, row)));
 }
 // The dialog is not subclassed (overriding show() trips Rhino with Dialog's many show overloads): when it opens, the
 // content is found from its title label, then the labels are fixed (twice: now and next frame).
@@ -63,8 +64,7 @@ let names = null;
 function contentIn(d){
     if(names == null){
         names = {};
-        [Vars.content.units(), Vars.content.items(), Vars.content.liquids(), Vars.content.statusEffects(), Vars.content.blocks()].forEach(s =>
-            s.each(cons(c => { names[String(c.localizedName)] = c; })));
+        [$Vars.content.units(), $Vars.content.items(), $Vars.content.liquids(), $Vars.content.statusEffects(), $Vars.content.blocks()].forEach($f5);
     }
     let found = null;
     let walk = el => { if(found != null) return; if(el instanceof Label){ let t = String(el.getText()).replace(/\[[^\]]*\]/g, "").trim(); if(names[t] != null) found = names[t]; }
@@ -73,12 +73,21 @@ function contentIn(d){
     return found;
 }
 function fixDialog(){
-    try{ let d = Vars.ui.content, c = contentIn(d); if(c != null) fix(d, c, null); }catch(e){}
+    $t1();
 }
 Events.on(EventType.ClientLoadEvent, () => {
-    try{
-        Vars.ui.content.shown(run(() => { fixDialog(); Core.app.post(run(fixDialog)); }));
-    }catch(e){ Log.err("[Synapse] stat numbers: " + e); }
+    $t2();
 });
 module.exports = {contentIn: contentIn, fmt: fmt, fix: fixDialog};
+function $t1(){ try{ $b1(); }catch(e){} }
+function $b1(){ let d = $Vars.ui.content, c = contentIn(d); if(c != null) fix(d, c, null); }
+function $t2(){ try{ $b2(); }catch(e){ Log.err("[Synapse] stat numbers: " + e); } }
+function $b2(){
+        $Vars.ui.content.shown(run($f6));
+    }
+function $f3(s){ byName[String(s.localized()).toLowerCase()] = s; }
+function $c4(c, row){ return x => fix(x, c, row); }
+function $f5(s){ return (s.each(cons($f7))); }
+function $f6(){ fixDialog(); Core.app.post(run(fixDialog)); }
+function $f7(c){ names[String(c.localizedName)] = c; }
 })();

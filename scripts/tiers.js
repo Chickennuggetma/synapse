@@ -7,7 +7,7 @@ const BASIC = ("pike halberd ironclad juggernaut skiff cutter corsair marauder k
 let set = new ObjectSet(), ready = false;
 function init(){
     if(ready) return; ready = true;
-    BASIC.forEach(n => { let t = Vars.content.unit("synapse-" + n); if(t != null) set.add(t); });
+    BASIC.forEach($f1);
 }
 // a small plain shot used by several weak alternatives (the Dagger's standard round)
 let plain = null;
@@ -21,3 +21,4 @@ module.exports = {
         return b;
     }
 };
+function $f1(n){ let t = Vars.content.unit("synapse-" + n); if(t != null) set.add(t); }

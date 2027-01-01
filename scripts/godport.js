@@ -1,7 +1,8 @@
 // v19.4: the doors that Oblivion's god comes through, and its light. Everything here is painted by two small shaders (no pictures): portal() a tilted hole with a sky behind it, a burning rim
 // and turning clockwork round it; burst() the place where the light lands; beam() a river of stars with white edges. pic(name) loads the photographs in god/ the first time they are needed.
+const $Math = Math, $Color = Color, $Draw = Draw, $Time = Time, $Mathf = Mathf, $Vars = Vars, $Lines = Lines, $Log = Log;
 (function(){
-const cl = (v, a, b) => Math.max(a, Math.min(b, v)); let PS = null, BS = null, bad = 0, TX = {}, V = null, WHITE = null; const stats = {portals: 0, beams: 0, pics: 0};
+const cl = (v, a, b) => $Math.max(a, $Math.min(b, v)); let PS = null, BS = null, bad = 0, TX = {}, V = null, WHITE = null; const stats = {portals: 0, beams: 0, pics: 0};
 const VT = "attribute vec4 a_position;\nattribute vec4 a_color;\nattribute vec2 a_texCoord0;\nattribute vec4 a_mix_color;\nuniform mat4 u_projTrans;\nvarying vec4 v_c;\nvarying vec2 v_uv;\nvoid main(){ v_c = a_color; v_c.a *= 255.0 / 254.0; v_uv = a_texCoord0; gl_Position = u_projTrans * a_position; }";
 const HEAD = ["#define HIGHP", "varying vec4 v_c; varying vec2 v_uv; uniform sampler2D u_texture; uniform float u_t;",
 "float h1(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }",
@@ -24,39 +25,52 @@ const BF = HEAD + ["void main(){ float s = v_uv.x, y = v_uv.y, pw = v_c.r, len =
 "float e = 1.0 - q; vec3 edge = vec3(exp(-abs(e) * 15.0), exp(-abs(e + 0.03) * 17.0), exp(-abs(e + 0.07) * 14.0)) * 1.4 + exp(-abs(e) * 5.0) * vec3(1.0, 0.72, 0.42) * 0.55; float inside = smoothstep(1.03, 0.97, q), glow = exp(-max(q - 1.0, 0.0) * 5.5) * 0.85; vec3 g = mix(vec3(1.0, 0.72, 0.40), vec3(0.75, 0.45, 1.0), vn(vec2(s * 1.5 - t * 5.0, 1.0)));",
 "vec3 o = inside > 0.5 ? c + edge : g * (0.8 + glow * 0.6) + edge; o += vec3(1.0, 0.9, 0.75) * exp(-max(s, 0.0) * 2.4) * exp(-q * 1.2) * 1.2; float a = max(inside, clamp(glow + edge.r * 0.8, 0.0, 1.0)) * smoothstep(1.75, 1.35, abs(y) / max(pw, 0.2)); a *= smoothstep(-0.12, 0.02, s) * smoothstep(0.0, 0.5, len - s); gl_FragColor = vec4(o, a * al); }"].join("\n");
 function ready(){
-    if(PS != null) return bad == 0; try{ PS = new Shader(VT, PF); BS = new Shader(VT, BF); let p = new Pixmap(2, 2); p.fill(Color.white); WHITE = new Texture(p); }catch(e){ bad = 1; PS = PS || {}; Log.err("[Synapse] godport: " + e); } return bad == 0;
+    if(PS != null) return bad == 0; $t1(); return bad == 0;
 }
-function put(i, x, y, u, v, col){ i *= 6; V[i] = x; V[i + 1] = y; V[i + 2] = col; V[i + 3] = u; V[i + 4] = v; V[i + 5] = Color.clearFloatBits; }
-function flushWith(sh, tex){ Draw.flush(); sh.bind(); sh.setUniformf("u_t", (Time.time / 60) % 600); Draw.shader(sh, false); Draw.vert(tex, V, 0, 24); Draw.flush(); Draw.shader(); }
+function put(i, x, y, u, v, col){ i *= 6; V[i] = x; V[i + 1] = y; V[i + 2] = col; V[i + 3] = u; V[i + 4] = v; V[i + 5] = $Color.clearFloatBits; }
+function flushWith(sh, tex){ $Draw.flush(); sh.bind(); sh.setUniformf("u_t", ($Time.time / 60) % 600); $Draw.shader(sh, false); $Draw.vert(tex, V, 0, 24); $Draw.flush(); $Draw.shader(); }
 const quad4 = () => { if(V == null) V = java.lang.reflect.Array.newInstance(java.lang.Float.TYPE, 24); };
 function disc(x, y, r, open, seed, ang, squash, kind, al){
-    quad4(); let c = Mathf.cosDeg(ang), s = Mathf.sinDeg(ang), E = 1.62, col = Color.toFloatBits(cl(open, 0, 1), (seed % 360) / 360, kind, cl(al, 0, 1)), P = [[-E, -E], [E, -E], [E, E], [-E, E]];
-    P.forEach((q, i) => { let lx = q[0] * r * squash, ly = q[1] * r; put(i, x + lx * c - ly * s, y + lx * s + ly * c, q[0], q[1], col); }); flushWith(PS, WHITE);
+    quad4(); let c = $Mathf.cosDeg(ang), s = $Mathf.sinDeg(ang), E = 1.62, col = $Color.toFloatBits(cl(open, 0, 1), (seed % 360) / 360, kind, cl(al, 0, 1)), P = [[-E, -E], [E, -E], [E, E], [-E, E]];
+    P.forEach($c5(r, squash, x, c, s, y, col)); flushWith(PS, WHITE);
 }
 /** a door at x, y: r = its half height, open 0..1, ang = the way things come out of it (it is flattened along that), kind 0 = god's, 0.5 = the machine's */
 function portal(x, y, r, open, seed, z, ang, squash, kind, al){
-    if(open <= 0.01 || Vars.headless) return; stats.portals++; let sq = squash || 1, an = ang || 0, k = kind || 0; al = al === undefined ? 1 : al;
-    if(!ready()){ Draw.z(z); Draw.color(Color.black, 0.9); Fill.circle(x, y, r * open * 0.8); Lines.stroke(4, Color.gold); Lines.circle(x, y, r * open * 0.8); Draw.reset(); return; }
-    Draw.draw(z, run(() => { try{ disc(x, y, r, open, seed, an, sq, k, al); }catch(e){ if(bad++ == 0) Log.err("[Synapse] portal: " + e); Draw.shader(); } }));
+    if(open <= 0.01 || $Vars.headless) return; stats.portals++; let sq = squash || 1, an = ang || 0, k = kind || 0; al = al === undefined ? 1 : al;
+    if(!ready()){ $Draw.z(z); $Draw.color($Color.black, 0.9); Fill.circle(x, y, r * open * 0.8); $Lines.stroke(4, $Color.gold); $Lines.circle(x, y, r * open * 0.8); $Draw.reset(); return; }
+    $Draw.draw(z, run(() => { $t2(x, y, r, open, seed, an, sq, k, al); }));
     // bits of the torn sky that hang round the edge and turn
-    Draw.z(z + 0.001); for(let i = 0; i < 9; i++){ let q = seed + i * 40 + Time.time * (0.25 + 0.05 * (i % 3)), d = r * open * (1.62 + 0.16 * Math.sin(Time.time * 0.02 + i * 2.1)), lx = Mathf.cosDeg(q) * d * sq, ly = Mathf.sinDeg(q) * d, c = Mathf.cosDeg(an), s = Mathf.sinDeg(an), px = x + lx * c - ly * s, py = y + lx * s + ly * c, w = r * (0.035 + 0.025 * (i % 3)) * open; Draw.color(k > 0.2 ? Color.valueOf("3a0c10") : Color.valueOf("1a0b34"), al); Drawf.tri(px, py, w * 1.5, w * 3.2, q * 1.7); Drawf.tri(px, py, w * 1.5, w * 2.0, q * 1.7 + 180); Draw.color(k > 0.2 ? Color.valueOf("ff8a4a") : Color.valueOf("ffd9a0"), al); Lines.stroke(r * 0.008); Lines.lineAngle(px, py, q * 1.7, w * 3.0); }
-    Drawf.light(x, y, r * open * 3.2, k > 0.2 ? Color.valueOf("ff8a4a") : Color.valueOf("ffc98a"), 0.75 * open * al); Draw.reset();
+    $Draw.z(z + 0.001); for(let i = 0; i < 9; i++){ let q = seed + i * 40 + $Time.time * (0.25 + 0.05 * (i % 3)), d = r * open * (1.62 + 0.16 * $Math.sin($Time.time * 0.02 + i * 2.1)), lx = $Mathf.cosDeg(q) * d * sq, ly = $Mathf.sinDeg(q) * d, c = $Mathf.cosDeg(an), s = $Mathf.sinDeg(an), px = x + lx * c - ly * s, py = y + lx * s + ly * c, w = r * (0.035 + 0.025 * (i % 3)) * open; $Draw.color(k > 0.2 ? $Color.valueOf("3a0c10") : $Color.valueOf("1a0b34"), al); Drawf.tri(px, py, w * 1.5, w * 3.2, q * 1.7); Drawf.tri(px, py, w * 1.5, w * 2.0, q * 1.7 + 180); $Draw.color(k > 0.2 ? $Color.valueOf("ff8a4a") : $Color.valueOf("ffd9a0"), al); $Lines.stroke(r * 0.008); $Lines.lineAngle(px, py, q * 1.7, w * 3.0); }
+    Drawf.light(x, y, r * open * 3.2, k > 0.2 ? $Color.valueOf("ff8a4a") : $Color.valueOf("ffc98a"), 0.75 * open * al); $Draw.reset();
 }
 /** where the light lands */
-function burst(x, y, r, open, seed, z, al){ if(open <= 0.01 || Vars.headless || !ready()) return; Draw.draw(z, run(() => { try{ disc(x, y, r, open, seed, 0, 1, 1, al === undefined ? 1 : al); }catch(e){ if(bad++ == 0) Log.err("[Synapse] burst: " + e); Draw.shader(); } })); }
+function burst(x, y, r, open, seed, z, al){ if(open <= 0.01 || $Vars.headless || !ready()) return; $Draw.draw(z, run($c6(x, y, r, open, seed, al))); }
 /** a river of stars from x0, y0 to x1, y1; w = half its width at the far end */
 function beam(x0, y0, x1, y1, w, power, z, al){
-    if(power <= 0.01 || Vars.headless) return; stats.beams++; let d = Math.max(1, Mathf.dst(x0, y0, x1, y1)), cx = (x1 - x0) / d, cy = (y1 - y0) / d, W = w * 1.75, a = -0.12 * w;
-    if(!ready()){ Draw.z(z); Lines.stroke(w * 2 * power, Color.valueOf("ffe9c0")); Lines.line(x0, y0, x1, y1); Draw.reset(); return; }
-    Draw.draw(z, run(() => { try{ quad4(); let L = (d + w * 0.5) / w, col = Color.toFloatBits(cl(power, 0, 1), cl(L / 40, 0, 1), 0, al === undefined ? 1 : al), q = (i, l, s) => put(i, x0 + cx * l - cy * s * W, y0 + cy * l + cx * s * W, l / w, s * 1.75, col); q(0, a, -1); q(1, d + w * 0.5, -1); q(2, d + w * 0.5, 1); q(3, a, 1); flushWith(BS, WHITE); }catch(e){ if(bad++ == 0) Log.err("[Synapse] beam: " + e); Draw.shader(); } }));
+    if(power <= 0.01 || $Vars.headless) return; stats.beams++; let d = $Math.max(1, $Mathf.dst(x0, y0, x1, y1)), cx = (x1 - x0) / d, cy = (y1 - y0) / d, W = w * 1.75, a = -0.12 * w;
+    if(!ready()){ $Draw.z(z); $Lines.stroke(w * 2 * power, $Color.valueOf("ffe9c0")); $Lines.line(x0, y0, x1, y1); $Draw.reset(); return; }
+    $Draw.draw(z, run($c7(d, w, power, al, x0, cx, cy, W, y0, a)));
 }
 /** a photograph out of god/, loaded when it is first asked for: {t: texture, w, h} in pixels of the full-size build */
 function pic(n){
-    let o = TX[n]; if(o !== undefined) return o; o = null; try{ let f = require("hd").file("god", n + ".png"); if(f.exists()){ let p = new Pixmap(f.readBytes()), t = new Texture(p, true); t.setFilter(Texture.TextureFilter.mipMapLinearLinear, Texture.TextureFilter.linear); let k = SIZE[n.replace(/\d+$/, "")]; o = {t: t, w: k ? k[0] : p.width, h: k ? k[1] : p.height, r: new TextureRegion(t)}; p.dispose(); stats.pics++; } }catch(e){ Log.err("[Synapse] god/" + n + ": " + e); } TX[n] = o; return o;
+    let o = TX[n]; if(o !== undefined) return o; o = null; try{ let f = require("hd").file("god", n + ".png"); if(f.exists()){ let p = new Pixmap(f.readBytes()), t = new Texture(p, true); t.setFilter(Texture.TextureFilter.mipMapLinearLinear, Texture.TextureFilter.linear); let k = SIZE[n.replace(/\d+$/, "")]; o = {t: t, w: k ? k[0] : p.width, h: k ? k[1] : p.height, r: new TextureRegion(t)}; p.dispose(); stats.pics++; } }catch(e){ $Log.err("[Synapse] god/" + n + ": " + e); } TX[n] = o; return o;
 }
 const SIZE = {t: [532, 632], s: [532, 632], "arm-t": [252, 756], "arm-s": [252, 756], "eye-ball": [520, 520], "eye-iris": [300, 300], "eye-lid": [900, 620], face: [380, 560]};
 /** load a set of pictures one per frame, so that nothing stutters when the thing arrives */
-let QUEUE = []; function want(list){ list.forEach(n => { if(TX[n] === undefined && QUEUE.indexOf(n) < 0) QUEUE.push(n); }); }
-Events.run(Trigger.update, () => { if(QUEUE.length > 0 && !Vars.headless) pic(QUEUE.shift()); });
+let QUEUE = []; function want(list){ list.forEach($f8); }
+Events.run(Trigger.update, () => { if(QUEUE.length > 0 && !$Vars.headless) pic(QUEUE.shift()); });
 module.exports = {portal: portal, burst: burst, beam: beam, pic: pic, want: want, stats: stats, bad: () => bad, waiting: () => QUEUE.length};
+function $t1(){ try{ $b1(); }catch(e){ bad = 1; PS = PS || {}; $Log.err("[Synapse] godport: " + e); } }
+function $b1(){ PS = new Shader(VT, PF); BS = new Shader(VT, BF); let p = new Pixmap(2, 2); p.fill($Color.white); WHITE = new Texture(p); }
+function $t2(x, y, r, open, seed, an, sq, k, al){ try{ $b2(x, y, r, open, seed, an, sq, k, al); }catch(e){ if(bad++ == 0) $Log.err("[Synapse] portal: " + e); $Draw.shader(); } }
+function $b2(x, y, r, open, seed, an, sq, k, al){ disc(x, y, r, open, seed, an, sq, k, al); }
+function $t3(x, y, r, open, seed, al){ try{ $b3(x, y, r, open, seed, al); }catch(e){ if(bad++ == 0) $Log.err("[Synapse] burst: " + e); $Draw.shader(); } }
+function $b3(x, y, r, open, seed, al){ disc(x, y, r, open, seed, 0, 1, 1, al === undefined ? 1 : al); }
+function $t4(d, w, power, al, x0, cx, cy, W, y0, a){ try{ $b4(d, w, power, al, x0, cx, cy, W, y0, a); }catch(e){ if(bad++ == 0) $Log.err("[Synapse] beam: " + e); $Draw.shader(); } }
+function $b4(d, w, power, al, x0, cx, cy, W, y0, a){ quad4(); let L = (d + w * 0.5) / w, col = $Color.toFloatBits(cl(power, 0, 1), cl(L / 40, 0, 1), 0, al === undefined ? 1 : al), q = $c9(x0, cx, cy, W, y0, w, col); q(0, a, -1); q(1, d + w * 0.5, -1); q(2, d + w * 0.5, 1); q(3, a, 1); flushWith(BS, WHITE); }
+function $c5(r, squash, x, c, s, y, col){ return (q, i) => { let lx = q[0] * r * squash, ly = q[1] * r; put(i, x + lx * c - ly * s, y + lx * s + ly * c, q[0], q[1], col); }; }
+function $c6(x, y, r, open, seed, al){ return () => { $t3(x, y, r, open, seed, al); }; }
+function $c7(d, w, power, al, x0, cx, cy, W, y0, a){ return () => { $t4(d, w, power, al, x0, cx, cy, W, y0, a); }; }
+function $f8(n){ if(TX[n] === undefined && QUEUE.indexOf(n) < 0) QUEUE.push(n); }
+function $c9(x0, cx, cy, W, y0, w, col){ return (i, l, s) => put(i, x0 + cx * l - cy * s * W, y0 + cy * l + cx * s * W, l / w, s * 1.75, col); }
 })();

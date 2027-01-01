@@ -12,6 +12,7 @@
 // v14.37: no Mini Multi-Press / Silicon Crucible / Laser Drill / Airblast Drill (they skipped progression).
 // sizes.js puts each Mini into its big block's size family: the Mini shows in the build menu, every bigger size in the
 // size picker beside it.
+const $Math = Math, $Items = Items, $Core = Core, $Draw = Draw, $Log = Log;
 (function(){
 const NAMES = [
     // crafters
@@ -53,10 +54,7 @@ function copyFields(big, mini){
         if(Mod.isStatic(m) || Mod.isFinal(m) || SKIP[n]) continue;
         let t = f.getType();
         if(t == TR || (t.isArray() && String(t.getName()).indexOf("TextureRegion") >= 0)) continue;   // copied in load()
-        try{
-            let pr = PRIM[String(t.getName())];
-            if(pr) f["set" + pr](mini, f["get" + pr](big)); else f.set(mini, f.get(big));
-        }catch(e){}
+        $t1(t, f, mini, big);
     }
 }
 
@@ -66,7 +64,7 @@ function copyRegions(big, mini){
         let f = F[i], t = f.getType();
         if(Mod.isStatic(f.getModifiers()) || Mod.isFinal(f.getModifiers())) continue;
         if(String(f.getName()) == "fullIcon" || String(f.getName()) == "uiIcon") continue;     // v15.05: the Mini's own icon
-        if(t == TR || (t.isArray() && String(t.getName()).indexOf("TextureRegion") >= 0)){ try{ f.set(mini, f.get(big)); }catch(e){} }
+        if(t == TR || (t.isArray() && String(t.getName()).indexOf("TextureRegion") >= 0)){ $t2(f, mini, big); }
     }
 }
 
@@ -89,7 +87,7 @@ function consumes(big, mini, k){
         }
         if(free && c instanceof C.ConsumePower && !(c instanceof C.ConsumePowerDynamic)){
             hadPower = true;
-            let p = new C.ConsumePower(Math.max(c.usage, 1.2 / 60), 0, false); out.add(p); return;
+            let p = new C.ConsumePower($Math.max(c.usage, 1.2 / 60), 0, false); out.add(p); return;
         }
         let n = c;
         try{
@@ -121,20 +119,20 @@ function scale(big, mini, S){
         mini.shootY = big.shootY / S; mini.recoil = big.recoil / S; mini.elevation = big.elevation / S; mini.shake = big.shake / S;
     }
     // health: an explicit health is shared out by area; otherwise the per-tile scaledHealth applies at init
-    mini.health = big.health > 0 ? Math.max(40, Math.round(big.health / k)) : -1;
+    mini.health = big.health > 0 ? $Math.max(40, $Math.round(big.health / k)) : -1;
     // very cheap: copper and lead only
     let tot = 0; for(let i = 0; i < big.requirements.length; i++) tot += big.requirements[i].amount;
     tot /= k;
-    let lead = false; for(let i = 0; i < big.requirements.length; i++) if(big.requirements[i].item == Items.lead) lead = true;
+    let lead = false; for(let i = 0; i < big.requirements.length; i++) if(big.requirements[i].item == $Items.lead) lead = true;
     // v15.00: a block that needs no lead (the Mechanical Drill) makes a Mini that needs none either
-    mini.requirements = lead ? ItemStack["with"](Items.copper, Math.max(8, Math.round(tot * 0.35)), Items.lead, Math.max(4, Math.round(tot * 0.2)))
-                             : ItemStack["with"](Items.copper, Math.max(8, Math.round(tot * 0.5)));
+    mini.requirements = lead ? ItemStack["with"]($Items.copper, $Math.max(8, $Math.round(tot * 0.35)), $Items.lead, $Math.max(4, $Math.round(tot * 0.2)))
+                             : ItemStack["with"]($Items.copper, $Math.max(8, $Math.round(tot * 0.5)));
     mini.researchCostMultiplier = 0.25;
 }
 
 const INNER = 24 / 32;
 let frameR = null;
-function frame(){ if(frameR == null || !frameR.found()) frameR = Core.atlas.find("synapse-mini-frame"); return frameR; }
+function frame(){ if(frameR == null || !frameR.found()) frameR = $Core.atlas.find("synapse-mini-frame"); return frameR; }
 
 function make(bn){
     let big = Vars.content.block(bn);
@@ -143,12 +141,12 @@ function make(bn){
     let mini = extend(pkg(big.getClass()), "mini-" + bn, {
         // v15.05: own 1x1 icon (tools/gen_v204.py: housing + the big block shrunk to 24 px) for menus, plans and the
         // construction ghost, which used to show the full-size vanilla block
-        loadIcon(){ let r = Core.atlas.find("synapse-mini-" + bn); if(r.found()){ this.fullIcon = r; this.uiIcon = r; }else{ this.fullIcon = big.fullIcon; this.uiIcon = big.uiIcon; } },
+        loadIcon(){ let r = $Core.atlas.find("synapse-mini-" + bn); if(r.found()){ this.fullIcon = r; this.uiIcon = r; }else{ this.fullIcon = big.fullIcon; this.uiIcon = big.uiIcon; } },
         createIcons(packer){},
         load(){ if(big.region == null) big.load(); copyRegions(big, this); },      // v23.0: size families put a Mini before its big block (order.js), which then had no sprites yet to copy: placing a Mini drill crashed
                  // never super: it would reload the shared drawer with missing regions
         getGeneratedIcons(){ return big.getGeneratedIcons(); },
-        drawPlanRegion(plan, list){ Draw.rect(this.fullIcon, plan.drawx(), plan.drawy()); }
+        drawPlanRegion(plan, list){ $Draw.rect(this.fullIcon, plan.drawx(), plan.drawy()); }
     });
     copyFields(big, mini);
     mini.size = 1;
@@ -158,9 +156,9 @@ function make(bn){
     mini.buildType = prov(() => extend(bcls, mini, {
         // v23.1: its own sprite and a turning rotor. (It used to draw the big block shrunk inside a housing, which had come out black.)
         draw(){
-            if(base == null){ base = Core.atlas.find(mini.name + "-base"); rotor = Core.atlas.find(mini.name + "-rotator"); }
-            if(!base.found()){ Draw.rect(mini.fullIcon, this.x, this.y); return; }
-            Draw.rect(base, this.x, this.y); let t = this.timeDrilled !== undefined ? this.timeDrilled : this.pumpTime !== undefined ? this.pumpTime : 0; Drawf.spinSprite(rotor, this.x, this.y, t * 2 % 360);
+            if(base == null){ base = $Core.atlas.find(mini.name + "-base"); rotor = $Core.atlas.find(mini.name + "-rotator"); }
+            if(!base.found()){ $Draw.rect(mini.fullIcon, this.x, this.y); return; }
+            $Draw.rect(base, this.x, this.y); let t = this.timeDrilled !== undefined ? this.timeDrilled : this.pumpTime !== undefined ? this.pumpTime : 0; Drawf.spinSprite(rotor, this.x, this.y, t * 2 % 360);
         }
     }));
     made.push({mini: mini, big: big, S: S});
@@ -171,25 +169,38 @@ function make(bn){
     else pairs.push([String(mini.name), String(big.name)]);
 }
 
-NAMES.forEach(n => { try{ make(n); }catch(e){ Log.err("[Synapse] mini " + n + ": " + e); } });
+NAMES.forEach(n => { $t3(n); });
 
 Events.on(EventType.ContentInitEvent, () => {
-    made.forEach(o => {
-        try{
+    made.forEach($f5);
+    $Log.info("[Synapse] " + made.length + " Mini blocks");
+});
+
+module.exports = {pairs: pairs, made: () => made, factories: () => free};
+function $t1(t, f, mini, big){ try{ $b1(t, f, mini, big); }catch(e){} }
+function $b1(t, f, mini, big){
+            let pr = PRIM[String(t.getName())];
+            if(pr) f["set" + pr](mini, f["get" + pr](big)); else f.set(mini, f.get(big));
+        }
+function $t2(f, mini, big){ try{ $b2(f, mini, big); }catch(e){} }
+function $b2(f, mini, big){ f.set(mini, f.get(big)); }
+function $t3(n){ try{ $b3(n); }catch(e){ $Log.err("[Synapse] mini " + n + ": " + e); } }
+function $b3(n){ make(n); }
+function $t4(o){ try{ return $b4(o); }catch(e){ $Log.err("[Synapse] mini init " + o.mini.name + ": " + e); } }
+function $b4(o){
             let m = o.mini, b = o.big;
             m.localizedName = "Mini " + b.localizedName;
             m.description = "A 1×1 " + b.localizedName + " built from " + (m.requirements.length > 1 ? "copper and lead" : "copper") + ". " +
                 (m instanceof TURRET ? "Fires " + (o.S * o.S) + "× slower than the full turret." :
                  m instanceof PR.Drill || (m instanceof PR.Pump && !(m instanceof PR.SolidPump)) ? "Works one tile, at the same speed per tile." :
-                 isFree(m) ? "Makes its product from nothing - no items or liquids needed - at 1/" + (o.S * o.S * 1.5) + " of the full block's rate, but draws " + Math.round(m.consPower != null ? m.consPower.usage * 600 : 12) / 10 + " power/s." :
+                 isFree(m) ? "Makes its product from nothing - no items or liquids needed - at 1/" + (o.S * o.S * 1.5) + " of the full block's rate, but draws " + $Math.round(m.consPower != null ? m.consPower.usage * 600 : 12) / 10 + " power/s." :
                  "Works at 1/" + (o.S * o.S) + " of the full block's rate, with 1/" + (o.S * o.S) + " of its power and liquids.");
             if(isFree(m)) return;
-            let parent = TechTree.all.find(boolf(n => n.content == b));
+            let parent = TechTree.all.find(boolf($c6(b)));
             if(parent != null && m.techNode == null) m.techNode = new TechTree.TechNode(parent, m, m.researchRequirements());
-        }catch(e){ Log.err("[Synapse] mini init " + o.mini.name + ": " + e); }
-    });
-    Log.info("[Synapse] " + made.length + " Mini blocks");
-});
-
-module.exports = {pairs: pairs, made: () => made, factories: () => free};
+        }
+function $f5(o){
+        return $t4(o);
+    }
+function $c6(b){ return n => n.content == b; }
 })();

@@ -7,9 +7,10 @@
 // every core, on a floor it can live on (water for the sea creatures). The Gravehorn only appears after 15 minutes of
 // play, one at a time. Settings: "Wildlife" (synapse-wildlife), on by default.
 // Also here: Hemocrystal as Duo and Ripple ammo (shots that make targets bleed).
+const $Color = Color, $Log = Log, $Angles = Angles, $Mathf = Mathf, $Time = Time, $Tmp = Tmp, $Math = Math, $Vars = Vars, $EventType = EventType, $Fx = Fx;
 const WILD_ID = 21;
 let WILD = Team.get(WILD_ID);
-try{ WILD.setPalette(Color.valueOf("8fae5a")); }catch(e){}
+try{ WILD.setPalette($Color.valueOf("8fae5a")); }catch(e){}
 const DEF = {   // name: [kind, aggressive, group size, weight, aggro tiles, loot]
     mossback:  ["ground", false, [1, 3], 24, 0, [["spore-pod", 30]]],
     driftwing: ["air", false, [1, 2], 14, 0, [["silicon", 15]]],
@@ -35,7 +36,7 @@ function okFloor(kind, t, deep){
 function makeAI(){
     let ai = extend(AIController, {
         updateMovement(){
-            try{ wildMove(this); }catch(e){ Log.err("[Synapse] wild ai: " + e); }
+            try{ wildMove(this); }catch(e){ $Log.err("[Synapse] wild ai: " + e); }
         }
     });
     ai.w = null;
@@ -54,145 +55,163 @@ function wildMove(ai){
     }
     // hurt? passive creatures bolt away from whatever is near
     if(u.health < s.hp - 0.5 && !d[1]){
-        let e = Units.closestEnemy(u.team, u.x, u.y, 30 * 8, boolf(o => true));
-        let a = e != null ? Angles.angle(e.x, e.y, u.x, u.y) : Mathf.random(360);
-        s.flee = 150; s.fx = u.x + Angles.trnsx(a, 18 * 8); s.fy = u.y + Angles.trnsy(a, 18 * 8);
+        let e = Units.closestEnemy(u.team, u.x, u.y, 30 * 8, boolf($f6));
+        let a = e != null ? $Angles.angle(e.x, e.y, u.x, u.y) : $Mathf.random(360);
+        s.flee = 150; s.fx = u.x + $Angles.trnsx(a, 18 * 8); s.fy = u.y + $Angles.trnsy(a, 18 * 8);
     }
     s.hp = u.health;
     if(s.flee > 0){
-        s.flee -= Time.delta;
-        Tmp.v1.set(s.fx, s.fy);
-        ai.moveTo(Tmp.v1, 4);
+        s.flee -= $Time.delta;
+        $Tmp.v1.set(s.fx, s.fy);
+        ai.moveTo($Tmp.v1, 4);
         u.lookAt(s.fx, s.fy);
         return;
     }
     // predators: look for prey inside their territory
     if(d[1]){
-        if((s.look -= Time.delta) <= 0){
+        if((s.look -= $Time.delta) <= 0){
             s.look = 30;
             let r = d[4] * 8;
-            s.prey = Units.closestTarget(u.team, u.x, u.y, r, boolf(o => o.team != WILD && !o.dead && (u.type.targetAir || !o.isFlying())), boolf(b => b.team != WILD));
-            if(s.prey != null && Mathf.dst(s.prey.x, s.prey.y, s.hx, s.hy) > r * 1.6) s.prey = null;   // too far from home: let it go
+            s.prey = Units.closestTarget(u.team, u.x, u.y, r, boolf($c7(u)), boolf($f8));
+            if(s.prey != null && $Mathf.dst(s.prey.x, s.prey.y, s.hx, s.hy) > r * 1.6) s.prey = null;   // too far from home: let it go
         }
         let p = s.prey;
         if(p != null && (p.dead === true || (p.isValid && !p.isValid()))) p = s.prey = null;
         if(p != null){
             ai.target = p;
-            ai.moveTo(p, Math.max(4, u.type.range * 0.7));
+            ai.moveTo(p, $Math.max(4, u.type.range * 0.7));
             u.lookAt(p);
             return;
         }
     }
     // wander around home
-    if(Time.time >= s.next || Mathf.dst(u.x, u.y, s.tx, s.ty) < 10){
-        s.next = Time.time + Mathf.random(200, 520);
+    if($Time.time >= s.next || $Mathf.dst(u.x, u.y, s.tx, s.ty) < 10){
+        s.next = $Time.time + $Mathf.random(200, 520);
         for(let k = 0; k < 8; k++){
-            let a = Mathf.random(360), r = Mathf.random(2, 11) * 8, x = s.hx + Angles.trnsx(a, r), y = s.hy + Angles.trnsy(a, r);
-            if(okFloor(d[0], Vars.world.tileWorld(x, y), false)){ s.tx = x; s.ty = y; break; }
+            let a = $Mathf.random(360), r = $Mathf.random(2, 11) * 8, x = s.hx + $Angles.trnsx(a, r), y = s.hy + $Angles.trnsy(a, r);
+            if(okFloor(d[0], $Vars.world.tileWorld(x, y), false)){ s.tx = x; s.ty = y; break; }
         }
     }
-    Tmp.v1.set(s.tx, s.ty);
-    if(Mathf.dst(u.x, u.y, s.tx, s.ty) > 12){ ai.moveTo(Tmp.v1, 8); u.lookAt(s.tx, s.ty); }
+    $Tmp.v1.set(s.tx, s.ty);
+    if($Mathf.dst(u.x, u.y, s.tx, s.ty) > 12){ ai.moveTo($Tmp.v1, 8); u.lookAt(s.tx, s.ty); }
 }
 
-Events.on(EventType.ContentInitEvent, () => {
-    try{
-        for(let n in DEF){
-            let t = Vars.content.unit("synapse-wild-" + n);
-            if(t == null) continue;
-            types[n] = t; byType.put(t, DEF[n]);
-            t.controller = func(u => makeAI());
-            t.aiController = prov(() => makeAI());
-        }
-        // Hemocrystal ammo for the Duo and Ripple: graphite's shot recoloured, and it makes targets bleed
-        let hemo = Vars.content.item("synapse-hemocrystal"), bleed = Vars.content.statusEffect("synapse-bleeding");
-        if(hemo != null){
-            let mk = (turret, mul) => {
-                let src = turret.ammoTypes.get(Items.graphite); if(src == null) return;
-                let b = src.copy();
-                b.damage *= mul; b.splashDamage *= mul; b.status = bleed; b.statusDuration = 240;
-                b.backColor = b.trailColor = b.hitColor = Color.valueOf("bc2634"); b.frontColor = Color.valueOf("ffa8a8");
-                turret.ammoTypes.put(hemo, b);
-            };
-            mk(Blocks.duo, 1.1); mk(Blocks.ripple, 1.15);
-        }
-    }catch(e){ Log.err("[Synapse] wild init: " + e); }
+Events.on($EventType.ContentInitEvent, () => {
+    $t1();
 });
 
 // who hit a creature last gets its loot
 require("kit").onDamageF("wild", {unitTeam: WILD.id}, e => {
-    try{
-        let u = e.unit;
-        if(!isWild(u) || e.bullet == null) return;
-        lastHit[u.id] = e.bullet.team.id;
-    }catch(err){}
+    return $t2(e);
 });
-Events.on(EventType.UnitDestroyEvent, e => {
-    try{
-        let u = e.unit, d = isWild(u) ? info(u) : null;
-        if(d == null || Vars.net.client()) return;
-        let tid = lastHit[u.id]; delete lastHit[u.id];
-        if(tid == null) return;
-        let team = Team.get(tid), core = team.core() == null ? null : Geometry.findClosest(u.x, u.y, team.cores());
-        if(core == null) return;
-        d[5].forEach(l => {
-            let it = Vars.content.item(l[0]); if(it == null) return;
-            let n = Math.min(l[1], core.storageCapacity - core.items.get(it));
-            if(n <= 0) return;
-            core.items.add(it, n);
-            Fx.itemTransfer.at(u.x, u.y, 4, it.color, core);
-        });
-    }catch(err){ Log.err("[Synapse] wild loot: " + err); }
+Events.on($EventType.UnitDestroyEvent, e => {
+    return $t3(e);
 });
-Events.on(EventType.WorldLoadEvent, () => { lastHit = {}; timer = 0; });
+Events.on($EventType.WorldLoadEvent, () => { lastHit = {}; timer = 0; });
 
 // v15.06: the engine kills every unit of an AI-only team on a captured campaign sector (UnitComp.update), so wildlife
 // spawned there died at once. No wildlife on captured sectors.
-function capturedSector(){ try{ return Vars.state.isCampaign() && Vars.state.getSector() != null && Vars.state.getSector().isCaptured(); }catch(e){ return false; } }
+function capturedSector(){ return $t4(); }
 function spawnGroup(){
     if(capturedSector()) return;
-    let w = Vars.world.width(), h = Vars.world.height();
-    let cap = Mathf.clamp(Math.round(w * h / 4500), 6, 32);
+    let w = $Vars.world.width(), h = $Vars.world.height();
+    let cap = $Mathf.clamp($Math.round(w * h / 4500), 6, 32);
     if(WILD.data().units.size >= cap) return;
     // choose what appears
     // v23.5: only peaceful animals in the beginner sectors, a Thornmaw pack ate the small enemy base before the player got there
-    let pool = [], total = 0, begin = Vars.state.rules.tags.containsKey("synapse-john");
+    let pool = [], total = 0, begin = $Vars.state.rules.tags.containsKey("synapse-john");
     for(let n in DEF){
         let wgt = DEF[n][3];
-        if(n == "gravehorn") wgt = Vars.state.tick > 15 * 3600 && WILD.data().countType(types.gravehorn) == 0 ? 4 : 0;
+        if(n == "gravehorn") wgt = $Vars.state.tick > 15 * 3600 && WILD.data().countType(types.gravehorn) == 0 ? 4 : 0;
         if(DEF[n][1] && begin) wgt = 0;
         if(wgt > 0 && types[n] != null){ pool.push([n, wgt]); total += wgt; }
     }
-    let roll = Math.random() * total, pick = null;
+    let roll = $Math.random() * total, pick = null;
     for(let i = 0; i < pool.length; i++){ roll -= pool[i][1]; if(roll <= 0){ pick = pool[i][0]; break; } }
     if(pick == null) return;
     let d = DEF[pick], type = types[pick];
-    let nests = require("nests"), away = (x, y) => { let ok = true; Vars.state.teams.present.each(cons(td => { td.cores.each(cons(c => { if(Mathf.dst(c.tileX(), c.tileY(), x, y) < 40) ok = false; })); })); return ok; };
+    let nests = require("nests"), away = $f9;
     if(pick == "stingfly" || pick == "dunefang"){ nests.settle(pick == "stingfly" ? nests.nest : nests.hole, away); return; }       // v23.5: they spawn from their nests
     for(let k = 0; k < (pick == "gravehorn" ? 300 : 40); k++){
-        let tx = Mathf.random(2, w - 3) | 0, ty = Mathf.random(2, h - 3) | 0, t = Vars.world.tile(tx, ty);
+        let tx = $Mathf.random(2, w - 3) | 0, ty = $Mathf.random(2, h - 3) | 0, t = $Vars.world.tile(tx, ty);
         if(!okFloor(d[0], t, pick == "brinejaw")) continue;
         if(pick == "gravehorn" && !nests.grassy(t)) continue;       // v23.5 (user): only on grass
         let far = true;
-        Vars.state.teams.present.each(cons(td => { td.cores.each(cons(c => { if(Mathf.dst(c.tileX(), c.tileY(), tx, ty) < 40) far = false; })); }));
+        $Vars.state.teams.present.each(cons(td => { td.cores.each(cons(c => { if($Mathf.dst(c.tileX(), c.tileY(), tx, ty) < 40) far = false; })); }));
         if(!far) continue;
-        let n = Mathf.random(d[2][0], d[2][1]) | 0;
+        let n = $Mathf.random(d[2][0], d[2][1]) | 0;
         for(let i = 0; i < n; i++){
-            let x = t.worldx() + Mathf.range(16), y = t.worldy() + Mathf.range(16);
-            if(d[0] != "air" && !okFloor(d[0], Vars.world.tileWorld(x, y), false)){ x = t.worldx(); y = t.worldy(); }
+            let x = t.worldx() + $Mathf.range(16), y = t.worldy() + $Mathf.range(16);
+            if(d[0] != "air" && !okFloor(d[0], $Vars.world.tileWorld(x, y), false)){ x = t.worldx(); y = t.worldy(); }
             let u = type.spawn(WILD, x, y);
-            u.rotation = Mathf.random(360);
+            u.rotation = $Mathf.random(360);
         }
-        (d[0] == "sea" ? Fx.bubble : Fx.smokeCloud).at(t.worldx(), t.worldy());
+        (d[0] == "sea" ? $Fx.bubble : $Fx.smokeCloud).at(t.worldx(), t.worldy());
         return;
     }
 }
 
 Events.run(Trigger.update, () => {
-    if(!Vars.state.isPlaying() || Vars.net.client() || Vars.state.isEditor()) return;
-    if((timer += Time.delta) < 1200) return;
+    if(!$Vars.state.isPlaying() || $Vars.net.client() || $Vars.state.isEditor()) return;
+    if((timer += $Time.delta) < 1200) return;
     timer = 0;
-    try{ if(Core.settings.getBool("synapse-wildlife", true) && !Vars.state.rules.tags.containsKey("synapse-calm") && !Vars.state.rules.tags.containsKey("synapse-arena")) spawnGroup(); }catch(e){ Log.err("[Synapse] wild spawn: " + e); }
+    $t5();
 });
 
 module.exports = {spawnGroup: spawnGroup, capturedSector: capturedSector, team: WILD, isWild: isWild};
+function $t1(){ try{ $b1(); }catch(e){ $Log.err("[Synapse] wild init: " + e); } }
+function $b1(){
+        for(let n in DEF){
+            let t = $Vars.content.unit("synapse-wild-" + n);
+            if(t == null) continue;
+            types[n] = t; byType.put(t, DEF[n]);
+            t.controller = func($f10);
+            t.aiController = prov($f11);
+        }
+        // Hemocrystal ammo for the Duo and Ripple: graphite's shot recoloured, and it makes targets bleed
+        let hemo = $Vars.content.item("synapse-hemocrystal"), bleed = $Vars.content.statusEffect("synapse-bleeding");
+        if(hemo != null){
+            let mk = $c12(bleed, hemo);
+            mk(Blocks.duo, 1.1); mk(Blocks.ripple, 1.15);
+        }
+    }
+function $t2(e){ try{ return $b2(e); }catch(err){} }
+function $b2(e){
+        let u = e.unit;
+        if(!isWild(u) || e.bullet == null) return;
+        lastHit[u.id] = e.bullet.team.id;
+    }
+function $t3(e){ try{ return $b3(e); }catch(err){ $Log.err("[Synapse] wild loot: " + err); } }
+function $b3(e){
+        let u = e.unit, d = isWild(u) ? info(u) : null;
+        if(d == null || $Vars.net.client()) return;
+        let tid = lastHit[u.id]; delete lastHit[u.id];
+        if(tid == null) return;
+        let team = Team.get(tid), core = team.core() == null ? null : Geometry.findClosest(u.x, u.y, team.cores());
+        if(core == null) return;
+        d[5].forEach($c13(core, u));
+    }
+function $t4(){ try{ return $b4(); }catch(e){ return false; } }
+function $b4(){ return $Vars.state.isCampaign() && $Vars.state.getSector() != null && $Vars.state.getSector().isCaptured(); }
+function $t5(){ try{ $b5(); }catch(e){ $Log.err("[Synapse] wild spawn: " + e); } }
+function $b5(){ if(Core.settings.getBool("synapse-wildlife", true) && !$Vars.state.rules.tags.containsKey("synapse-calm") && !$Vars.state.rules.tags.containsKey("synapse-arena")) spawnGroup(); }
+function $f6(o){ return (true); }
+function $c7(u){ return o => o.team != WILD && !o.dead && (u.type.targetAir || !o.isFlying()); }
+function $f8(b){ return (b.team != WILD); }
+function $f9(x, y){ let ok = true; $Vars.state.teams.present.each(cons(td => { td.cores.each(cons(c => { if($Mathf.dst(c.tileX(), c.tileY(), x, y) < 40) ok = false; })); })); return ok; }
+function $f10(u){ return (makeAI()); }
+function $f11(){ return (makeAI()); }
+function $c12(bleed, hemo){ return (turret, mul) => {
+                let src = turret.ammoTypes.get(Items.graphite); if(src == null) return;
+                let b = src.copy();
+                b.damage *= mul; b.splashDamage *= mul; b.status = bleed; b.statusDuration = 240;
+                b.backColor = b.trailColor = b.hitColor = $Color.valueOf("bc2634"); b.frontColor = $Color.valueOf("ffa8a8");
+                turret.ammoTypes.put(hemo, b);
+            }; }
+function $c13(core, u){ return l => {
+            let it = $Vars.content.item(l[0]); if(it == null) return;
+            let n = $Math.min(l[1], core.storageCapacity - core.items.get(it));
+            if(n <= 0) return;
+            core.items.add(it, n);
+            $Fx.itemTransfer.at(u.x, u.y, 4, it.color, core);
+        }; }

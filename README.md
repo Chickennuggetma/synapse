@@ -42,6 +42,15 @@ The neural brains are saved to `synapse/brain.json` in your Mindustry data folde
 
 # Changelog
 
+## v23.6 - smoother on phones
+
+- The mod needs about a third less time per frame on phones, and the short hitches during fights are smaller. Measured in one battle on a 440x440 sector.
+- Each script used to look at every unit on the map, every frame. There is now one shared list, sorted by kind.
+- Scripts of giant units sleep until one of them is on the map.
+- The enemies still learn while you play, but on a second processor core.
+- The scripts are rewritten for speed when the mod is packed, which is why some helper functions have names like `$f12`.
+- Nothing about units, blocks or balance changes in this version.
+
 ## v23.5 - first steps, nests, and a toy
 
 - **Four beginner sectors around Ground Zero:** Hungry Hollow, Leaky Creek, Rust Garden and Thin Ice. Small bases with copper walls, a gate and Duos fed by drills; now and then they send a tier 0 unit. From the second one on the front guns are Quartets, and the last two have a Volley on each side of the gate. Easy to take. Only peaceful animals live there. John Mindustry pays each of them a visit on wave 10 (his shots are weak there).

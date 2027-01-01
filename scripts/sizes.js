@@ -2,11 +2,12 @@
 // of them opens a small menu on the left edge of the screen listing every size of that block; tap one to place that size.
 // (Hidden sizes use placeablePlayer = false, which only hides them from the build menu; they can still be placed.)
 // v14.25: every wall family has more sizes: Serpulo 1 2 3 4 5 6 8 10 12, Erekir 1 2 3 4 5 6 8 (missing names are skipped)
-const W = m => [m + "-wall", m + "-wall-large"].concat(["huge", "massive", "giant", "colossal", "mammoth", "gargantuan", "titanic"].map(a => "synapse-" + a + "-" + m + "-wall"));
+const $Log = Log, $EventType = EventType, $Vars = Vars, $Core = Core;
+const W = m => [m + "-wall", m + "-wall-large"].concat(["huge", "massive", "giant", "colossal", "mammoth", "gargantuan", "titanic"].map($c9(m)));
 const PAY = k => ["synapse-micro-payload-" + k, "synapse-light-payload-" + k, "payload-" + k, "synapse-compact-payload-" + k,
     "synapse-heavy-payload-" + k, "synapse-titan-payload-" + k, "synapse-colossal-payload-" + k, "synapse-gargantuan-payload-" + k];
 const TITANIC = n => [n, "synapse-industrial-" + n, "synapse-titanic-" + n];   // v6.9: + the Industrial mid tier
-const real = b => { try{ return require("walled").baseOf(b); }catch(e){ return b; } };       // v16.0: a walled conveyor counts as its original here
+const real = b => { return $t1(b); };       // v16.0: a walled conveyor counts as its original here
 const FAMILIES = [
     W("copper"), W("titanium"), W("plastanium"), W("thorium"), W("phase"), W("surge"),
     ["synapse-identitum-wall", "synapse-identitum-wall-large"].concat(["huge", "massive", "giant", "colossal", "mammoth", "gargantuan", "titanic"].map(a => "synapse-" + a + "-identitum-wall")),
@@ -66,8 +67,8 @@ const FAMILIES = [
 ];
 
 FAMILIES.push(["power-node", "synapse-reinforced-power-node", "synapse-phase-power-node", "power-node-large", "synapse-heavy-power-node", "synapse-quantum-power-node", "synapse-power-pylon"]);   // v14.79
-try{ Blocks.coreShard.buildVisibility = BuildVisibility.shown; }catch(e){ Log.err("[Synapse] core shard: " + e); }      // v23.1 (user): Core: Shard is one of the core sizes; it goes over a Spark or Kernel as the Foundation goes over the Shard
-["multimetal-smelter", "omni-forge"].forEach(n => FAMILIES.push(["", "industrial-", "titanic-"].map(t => "synapse-" + t + n)));      // v23.1
+try{ Blocks.coreShard.buildVisibility = BuildVisibility.shown; }catch(e){ $Log.err("[Synapse] core shard: " + e); }      // v23.1 (user): Core: Shard is one of the core sizes; it goes over a Spark or Kernel as the Foundation goes over the Shard
+["multimetal-smelter", "omni-forge"].forEach(n => FAMILIES.push(["", "industrial-", "titanic-"].map($c10(n))));      // v23.1
 FAMILIES.push(["foreshadow", "synapse-longinus", "synapse-deicide", "synapse-requiem"]);   // v15.10: the rail guns
 FAMILIES.push(["impact-reactor", "synapse-blastanium-impact-reactor"]);   // v15.09
 FAMILIES.push(["shock-mine", "synapse-nuclear-shock-mine", "synapse-extinction-mine"]);   // v16.1
@@ -86,31 +87,14 @@ FAMILIES.push(["segment", "synapse-bulwark", "synapse-aegis-array"]);   // v14.4
 FAMILIES.push(["parallax", "synapse-huge-parallax", "synapse-massive-parallax", "synapse-colossal-parallax"]);   // v14.31
 // v14.28: Industrial and Titanic sizes of the Synapse factories
 ["identitum-forge", "magma-forge", "isotope-centrifuge", "collapse-chamber", "titan-core-synthesiser", "wreck-recaster", "blood-centrifuge",
- "charge-condenser", "culture-vat", "pus-distiller", "serum-mixer"].forEach(n => FAMILIES.push(["", "industrial-", "titanic-"].map(t => "synapse-" + t + n)));
+ "charge-condenser", "culture-vat", "pus-distiller", "serum-mixer"].forEach(n => FAMILIES.push(["", "industrial-", "titanic-"].map($c11(n))));
 FAMILIES.find(f => f.indexOf("synapse-titanic-isotope-centrifuge") >= 0).push("synapse-genesis-centrifuge");   // v14.44: the last tier
 // v14.26: each Mini block (1x1, scripts/mini.js) joins its big block's family, or starts one with it
-try{ require("mini").pairs.forEach(pr => { let f = FAMILIES.find(fm => fm.indexOf(pr[1]) >= 0); if(f != null) f.unshift(pr[0]); else FAMILIES.push([pr[0], pr[1]]); }); }catch(e){ Log.err("[Synapse] sizes/mini: " + e); }
+try{ require("mini").pairs.forEach(pr => { let f = FAMILIES.find($c12(pr)); if(f != null) f.unshift(pr[0]); else FAMILIES.push([pr[0], pr[1]]); }); }catch(e){ $Log.err("[Synapse] sizes/mini: " + e); }
 let famOf = new ObjectMap();     // Block -> Seq<Block> (its family, smallest first)
 let hiddenSizes = new ObjectSet();  // bigger sizes kept out of the build menu
-Events.on(EventType.ContentInitEvent, () => {
-    try{
-        FAMILIES.forEach(names => {
-            let seq = new Seq(), order = {};
-            names.forEach((n, idx) => {
-                let b = Vars.content.block(n);
-                if(b != null) order[b.id] = idx;
-                if(b != null && b.buildVisibility != BuildVisibility.hidden && b.buildVisibility != BuildVisibility.sandboxOnly
-                   && b.buildVisibility != BuildVisibility.editorOnly && b.buildVisibility != BuildVisibility.coreZoneOnly) seq.add(b);    // v14.5: the Shard is core-zone-only; as the family's smallest it hid every core
-            });
-            if(seq.size < 2) return;
-            seq.sort(floatf(b => b.size * 1000 + order[b.id]));     // v14.36: same-size tiers keep the listed order
-            for(let i = 0; i < seq.size; i++) famOf.put(seq.get(i), seq);
-            famList.push(seq);      // a JS array: Seq.add(Seq) would add the members one by one
-        });
-        pickShown();
-    }catch(e){
-        Log.err("[Synapse] size families: " + e);
-    }
+Events.on($EventType.ContentInitEvent, () => {
+    $t2();
 });
 
 // v15.04: the build menu shows ONE member of each family - the smallest one that is unlocked (until v15.03 it was
@@ -118,24 +102,24 @@ Events.on(EventType.ContentInitEvent, () => {
 // Re-picked whenever something is researched / unlocked or a world loads; these listeners are registered at script
 // load, before the build menu's own, so the menu rebuilds with the new choice.
 const PICK = {list: () => []};
-let famList = [], selected = () => Vars.state.isMenu() ? null : Vars.control.input.block;
+let famList = [], selected = () => $Vars.state.isMenu() ? null : $Vars.control.input.block;
 // v15.05: the size you used last in a family is remembered (setting synapse-size-<smallest member>) and is the one the
 // build menu shows the next time, so the menu reopens on it.
 const lastKey = seq => "synapse-size-" + seq.first().name;
-function lastUsed(seq){ let n = Core.settings.getString(lastKey(seq), ""); return n == "" ? null : Vars.content.block(n); }
+function lastUsed(seq){ let n = $Core.settings.getString(lastKey(seq), ""); return n == "" ? null : $Vars.content.block(n); }
 function remember(b){
     b = real(b);
     let seq = famOf.get(b);
     if(seq == null || !b.unlockedNowHost()) return false;
-    if(Core.settings.getString(lastKey(seq), "") == b.name) return false;
-    Core.settings.put(lastKey(seq), b.name);
+    if($Core.settings.getString(lastKey(seq), "") == b.name) return false;
+    $Core.settings.put(lastKey(seq), b.name);
     return true;
 }
 function pickShown(){
     let changed = false;
     famList.forEach(seq => {
         let last = lastUsed(seq), sel = selected();
-        let rep = last != null && last.unlockedNowHost() ? last : (seq.find(boolf(b => b.unlockedNowHost())) || seq.first());
+        let rep = last != null && last.unlockedNowHost() ? last : (seq.find(boolf($f13)) || seq.first());
         seq.each(cons(b => {
             let hide = b != rep;
             if(hide != hiddenSizes.contains(b)) changed = true;
@@ -145,19 +129,37 @@ function pickShown(){
     });
     return changed;
 }
-[EventType.UnlockEvent, EventType.ResearchEvent, EventType.WorldLoadEvent, EventType.SectorLaunchEvent, EventType.StateChangeEvent].forEach(ev => {
-    try{ Events.on(ev, () => { try{ pickShown(); }catch(e){ Log.err("[Synapse] size families: " + e); } }); }catch(e){}
+[$EventType.UnlockEvent, $EventType.ResearchEvent, $EventType.WorldLoadEvent, $EventType.SectorLaunchEvent, $EventType.StateChangeEvent].forEach(ev => {
+    $t3(ev);
 });
 
-Events.on(EventType.ClientLoadEvent, () => {
-    try{
+Events.on($EventType.ClientLoadEvent, () => {
+    $t4();
+});
+
+module.exports = {families: famOf, familyNames: FAMILIES, picker: PICK, lastUsed: lastUsed, pickShown: pickShown};
+function $t1(b){ try{ return $b1(b); }catch(e){ return b; } }
+function $b1(b){ return require("walled").baseOf(b); }
+function $t2(){ try{ $b2(); }catch(e){
+        $Log.err("[Synapse] size families: " + e);
+    } }
+function $b2(){
+        FAMILIES.forEach($f14);
+        pickShown();
+    }
+function $t3(ev){ try{ $b3(ev); }catch(e){} }
+function $b3(ev){ Events.on(ev, $f15); }
+function $t4(){ try{ $b4(); }catch(e){
+        $Log.err("[Synapse] size picker: " + e);
+    } }
+function $b4(){
         let shownFam = null;
         let pane = new Table(Styles.black6);
         pane.margin(4);
         // v15.05: sizes not unlocked yet are left out (no spoilers); keys 1-9 follow the sizes shown
         let shownList = [];
-        PICK.list = () => shownList.map(b => String(b.name));
-        let avail = fam => { let a = []; fam.each(cons(b => { if(b.unlockedNowHost()) a.push(b); })); return a; };
+        PICK.list = () => shownList.map($f16);
+        let avail = $f17;
         let rebuild = fam => {
             pane.clearChildren();
             let all = fam;
@@ -175,17 +177,14 @@ Events.on(EventType.ClientLoadEvent, () => {
                 let btn = pane.button(cons(t => {
                     t.image(b.uiIcon).size(28).row();
                     t.add((i < 9 ? "[accent]" + (i + 1) + "[] " : "") + label(b)).fontScale(dup ? 0.55 : 0.7);
-                }), Styles.clearTogglei, run(() => { if(b.unlockedNowHost()){ if(hiddenSizes.contains(b)) b.placeablePlayer = true; Vars.control.input.block = b; } })).size(58, 50).pad(1).get();
-                btn.update(run(() => {
-                    btn.setChecked(real(Vars.control.input.block) == b);
-                    btn.setDisabled(!b.unlockedNowHost());
-                }));
-                btn.addListener(new Tooltip(cons(tt => tt.background(Styles.black6).margin(4).add(b.localizedName))));
+                }), Styles.clearTogglei, run($c18(b))).size(58, 50).pad(1).get();
+                btn.update(run($c19(btn, b)));
+                btn.addListener(new Tooltip(cons($c20(b))));
                 if(!two || i % 2 == 1) pane.row();
             }
         };
         let holder = null;
-        Vars.ui.hudGroup.fill(cons(t => { t.left(); t.add(pane); holder = t; t.visible = false; }));
+        $Vars.ui.hudGroup.fill(cons(t => { t.left(); t.add(pane); holder = t; t.visible = false; }));
         // v6.7.1: visibility is set from the app's frame loop, which keeps running while the game is paused
         // (Element.visible is a field to Rhino, so it is assigned directly)
         // v7.1: the block info panel shows "???" and no info button for blocks with placeablePlayer = false, so the
@@ -203,33 +202,33 @@ Events.on(EventType.ClientLoadEvent, () => {
         let muteVanilla = on => {
             if(on && saved == null){
                 if(off == null) off = new KeyBind.Axis(KeyCode.unset);
-                saved = BINDS.map(k => k.value);
+                saved = BINDS.map($f21);
                 BINDS.forEach(k => k.value = off);
             }else if(!on && saved != null){
                 BINDS.forEach((k, i) => k.value = saved[i]);
                 saved = null;
             }
         };
-        Events.on(EventType.DisposeEvent, () => { try{ muteVanilla(false); }catch(e){} });
+        Events.on($EventType.DisposeEvent, $c22(muteVanilla));
         let padPick = () => {
-            let fam = Vars.state.isMenu() || Core.scene.hasField() || Core.scene.hasDialog() || Vars.control.input.block == null ? null : famOf.get(real(Vars.control.input.block));
+            let fam = $Vars.state.isMenu() || $Core.scene.hasField() || $Core.scene.hasDialog() || $Vars.control.input.block == null ? null : famOf.get(real($Vars.control.input.block));
             muteVanilla(fam != null);
             if(fam == null) return;
             for(let i = 0; i < 9 && i < shownList.length; i++){
-                if(!Core.input.keyTap(TOP[i]) && !Core.input.keyTap(PAD[i])) continue;
+                if(!$Core.input.keyTap(TOP[i]) && !$Core.input.keyTap(PAD[i])) continue;
                 let b = shownList[i];
-                if(b != null && b.unlockedNowHost()){ if(hiddenSizes.contains(b)) b.placeablePlayer = true; Vars.control.input.block = b; }
+                if(b != null && b.unlockedNowHost()){ if(hiddenSizes.contains(b)) b.placeablePlayer = true; $Vars.control.input.block = b; }
                 break;
             }
         };
-        Core.app.addListener(extend(ApplicationListener, {update(){
+        $Core.app.addListener(extend(ApplicationListener, {update(){
             if(holder == null) return;
-            if(++tick % 90 == 0 && !Vars.state.isMenu()){ try{ if(pickShown()) Vars.ui.hudfrag.blockfrag.rebuild(); }catch(e){} }
-            try{ padPick(); }catch(e){ if(!padErr){ padErr = true; Log.err("[Synapse] numpad sizes: " + e); } }
-            let sel = Vars.state.isMenu() ? null : Vars.control.input.block;
+            if(++tick % 90 == 0 && !$Vars.state.isMenu()){ $t7(); }
+            try{ padPick(); }catch(e){ if(!padErr){ padErr = true; $Log.err("[Synapse] numpad sizes: " + e); } }
+            let sel = $Vars.state.isMenu() ? null : $Vars.control.input.block;
             if(sel != null && sel != lastSel){
                 lastSel = sel;
-                try{ if(remember(sel) && pickShown()) Vars.ui.hudfrag.blockfrag.rebuild(); }catch(e){ Log.err("[Synapse] size memory: " + e); }
+                $t8(sel);
             }
             if(sel != lit){
                 if(lit != null && hiddenSizes.contains(lit)) lit.placeablePlayer = false;
@@ -237,8 +236,8 @@ Events.on(EventType.ClientLoadEvent, () => {
                 if(lit != null) lit.placeablePlayer = true;
             }
             let show = false;
-            if(Vars.ui.hudfrag.shown && !Vars.state.isMenu() && Vars.control.input.block != null){
-                let fam = famOf.get(real(Vars.control.input.block));
+            if($Vars.ui.hudfrag.shown && !$Vars.state.isMenu() && $Vars.control.input.block != null){
+                let fam = famOf.get(real($Vars.control.input.block));
                 if(fam != null){
                     show = true;
                     let sig = avail(fam).length;
@@ -247,9 +246,44 @@ Events.on(EventType.ClientLoadEvent, () => {
             }
             if(holder.visible != show){ holder.visible = show; holder.invalidateHierarchy(); }
         }}));
-    }catch(e){
-        Log.err("[Synapse] size picker: " + e);
     }
-});
-
-module.exports = {families: famOf, familyNames: FAMILIES, picker: PICK, lastUsed: lastUsed, pickShown: pickShown};
+function $t5(){ try{ $b5(); }catch(e){ $Log.err("[Synapse] size families: " + e); } }
+function $b5(){ pickShown(); }
+function $t6(muteVanilla){ try{ $b6(muteVanilla); }catch(e){} }
+function $b6(muteVanilla){ muteVanilla(false); }
+function $t7(){ try{ $b7(); }catch(e){} }
+function $b7(){ if(pickShown()) $Vars.ui.hudfrag.blockfrag.rebuild(); }
+function $t8(sel){ try{ $b8(sel); }catch(e){ $Log.err("[Synapse] size memory: " + e); } }
+function $b8(sel){ if(remember(sel) && pickShown()) $Vars.ui.hudfrag.blockfrag.rebuild(); }
+function $c9(m){ return a => "synapse-" + a + "-" + m + "-wall"; }
+function $c10(n){ return t => "synapse-" + t + n; }
+function $c11(n){ return t => "synapse-" + t + n; }
+function $c12(pr){ return fm => fm.indexOf(pr[1]) >= 0; }
+function $f13(b){ return (b.unlockedNowHost()); }
+function $f14(names){
+            let seq = new Seq(), order = {};
+            names.forEach($c23(order, seq));
+            if(seq.size < 2) return;
+            seq.sort(floatf($c24(order)));     // v14.36: same-size tiers keep the listed order
+            for(let i = 0; i < seq.size; i++) famOf.put(seq.get(i), seq);
+            famList.push(seq);      // a JS array: Seq.add(Seq) would add the members one by one
+        }
+function $f15(){ $t5(); }
+function $f16(b){ return (String(b.name)); }
+function $f17(fam){ let a = []; fam.each(cons($c25(a))); return a; }
+function $c18(b){ return () => { if(b.unlockedNowHost()){ if(hiddenSizes.contains(b)) b.placeablePlayer = true; $Vars.control.input.block = b; } }; }
+function $c19(btn, b){ return () => {
+                    btn.setChecked(real($Vars.control.input.block) == b);
+                    btn.setDisabled(!b.unlockedNowHost());
+                }; }
+function $c20(b){ return tt => tt.background(Styles.black6).margin(4).add(b.localizedName); }
+function $f21(k){ return (k.value); }
+function $c22(muteVanilla){ return () => { $t6(muteVanilla); }; }
+function $c23(order, seq){ return (n, idx) => {
+                let b = $Vars.content.block(n);
+                if(b != null) order[b.id] = idx;
+                if(b != null && b.buildVisibility != BuildVisibility.hidden && b.buildVisibility != BuildVisibility.sandboxOnly
+                   && b.buildVisibility != BuildVisibility.editorOnly && b.buildVisibility != BuildVisibility.coreZoneOnly) seq.add(b);    // v14.5: the Shard is core-zone-only; as the family's smallest it hid every core
+            }; }
+function $c24(order){ return b => b.size * 1000 + order[b.id]; }
+function $c25(a){ return b => { if(b.unlockedNowHost()) a.push(b); }; }

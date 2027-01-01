@@ -4,6 +4,7 @@
 // every content id is renumbered to match its new index (ids must equal list indices for getByID). Saves map content
 // by name and every client sorts identically, so this is safe for saves and multiplayer.
 // v17.0: whole lines, the vanilla tiers included, from the tier 1 units up
+const $EventType = EventType, $Log = Log, $Vars = Vars;
 const LINES = [
     ["stiletto", "dagger", "mace", "fortress", "scepter", "reign", "dominion", "hegemon", "imperator", "autarch", "paramount"],
     ["twinkle", "nova", "pulsar", "quasar", "vela", "corvus", "magnetar", "blazar", "singularity", "hypernova", "genesis"],
@@ -39,16 +40,8 @@ function key(u, k){
     return [/missile|warhead|nuke|grenade|icbm/.test(n) ? N + 4 : N + 3, u.health];
 }
 
-Events.on(EventType.ContentInitEvent, () => {
-    try{
-        let seq = Vars.content.getBy(ContentType.unit), all = []; for(let i = 0; i < seq.size; i++) all.push({u: seq.get(i), k: key(seq.get(i), i), o: i});
-        all.sort((a, b) => a.k[0] - b.k[0] || a.k[1] - b.k[1] || a.o - b.o); all.forEach((q, i) => { seq.set(i, q.u); q.u.id = i; });
-        Log.info("[Synapse] unit list ordered (" + all.length + " units)");
-        let N = LINES.length; all.forEach(q => {       // the database: Organic, Bosses, and One-offs (made by other units, turrets that walk, ships of one of a kind)
-            let u = q.u, g = q.k[0]; if(g == N + 1){ u.databaseCategory = "organic"; u.databaseTag = u.naval ? "organic-water" : u.flying ? "organic-air" : "organic-land"; }
-            else if(g == N + 2){ u.databaseCategory = "special"; u.databaseTag = "special-boss"; }
-            else if(g >= N + 3){ u.databaseCategory = "special"; u.databaseTag = /eschaton|vehicle|proteus/.test(u.name) ? "special-turned" : g == N + 4 ? "special-missile" : "special-made"; } });
-    }catch(e){ Log.err("[Synapse] unit order: " + e); }
+Events.on($EventType.ContentInitEvent, () => {
+    $t1();
 });
 
 // v14.45: the Synapse turrets in the build menu, from the most basic to the quirkiest. Upgrades of one turret share its
@@ -60,15 +53,8 @@ const TURRETS = ["quartet", "volley", "fusillade", "phantasm", "spray", "flakbur
     "riptide", "maelstrom", "typhoon", "stormsurge", "immolator", "conflagration", "gehenna", "huge-parallax", "massive-parallax",
     "colossal-parallax", "chronolock", "tether", "undertow", "skybreaker", "longinus", "kindler", "cataclysm", "ragnarok", "requiem",
     "eventide", "behemoth", "sunspear", "deicide", "worldsplitter", "event-horizon", "oracle", "singularity-well", "wreckshot"];
-Events.on(EventType.ContentInitEvent, () => {
-    try{
-        let seq = Vars.content.getBy(ContentType.block), idx = [], mod = [];
-        for(let i = 0; i < seq.size; i++){ let b = seq.get(i); if(b.name.indexOf("synapse-") == 0 && b.category == Category.turret){ idx.push(i); mod.push(b); } }
-        let keyed = mod.map((b, k) => { let t = TURRETS.indexOf(b.name.substring(8)); return {b: b, k: t >= 0 ? t : TURRETS.length + k}; });
-        keyed.sort((a, c) => a.k - c.k);
-        for(let j = 0; j < idx.length; j++){ seq.set(idx[j], keyed[j].b); keyed[j].b.id = idx[j]; }
-        Log.info("[Synapse] turret list ordered (" + idx.length + " turrets)");
-    }catch(e){ Log.err("[Synapse] turret order: " + e); }
+Events.on($EventType.ContentInitEvent, () => {
+    $t2();
 });
 
 // v15.09: a size family's members sit side by side in the block list, at the place of its first member. The build menu
@@ -77,20 +63,32 @@ Events.on(EventType.ContentInitEvent, () => {
 // of one category; a member in another category stays where it is.
 // (keys start with "$": vanilla has a block called "constructor", which every JS object already "contains")
 let slots = 0;
-Events.on(EventType.ContentInitEvent, () => {
-    try{
-        let seq = Vars.content.getBy(ContentType.block), all = [], fam = {}, done = {}, out = [];
+Events.on($EventType.ContentInitEvent, () => {
+    $t3();
+});
+
+module.exports = {turrets: TURRETS, lines: LINES};
+function $t1(){ try{ $b1(); }catch(e){ $Log.err("[Synapse] unit order: " + e); } }
+function $b1(){
+        let seq = $Vars.content.getBy(ContentType.unit), all = []; for(let i = 0; i < seq.size; i++) all.push({u: seq.get(i), k: key(seq.get(i), i), o: i});
+        all.sort($f4); all.forEach($c5(seq));
+        $Log.info("[Synapse] unit list ordered (" + all.length + " units)");
+        let N = LINES.length; all.forEach($c6(N));
+    }
+function $t2(){ try{ $b2(); }catch(e){ $Log.err("[Synapse] turret order: " + e); } }
+function $b2(){
+        let seq = $Vars.content.getBy(ContentType.block), idx = [], mod = [];
+        for(let i = 0; i < seq.size; i++){ let b = seq.get(i); if(b.name.indexOf("synapse-") == 0 && b.category == Category.turret){ idx.push(i); mod.push(b); } }
+        let keyed = mod.map($f7);
+        keyed.sort($f8);
+        for(let j = 0; j < idx.length; j++){ seq.set(idx[j], keyed[j].b); keyed[j].b.id = idx[j]; }
+        $Log.info("[Synapse] turret list ordered (" + idx.length + " turrets)");
+    }
+function $t3(){ try{ $b3(); }catch(e){ $Log.err("[Synapse] block order: " + e); } }
+function $b3(){
+        let seq = $Vars.content.getBy(ContentType.block), all = [], fam = {}, done = {}, out = [];
         for(let i = 0; i < seq.size; i++) all.push(seq.get(i));
-        require("sizes").familyNames.forEach(names => {
-            let list = names.map(n => Vars.content.block(n)).filter(b => b != null && fam["$" + b.name] == null);
-            if(list.length < 2) return;
-            // the anchor is the first vanilla member (else the first that is not a Mini): it keeps its place
-            let head = list.filter(b => String(b.name).indexOf("synapse-") != 0)[0] || list.filter(b => String(b.name).indexOf("synapse-mini-") != 0)[0] || list[0];
-            list = list.filter(b => b.category == head.category);
-            // the Shard has rules of its own (core zones) and can show next to the picked core: it goes first, so it never pushes one aside
-            list = list.filter(b => b.buildVisibility == BuildVisibility.coreZoneOnly).concat(list.filter(b => b.buildVisibility != BuildVisibility.coreZoneOnly));
-            list.forEach(b => fam["$" + b.name] = {head: head, list: list});
-        });
+        require("sizes").familyNames.forEach($c9(fam));
         all.forEach(b => {
             let f = fam["$" + b.name];
             if(f == null){ out.push(b); return; }
@@ -98,12 +96,38 @@ Events.on(EventType.ContentInitEvent, () => {
             f.list.forEach(m => { if(!done["$" + m.name]){ done["$" + m.name] = true; out.push(m); } });
             slots++;
         });
-        let add = Vars.content.block("additive-reconstructor"), pre = ["synapse-micro-fabricator", "ground-factory"].map(n => Vars.content.block(n)).filter(b => b != null);      // v23.1 (user): these two on their own, right before the Additive Reconstructor
-        if(add != null){ out = out.filter(b => pre.indexOf(b) < 0); let at = out.indexOf(add); out = out.slice(0, at).concat(pre, out.slice(at)); }
+        let add = $Vars.content.block("additive-reconstructor"), pre = ["synapse-micro-fabricator", "ground-factory"].map($f10).filter($f11);      // v23.1 (user): these two on their own, right before the Additive Reconstructor
+        if(add != null){ out = out.filter($c12(pre)); let at = out.indexOf(add); out = out.slice(0, at).concat(pre, out.slice(at)); }
         if(out.length != all.length || out[0] != all[0]) throw "lost blocks: " + out.length + " / " + all.length;
-        out.forEach((b, i) => { seq.set(i, b); b.id = i; });
-        Log.info("[Synapse] " + slots + " size families keep one slot each in the build menu");
-    }catch(e){ Log.err("[Synapse] block order: " + e); }
-});
-
-module.exports = {turrets: TURRETS, lines: LINES};
+        out.forEach($c13(seq));
+        $Log.info("[Synapse] " + slots + " size families keep one slot each in the build menu");
+    }
+function $f4(a, b){ return (a.k[0] - b.k[0] || a.k[1] - b.k[1] || a.o - b.o); }
+function $c5(seq){ return (q, i) => { seq.set(i, q.u); q.u.id = i; }; }
+function $c6(N){ return q => {       // the database: Organic, Bosses, and One-offs (made by other units, turrets that walk, ships of one of a kind)
+            let u = q.u, g = q.k[0]; if(g == N + 1){ u.databaseCategory = "organic"; u.databaseTag = u.naval ? "organic-water" : u.flying ? "organic-air" : "organic-land"; }
+            else if(g == N + 2){ u.databaseCategory = "special"; u.databaseTag = "special-boss"; }
+            else if(g >= N + 3){ u.databaseCategory = "special"; u.databaseTag = /eschaton|vehicle|proteus/.test(u.name) ? "special-turned" : g == N + 4 ? "special-missile" : "special-made"; } }; }
+function $f7(b, k){ let t = TURRETS.indexOf(b.name.substring(8)); return {b: b, k: t >= 0 ? t : TURRETS.length + k}; }
+function $f8(a, c){ return (a.k - c.k); }
+function $c9(fam){ return names => {
+            let list = names.map($f14).filter($c15(fam));
+            if(list.length < 2) return;
+            // the anchor is the first vanilla member (else the first that is not a Mini): it keeps its place
+            let head = list.filter($f16)[0] || list.filter($f17)[0] || list[0];
+            list = list.filter($c18(head));
+            // the Shard has rules of its own (core zones) and can show next to the picked core: it goes first, so it never pushes one aside
+            list = list.filter($f19).concat(list.filter($f20));
+            list.forEach(b => fam["$" + b.name] = {head: head, list: list});
+        }; }
+function $f10(n){ return ($Vars.content.block(n)); }
+function $f11(b){ return (b != null); }
+function $c12(pre){ return b => pre.indexOf(b) < 0; }
+function $c13(seq){ return (b, i) => { seq.set(i, b); b.id = i; }; }
+function $f14(n){ return ($Vars.content.block(n)); }
+function $c15(fam){ return b => b != null && fam["$" + b.name] == null; }
+function $f16(b){ return (String(b.name).indexOf("synapse-") != 0); }
+function $f17(b){ return (String(b.name).indexOf("synapse-mini-") != 0); }
+function $c18(head){ return b => b.category == head.category; }
+function $f19(b){ return (b.buildVisibility == BuildVisibility.coreZoneOnly); }
+function $f20(b){ return (b.buildVisibility != BuildVisibility.coreZoneOnly); }

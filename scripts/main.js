@@ -2,6 +2,7 @@
 // Knowledge is stored in <Mindustry data folder>/synapse/brain.json and shared by every save,
 // map and sector, so the enemy keeps getting better the more you play.
 
+const $synCore = Core, $synMath = Math, $synVars = Vars, $synLog = Log, $synTime = Time, $synUnits = Units, $synMathf = Mathf, $synEventType = EventType;
 let PROF = require("profiler");       // v14.2: wraps Events so Dev.prof can time every script handler
 let REQ0 = require;
 require = function(n){ let k = PROF.cur; PROF.cur = n; try{ return REQ0(n); }finally{ PROF.cur = k == "main" ? "main" : k; } };
@@ -52,20 +53,20 @@ let SAVE_INTERVAL = 60 * 60; // autosave every minute of game time (only if chan
 // ---------------------------------------------------------------- settings
 let KEY_ENABLED = "synapse-enabled", KEY_LEARN = "synapse-learning", KEY_TEMP = "synapse-temperature",
     KEY_RTS = "synapse-override-rts";
-Core.settings.defaults(KEY_ENABLED, true);
-Core.settings.defaults(KEY_LEARN, true);
-Core.settings.defaults(KEY_TEMP, 10);
-Core.settings.defaults(KEY_RTS, true);
+$synCore.settings.defaults(KEY_ENABLED, true);
+$synCore.settings.defaults(KEY_LEARN, true);
+$synCore.settings.defaults(KEY_TEMP, 10);
+$synCore.settings.defaults(KEY_RTS, true);
 
 let cfg = {
-    enabled: () => Core.settings.getBool(KEY_ENABLED, true),
-    learning: () => Core.settings.getBool(KEY_LEARN, true),
-    temp: () => Math.max(1, Core.settings.getInt(KEY_TEMP, 10)) / 10.0,
-    overrideRts: () => Core.settings.getBool(KEY_RTS, true)
+    enabled: () => $synCore.settings.getBool(KEY_ENABLED, true),
+    learning: () => $synCore.settings.getBool(KEY_LEARN, true),
+    temp: () => $synMath.max(1, $synCore.settings.getInt(KEY_TEMP, 10)) / 10.0,
+    overrideRts: () => $synCore.settings.getBool(KEY_RTS, true)
 };
 
 // ---------------------------------------------------------------- persistence
-let saveDir = Vars.dataDirectory.child("synapse");
+let saveDir = $synVars.dataDirectory.child("synapse");
 let brainFile = saveDir.child("brain.json");
 let backupFile = saveDir.child("brain.backup.json");
 let brains = {};
@@ -96,43 +97,39 @@ function loadBrains(){
         try{
             if(files[i].exists()){
                 deserialize(files[i].readString());
-                Log.info("[Synapse] Loaded neural brain from @", files[i].absolutePath());
+                $synLog.info("[Synapse] Loaded neural brain from @", files[i].absolutePath());
                 return;
             }
         }catch(e){
-            Log.err("[Synapse] Could not read @: @", files[i].name(), e);
+            $synLog.err("[Synapse] Could not read @: @", files[i].name(), e);
             freshBrains();
         }
     }
     // first launch: start from the pre-trained brain that ships with the mod
     try{
-        let mod = Vars.mods.getMod("synapse");
+        let mod = $synVars.mods.getMod("synapse");
         let bundled = mod == null ? null : mod.root.child("brain").child("pretrained.json");
         if(bundled != null && bundled.exists()){
             deserialize(bundled.readString());
-            Log.info("[Synapse] Starting from the bundled pre-trained brain.");
+            $synLog.info("[Synapse] Starting from the bundled pre-trained brain.");
             return;
         }
     }catch(e){
-        Log.err("[Synapse] Could not read bundled brain: @", e);
+        $synLog.err("[Synapse] Could not read bundled brain: @", e);
         freshBrains();
     }
-    Log.info("[Synapse] No saved brain found, starting a fresh one.");
+    $synLog.info("[Synapse] No saved brain found, starting a fresh one.");
 }
 
-function saveBrains(force){
+function saveBrains(force, later){
     let dirty = false;
     for(let i = 0; i < DOMAINS.length; i++) dirty = dirty || brains[DOMAINS[i]].dirty;
     if(!dirty && !force) return;
-    try{
-        saveDir.mkdirs();
-        let text = serialize();
-        if(brainFile.exists()) brainFile.copyTo(backupFile);
-        brainFile.writeString(text);
+    if(later){      // v23.6: the save of every minute is put together on the second core, the game used to stop for it
         for(let i = 0; i < DOMAINS.length; i++) brains[DOMAINS[i]].dirty = false;
-    }catch(e){
-        Log.err("[Synapse] Failed to save brain: @", e);
+        require("learnq").run($synf4); return;
     }
+    $synt1();
 }
 
 loadBrains();
@@ -146,16 +143,14 @@ require("autocmd");                                            // v7.8: new frie
 let broken = false, errorCount = 0;
 function reportError(where, e){
     errorCount++;
-    if(errorCount <= 5) Log.err("[Synapse] Error in @: @", where, e);
+    if(errorCount <= 5) $synLog.err("[Synapse] Error in @: @", where, e);
     if(errorCount >= 200 && !broken){
         broken = true;
-        Log.err("[Synapse] Too many errors; neural AI disabled for this session (vanilla AI restored).");
+        $synLog.err("[Synapse] Too many errors; neural AI disabled for this session (vanilla AI restored).");
     }
 }
 function safe(where, fn){
-    return function(a){
-        try{ fn(a); }catch(e){ reportError(where, e); }
-    };
+    return $sync5(fn, where);
 }
 
 // ---------------------------------------------------------------- unit bookkeeping
@@ -226,15 +221,15 @@ let works = require("spar_works");     // v6.5: worker Spar and what they build
 let levels = require("spar_levels");   // v6.6: ten levels for every Spar block, raised by workers
 let NSENSE = brainLib.NSENSE, shieldSense = require("shieldsense"), heights = require("height"), four = require("octaplex");
 // v18.1: a hard hit on the shield makes a unit think again at once instead of at its next turn
-shieldSense.onHit((u, lost) => { let ai = tracked[u.id]; if(ai && ai.unit == u && ai.syn.next > Time.time + 4 && Time.time - (ai.syn.woke || -99) > 30){ ai.syn.woke = Time.time; ai.syn.next = Time.time + 2; } });
+shieldSense.onHit((u, lost) => { let ai = tracked[u.id]; if(ai && ai.unit == u && ai.syn.next > $synTime.time + 4 && $synTime.time - (ai.syn.woke || -99) > 30){ ai.syn.woke = $synTime.time; ai.syn.next = $synTime.time + 2; } });
 // which actions each kind of unit may choose: build actions are for workers only, and need the right tier
 // (v18.3: climbing and diving are for what flies, leaving our world for the Octaplex alone)
 let COMBAT_MASK = ACTIONS.map((n, i) => i < A.WALL || i == A.ANGLE || i == A.DODGE);
 let FLYING_MASK = ACTIONS.map((n, i) => COMBAT_MASK[i] || i == A.CLIMB || i == A.DIVE);
 let FOURTH_MASK = ACTIONS.map((n, i) => i == A.ENGAGE || i == A.KITE || i == A.FLANK || i == A.HOLD || i == A.RETREAT || i == A.CLIMB || i == A.DIVE || i >= A.DODGE);
 let PINNED_MASK = ACTIONS.map((n, i) => FOURTH_MASK[i] && i != A.CLIMB && i != A.DIVE && i <= A.DODGE);       // v18.4: held by a Plumb Line, it can't leave our world
-let BUILDER_MASKS = [0, 1, 2, 3].map(t => ACTIONS.map((n, i) => i < A.CLIMB && (i != A.OUTPOST || t >= 2)));
-function maskOf(unit, s){ return s.domain == "builder" ? BUILDER_MASKS[Math.max(0, works.tier(unit))] : unit.type.flying && heights.on() ? FLYING_MASK : COMBAT_MASK; }
+let BUILDER_MASKS = [0, 1, 2, 3].map(t => ACTIONS.map($sync6(t)));
+function maskOf(unit, s){ return s.domain == "builder" ? BUILDER_MASKS[$synMath.max(0, works.tier(unit))] : unit.type.flying && heights.on() ? FLYING_MASK : COMBAT_MASK; }
 works.setCredit((id, kind, amount) => {
     let ai = tracked[id];
     if(!ai || ai.unit == null || ai.unit.id != id) return;
@@ -244,10 +239,7 @@ works.setCredit((id, kind, amount) => {
     else if(kind == "buff") s.buffed = (s.buffed || 0) + amount;
 });
 sparLib.colonies.forEach(col => {
-    col.hooks.onGain = (n, owner) => {
-        sparIncomeT[col.colonyTeam] = (sparIncomeT[col.colonyTeam] || 0) + n;
-        if(owner != null && owner.id !== undefined){ let ai = tracked[owner.id]; if(ai && ai.unit == owner) ai.syn.biomass = (ai.syn.biomass || 0) + n; }
-    };
+    col.hooks.onGain = $sync7(col);
 });
 function isSparTeam(team){ return team.id >= 13 && team.id <= 16; }
 
@@ -303,11 +295,11 @@ function makeController(unit){
     });
     ai.synapse = true;
     ai.syn = {
-        domain: domainOf(unit), init: false, next: Time.time + Math.random() * DECISION_TICKS,
+        domain: domainOf(unit), init: false, next: $synTime.time + $synMath.random() * DECISION_TICKS,
         action: A.ADVANCE, lastX: null, lastA: 0, traj: [],
-        lastHp: 0, dealt: 0, kills: 0, coreDist: -1, lifeReward: 0, lastAttack: Time.time,
+        lastHp: 0, dealt: 0, kills: 0, coreDist: -1, lifeReward: 0, lastAttack: $synTime.time,
         goal: null, holdFire: false, mask: null, core: null, absorbed: 0, healed: 0, buffed: 0, workR: 0,
-        threat: null, allyX: 0, allyY: 0, awayX: 0, awayY: 0, pos: new Vec2(), side: Math.random() < 0.5 ? 1 : -1
+        threat: null, allyX: 0, allyY: 0, awayX: 0, awayY: 0, pos: new Vec2(), side: $synMath.random() < 0.5 ? 1 : -1
     };
     return ai;
 }
@@ -331,7 +323,7 @@ function release(id, dead, bonus){
     let r = 0;
     if(unit != null){
         let hp = dead ? 0 : (unit.health + unit.shield);
-        r = rewardFor(unit, s, Math.max(0, s.lastHp - hp), null);
+        r = rewardFor(unit, s, $synMath.max(0, s.lastHp - hp), null);
     }
     if(dead){
         r -= 0.8;          // v14.87: was 0.3 - an even trade still pays, a pointless death does not
@@ -342,7 +334,7 @@ function release(id, dead, bonus){
     brain.stats.lifeRewardAvg = brain.stats.lifeRewardAvg * 0.98 + 0.02 * s.lifeReward;
     if(cfg.learning()){
         s.traj.push({x: s.lastX, a: s.lastA, r: r, m: s.mask});
-        queueLearn(brain, s.traj, dead ? 0 : brain.value(s.lastX));
+        queueLearn(brain, s.traj, dead ? 0 : s.lastX);
     }
     s.traj = [];
 }
@@ -354,56 +346,40 @@ let tmpAlly = {n: 0, hp: 0, cx: 0, cy: 0, hurt: 0};
 function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
 
 /** how far a brain sees. v19.5: 560 was measured from the middle of the unit, which for Oblivion ended just outside its own hull; giants see as far as farsight.js says */
-function eyes(unit, range){ let far = require("farsight").see[unit.type.id]; return far !== undefined ? Math.max(far, 560) : Math.min(Math.max(range * 2.5, 240), 560); }
+function eyes(unit, range){ let far = require("farsight").see[unit.type.id]; return far !== undefined ? $synMath.max(far, 560) : $synMath.min($synMath.max(range * 2.5, 240), 560); }
 
 function sense(ai, unit, s){
-    let range = Math.max(unit.range(), 8);
+    let range = $synMath.max(unit.range(), 8);
     let radius = eyes(unit, range);
     let x = unit.x, y = unit.y, team = unit.team;
 
     // enemy units
     let e = tmpSense;
     e.n = 0; e.nearest = null; e.nearestD = 1e9; e.hp = 0; e.maxRange = 0; e.cx = 0; e.cy = 0;
-    Units.nearbyEnemies(team, x, y, radius, other => {
-        if(!other.isValid() || other.dead || !other.targetable(team) || war.isProtected(other)) return;
-        let d = Mathf.dst(x, y, other.x, other.y);
-        if(d > radius) return;
-        e.n++;
-        e.hp += other.health + other.shield;
-        e.cx += other.x; e.cy += other.y;
-        let r = other.range();
-        if(r > e.maxRange) e.maxRange = r;
-        if(d < e.nearestD){ e.nearestD = d; e.nearest = other; }
-    });
+    $synUnits.nearbyEnemies(team, x, y, radius, $sync8(team, x, y, radius, e));
 
     // allies
     let al = tmpAlly;
     al.n = 0; al.hp = 0; al.cx = 0; al.cy = 0; al.hurt = 0;
-    Units.nearby(team, x, y, radius * 0.7, other => {
-        if(other === unit || other.dead) return;
-        al.n++;
-        if(other.health < other.maxHealth * 0.7) al.hurt++;
-        al.hp += other.health + other.shield;
-        al.cx += other.x; al.cy += other.y;
-    });
+    $synUnits.nearby(team, x, y, radius * 0.7, $sync9(unit, al));
 
     // enemy turrets + nearest building
     let turrets = 0, turretD = 1e9, turret = null;
-    let tlist = Vars.indexer.getEnemy(team, BlockFlag.turret);
+    let tlist = $synVars.indexer.getEnemy(team, BlockFlag.turret);
     for(let i = 0; i < tlist.size; i++){
         let b = tlist.get(i);
         if(war.isProtected(b)) continue;
-        let d = Mathf.dst(x, y, b.x, b.y);
+        let d = $synMathf.dst(x, y, b.x, b.y);
         if(d < radius){
             turrets++;
             if(d < turretD){ turretD = d; turret = b; }
         }
     }
-    let build = Units.findEnemyTile(team, x, y, radius, b => !war.isProtected(b));
-    let buildD = build == null ? 1e9 : Mathf.dst(x, y, build.x, build.y);
+    let build = $synUnits.findEnemyTile(team, x, y, radius, $synf10);
+    let buildD = build == null ? 1e9 : $synMathf.dst(x, y, build.x, build.y);
 
     let core = war.team() == null ? unit.closestEnemyCore() : closestCoreNotProtected(unit);
-    let coreD = core == null ? 1e9 : Mathf.dst(x, y, core.x, core.y);
+    let coreD = core == null ? 1e9 : $synMathf.dst(x, y, core.x, core.y);
     s.core = core;
 
     // tactical memory used by the movement executor
@@ -418,9 +394,9 @@ function sense(ai, unit, s){
         s.awayX = 0; s.awayY = 0;
     }
 
-    let maxH = Math.max(1, unit.maxHealth);
+    let maxH = $synMath.max(1, unit.maxHealth);
     let hpNow = unit.health + unit.shield;
-    let taken = Math.max(0, s.lastHp - hpNow);
+    let taken = $synMath.max(0, s.lastHp - hpNow);
 
     let x0 = new Array(NIN);
     let k = 0;
@@ -432,7 +408,7 @@ function sense(ai, unit, s){
     x0[k++] = clamp01(range / radius);
     x0[k++] = clamp01(e.n / 10);
     x0[k++] = e.nearest == null ? 1 : clamp01(e.nearestD / radius);
-    x0[k++] = e.nearest == null ? 0 : clamp01(e.nearest.health / Math.max(1, e.nearest.maxHealth));
+    x0[k++] = e.nearest == null ? 0 : clamp01(e.nearest.health / $synMath.max(1, e.nearest.maxHealth));
     x0[k++] = e.n == 0 ? 0 : clamp01(e.maxRange / range / 2);
     x0[k++] = (e.hp + al.hp + hpNow) <= 0 ? 0 : e.hp / (e.hp + al.hp + hpNow);
     x0[k++] = clamp01(al.n / 10);
@@ -443,34 +419,29 @@ function sense(ai, unit, s){
     x0[k++] = (core != null && coreD < range + sizeOf(core) / 2) ? 1 : 0;
     x0[k++] = clamp01(taken / maxH * 4);
     x0[k++] = clamp01(s.dealt / maxH * 4);
-    x0[k++] = al.n == 0 ? 1 : clamp01(Mathf.dst(x, y, s.allyX, s.allyY) / radius);
+    x0[k++] = al.n == 0 ? 1 : clamp01($synMathf.dst(x, y, s.allyX, s.allyY) / radius);
     x0[k++] = unit.hasEffect(StatusEffects.boss) ? 1 : 0;
     // v6.5: goals and building
     let g = s.goal, gok = goalValid(unit, g);
     x0[k++] = gok ? 1 : 0;
-    x0[k++] = gok ? clamp01(Mathf.dst(x, y, goalX(g), goalY(g)) / (radius * 4)) : 1;
+    x0[k++] = gok ? clamp01($synMathf.dst(x, y, goalX(g), goalY(g)) / (radius * 4)) : 1;
     let worker = s.domain == "builder";
     x0[k++] = worker ? 1 : 0;
     let col = isSparTeam(team) ? sparLib.of(team) : null;
     x0[k++] = col == null ? 0 : clamp01(col.pool() / 3000);
-    let walls = 0, sup = 0, mine = 0, ore = 0;
+    let w = {walls: 0, sup: 0, mine: 0}, ore = 0;       // v23.6: in an object, so that the callback below doesn't slow down this whole function
     if(worker){
-        Vars.indexer.eachBlock(team, x, y, 80, boolf(b => true), cons(b => {
-            let n = b.block.name;
-            mine++;
-            if(n.indexOf("bastion") >= 0 || n.indexOf("carapace") >= 0 || n.indexOf("rampart") >= 0) walls++;
-            else if(n.indexOf("mending") >= 0 || n.indexOf("war-gland") >= 0 || n.indexOf("nurture") >= 0) sup++;
-        }));
-        for(let i = 0; i < 9; i++){ let t = Vars.world.tile(unit.tileX() + (i % 3 - 1) * 2, unit.tileY() + (Math.floor(i / 3) - 1) * 2); if(t != null && t.overlay() != Blocks.air && t.overlay().itemDrop != null) ore++; }
+        $synVars.indexer.eachBlock(team, x, y, 80, boolf($synf11), cons($sync12(w)));
+        for(let i = 0; i < 9; i++){ let t = $synVars.world.tile(unit.tileX() + (i % 3 - 1) * 2, unit.tileY() + ($synMath.floor(i / 3) - 1) * 2); if(t != null && t.overlay() != Blocks.air && t.overlay().itemDrop != null) ore++; }
     }
-    x0[k++] = clamp01(walls / 10);
-    x0[k++] = clamp01(sup / 4);
-    x0[k++] = (worker && e.n > 0 && mine > 0) ? 1 : 0;
+    x0[k++] = clamp01(w.walls / 10);
+    x0[k++] = clamp01(w.sup / 4);
+    x0[k++] = (worker && e.n > 0 && w.mine > 0) ? 1 : 0;
     x0[k++] = clamp01(ore / 5);
     x0[k++] = (worker && levels.candidate(unit, col) != null) ? 1 : 0;   // v6.6: something in reach it could upgrade
     // v18.0: an Oblivion feels another one, of whatever team. If it backs off, it backs off from that
     let dr = dread.feel(unit); s.dread = dr == null ? 0 : dr.d; x0[k++] = s.dread;
-    if(dr != null){ let ln = Math.sqrt(s.awayX * s.awayX + s.awayY * s.awayY) || 1; s.awayX = s.awayX / ln * (1 - dr.d) + dr.x * (0.3 + 2 * dr.d); s.awayY = s.awayY / ln * (1 - dr.d) + dr.y * (0.3 + 2 * dr.d); }
+    if(dr != null){ let ln = $synMath.sqrt(s.awayX * s.awayX + s.awayY * s.awayY) || 1; s.awayX = s.awayX / ln * (1 - dr.d) + dr.x * (0.3 + 2 * dr.d); s.awayY = s.awayY / ln * (1 - dr.d) + dr.y * (0.3 + 2 * dr.d); }
     // v18.1: its shield being hit is felt like a wound of its own, before anything gets through; and how high it flies
     s.shieldHit = shieldSense.take(unit); x0[k++] = clamp01(s.shieldHit * 4); x0[k++] = heights.feel(unit);
     // v18.3: aiming in three dimensions, and what comes from the fourth
@@ -485,7 +456,7 @@ function sense(ai, unit, s){
 // v6.4: on War of the Spar the protected team's core is never a goal
 function closestCoreNotProtected(unit){
     let best = null, bd = 1e12;
-    Vars.state.teams.getActive().each(cons(td => {
+    $synVars.state.teams.getActive().each(cons(td => {
         if(td.team == unit.team || war.isProtected(td.team)) return;
         td.cores.each(cons(c => { let d = unit.dst2(c); if(d < bd){ bd = d; best = c; } }));
     }));
@@ -493,7 +464,7 @@ function closestCoreNotProtected(unit){
 }
 
 function rewardFor(unit, s, taken, coreD){
-    let maxH = Math.max(1, unit.maxHealth);
+    let maxH = $synMath.max(1, unit.maxHealth);
     // v14.87 rebalance: combat dominates again. Per life: an even trade (deal your own health, take it, get a kill,
     // die) = +0.8; dying without dealing anything = -1.8; dealing your health and surviving half hurt = +1.5. The
     // shaping terms (core progress, idling) were as large as a whole step of fighting and drowned it out - they are
@@ -503,47 +474,47 @@ function rewardFor(unit, s, taken, coreD){
     // every Spar shares a little in whatever the colony gains while it lives
     if(s.domain == "spar" || s.domain == "builder"){
         // grows with the total health of what was killed (biomass = 6% of it), not with the killer's own size
-        if(s.biomass > 0) r += 2.0 * Math.min(1.5, Math.sqrt(s.biomass / 600));
+        if(s.biomass > 0) r += 2.0 * $synMath.min(1.5, $synMath.sqrt(s.biomass / 600));
         // v6.3: every Spar shares in what the colony gains while it lives: biomass (wells, kills, ore) and materials
         // from its organs; and every one of them pays heavily when a heart is hurt (5% of a heart's health = -6)
         // (each Spar shares in its own colony: on War of the Spar four colonies learn against each other)
         let col = sparLib.of(unit.team), eco = sparEco.of(unit.team);
         let income = sparIncomeT[unit.team.id] || 0, made = eco != null ? eco.matMade() : 0, hh = col != null ? col.heartHurt() : 0;
         let inc = income - (s.lastIncome || 0);
-        if(s.lastIncome != null && inc > 0) r += 0.6 * Math.min(1.5, Math.sqrt(inc / 300));
+        if(s.lastIncome != null && inc > 0) r += 0.6 * $synMath.min(1.5, $synMath.sqrt(inc / 300));
         let mat = made - (s.lastMat || 0);
-        if(s.lastMat != null && mat > 0) r += 0.4 * Math.min(1.5, Math.sqrt(mat / 150));
+        if(s.lastMat != null && mat > 0) r += 0.4 * $synMath.min(1.5, $synMath.sqrt(mat / 150));
         let hurt = hh - (s.lastHurt || 0);
-        if(s.lastHurt != null && hurt > 0) r -= 6.0 * Math.min(1.5, hurt * 20);
+        if(s.lastHurt != null && hurt > 0) r -= 6.0 * $synMath.min(1.5, hurt * 20);
         s.lastIncome = income; s.lastMat = made; s.lastHurt = hh; s.biomass = 0;
     }
     // v6.5: goals reached, and what a worker's buildings did since the last decision
     if(s.reachedR){ r += s.reachedR; s.reachedR = 0; }
     if(s.domain == "builder"){
         r += s.workR; s.workR = 0;
-        if(s.absorbed > 0){ r += 0.8 * Math.min(1.5, Math.sqrt(s.absorbed / 2000)); s.absorbed = 0; s.lastAttack = Time.time; }
-        if(s.healed > 0){ r += 0.5 * Math.min(1.5, Math.sqrt(s.healed / 1500)); s.healed = 0; s.lastAttack = Time.time; }
-        if(s.buffed > 0){ r += 0.3 * Math.min(1.5, Math.sqrt(s.buffed / 20)); s.buffed = 0; s.lastAttack = Time.time; }
+        if(s.absorbed > 0){ r += 0.8 * $synMath.min(1.5, $synMath.sqrt(s.absorbed / 2000)); s.absorbed = 0; s.lastAttack = $synTime.time; }
+        if(s.healed > 0){ r += 0.5 * $synMath.min(1.5, $synMath.sqrt(s.healed / 1500)); s.healed = 0; s.lastAttack = $synTime.time; }
+        if(s.buffed > 0){ r += 0.3 * $synMath.min(1.5, $synMath.sqrt(s.buffed / 20)); s.buffed = 0; s.lastAttack = $synTime.time; }
     }
     if(coreD != null && coreD < 1e8 && s.coreDist > 0 && s.domain != "builder"){
         // shaping term for making progress toward the enemy core
-        r += 0.015 * Math.max(-1, Math.min(1, (s.coreDist - coreD) / 80));
+        r += 0.015 * $synMath.max(-1, $synMath.min(1, (s.coreDist - coreD) / 80));
     }
     // waves exist to attack: idling far from any fight is mildly punished so the brain can't learn to hide
     if(s.domain != "builder" && !s.threatNear && s.lastA !== A.ADVANCE && s.lastA !== A.ENGAGE && !(s.lastA >= A.HUNT && s.lastA <= A.SLIP && goalValid(unit, s.goal))) r -= 0.01;
     // a unit that hasn't dealt any damage for 5 minutes is penalised, and again every further 5 minutes
     if(s.dealt > 0 || s.kills > 0){
-        s.lastAttack = Time.time;
-    }else if(Time.time - s.lastAttack >= IDLE_PENALTY_TICKS){
+        s.lastAttack = $synTime.time;
+    }else if($synTime.time - s.lastAttack >= IDLE_PENALTY_TICKS){
         r -= IDLE_PENALTY;
-        s.lastAttack = Time.time;
+        s.lastAttack = $synTime.time;
         brains[s.domain].stats.idlePenalties = (brains[s.domain].stats.idlePenalties || 0) + 1;
     }
-    if(s.shieldHit > 0) r -= 0.6 * Math.min(1.5, s.shieldHit);      // v18.1: losing shield costs a little over half of what losing health does
+    if(s.shieldHit > 0) r -= 0.6 * $synMath.min(1.5, s.shieldHit);      // v18.1: losing shield costs a little over half of what losing health does
     if(s.dread > 0) r += dread.reward(s.dread);      // v18.0: never near another Oblivion, before anything else
     if(s.cant > 0 && s.dealt <= 0) r -= 0.05;      // v18.3: standing where the guns can't reach the target achieves nothing
     s.dealt = 0; s.kills = 0;
-    return Math.max(-3, Math.min(3, r));
+    return $synMath.max(-3, $synMath.min(3, r));
 }
 
 // ---------------------------------------------------------------- v6.5: goals and building
@@ -551,17 +522,17 @@ function rewardFor(unit, s, taken, coreD){
 function goalX(g){ return g.t != null ? g.t.x : g.x; }
 function goalY(g){ return g.t != null ? g.t.y : g.y; }
 function goalValid(unit, g){
-    if(g == null || Time.time > g.until) return false;
+    if(g == null || $synTime.time > g.until) return false;
     if(g.t != null) return g.own ? g.t.isValid() : goals.valid(g.t, unit.team);
     return true;
 }
 function setGoal(s, kind, t, x, y, secs, own){
-    s.goal = t == null && x == null ? null : {kind: kind, t: t, x: x, y: y, until: Time.time + secs * 60, own: !!own, reached: false};
+    s.goal = t == null && x == null ? null : {kind: kind, t: t, x: x, y: y, until: $synTime.time + secs * 60, own: !!own, reached: false};
 }
 /** Runs once per decision: commits goals and carries out build actions. */
 function choose(unit, s, a){
     s.holdFire = false;
-    let range = Math.max(unit.range(), 8), radius = eyes(unit, range);
+    let range = $synMath.max(unit.range(), 8), radius = eyes(unit, range);
     let g = s.goal, keep = goalValid(unit, g) && g.kind == a;
     switch(a){
         case A.HUNT: if(!keep){ let t = goals.hunt(unit, radius * 1.6); setGoal(s, a, t, null, null, 15); } break;
@@ -575,32 +546,32 @@ function choose(unit, s, a){
             let t = validThreat(s, unit) ? s.threat : s.core;
             let n = works.wall(unit, t);
             if(n > 0){
-                s.workR += 0.04 * Math.min(4, n) * (s.threatNear ? 1 : 0.25);
-                s.lastAttack = Time.time; brains.builder.stats.walls = (brains.builder.stats.walls || 0) + n;
+                s.workR += 0.04 * $synMath.min(4, n) * (s.threatNear ? 1 : 0.25);
+                s.lastAttack = $synTime.time; brains.builder.stats.walls = (brains.builder.stats.walls || 0) + n;
             }else s.workR -= 0.05;
             break;
         }
-        case A.SUPPORT: { let k = works.support(unit, s.alliesHurt); if(k != null){ s.workR += 0.05; s.lastAttack = Time.time; brains.builder.stats.supports = (brains.builder.stats.supports || 0) + 1; } else s.workR -= 0.05; break; }
-        case A.HARVEST: { if(works.harvest(unit) || pools.dig(unit)){ /* v8.1: no pod spot -> dig a blood/pus pool */ s.workR += 0.05; s.lastAttack = Time.time; brains.builder.stats.pods = (brains.builder.stats.pods || 0) + 1; } else s.workR -= 0.05; break; }
+        case A.SUPPORT: { let k = works.support(unit, s.alliesHurt); if(k != null){ s.workR += 0.05; s.lastAttack = $synTime.time; brains.builder.stats.supports = (brains.builder.stats.supports || 0) + 1; } else s.workR -= 0.05; break; }
+        case A.HARVEST: { if(works.harvest(unit) || pools.dig(unit)){ /* v8.1: no pod spot -> dig a blood/pus pool */ s.workR += 0.05; s.lastAttack = $synTime.time; brains.builder.stats.pods = (brains.builder.stats.pods || 0) + 1; } else s.workR -= 0.05; break; }
         case A.UPGRADE: {
             // v6.6: raise the most worthwhile building within reach a level (the worker has to be right next to it)
             let b = levels.upgrade(unit);
             if(b != null){
-                s.workR += 0.06 + 0.02 * levels.level(b); s.lastAttack = Time.time;
+                s.workR += 0.06 + 0.02 * levels.level(b); s.lastAttack = $synTime.time;
                 brains.builder.stats.upgrades = (brains.builder.stats.upgrades || 0) + 1;
             }else s.workR -= 0.03;
             break;
         }
-        case A.OUTPOST: { if(works.outpost(unit)){ s.workR += 0.5; s.lastAttack = Time.time; brains.builder.stats.outposts = (brains.builder.stats.outposts || 0) + 1; } else s.workR -= 0.01; break; }
+        case A.OUTPOST: { if(works.outpost(unit)){ s.workR += 0.5; s.lastAttack = $synTime.time; brains.builder.stats.outposts = (brains.builder.stats.outposts || 0) + 1; } else s.workR -= 0.01; break; }
     }
 }
 function goTo(ai, unit, x, y, stop){
     let s = ai.syn;
-    if(Mathf.dst(unit.x, unit.y, x, y) <= stop) return true;
+    if($synMathf.dst(unit.x, unit.y, x, y) <= stop) return true;
     s.pos.set(x, y);
     if(unit.isFlying()){ ai.moveTo(s.pos, stop); return false; }
     if(s.path == null) s.path = new Vec2();
-    if(Vars.controlPath.getPathPosition(unit, s.pos, s.path, null)) ai.moveTo(s.path, 1);
+    if($synVars.controlPath.getPathPosition(unit, s.pos, s.path, null)) ai.moveTo(s.path, 1);
     else ai.moveTo(s.pos, stop);
     return false;
 }
@@ -613,7 +584,7 @@ let decisionsThisFrame = 0, learnq = require("learnq"), vis = require("vis");
 function queueLearn(brain, traj, v){ learnq.add(brain, traj, v); }
 
 function decide(ai, unit, s){
-    if(decisionsThisFrame >= MAX_DECISIONS){ s.next = Time.time + 1 + Math.random() * 6; return; }
+    if(decisionsThisFrame >= MAX_DECISIONS){ s.next = $synTime.time + 1 + $synMath.random() * 6; return; }
     decisionsThisFrame++;
     let brain = brains[s.domain];
     let obs = sense(ai, unit, s);
@@ -628,7 +599,7 @@ function decide(ai, unit, s){
         if(cfg.learning()){
             s.traj.push({x: s.lastX, a: s.lastA, r: r, m: s.mask});
             if(s.traj.length >= NSTEP){
-                queueLearn(brain, s.traj, brain.value(obs.x));
+                queueLearn(brain, s.traj, obs.x);
                 s.traj = [];
             }
         }else{
@@ -640,12 +611,12 @@ function decide(ai, unit, s){
     let res = brain.act(obs.x, cfg.temp(), false, mask);
     s.mask = mask;
     s.action = res.a; heights.mood(unit, brainLib.ACTIONS[res.a]);
-    try{ choose(unit, s, res.a); }catch(e){ reportError("goal", e); }
+    $synt3(unit, s, res);
     s.lastX = obs.x;
     s.lastA = res.a;
     s.lastHp = obs.hpNow;
     s.coreDist = obs.coreD;
-    s.next = Time.time + DECISION_TICKS * (0.85 + Math.random() * 0.3);
+    s.next = $synTime.time + DECISION_TICKS * (0.85 + $synMath.random() * 0.3);
 }
 
 // ---------------------------------------------------------------- v18.3: the mind of the Octaplex
@@ -654,13 +625,13 @@ function decide(ai, unit, s){
 four.mind(u => {
     let ai = tracked[u.id], c = u.controller();
     if(ai === undefined || ai.unit != u || ai.ref != c){
-        ai = tracked[u.id] = {unit: u, ref: c, target: null, syn: {domain: "fourth", init: false, next: 0, action: A.ENGAGE, lastX: null, lastA: 0, traj: [], lastHp: 0, dealt: 0, kills: 0, coreDist: -1, lifeReward: 0, lastAttack: Time.time, goal: null, core: null, threat: null, allyX: 0, allyY: 0, awayX: 0, awayY: 0, pos: new Vec2()}};
+        ai = tracked[u.id] = {unit: u, ref: c, target: null, syn: {domain: "fourth", init: false, next: 0, action: A.ENGAGE, lastX: null, lastA: 0, traj: [], lastHp: 0, dealt: 0, kills: 0, coreDist: -1, lifeReward: 0, lastAttack: $synTime.time, goal: null, core: null, threat: null, allyX: 0, allyY: 0, awayX: 0, awayY: 0, pos: new Vec2()}};
         brains.fourth.stats.lives++;
     }
     let s = ai.syn, brain = brains.fourth, obs = sense(ai, u, s);
     if(s.lastX != null){
         let r = rewardFor(u, s, obs.taken, obs.coreD); if(four.outside(u) > 0.9) r -= 0.04;       // out there nobody can hurt it, but it achieves nothing either
-        s.lifeReward += r; if(cfg.learning()){ s.traj.push({x: s.lastX, a: s.lastA, r: r, m: s.mask}); if(s.traj.length >= NSTEP){ queueLearn(brain, s.traj, brain.value(obs.x)); s.traj = []; } }else s.traj = [];
+        s.lifeReward += r; if(cfg.learning()){ s.traj.push({x: s.lastX, a: s.lastA, r: r, m: s.mask}); if(s.traj.length >= NSTEP){ queueLearn(brain, s.traj, obs.x); s.traj = []; } }else s.traj = [];
     }else s.lastHp = obs.hpNow;
     let fm = four.pinned(u) ? PINNED_MASK : FOURTH_MASK, res = brain.act(obs.x, cfg.temp(), false, fm); s.mask = fm; s.action = s.lastA = res.a; s.lastX = obs.x; s.lastHp = obs.hpNow; s.coreDist = obs.coreD;
     return {act: ACTIONS[res.a], threat: validThreat(s, u) ? s.threat : null, ax: s.awayX, ay: s.awayY, hx: s.harmX, hy: s.harmY};
@@ -688,9 +659,9 @@ function neuralMovement(ai){
         return;
     }
 
-    if(Time.time >= s.next) decide(ai, unit, s);
+    if($synTime.time >= s.next) decide(ai, unit, s);
 
-    let range = Math.max(unit.range(), 8);
+    let range = $synMath.max(unit.range(), 8);
     let pos = s.pos;
     let act = s.action;
     let hasThreat = validThreat(s, unit);
@@ -719,7 +690,7 @@ function neuralMovement(ai){
     // v18.3: height. Climbing keeps its distance, diving closes in (how high it goes is up to height.js), Angle finds a place from which the guns reach; Dodge gets away from harm
     if(act === A.CLIMB || act === A.DIVE || act === A.ANGLE){
         if(!hasThreat) act = A.ADVANCE;
-        else if(act === A.ANGLE){ let far = Math.min(range * 0.92, Math.max(range * 0.5, heights.away(unit, s.threat) + 16)); ai.moveTo(s.threat, far, 20, true, null); faceAfter(ai, unit, hasThreat, s); return; }
+        else if(act === A.ANGLE){ let far = $synMath.min(range * 0.92, $synMath.max(range * 0.5, heights.away(unit, s.threat) + 16)); ai.moveTo(s.threat, far, 20, true, null); faceAfter(ai, unit, hasThreat, s); return; }
         else act = act === A.CLIMB ? A.KITE : A.ENGAGE;
     }
     if(act === A.DODGE){ if(s.harm > 0){ pos.set(s.harmX, s.harmY).setLength(160).add(unit.x, unit.y); ai.moveTo(pos, 4); faceAfter(ai, unit, hasThreat, s); return; } act = hasThreat ? A.ENGAGE : A.ADVANCE; }
@@ -765,7 +736,7 @@ function faceAfter(ai, unit, hasThreat, s){
         if(t != null && unit.type.faceTarget) unit.lookAt(t);
     }else{
         if(unit.type.canBoost && unit.elevation > 0.001 && !unit.onSolid()){
-            unit.elevation = Mathf.approachDelta(unit.elevation, 0, unit.type.descentSpeed);
+            unit.elevation = $synMathf.approachDelta(unit.elevation, 0, unit.type.descentSpeed);
         }
         ai.faceTarget();
     }
@@ -783,14 +754,14 @@ function creditDamage(bullet, amount){
 }
 
 function bulletDamage(b){
-    return Math.max(b.damage, b.type.splashDamage * 0.6);
+    return $synMath.max(b.damage, b.type.splashDamage * 0.6);
 }
 
 require("kit").onDamageF("main", {owner: tracked}, (e, b, u) => {      // v14.19: only hits by brain-driven units
     if(u.team != b.team) creditDamage(b, bulletDamage(b));
 });
 
-Events.on(EventType.BuildDamageEvent, safe("BuildDamageEvent", e => {
+Events.on($synEventType.BuildDamageEvent, safe("BuildDamageEvent", e => {
     if(e.source == null || e.build == null || e.build.team == e.source.team) return;
     // cores are what actually ends games: weigh them up
     let mult = (e.build.block instanceof CoreBlock) ? 1.6 : 1.0;
@@ -801,20 +772,20 @@ function creditKill(bullet, victimMaxHealth){
     if(bullet == null || bullet.owner == null || bullet.owner.id === undefined) return;
     let ai = tracked[bullet.owner.id];
     if(!ai || ai.unit != bullet.owner) return;
-    let own = Math.max(1, ai.unit.maxHealth);
-    ai.syn.kills += 0.3 + 0.7 * Math.min(1, victimMaxHealth / own);
+    let own = $synMath.max(1, ai.unit.maxHealth);
+    ai.syn.kills += 0.3 + 0.7 * $synMath.min(1, victimMaxHealth / own);
     brains[ai.syn.domain].stats.kills++;
 }
 
-Events.on(EventType.UnitBulletDestroyEvent, safe("UnitBulletDestroyEvent", e => {
+Events.on($synEventType.UnitBulletDestroyEvent, safe("UnitBulletDestroyEvent", e => {
     if(e.unit != null && e.bullet != null && e.unit.team != e.bullet.team) creditKill(e.bullet, e.unit.maxHealth);
 }));
 
-Events.on(EventType.BuildingBulletDestroyEvent, safe("BuildingBulletDestroyEvent", e => {
+Events.on($synEventType.BuildingBulletDestroyEvent, safe("BuildingBulletDestroyEvent", e => {
     if(e.build != null && e.bullet != null && e.build.team != e.bullet.team) creditKill(e.bullet, e.build.maxHealth);
 }));
 
-Events.on(EventType.UnitDestroyEvent, safe("UnitDestroyEvent", e => {
+Events.on($synEventType.UnitDestroyEvent, safe("UnitDestroyEvent", e => {
     if(e.unit != null && tracked[e.unit.id]) release(e.unit.id, true);
 }));
 
@@ -823,8 +794,8 @@ Events.on(EventType.UnitDestroyEvent, safe("UnitDestroyEvent", e => {
 // and is capped so merging never outweighs actually fighting.
 let MERGE_REWARD = 0.8;
 fusionHooks.onFuse = (group, merged) => {
-    let tierUp = Math.max(1, merged.maxHealth / Math.max(1, group[0].maxHealth));
-    let bonus = Math.min(1.5, MERGE_REWARD * (0.7 + 0.3 * Math.log(1 + tierUp)));
+    let tierUp = $synMath.max(1, merged.maxHealth / $synMath.max(1, group[0].maxHealth));
+    let bonus = $synMath.min(1.5, MERGE_REWARD * (0.7 + 0.3 * $synMath.log(1 + tierUp)));
     for(let i = 0; i < group.length; i++){
         let u = group[i];
         let ai = tracked[u.id];
@@ -839,10 +810,10 @@ let scanTimer = 0, saveTimer = 0;
 
 Events.run(Trigger.update, safe("update", () => {
     decisionsThisFrame = 0;
-    if(broken || !Vars.state.isGame() || Vars.net.client()) return;
-    learnq.drain(e => reportError("learn", e));
+    if(broken || !$synVars.state.isGame() || $synVars.net.client()) return;
+    learnq.drain($synf13);
 
-    scanTimer += Time.delta;
+    scanTimer += $synTime.delta;
     if(scanTimer >= 10){
         scanTimer = 0;
         let enabled = cfg.enabled();
@@ -855,26 +826,24 @@ Events.run(Trigger.update, safe("update", () => {
         }
 
         if(enabled){
-            vis.all(u => {
-                if(shouldControl(u)) claim(u);
-            });
+            vis.all($synf14);
         }
     }
 
-    saveTimer += Time.delta;
+    saveTimer += $synTime.delta;
     if(saveTimer >= SAVE_INTERVAL){
         saveTimer = 0;
-        saveBrains(false);
+        saveBrains(false, true);
     }
 }));
 
-Events.on(EventType.WorldLoadEvent, () => {
+Events.on($synEventType.WorldLoadEvent, () => {
     learnq.clear();
     for(let id in tracked) delete tracked[id];
 });
-Events.on(EventType.SaveWriteEvent, () => saveBrains(false));
-Events.on(EventType.GameOverEvent, () => saveBrains(false));
-Events.on(EventType.DisposeEvent, () => saveBrains(false));
+Events.on($synEventType.SaveWriteEvent, () => saveBrains(false));
+Events.on($synEventType.GameOverEvent, () => saveBrains(false));
+Events.on($synEventType.DisposeEvent, () => saveBrains(false));
 
 // ---------------------------------------------------------------- public API (console / other mods)
 let api = {
@@ -893,7 +862,7 @@ let api = {
             let st = brains[DOMAINS[i]].stats;
             let tot = 0;
             for(let k = 0; k < NA; k++) tot += st.actionCounts[k];
-            let mix = ACTIONS.map((n, k) => n + " " + (tot > 0 ? Math.round(st.actionCounts[k] / tot * 100) : 0) + "%").join(", ");
+            let mix = ACTIONS.map((n, k) => n + " " + (tot > 0 ? $synMath.round(st.actionCounts[k] / tot * 100) : 0) + "%").join(", ");
             out += DOMAINS[i] + ": lives " + st.lives + ", deaths " + st.deaths + ", kills " + st.kills +
                 ", updates " + st.updates + ", decisions " + st.decisions +
                 ", merges " + (st.merges || 0) + ", idle penalties " + (st.idlePenalties || 0) + ", avg reward/step " + st.rewardAvg.toFixed(4) + ", avg reward/life " + st.lifeRewardAvg.toFixed(3) +
@@ -902,10 +871,10 @@ let api = {
         return out;
     }
 };
-try{ Vars.mods.getScripts().scope.Synapse = api; }catch(e){ Log.warn("[Synapse] could not expose console API: @", e); }
+try{ $synVars.mods.getScripts().scope.Synapse = api; }catch(e){ $synLog.warn("[Synapse] could not expose console API: @", e); }
 
 // ---------------------------------------------------------------- UI (desktop / mobile only)
-if(!Vars.headless){
+if(!$synVars.headless){
     require("ui").init(api, cfg);
 }
 require("devtools");
@@ -1002,3 +971,56 @@ require("wheels");                    // v14.83: rolling, steering wheels on the
 require("motes");                     // v14.83: mote line - hover legs, tentacles, sticky orbs, gas, leeches, Blight eyes + lock-down
 require("signature");                 // v22.0: one signature ability per line: Open Jaws, Payback, Slipstream, Decoy Flares, Hatching, Kindled
 require("balance");                   // v22.0: damage of the lines evened out
+function $synt1(){ try{ $synb1(); }catch(e){
+        $synLog.err("[Synapse] Failed to save brain: @", e);
+    } }
+function $synb1(){
+        require("learnq").finish(); saveDir.mkdirs();
+        let text = serialize();
+        if(brainFile.exists()) brainFile.copyTo(backupFile);
+        brainFile.writeString(text);
+        for(let i = 0; i < DOMAINS.length; i++) brains[DOMAINS[i]].dirty = false;
+    }
+function $synt2(fn, a, where){ try{ $synb2(fn, a, where); }catch(e){ reportError(where, e); } }
+function $synb2(fn, a, where){ fn(a); }
+function $synt3(unit, s, res){ try{ $synb3(unit, s, res); }catch(e){ reportError("goal", e); } }
+function $synb3(unit, s, res){ choose(unit, s, res.a); }
+function $synf4(){ saveDir.mkdirs(); let text = serialize(); if(brainFile.exists()) brainFile.copyTo(backupFile); brainFile.writeString(text); }
+function $sync5(fn, where){ return function(a){
+        $synt2(fn, a, where);
+    }; }
+function $sync6(t){ return (n, i) => i < A.CLIMB && (i != A.OUTPOST || t >= 2); }
+function $sync7(col){ return (n, owner) => {
+        sparIncomeT[col.colonyTeam] = (sparIncomeT[col.colonyTeam] || 0) + n;
+        if(owner != null && owner.id !== undefined){ let ai = tracked[owner.id]; if(ai && ai.unit == owner) ai.syn.biomass = (ai.syn.biomass || 0) + n; }
+    }; }
+function $sync8(team, x, y, radius, e){ return other => {
+        if(!other.isValid() || other.dead || !other.targetable(team) || war.isProtected(other)) return;
+        let d = $synMathf.dst(x, y, other.x, other.y);
+        if(d > radius) return;
+        e.n++;
+        e.hp += other.health + other.shield;
+        e.cx += other.x; e.cy += other.y;
+        let r = other.range();
+        if(r > e.maxRange) e.maxRange = r;
+        if(d < e.nearestD){ e.nearestD = d; e.nearest = other; }
+    }; }
+function $sync9(unit, al){ return other => {
+        if(other === unit || other.dead) return;
+        al.n++;
+        if(other.health < other.maxHealth * 0.7) al.hurt++;
+        al.hp += other.health + other.shield;
+        al.cx += other.x; al.cy += other.y;
+    }; }
+function $synf10(b){ return (!war.isProtected(b)); }
+function $synf11(b){ return (true); }
+function $sync12(w){ return b => {
+            let n = b.block.name;
+            w.mine++;
+            if(n.indexOf("bastion") >= 0 || n.indexOf("carapace") >= 0 || n.indexOf("rampart") >= 0) w.walls++;
+            else if(n.indexOf("mending") >= 0 || n.indexOf("war-gland") >= 0 || n.indexOf("nurture") >= 0) w.sup++;
+        }; }
+function $synf13(e){ return (reportError("learn", e)); }
+function $synf14(u){
+                if(shouldControl(u)) claim(u);
+            }
