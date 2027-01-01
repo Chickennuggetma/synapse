@@ -42,6 +42,17 @@ The neural brains are saved to `synapse/brain.json` in your Mindustry data folde
 
 # Changelog
 
+## v23.4 - sharper sprites, smarter bases, prizes for sectors
+
+- **Sprites.** The bodies of 99 units are redrawn: every line except the Flares and the burrowers, which already had this look. Sharp outlines, pale edges, dark grooves with short struts, and lights as large connected shapes, modelled on how the game draws Reign, Corvus and Navanax.
+- **Legs.** The higher Crawlers and Novas stand on much thicker legs.
+- **Ironvein Assembly** has nearly all its guns in a fortress at the front. The further in you get, the lighter it is defended.
+- **Cinder Forges** is a sky fortress: most guns shoot only at aircraft. Attack it on the ground.
+- **Overrun Foundry** has all its factories in one works in the far corner. Chains of Wormhole Conveyors bring everything to the guns and Warp Gates of the town, so cutting a chain starves them.
+- **Warp Gates of enemy bases** have a free yard in front and a clear way to the big doors. Some of them built the wrong unit; fixed.
+- **Prizes.** Capturing the late sectors opens the top of the tech tree: tier VIII units with Ironvein Assembly, tier IX with Marrow Basin, tier X with Overrun Foundry, and the last turrets of the lines spread over all five. What a save has already researched stays researched.
+- **Faster start on computers.** The sprites of the giant units load beside the game while the menu is already open.
+
 ## v23.3 - five campaign levels
 
 - **Campaign.** Five late levels on Serpulo, each 1000 x 1000, in this order after the Planetary Launch Terminal: Ironvein Assembly, Cinder Forges, Marrow Basin (a Spar nest), Overrun Foundry (an enemy base and the Spar) and The Last Arsenal. Their factories make the ammunition for their turrets, so cutting a supply line silences guns. They are heavy levels: phones show a size warning first.

@@ -9,6 +9,7 @@
 //     Synapse node now costs about as much as vanilla's dearest (Tetrative Reconstructor, ~470k) instead of millions.
 // Research progress is kept by item name in the settings, so saved progress carries over.
 (function(){
+const PRIZES = require("prizes");      // v23.4
 const KNEE = 40000, CAP = 600000;
 const isMod = c => c != null && c.minfo != null && c.minfo.mod != null && c.minfo.mod.name == "synapse";
 let stats = {added: 0, moved: 0, cycles: 0, cheaper: 0, planet: 0, before: 0, after: 0};
@@ -127,6 +128,7 @@ Events.on(EventType.ContentInitEvent, () => {
     try{ planets(); }catch(e){ Log.err("[Synapse] research planets: " + e); }
     try{ produced(); }catch(e){ Log.err("[Synapse] research liquids: " + e); }
     try{ costs(); }catch(e){ Log.err("[Synapse] research costs: " + e); }
+    try{ PRIZES.apply(); }catch(e){ Log.err("[Synapse] research prizes: " + e); }
     Log.info("[Synapse] research: " + stats.moved + " nodes reordered (" + stats.planet + " moved to their planet, " + stats.cycles +
         " loops skipped), " + stats.added + " liquids / items added, " + stats.cheaper + " costs compressed, dearest " + stats.before + " -> " + stats.after + " items");
 });

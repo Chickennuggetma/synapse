@@ -7,6 +7,8 @@
 // scripts' ClientLoad handlers.
 // v23.2: with the half-size sprites (phones) nothing is loaded at the start: the regions exist with their size, but show the
 // unit's small icon until such a unit is in the world (or somebody asks: want); leaving the map frees them again.
+// v23.4: computers no longer wait for the 200 M pixels either (8 s of the start): a thread of its own decodes them while the
+// menu is already there, one texture a frame goes to the graphics card, and a unit that appears sooner gets its picture at once.
 (function(){
 const HD = require("hd");
 let STATS = {loaded: 0, px: 0, ms: 0, failed: 0, units: 0, later: 0, freed: 0};
@@ -18,7 +20,7 @@ function load(){
     if(!idxF.exists()) return;
     let t0 = Time.millis(), idx = JSON.parse(idxF.readString());
     let linear = Core.settings.getBool("linear", true), filter = linear ? Texture.TextureFilter.linear : Texture.TextureFilter.nearest;
-    let byUnit = {}, some = !HD.stats.hd && HD.stats.phone;
+    let byUnit = {}, some = !HD.stats.hd && HD.stats.phone || HD.stats.hd;       // v23.4: computers too, see ahead()
     for(let name in idx){
         let e = idx[name];
         try{
@@ -42,11 +44,11 @@ function load(){
         if(cell != null) type.cellRegion = cell;
         STATS.units++;
     }
-    STATS.ms = Time.timeSinceMillis(t0);
+    STATS.ms = Time.timeSinceMillis(t0); if(HD.stats.hd) ahead();
     Log.info("[Synapse] lazy sprites: " + STATS.loaded + " textures (" + (STATS.px / 1e6).toFixed(1) + " M px) for " + STATS.units + " units in " + STATS.ms + " ms" + (STATS.failed ? ", " + STATS.failed + " failed" : ""));
 }
-function read(name, e, type, filter, linear, into){
-    let pix = new Pixmap(HD.file(e[0]).readBytes());
+function read(name, e, type, filter, linear, into, ready){
+    let pix = ready == null ? new Pixmap(HD.file(e[0]).readBytes()) : ready;
     let scale = e[1] / pix.width;                       // 1 at full size, 2 (or 4) for the half-size sprites
     if(e[4] == "body" && e.length < 6 && type != null && type.outlines){          // v19.1: lazify.py draws the outline already (6th entry)
         let out = Packages.arc.graphics.Pixmaps.outline(new PixmapRegion(pix), type.outlineColor, type.outlineRadius);
@@ -55,7 +57,7 @@ function read(name, e, type, filter, linear, into){
         else{ pix.dispose(); pix = out; }
     }
     STATS.loaded++; STATS.px += pix.width * pix.height;
-    return tex(pix, name, scale, filter, linear, into);
+    return tex(pix, name, scale, filter, linear && ready == null, into);
 }
 /** phones: the region is there, its picture comes when the unit does */
 const WAIT = {}; let blank = null, dead = [];
@@ -69,16 +71,37 @@ function sizeOf(f){ let d = new java.io.DataInputStream(f.read()); try{ d.skipBy
 function later(name, e, filter, linear){
     let q = WAIT[e[3]] || (WAIT[e[3]] = {on: false, list: []}), type = Vars.content.unit("synapse-" + e[3]), names = [name];
     if(e[4] == "body" && e.length < 6 && type.outlines && type.alwaysCreateOutline) names.push(name + "-outline");
-    let z = sizeOf(HD.file(e[0])), w = z[0], h = z[1];
+    let z = HD.stats.hd ? [e[1], e[2]] : sizeOf(HD.file(e[0])), w = z[0], h = z[1];
     names.forEach(n => { let r = Core.atlas.addRegion(n, empty(), 0, 0, 4, 4); stand(r, n, w, h); r.scale = e[1] / w; R[n] = r; });
-    q.list.push({name: name, e: e, filter: filter, linear: linear}); STATS.later++;
+    q.list.push({name: name, e: e, filter: filter, linear: linear, unit: e[3], own: e[4] == "body" && e.length < 6 && type.outlines}); STATS.later++;
 }
-/** load the pictures of a unit now (does nothing on a computer, where all are there from the start) */
+/** computers: everything that is still missing, decoded beside the game and handed over one a frame */
+let AHEAD = {on: false, left: 0, t0: 0};
+function ahead(){
+    let list = []; for(let u in WAIT) WAIT[u].list.forEach(l => list.push(l)); if(list.length == 0) return;
+    list.sort((a, b) => a.e[1] * a.e[2] - b.e[1] * b.e[2]);
+    let done = new java.util.concurrent.ArrayBlockingQueue(3), files = list.map(l => HD.file(l.e[0])); AHEAD = {on: true, left: list.length, t0: Time.millis()};
+    let job = new java.lang.Thread(new java.lang.Runnable({run(){
+        for(let i = 0; i < list.length; i++){
+            let p = null; if(!list[i].got && !list[i].own) try{ p = new Pixmap(files[i].readBytes()); if(list[i].linear) Packages.arc.graphics.Pixmaps.bleed(p, 2); }catch(e){ p = null; }
+            done.put([i, p]);
+        }
+    }}), "synapse-sprites"); job.setDaemon(true); job.setPriority(3); job.start();
+    let take = () => {
+        let d = done.poll(); if(d == null) return; let l = list[d[0]], p = d[1]; AHEAD.left--;
+        if(l.got){ if(p != null) p.dispose(); }
+        else{ l.got = true; try{ read(l.name, l.e, Vars.content.unit("synapse-" + l.unit), l.filter, l.linear, R[l.name], p); }catch(e){ STATS.failed++; Log.err("[Synapse] lazy sprite " + l.name + ": " + e); } }
+        if(AHEAD.left == 0){ AHEAD.on = false; STATS.later = 0; for(let u in WAIT) WAIT[u].on = true; Log.info("[Synapse] lazy sprites: all " + STATS.loaded + " textures (" + (STATS.px / 1e6).toFixed(1) + " M px) there after " + Time.timeSinceMillis(AHEAD.t0) + " ms beside the game"); }
+    };
+    Events.run(Trigger.update, () => { if(AHEAD.on) take(); });
+}
+/** load the pictures of a unit now (does nothing once they are there) */
 function want(unit){
     let q = WAIT[unit]; if(q === undefined || q.on) return; q.on = true; let type = Vars.content.unit("synapse-" + unit);
-    q.list.forEach(l => { try{ read(l.name, l.e, type, l.filter, l.linear, R[l.name]); }catch(e){ STATS.failed++; Log.err("[Synapse] lazy sprite " + l.name + ": " + e); } });
+    q.list.forEach(l => { if(l.got) return; if(HD.stats.hd) l.got = true; try{ read(l.name, l.e, type, l.filter, l.linear, R[l.name]); }catch(e){ STATS.failed++; Log.err("[Synapse] lazy sprite " + l.name + ": " + e); } });
 }
 function free(){
+    if(HD.stats.hd) return;                             // computers keep them
     for(let u in WAIT){ let q = WAIT[u]; if(!q.on) continue; q.on = false; q.list.forEach(l => [l.name, l.name + "-outline"].forEach(n => { let r = R[n]; if(r == null) return; let t = r.texture; stand(r, n, r.width, r.height); if(t == r.texture) return; dead.push(t); STATS.freed++; })); }
     Core.app.post(run(() => { dead.forEach(t => t.dispose()); dead = []; }));
 }

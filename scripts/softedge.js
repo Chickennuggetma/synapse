@@ -22,11 +22,18 @@ function names(){
 }
 function softenAll(packer){
     let t0 = Time.millis();
+    let L = [];
     names().each(n => {
         let r = n.indexOf("synapse-") < 0 || !packer.has(n) ? null : packer.get(n);
-        if(r == null){ STATS.missing++; return; }
-        let p = r.crop(); PX.antialias(p); Drawf.checkBleed(p); r.pixmap.draw(p, r.x, r.y); STATS.n++; STATS.px += p.width * p.height; p.dispose();
+        if(r == null) STATS.missing++; else{ L.push(r); STATS.n++; STATS.px += r.width * r.height; }
     });
+    // v23.4: every sprite is a job of its own, so all cores share the work (6 s on one core)
+    L.sort((a, b) => b.width * b.height - a.width * a.height);
+    let next = new java.util.concurrent.atomic.AtomicInteger(0), work = () => { for(let i = next.getAndIncrement(); i < L.length; i = next.getAndIncrement()){ let r = L[i], p = r.crop(); PX.antialias(p); Drawf.checkBleed(p); r.pixmap.draw(p, r.x, r.y); p.dispose(); } };
+    let T = [], k = Math.max(1, Math.min(6, java.lang.Runtime.getRuntime().availableProcessors() - 1)), bad = [];
+    for(let i = 0; i < k; i++){ let j = new java.lang.Thread(new java.lang.Runnable({run(){ try{ work(); }catch(e){ bad.push(String(e)); } }}), "synapse-edges"); j.setDaemon(true); j.start(); T.push(j); }
+    T.forEach(j => j.join()); work();                                            // whatever a broken thread left over is done here
+    if(bad.length) STATS.failed = bad.join(" | ");
     STATS.ms = Time.timeSinceMillis(t0);
 }
 if(!Vars.headless){
