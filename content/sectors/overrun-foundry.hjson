@@ -1,0 +1,19 @@
+{
+  "name": "Overrun Foundry",
+  "description": "The Spar broke out of the ground under a huge foundry and grew into it. The machines still run, now for the colony. Guns of steel and guns of flesh cover each other behind phase walls.",
+  "details": "Destroy every enemy core and every heart of the Spar to take the sector.",
+  "planet": "serpulo",
+  "sector": 61,
+  "difficulty": 10,
+  "addStartingItems": true,
+  "alwaysUnlocked": false,
+  "research": {
+    "parent": "synapse-marrow-basin",
+    "objectives": [
+      {
+        "type": "SectorComplete",
+        "preset": "synapse-marrow-basin"
+      }
+    ]
+  }
+}

@@ -9,7 +9,8 @@
 const data = require("ascendant-data");
 let ON = false; try{ ON = require("ascendants").on; }catch(e){}
 const B = [0, 2, 10, 22, 38, 55, 75, 95, 120, 145, 175, 205, 235, 265, 295, 325, 355, 385, 415, 445, 475, 99999, 99999];
-let lines = [], ours = new ObjectSet();
+require("micro-data");   // read now: event handlers can not load files any more
+let lines = [], tiny = [], ours = new ObjectSet();
 Events.on(EventType.ContentInitEvent, () => {
     let li = 0;
     for(let line in data.lines){
@@ -21,11 +22,13 @@ Events.on(EventType.ContentInitEvent, () => {
         });
         lines.push({name: line, idx: li++, types: ts});
     }
+    // v23.3: the tiny units (tier 0) lead every line in: one more kind each wave from wave 1 on, gone after wave 45
+    tiny = Object.keys(require("micro-data")).map(n => Vars.content.unit("synapse-" + n)).filter(t => t != null); tiny.forEach(t => ours.add(t));
 });
 
 function ensure(){
     try{
-        if(lines.length == 0 || Vars.net.client() || !Vars.state.rules.waves || !Core.settings.getBool("synapse-modwaves", true)) return;
+        if(lines.length == 0 || Vars.net.client() || !Vars.state.rules.waves || !Core.settings.getBool("synapse-modwaves", true) || Vars.state.rules.tags.containsKey("synapse-level")) return;   // the mod's own levels bring their own waves
         // v14.17: units added since the spawn list was made (new lines, the Ascendant addon switched on later) join an
         // existing list too - unless the map's Synapse groups were set by hand (not the pattern this script writes)
         let sp = Vars.state.rules.spawns, present = new ObjectSet(), custom = false;
@@ -53,6 +56,12 @@ function ensure(){
                 sp.add(g); n++;
             });
         });
+        tiny.forEach((t, i) => {
+            if((t.naval && water == null) || present.contains(t)) return;
+            let g = new SpawnGroup(t); g.begin = i; g.end = 45; g.spacing = 4; g.unitAmount = 1; g.unitScaling = 6; g.max = 10;
+            if(t.naval) g.spawn = water.pos();
+            sp.add(g); n++;
+        });
         if(n > 0) Log.info("[Synapse] waves: " + n + " Synapse spawn groups added");
     }catch(e){ Log.err("[Synapse] mod waves: " + e); }
 }
@@ -60,7 +69,7 @@ function ensure(){
 // out of the current map's waves, switching it on puts them back
 function strip(){
     try{
-        if(Vars.net.client() || !Vars.state.rules.waves) return;
+        if(Vars.net.client() || !Vars.state.rules.waves || Vars.state.rules.tags.containsKey("synapse-level")) return;
         let sp = Vars.state.rules.spawns, n = sp.size;
         let mine = g => ours.contains(g.type) && g.unitAmount == 1 && [2, 3, 4].indexOf(g.spacing) >= 0 && [10, 6, 3].indexOf(g.max) >= 0;
         sp.each(cons(g => { if(mine(g)) removed.push(g); }));      // v14.87: kept, so switching back on restores exactly these

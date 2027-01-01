@@ -1,0 +1,19 @@
+{
+  "name": "Cinder Forges",
+  "description": "A city of furnaces between lava lakes, twice as large as the Assembly. Plastanium under the surge walls swallows lasers, so bring shells. Its gates send out fire warriors.",
+  "details": "Destroy every enemy core to take the sector.",
+  "planet": "serpulo",
+  "sector": 212,
+  "difficulty": 10,
+  "addStartingItems": true,
+  "alwaysUnlocked": false,
+  "research": {
+    "parent": "synapse-ironvein-assembly",
+    "objectives": [
+      {
+        "type": "SectorComplete",
+        "preset": "synapse-ironvein-assembly"
+      }
+    ]
+  }
+}

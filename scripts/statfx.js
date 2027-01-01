@@ -74,7 +74,7 @@ Events.on(EventType.UnitDestroyEvent, e => {
             let dmg = Math.max(20, u.maxHealth * 0.08);
             Units.nearby(u.team, u.x, u.y, 40, cons(o => { if(o != u && !o.dead) o.damage((dmg) * 0.95 /*v86*/); }));
         }
-        if(pid != null && !u.isFlying()){
+        if(pid != null && !u.isFlying() && Vars.state.tick / 60 >= parseFloat(String(Vars.state.rules.tags.get("synapse-grace", "0")))){   // v23.3: not in a level's quiet minutes
             let mite = Vars.content.unit("synapse-spar-mite");
             if(mite != null && Vars.world.floorWorld(u.x, u.y) != null && !Vars.world.floorWorld(u.x, u.y).isDeep()){
                 mite.spawn(Team.get(pid), u.x, u.y); hatch.at(u.x, u.y);

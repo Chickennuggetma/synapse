@@ -931,6 +931,8 @@ require("lineweapons");               // v14.40: a unique weapon per line on T8-
 require("standoff");                  // v14.23: short side weapons no longer drag units into point-blank range
 require("farsight");                  // v19.5: giants see and shoot farther
 require("modwaves");                  // v14.6.1: Synapse units in every map's waves
+require("menufit");                   // v23.3: building menus stay on the screen
+require("gates");                     // v23.3: AI teams open their Titanic Doors for their army
 require("legdangle");                 // v14.65: boosting legged units let their legs hang
 require("hyperfield");                // v14.66: Hypernova force fields around its 3 strongest allies
 require("monoline");                 // v14.72: Mono line T6-T10 support craft (heal beams, builds, Apeiron orbs)

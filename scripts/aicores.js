@@ -18,6 +18,7 @@ const tierOf = b => ladder().indexOf(b);
 function aiTeam(d){
     let t = d.team;
     if(t == Team.derelict || !d.hasCore() || d.players.size > 0) return false;
+    if(Vars.state.rules.tags.containsKey("synapse-level")) return false;   // v23.3: the mod's own levels are complete as they are
     if(t.id >= 13 && t.id <= 16) return false;                        // the Spar
     if(Vars.player != null && Vars.player.team() == t) return false;
     let r = Vars.state.rules, tr = r.teams.get(t);

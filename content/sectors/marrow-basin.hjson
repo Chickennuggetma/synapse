@@ -1,0 +1,19 @@
+{
+  "name": "Marrow Basin",
+  "description": "A valley the Spar has filled from wall to wall. Its hearts pump through one web of arteries. What you leave alive grows back, so burn your way from node to node.",
+  "details": "Destroy every heart of the Spar to take the sector.",
+  "planet": "serpulo",
+  "sector": 132,
+  "difficulty": 10,
+  "addStartingItems": true,
+  "alwaysUnlocked": false,
+  "research": {
+    "parent": "synapse-cinder-forges",
+    "objectives": [
+      {
+        "type": "SectorComplete",
+        "preset": "synapse-cinder-forges"
+      }
+    ]
+  }
+}

@@ -74,7 +74,7 @@ function units(dt){
 function turret(b){ let s = T[b.id]; if(s !== undefined && s.b == b) return s; let k = b.block; return T[b.id] = {b: b, p: 0, g: 0, tg: null, rate: Math.max(0.3, k.rotateSpeed * 0.55), lim: k.targetAir && !k.targetGround ? 88 : 80, z: 5 + 2 * k.size, reload: k.reload, aa: k.targetAir}; }
 let beat = 0;
 function turrets(dt){
-    if((tick -= dt) <= 0){ tick = 45; TL.length = 0; Vars.state.teams.getActive().each(cons(d => { let l = Vars.indexer.getFlagged(d.team, BlockFlag.turret); for(let i = 0; i < l.size; i++){ let b = l.get(i); if(b.block instanceof Turret && b.block.targetAir) TL.push(b); } })); }
+    if((tick -= dt) <= 0){ tick = TL.length > 800 ? 180 : 45; TL.length = 0; Vars.state.teams.getActive().each(cons(d => { let l = Vars.indexer.getFlagged(d.team, BlockFlag.turret); for(let i = 0; i < l.size; i++){ let b = l.get(i); if(b.block instanceof Turret && b.block.targetAir) TL.push(b); } })); }
     let step = Math.max(1, Math.ceil(TL.length / 220)); beat = (beat + 1) % step;
     for(let i = beat; i < TL.length; i += step){
         let b = TL[i]; if(b.dead || !b.isAdded()) continue; let g = b.target, s = turret(b), q = IT[b.id];

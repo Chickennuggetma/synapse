@@ -12,6 +12,7 @@
 const FLASH = require("flashwarn");      // v17.3: the what's-new window waits for the flash warning
 const VERSION = "14.0";
 const NEWS = [
+    ["Five campaign levels (23.3)", "After the Planetary Launch Terminal come five late levels on Serpulo: Ironvein Assembly, Cinder Forges, Marrow Basin, Overrun Foundry and The Last Arsenal. Their factories feed their turrets, so cutting a supply line silences guns. Tier 0 units turn up in early enemy waves, computer teams open their Titanic Doors for their army, and building menus stay on the screen at every zoom."],
     ["Phone buttons and floating guns (23.2.2)", "On phones the Upgrade all, Walled and Sandbox buttons sit in the top right corner now, out of the way. Seven of the smallest units (Dab, Twinkle, Stiletto, Matchstick, Minnow, Sprat, Dinghy) have no separate gun any more and shoot out of their body; guns that floated beside the Ascendant and the Hornwork sit on the hull."],
     ["Maps and campaign on phones (23.2.1)", "On Android the mod stopped halfway through loading, so maps and saves showed \"corrupted or invalid map file\" and the campaign crashed. Everything loads now."],
     ["Phones (23.2)", "Synapse is one download for computers and phones now. Phones load half-size sprites, a quarter of the memory, and the pictures of the giant units only when one appears; computers get the full-size sprites as before. On phones the 2000 x 2000 and 3000 x 3000 maps are hidden, because no phone has the memory for them, and maps from 900 x 800 up carry a warning. Vehicle parts are in the Units section there."],
@@ -268,13 +269,13 @@ let pages = {};
 pages.welcome = t => {
     head(t, "Synapse  [lightgray]v" + Vars.mods.getMod("synapse").meta.version);
     para(t, "Every enemy combat unit the computer controls is driven by a [accent]neural network that learns[] from every fight. What it learns is saved outside your saves, so the enemy carries its experience into every map and campaign sector you play.");
-    para(t, "Around that sits a much bigger war: [accent]tiers 6-10[] for all seven Serpulo unit trees, [accent]ten whole new unit lines[] of ten tiers each, five bosses, a living faction (the Spar), wildlife, new turrets, cores, industry and nine large maps.");
+    para(t, "Around that sits a much bigger war: [accent]tiers 6-10[] for all seven Serpulo unit trees, [accent]ten whole new unit lines[] of ten tiers each, bosses, a living faction (the Spar), wildlife, new turrets, cores, industry, large maps and five campaign levels of its own.");
     head(t, "Where to start");
     bullet(t, "Build an army.", "Tiers 1-5 come from the usual factories and reconstructors. Tiers 6-10 come from the [accent]Warp Gates[] (Production page).");
     bullet(t, "Command it.", "Select units and pick a stance: [accent]Assault[] keeps them hunting, the [accent]Neural[] commands hand them to your own learning brain (Command page).");
     bullet(t, "Mind the bosses.", "From wave 100 a boss arrives every hundred waves. They rage at half health (Bosses page).");
     bullet(t, "Watch it learn.", "The Neural brains page shows what the AI has learned so far.");
-    head(t, "New in " + VERSION);
+    head(t, "What's new");
     NEWS.forEach(n => bullet(t, n[0] + ".", n[1]));
 };
 
@@ -547,7 +548,7 @@ function init(a){
             Vars.ui.paused.shown(run(() => {
                 let c = Vars.ui.paused.cont;
                 c.row();
-                c.button("Synapse Codex", Icon.book, run(() => { Vars.ui.paused.hide(); show(); })).colspan(2).width(450).height(55).padTop(6);
+                c.button("Synapse Codex", Icon.book, run(() => { Vars.ui.paused.hide(); show(); })).colspan(Vars.mobile ? Math.max(1, c.getColumns()) : 2).width(Vars.mobile ? 410 : 450).height(55).padTop(6);      // v23.3: phones have three or more columns there; over two of them the button pushed the menu out of the screen
             }));
         }catch(e){ Log.err("[Synapse] codex pause button: " + e); }
         if(Core.settings.getString("synapse-welcome", "") != VERSION){

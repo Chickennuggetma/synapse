@@ -1,0 +1,19 @@
+{
+  "name": "The Last Arsenal",
+  "description": "The largest base on Serpulo. Walls of identitum and quadanium throw shots back and swallow lasers, shield domes overlap behind them, and every road ends at a double gate.",
+  "details": "Destroy every enemy core to take the sector.",
+  "planet": "serpulo",
+  "sector": 262,
+  "difficulty": 10,
+  "addStartingItems": true,
+  "alwaysUnlocked": false,
+  "research": {
+    "parent": "synapse-overrun-foundry",
+    "objectives": [
+      {
+        "type": "SectorComplete",
+        "preset": "synapse-overrun-foundry"
+      }
+    ]
+  }
+}

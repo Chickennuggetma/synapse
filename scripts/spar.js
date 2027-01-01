@@ -192,7 +192,8 @@ if(!GUEST) Events.on(EventType.ClientLoadEvent, () => {
         Vars.ui.hudGroup.fill(cons(t => {
             t.top().marginTop(118 + IDENT.index * 44);
             t.visibility = boolp(() => active && Vars.state.isGame() && Vars.ui.hudfrag.shown && Core.settings.getBool("synapse-spar-hud", true));
-            t.label(prov(() => "[#" + IDENT.col + "]" + IDENT.title + "[]  biomass " + Math.floor(pool) + " / " + Math.floor(capacity()) + "  [lightgray]wells " + held + "[]" + planText() + (hooks.hud != null ? hooks.hud() : ""))).style(Styles.outlineLabel);
+            let txt = "", at = 0;      // v23.3: worked out once a second, not every frame: adding up the stores of a big colony took a fifth of the frame
+            t.label(prov(() => { if(txt != "" && Math.abs(Time.millis() - at) < 1000) return txt; at = Time.millis(); return txt = "[#" + IDENT.col + "]" + IDENT.title + "[]  biomass " + Math.floor(pool) + " / " + Math.floor(capacity()) + "  [lightgray]wells " + held + "[]" + planText() + (hooks.hud != null ? hooks.hud() : ""); })).style(Styles.outlineLabel);
         }));
     }catch(e){ Log.err("[Synapse] spar hud: " + e); }
 });
@@ -783,12 +784,14 @@ Events.run(Trigger.draw, () => {
         let cam = Core.camera;
         let cx0 = Math.floor((cam.position.x - cam.width / 2) / 8 / CH) - 1, cx1 = Math.floor((cam.position.x + cam.width / 2) / 8 / CH) + 1;
         let cy0 = Math.floor((cam.position.y - cam.height / 2) / 8 / CH) - 1, cy1 = Math.floor((cam.position.y + cam.height / 2) / 8 / CH) + 1;
-        let builds = 0, list = [];
+        let builds = 0, list = [], t0 = Time.millis();
         for(let cx = cx0; cx <= cx1; cx++) for(let cy = cy0; cy <= cy1; cy++){
             if(cx < 0 || cy < 0 || cx * CH >= Vars.world.width() || cy * CH >= Vars.world.height()) continue;
             let c = chunks[chunkKey(cx, cy)];
             // a few chunks are (re)built per frame; distances refresh with them (a stale pulse phase is harmless)
-            if(c == null || c.dirty || (c.ver != distVersion && builds < 2)){ if(builds++ < 6 || c == null) c = buildChunk(cx, cy); }
+            // v23.3: never more than about 6 ms of it: a far zoomed out view of a big colony used to build hundreds at once and froze the game for seconds
+            if((c == null || c.dirty || (c.ver != distVersion && builds < 2)) && (builds == 0 || Time.timeSinceMillis(t0) < 6)){ builds++; c = buildChunk(cx, cy); }
+            if(c == null) continue;
             if(c.n > 0) list.push(c);
         }
         Draw.z(Layer.block - 0.02);
@@ -828,7 +831,8 @@ Events.run(Trigger.update, () => {
         wellsTick();
         if((heartTimer += Time.delta) >= 15){ heartTimer = 0; heartWatch(); }
         if(feedList != null && feedIdx < feedList.size){ let b = feedList.get(feedIdx++); if(b.isValid()) countFeed(b); }
-        if((spawnTimer += Time.delta) >= SPAWN_EVERY){
+        // v23.3: a level may give the player some quiet minutes first (rule tag, in seconds)
+        if((spawnTimer += Time.delta) >= SPAWN_EVERY && Vars.state.tick / 60 >= parseFloat(String(Vars.state.rules.tags.get("synapse-grace", "0")))){
             spawnTimer = 0;
             // the hearts' slow trickle
             let trickle = 0;

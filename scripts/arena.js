@@ -103,7 +103,7 @@ Events.run(Trigger.draw, () => {
 // v18.0: works on phones (everything scrolls and takes its width from the screen). Nothing here may take a slider or button out of the window
 // while it is being pressed: the game then looks for the window of an element that has none and crashes. So the sliders stay, and only the
 // list of teams below them is made anew, one frame later.
-const later = f => Core.app.post(run(f)), width = () => Math.min(560, Core.graphics.getWidth() / Scl.scl(1) - 30);
+const later = f => Core.app.post(run(f)), width = () => Math.min(560, Core.graphics.getWidth() / Scl.scl(1) - 40);
 function pickUnit(i, done){
     let d = new BaseDialog("Team " + (i + 1) + " unit"), q = "", grid = new Table(), set = n => { cfg.types[i] = n; save(); d.hide(); later(done); };
     d.addCloseButton();
@@ -123,7 +123,7 @@ function panel(){
             let n = cfg.types[i] || "dagger", ut = n == "random" ? null : (Vars.content.unit(n) || Vars.content.unit("synapse-" + n)), ii = i;
             list.image(Tex.whiteui, ts[i].color).size(8, 36).padRight(6);
             if(ut != null) list.image(ut.uiIcon).size(36).scaling(Scaling.fit).padRight(6); else list.add("?").width(36).padRight(6);
-            list.add("[#" + ts[i].color + "]" + ts[i].localized() + "[]  " + (ut != null ? ut.localizedName : "Random")).width(W - 290).left().ellipsis(true);
+            list.add("[#" + ts[i].color + "]" + ts[i].localized() + "[]  " + (ut != null ? ut.localizedName : "Random")).width(W - 330).left().ellipsis(true);
             list.button("Spawn", Styles.flatBordert, run(() => { wave(ii); over = true; watch = 60; })).size(108, 42).pad(2).tooltip("Put this team's units on its pad now");
             list.button("Change", Styles.flatBordert, run(() => pickUnit(ii, teams))).size(100, 42).pad(2).row();
         }
@@ -143,13 +143,13 @@ function panel(){
         row("Time between waves", () => cfg.every, v => { cfg.every = Math.round(v); }, 1, 120, 1, v => Math.round(v) + " s");
         row("Waves", () => cfg.waves, v => { cfg.waves = Math.round(v); }, 0, 50, 1, v => Math.round(v) == 0 ? "no end" : Math.round(v) + (Math.round(v) == 1 ? " wave, then it stops" : " waves, then it stops"));
         p.add(list).padTop(10).row(); teams();
-    })).scrollX(false).growY().row();
+    })).width(W + 24).scrollX(false).growY().row();
     d.cont.table(cons(t => {
         let w = Math.min(140, W / 4 - 8);
         t.button("Spawn all", Styles.flatBordert, run(() => { wave(); over = true; watch = 60; d.hide(); })).size(w, 50).pad(4).tooltip("One group for every team at once, no waves");
         startB = t.button(cfg.run ? "Pause" : "Start", Styles.flatBordert, run(() => { cfg.run = !cfg.run; timer = 0; if(cfg.run && cfg.waves > 0 && sent >= cfg.waves){ sent = 0; } over = false; startB.setText(cfg.run ? "Pause" : "Start"); if(cfg.run) d.hide(); })).size(w, 50).pad(4).get();
         t.button("Clear units", Styles.flatBordert, run(() => clear())).size(w, 50).pad(4);
-        t.button("Spectate", Styles.flatBordert, run(() => { Core.settings.put("synapse-spectator", java.lang.Boolean.TRUE); d.hide(); })).size(w, 50).pad(4);
+        t.button(w < 125 ? "Watch" : "Spectate", Styles.flatBordert, run(() => { Core.settings.put("synapse-spectator", java.lang.Boolean.TRUE); d.hide(); })).size(w, 50).pad(4);
     })).padTop(8);
     d.show();
 }

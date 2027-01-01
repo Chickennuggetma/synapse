@@ -21,6 +21,7 @@ experience into every map, custom game and campaign sector. The Codex shows what
 | **War economy** | Five materials for tiers 6-10, each earned a different way: Magmatite (hot ground), Warscrap (kills), Neutronium (luck), Singularium (raw power), Titan Cores (bosses). |
 | **Industry** | Four new cores, end-game turrets (including five giant-killers: Pyroclast, Skybreaker, Chronolock, Longinus, Event Horizon) and the Ragnarok nuclear silo, Titanic walls and factories, payload logistics, drills, rigs, projectors, Blastanium. |
 | **World** | The Spar (a living faction that grows and learns), wildlife, and large maps up to 3000×3000, including the Siege of the Citadel attack map. |
+| **Campaign** | Five late levels on Serpulo, 1000×1000 each, after the Planetary Launch Terminal: huge working enemy bases and a Spar nest, each harder than the last. |
 
 ## Getting started
 
@@ -40,6 +41,14 @@ The neural brains are saved to `synapse/brain.json` in your Mindustry data folde
 ---
 
 # Changelog
+
+## v23.3 - five campaign levels
+
+- **Campaign.** Five late levels on Serpulo, each 1000 x 1000, in this order after the Planetary Launch Terminal: Ironvein Assembly, Cinder Forges, Marrow Basin (a Spar nest), Overrun Foundry (an enemy base and the Spar) and The Last Arsenal. Their factories make the ammunition for their turrets, so cutting a supply line silences guns. They are heavy levels: phones show a size warning first.
+- **Waves.** The tier 0 units (Dab, Speck, Midge and the others) now turn up in early enemy waves.
+- **Titanic Doors.** Computer teams open their Titanic Doors when their army wants through, and close them again.
+- **Menus.** The menu of a building stays on the screen and beside the block panel when the view is zoomed out or the building is near an edge. The Sandbox button no longer covers the core's items. The Unit Arena window shows its labels in full. On phones the pause menu and the Schematics window fit upright screens again.
+- **Freeze.** Landing on a map with a big Spar colony froze the game for several seconds while it drew all strands at once. They are drawn bit by bit now.
 
 ## v23.2.2 - phone buttons and floating guns
 

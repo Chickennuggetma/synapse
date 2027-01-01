@@ -113,6 +113,7 @@ Events.on(EventType.ClientLoadEvent, () => {
         dlg.shown(run(() => {
             try{ loadSkipped(); }catch(e){}
             if(dlg.buttons.find("syn-bigpaste") != null) return;
+            if(Core.graphics.getWidth() / Scl.scl(1) < 660) dlg.buttons.row();      // v23.3: no room for three buttons side by side on an upright phone
             dlg.buttons.button("Paste big", Icon.paste, run(() => {
                 try{
                     let txt = Core.app.getClipboardText();
