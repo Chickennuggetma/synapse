@@ -1,0 +1,18 @@
+{
+  "name": "Cavern Dynamo",
+  "size": 3,
+  "category": "power",
+  "research": "synapse-echo-dynamo",
+  "description": "Loves a narrow cave. Counts terrain walls within 8 blocks: up to 210 power a second with 85 tiles. Walls you build do not count.",
+  "requirements": [
+    "copper/160",
+    "lead/130",
+    "graphite/90",
+    "silicon/110",
+    "titanium/80"
+  ],
+  "powerProduction": 3.5,
+  "scaledHealth": 70,
+  "ambientSound": "loopHum",
+  "ambientSoundVolume": 0.06
+}

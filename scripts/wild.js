@@ -15,7 +15,8 @@ const DEF = {   // name: [kind, aggressive, group size, weight, aggro tiles, loo
     driftwing: ["air", false, [1, 2], 14, 0, [["silicon", 15]]],
     tidecrab:  ["sea", false, [1, 3], 14, 0, [["titanium", 25]]],
     thornmaw:  ["ground", true, [3, 3], 16, 20, [["synapse-hemocrystal", 8]]],
-    stingfly:  ["air", true, [5, 8], 14, 16, [["synapse-hemocrystal", 2]]],
+    stingfly:  ["air", true, [5, 8], 14, 18, [["synapse-hemocrystal", 2]]],     // v23.5: lives in nests (nests.js)
+    dunefang:  ["ground", true, [1, 1], 14, 24, [["synapse-hemocrystal", 6], ["sand", 20]]],      // v23.5: sand snake, lives in burrows (nests.js)
     brinejaw:  ["sea", true, [1, 1], 8, 24, [["synapse-hemocrystal", 25]]],
     gravehorn: ["ground", true, [1, 1], 0, 26, [["synapse-hemocrystal", 120], ["thorium", 60]]]
 };
@@ -44,8 +45,13 @@ function makeAI(){
 function wildMove(ai){
     let u = ai.unit, d = info(u);
     if(d == null) return;
+    if(u.type == types.dunefang){ require("nests").snakeMove(ai); return; }
     let s = ai.w;
     if(s == null) s = ai.w = {hx: u.x, hy: u.y, tx: u.x, ty: u.y, next: 0, hp: u.health, flee: 0, fx: 0, fy: 0, prey: null, look: 0};
+    if(u.type == types.stingfly){       // v23.5: a fly stays with its nest and goes for whoever touched it
+        let m = require("nests").home(u); if(m.nest != null && m.nest.isAdded() && !m.nest.dead){ s.hx = m.nest.x; s.hy = m.nest.y; }
+        if(m.prey != null){ s.prey = m.prey; s.look = m.look; m.prey = null; }
+    }
     // hurt? passive creatures bolt away from whatever is near
     if(u.health < s.hp - 0.5 && !d[1]){
         let e = Units.closestEnemy(u.team, u.x, u.y, 30 * 8, boolf(o => true));
@@ -149,19 +155,24 @@ function spawnGroup(){
     let cap = Mathf.clamp(Math.round(w * h / 4500), 6, 32);
     if(WILD.data().units.size >= cap) return;
     // choose what appears
-    let pool = [], total = 0;
+    // v23.5: only peaceful animals in the beginner sectors, a Thornmaw pack ate the small enemy base before the player got there
+    let pool = [], total = 0, begin = Vars.state.rules.tags.containsKey("synapse-john");
     for(let n in DEF){
         let wgt = DEF[n][3];
         if(n == "gravehorn") wgt = Vars.state.tick > 15 * 3600 && WILD.data().countType(types.gravehorn) == 0 ? 4 : 0;
+        if(DEF[n][1] && begin) wgt = 0;
         if(wgt > 0 && types[n] != null){ pool.push([n, wgt]); total += wgt; }
     }
     let roll = Math.random() * total, pick = null;
     for(let i = 0; i < pool.length; i++){ roll -= pool[i][1]; if(roll <= 0){ pick = pool[i][0]; break; } }
     if(pick == null) return;
     let d = DEF[pick], type = types[pick];
-    for(let k = 0; k < 40; k++){
+    let nests = require("nests"), away = (x, y) => { let ok = true; Vars.state.teams.present.each(cons(td => { td.cores.each(cons(c => { if(Mathf.dst(c.tileX(), c.tileY(), x, y) < 40) ok = false; })); })); return ok; };
+    if(pick == "stingfly" || pick == "dunefang"){ nests.settle(pick == "stingfly" ? nests.nest : nests.hole, away); return; }       // v23.5: they spawn from their nests
+    for(let k = 0; k < (pick == "gravehorn" ? 300 : 40); k++){
         let tx = Mathf.random(2, w - 3) | 0, ty = Mathf.random(2, h - 3) | 0, t = Vars.world.tile(tx, ty);
         if(!okFloor(d[0], t, pick == "brinejaw")) continue;
+        if(pick == "gravehorn" && !nests.grassy(t)) continue;       // v23.5 (user): only on grass
         let far = true;
         Vars.state.teams.present.each(cons(td => { td.cores.each(cons(c => { if(Mathf.dst(c.tileX(), c.tileY(), tx, ty) < 40) far = false; })); }));
         if(!far) continue;
@@ -184,4 +195,4 @@ Events.run(Trigger.update, () => {
     try{ if(Core.settings.getBool("synapse-wildlife", true) && !Vars.state.rules.tags.containsKey("synapse-calm") && !Vars.state.rules.tags.containsKey("synapse-arena")) spawnGroup(); }catch(e){ Log.err("[Synapse] wild spawn: " + e); }
 });
 
-module.exports = {capturedSector: capturedSector, team: WILD, isWild: isWild};
+module.exports = {spawnGroup: spawnGroup, capturedSector: capturedSector, team: WILD, isWild: isWild};

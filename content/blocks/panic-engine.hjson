@@ -1,0 +1,19 @@
+{
+  "name": "Panic Engine",
+  "size": 4,
+  "category": "power",
+  "research": "synapse-terror-dynamo",
+  "description": "Built for the front line, which is the last place it wants to be. Counts enemies within 36 blocks: up to 2,100 power a second with 18 of them.",
+  "requirements": [
+    "copper/420",
+    "lead/350",
+    "silicon/320",
+    "titanium/260",
+    "thorium/120",
+    "metaglass/90"
+  ],
+  "powerProduction": 35.0,
+  "scaledHealth": 70,
+  "ambientSound": "loopHum",
+  "ambientSoundVolume": 0.06
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Thin Ice",
+  "description": "The biggest of the small ones: two pickets on the road, a double copper wall, a long row of Quartets and two Volleys at the gate. Bring a proper army and it is yours. Keep an eye out on wave 10: a gentleman will call.",
+  "details": "Destroy the enemy core to take the sector.",
+  "planet": "serpulo",
+  "sector": 63,
+  "difficulty": 2,
+  "addStartingItems": true,
+  "alwaysUnlocked": false,
+  "research": {
+    "parent": "synapse-rust-garden",
+    "objectives": [
+      {
+        "type": "SectorComplete",
+        "preset": "synapse-rust-garden"
+      }
+    ]
+  }
+}

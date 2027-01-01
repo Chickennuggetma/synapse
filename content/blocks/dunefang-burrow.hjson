@@ -1,0 +1,7 @@
+{
+ "name": "Dunefang Burrow",
+ "description": "A hole in the sand with claw marks around it. Two Dunefangs sleep inside. Usually.",
+ "health": 650,
+ "requirements": [],
+ "category": "units"
+}

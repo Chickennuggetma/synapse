@@ -1,0 +1,70 @@
+{
+ "name": "Dunefang",
+ "description": "A sand snake with little digging claws. Dunefangs live in burrows under the sand, come out now and then to bite whatever is near, and dig themselves in again when it gets too hot. Drops hemocrystal and sand.",
+ "health": 340,
+ "armor": 2,
+ "speed": 1.25,
+ "hitSize": 9,
+ "outlineColor": "1c1410",
+ "healColor": "9ee08a",
+ "deathSound": "explosionCrawler",
+ "immunities": [],
+ "weapons": [
+  {
+   "name": "wild-bite",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "reload": 38,
+   "rotate": false,
+   "shootCone": 40,
+   "shootSound": "shootSap",
+   "bullet": {
+    "type": "ShrapnelBulletType",
+    "length": 20,
+    "damage": 24,
+    "width": 8,
+    "serrations": 4,
+    "fromColor": "f2e2c8",
+    "toColor": "8a1c28",
+    "shootEffect": "shootSmall",
+    "hitEffect": "hitBulletColor",
+    "status": "synapse-bleeding",
+    "statusDuration": 180
+   }
+  }
+ ],
+ "targetAir": true,
+ "targetGround": true,
+ "abilities": [
+  {
+   "type": "RegenAbility",
+   "percentAmount": 0.012
+  }
+ ],
+ "canBoost": false,
+ "useUnitCap": false,
+ "itemCapacity": 0,
+ "mineTier": -1,
+ "deathExplosionEffect": [
+  {
+   "type": "ParticleEffect",
+   "particles": 10,
+   "length": 20.16,
+   "lifetime": 45,
+   "sizeFrom": 2.8800000000000003,
+   "sizeTo": 0,
+   "colorFrom": "8a1c28",
+   "colorTo": "3a1218",
+   "cone": 360
+  }
+ ],
+ "rotateSpeed": 6,
+ "drag": 0.1,
+ "type": "hover",
+ "hovering": true,
+ "canDrown": false,
+ "engineSize": 0,
+ "accel": 0.12,
+ "softShadowScl": 0.3
+}

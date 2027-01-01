@@ -22,7 +22,10 @@ function burst(x, y, h, c, vx, vy){ stats.bursts++; if(Vars.headless) return; le
 // the first moment: a sheet of goo thrown outwards and a fine mist
 const spray = new Effect(26, 600, cons(e => { let h = Number(e.data), f = e.finpow(); Draw.color(e.color); Angles.randLenVectors(e.id, cl(h / 2, 10, 34) | 0, h * 1.5 * f, new Floatc2({get: (x, y) => { Fill.circle(e.x + x, e.y + y, h * 0.035 * e.fout() + 0.25); }}));
     for(let i = 0; i < 11; i++){ let a = i * 32.7 + Mathf.randomSeedRange(e.id + i, 15), k = 0.6 + Mathf.randomSeed(e.id * 3 + i) * 0.7; let px = e.x + Angles.trnsx(a, h * 0.9 * f * k), py = e.y + Angles.trnsy(a, h * 0.9 * f * k), w = cl(h * 0.09, 1.2, 9) * e.fout(); Fill.circle(px, py, w / 2); Drawf.tri(px, py, w, h * 0.5 * e.fout() * k, a + 180); } Draw.reset(); })); spray.layer = Layer.legUnit + 0.5;
-Events.on(EventType.UnitDestroyEvent, e => { try{ let u = e.unit, m = MARK[u.type.name]; if(m === undefined || u.spawnedByCore) return; burst(u.x, u.y, u.type.hitSize, m.c, u.vel.x, u.vel.y); }catch(err){ Log.err("[Synapse] goo: " + err); } });
+/** it died near the player's own units or buildings, and was not one of them */
+const mine = u => { let p = Vars.player; if(p == null || u.team == p.team()) return false; return Units.closest(p.team(), u.x, u.y, 400, boolf(o => true)) != null || Vars.indexer.findTile(p.team(), u.x, u.y, 400, boolf(b => true)) != null; };
+Events.on(EventType.UnitDestroyEvent, e => { try{ let u = e.unit, m = MARK[u.type.name]; if(m === undefined || u.spawnedByCore) return; if(!u.type.unlocked() && mine(u)) u.type.unlock();      // v23.5 (user): what you have killed shows up in the database
+    burst(u.x, u.y, u.type.hitSize, m.c, u.vel.x, u.vel.y); }catch(err){ Log.err("[Synapse] goo: " + err); } });
 Events.on(EventType.WorldLoadEvent, () => { SHOWN = []; FLY = []; });
 Events.run(Trigger.update, () => { if(SHOWN.length + FLY.length == 0) return; if(!Vars.state.isGame()){ SHOWN = []; FLY = []; return; } if(Vars.state.isPaused()) return; let dt = Time.delta;
     for(let i = SHOWN.length - 1; i >= 0; i--) if((SHOWN[i].t += dt) >= SHOWN[i].T) SHOWN.splice(i, 1);

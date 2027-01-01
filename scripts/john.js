@@ -5,6 +5,7 @@
 //   looks at the base (survey) and picks a remark that fits what he sees. The text is WorldLabel.drawAt, which is what the campaign's own hints use, with the same yellow marker round the building.
 (function(){
 const vis = require("vis"), LIFE = 60 * 180, cl = (v, a, b) => Math.max(a, Math.min(b, v)), YELLOW = Color.valueOf("ffd37f"), DEF = Packages.mindustry.world.blocks.defense, BaseT = DEF.turrets.BaseTurret, TurB = DEF.turrets.Turret.TurretBuild;
+const SOFT = extend(StatusEffect, "good-manners", {}); SOFT.damage = 0; SOFT.damageMultiplier = 0.12; SOFT.show = false; SOFT.localizedName = "Good Manners"; SOFT.permanent = true;       // in the beginner sectors a mender can keep up with him
 let T = null, S = {}, HATS = [], bad = 0, hat = null, mus = null, going = false; const stats = {visits: 0, lines: 0, good: 0, gone: 0, said: []}, FIRST = 40, EVERY = 60;
 const oops = (n, e) => { if(bad++ < 5) Log.err("[Synapse] john " + n + ": " + e + " " + (e.lineNumber || "")); }, alive = u => u != null && !u.dead && u.isAdded();
 const clear = () => { S = {}; HATS = []; }; Events.on(EventType.WorldLoadBeginEvent, clear); Events.on(EventType.ResetEvent, clear);
@@ -93,7 +94,7 @@ function mind(){
     }}); return c;
 }
 function live(u, s, dt){
-    let sv = !Vars.net.client(); if(sv){ if(!u.hasEffect(StatusEffects.invincible)) u.apply(StatusEffects.invincible, 1e9); u.health = u.maxHealth; u.drownTime = 0; u.flag += dt; } if(s.text != null && (s.t += dt) > s.dur){ s.text = null; s.b = null; } if(!sv) return;
+    let sv = !Vars.net.client(); if(sv){ if(!u.hasEffect(StatusEffects.invincible)) u.apply(StatusEffects.invincible, 1e9); u.health = u.maxHealth; u.drownTime = 0; u.flag += dt; if(SOFT != null && !u.hasEffect(SOFT) && Vars.state.rules.tags.containsKey("synapse-john")) u.apply(SOFT, 1e9); } if(s.text != null && (s.t += dt) > s.dur){ s.text = null; s.b = null; } if(!sv) return;
     let left = LIFE - u.flag; if(left <= 0){ leave(u); return; } if(left < 520){ if(!s.bye){ s.bye = true; s.go = null; speak(u, s, pick(BYE), null); s.dur = 9999; } return; }
     if(s.hello == 0 && u.flag > 330){ s.hello = 1; if(u.flag < 900) speak(u, s, pick(HELLO), null); }
     if(s.go != null){ s.walk += dt; let b = s.go; if(!b.isAdded() || b.dead){ s.go = null; s.next = 40; return; }
@@ -105,10 +106,11 @@ function live(u, s, dt){
 function leave(u){ stats.gone++; let x = u.x, y = u.y; if(!Vars.headless){ Fx.blastExplosion.at(x, y); Fx.massiveExplosion.at(x, y); HATS.push({x: x, y: y + 3, t: 0, v: Mathf.range(0.25), s: Math.random() < 0.5 ? -1 : 1}); } T.killable = true; try{ u.kill(); }finally{ T.killable = false; } }
 Events.on(EventType.UnitDamageEvent, e => { try{ let u = e.unit; if(u == null || u.type != T) return; let s = S[u.id]; if(s === undefined || s.text != null || s.bye || Vars.net.client() || Time.time < s.hit) return; s.hit = Time.time + 1500; speak(u, s, pick(SHOT), null); }catch(x){ oops("hit", x); } });
 
+// v23.5: the beginner sectors name his wave themselves (rule tag synapse-john)
 // ------------------------------------------------------------------------------------------------ he arrives on wave 40 and every 60 waves after that, close enough to get to the base within his three minutes
-Events.on(EventType.WaveEvent, () => { try{ let w = Vars.state.wave; if(T == null || Vars.net.client() || !Vars.state.rules.waves || w < FIRST || (w - FIRST) % EVERY != 0) return; arrive(); }catch(e){ oops("wave", e); } });
+Events.on(EventType.WaveEvent, () => { try{ let w = Vars.state.wave; if(T == null || Vars.net.client() || !Vars.state.rules.waves || !require("jokes").on()) return; let own = Vars.state.rules.tags.get("synapse-john", ""); if(String(own) != ""){ if(w == parseInt(String(own))) arrive(); return; } if(w < FIRST || (w - FIRST) % EVERY != 0) return; arrive(); }catch(e){ oops("wave", e); } });
 function arrive(){
-    let L = Vars.state.rules.defaultTeam.data().buildings, sp = Vars.spawner.getSpawns(); if(L.size == 0) return null; let core = Vars.state.rules.defaultTeam.core(), from = core != null ? core : L.first(), a = sp.size > 0 ? from.angleTo(sp.first()) : Math.random() * 360, d = sp.size > 0 ? from.dst(sp.first()) : 1100, x = 0, y = 0, ok = false;
+    let L = Vars.state.rules.defaultTeam.data().buildings, sp = Vars.spawner.getSpawns(); if(L.size == 0) return null; if(sp.size == 0 && Vars.state.rules.waveTeam.core() != null){ sp = new LIST(); sp.add(Vars.state.rules.waveTeam.core().tile); } let core = Vars.state.rules.defaultTeam.core(), from = core != null ? core : L.first(), a = sp.size > 0 ? from.angleTo(sp.first()) : Math.random() * 360, d = sp.size > 0 ? from.dst(sp.first()) : 1100, x = 0, y = 0, ok = false;
     if(d > 1300) d = 1100; for(let i = 0; i < 80 && !ok; i++){ let q = a + (i % 2 ? 1 : -1) * i * 4, r = d - i * 5; x = from.x + Angles.trnsx(q, r); y = from.y + Angles.trnsy(q, r); let t = Vars.world.tileWorld(x, y); ok = t != null && !t.solid() && !t.floor().isDeep(); } if(!ok) return null; return T.spawn(Vars.state.rules.waveTeam, x, y);
 }
 

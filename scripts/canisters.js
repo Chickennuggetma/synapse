@@ -16,7 +16,9 @@ function block(name, time){
     b.consumePower(0.3);
     return b;
 }
-const liqR = {};
+const liqR = {}; let BLOOD = null, VIAL = null; const PINT = 5;
+/** v23.5 (user, a joke): blood goes in too. 5 Blood + 1 metaglass = "what" */
+const jar = b => VIAL != null && b.items.get(BLOOD) >= PINT && b.items.has(Items.metaglass) && b.liquids.currentAmount() < UNITS && b.items.get(VIAL) < 10 && require("jokes").on();
 function draw(b, name){
     Draw.rect(b.block.region, b.x, b.y);
     let f = b.liquids.currentAmount() / b.block.liquidCapacity;
@@ -27,17 +29,18 @@ const total = b => { let n = 0; list.forEach(i => n += b.items.get(i)); return n
 const F = block("canister-filler", 30);
 F.consumeItem(Items.metaglass, 1);
 F.buildType = prov(() => extend(GB, F, {
+    acceptItem(s, i){ if(i == BLOOD && i != null) return require("jokes").on() && this.items.get(i) < PINT * 3; return this.super$acceptItem(s, i); },
     acceptLiquid(s, l){ return ITEM[l.name] != null && (this.liquids.current() == l || this.liquids.currentAmount() < 0.2); },
-    shouldConsume(){ return this.enabled && total(this) < F.itemCapacity && this.liquids.currentAmount() >= UNITS; },
+    shouldConsume(){ return jar(this) && this.enabled || this.enabled && total(this) < F.itemCapacity && this.liquids.currentAmount() >= UNITS; },
     updateTile(){
         if(this.efficiency > 0 && this.shouldConsume()){
             this.progress += this.getProgressIncrease(F.craftTime); this.warmup = Mathf.approachDelta(this.warmup, 1, 0.02);
             if(this.progress >= 1){
-                this.progress %= 1; let l = this.liquids.current(), it = ITEM[l.name];
-                if(it != null){ this.consume(); this.liquids.remove(l, UNITS); this.offload(it); }
+                this.progress %= 1; if(jar(this)){ this.items.remove(BLOOD, PINT); this.items.remove(Items.metaglass, 1); this.offload(VIAL); } else { let l = this.liquids.current(), it = ITEM[l.name];
+                if(it != null){ this.consume(); this.liquids.remove(l, UNITS); this.offload(it); } }
             }
         }else this.warmup = Mathf.approachDelta(this.warmup, 0, 0.02);
-        if(this.timer.get(0, 5)) for(let i = 0; i < list.length; i++) if(this.items.get(list[i]) > 0 && this.dump(list[i])) break;
+        if(this.timer.get(0, 5)) if(VIAL == null || this.items.get(VIAL) <= 0 || !this.dump(VIAL)) for(let i = 0; i < list.length; i++) if(this.items.get(list[i]) > 0 && this.dump(list[i])) break;
     },
     draw(){ draw(this, "canister-filler"); }
 }));
@@ -64,7 +67,7 @@ E.buildType = prov(() => extend(GB, E, {
     draw(){ draw(this, "canister-emptier"); }
 }));
 
-Events.on(EventType.ContentInitEvent, () => { try{
+Events.on(EventType.ContentInitEvent, () => { try{ BLOOD = Vars.content.item("synapse-blood"); VIAL = Vars.content.item("synapse-canister-blood"); if(VIAL != null && VIAL.techNode == null && F.techNode != null){ let t = new TechTree.TechNode(F.techNode, VIAL, VIAL.researchRequirements()); t.objectives.add(new Objectives.Produce(VIAL)); VIAL.techNode = t; }
     NAMES.forEach(n => {
         let l = Vars.content.liquid(n), i = Vars.content.item("synapse-canister-" + n.replace("synapse-", ""));
         if(l == null || i == null){ Log.err("[Synapse] canister " + n); return; }

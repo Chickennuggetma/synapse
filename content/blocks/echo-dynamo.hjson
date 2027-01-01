@@ -1,0 +1,17 @@
+{
+  "name": "Echo Dynamo",
+  "size": 2,
+  "category": "power",
+  "research": "combustion-generator",
+  "description": "Hums at the rock and lives on the echo. Needs no fuel. The more tiles of terrain wall within 6 blocks, the more it makes: up to 60 power a second with 45 of them. Walls you build do not count.",
+  "requirements": [
+    "copper/60",
+    "lead/50",
+    "graphite/30",
+    "silicon/25"
+  ],
+  "powerProduction": 1.0,
+  "scaledHealth": 70,
+  "ambientSound": "loopHum",
+  "ambientSoundVolume": 0.06
+}

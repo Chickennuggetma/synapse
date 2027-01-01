@@ -1,0 +1,19 @@
+{
+  "name": "Leaky Creek",
+  "description": "A little fort behind a dried out creek. Two Duos watch the road. Behind a double copper wall stand the rest, and the front row has been upgraded to Quartets, which shoot further than a Duo. Keep an eye out on wave 10: a gentleman will call.",
+  "details": "Destroy the enemy core to take the sector.",
+  "planet": "serpulo",
+  "sector": 15,
+  "difficulty": 1,
+  "addStartingItems": true,
+  "alwaysUnlocked": false,
+  "research": {
+    "parent": "synapse-hungry-hollow",
+    "objectives": [
+      {
+        "type": "SectorComplete",
+        "preset": "synapse-hungry-hollow"
+      }
+    ]
+  }
+}

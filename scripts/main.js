@@ -175,7 +175,7 @@ require("gulpo");                     // v7.3: Gulpo, the wave-1000 joke boss
 let pools = require("spar_pools");     // v8.1: worker Spar dig blood and pus pools
 require("bstatus");                   // v8.8: status effects on buildings (crushed, rusting, jammed, frozen, molten...)
 require("statfx");                    // v8.3: special status behaviour (magnetized, choking, marked, irradiated, parasitized, SWOON)
-require("wild");                      // v8.2: wildlife (Wild team 21), creature loot, hemocrystal ammo
+require("jokes"); require("nests"); require("bigdrill"); require("toynuke"); require("wild");                      // v8.2: wildlife (Wild team 21), creature loot, hemocrystal ammo
 require("medic");                     // v8.9: Medic line (support mechs: block mending, follow AI) and the vanilla healing nerf
 require("octshield");                  // v9.0: the Apeiron's Boundless Aegis: personal shields for allies while its giant shield is down
 require("warpgate");                  // v9.3: Warp Gates warp finished units in beside them
@@ -911,6 +911,7 @@ if(!Vars.headless){
 require("devtools");
 require("upgrade");
 require("junctions");                 // v14.34: conveyors place their matching junction
+require("dynamos");                   // v23.5: generators fed by nearby enemies or terrain walls
 require("healturrets");               // v23.1: turrets that mend blocks
 require("rest");                      // v23.1: the game rests while it is paused and idle
 require("smallcores");                // v14.31: Core: Spark (1x1) and Core: Kernel (2x2)

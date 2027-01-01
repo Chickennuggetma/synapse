@@ -1,0 +1,20 @@
+{
+  "name": "Tectonic Engine",
+  "size": 6,
+  "category": "power",
+  "research": "synapse-bedrock-engine",
+  "description": "Makes a whole mountain sing. Counts terrain walls within 18 blocks: up to 3,300 power a second with 430 tiles. Walls you build do not count.",
+  "requirements": [
+    "copper/2400",
+    "lead/2000",
+    "silicon/2000",
+    "thorium/1200",
+    "plastanium/600",
+    "surge-alloy/380",
+    "phase-fabric/220"
+  ],
+  "powerProduction": 55.0,
+  "scaledHealth": 70,
+  "ambientSound": "loopHum",
+  "ambientSoundVolume": 0.06
+}

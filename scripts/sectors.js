@@ -4,6 +4,8 @@
 (function(){
 const CG = require("cargo"), KEY = "synapse-walk-", OPENK = "synapse-edges-", LIVE = "synapse-allsectors", SLOTS = 24, HOLD = 40, stats = {left: 0, came: 0, refused: 0, visits: 0, ms: 0};
 const here = () => Vars.state.isCampaign() ? Vars.state.rules.sector : null, id = s => s.planet.name + "-" + s.id, toast = s => { if(!Vars.headless) Vars.ui.hudfrag.showToast(s); };
+// v23.5: the game queues these messages one after the other, so each kind waits until the last one is long gone
+const SAID = {}; function say(kind, secs, s){ let t = Time.millis(); if(SAID[kind] !== undefined && t - SAID[kind] < secs * 1000) return false; SAID[kind] = t; stats.told = (stats.told || 0) + 1; toast(s); return true; }
 const turn = a => ((a % 360) + 360) % 360, away = (a, b) => { let d = Math.abs(turn(a - b)); return Math.min(d, 360 - d); };
 // ---------------------------------------------------------------- the planet: which neighbour lies which way
 function angleTo(s, o){ let r = s.rect, c = r.center.cpy(), d = o.tile.v.cpy().nor().sub(s.tile.v.cpy().nor()); return turn(Math.atan2(d.dot(r.top.cpy().nor()), d.dot(r.right.cpy().nor())) * 180 / Math.PI); }
@@ -20,7 +22,7 @@ function known(s){ try{ return JSON.parse(String(Core.settings.getString(OPENK +
 function shut(to, from, kind){ if(kind != "land" && kind != "sea") return false; let k = known(to); if(k == null) return false; let i = Math.round(angleTo(to, from) / (360 / SLOTS)) % SLOTS; return k[kind].charAt(i) == "0"; }
 // ---------------------------------------------------------------- leaving
 const dirOf = u => { let B = box(); return turn(Math.atan2(u.y / 8 - B[1] - B[3] / 2, u.x / 8 - B[0] - B[2] / 2) * 180 / Math.PI); };
-const OUT_ = {}; let told = 0, asking = 0, auto = false, arrive = null, pend = null, tk = 0, sv = 0;
+const OUT_ = {}; let asking = 0, auto = false, arrive = null, pend = null, tk = 0, sv = 0;
 function side(x, y){ let r = Vars.state.rules, l = r.limitMapArea, w = Vars.world.unitWidth() - 8, h = Vars.world.unitHeight() - 8, m = 13; if(l){ x -= r.limitX * 8; y -= r.limitY * 8; w = r.limitWidth * 8 - 8; h = r.limitHeight * 8 - 8; } return [x < m ? -1 : x > w - m ? 1 : 0, y < m ? -1 : y > h - m ? 1 : 0]; }
 function wants(u){
     let s = side(u.x, u.y); if(s[0] == 0 && s[1] == 0) return false;
@@ -29,13 +31,13 @@ function wants(u){
 let push = null;       // tests: which way the player leans
 function cost(){ let b = Vars.state.rules.sector.planet.defaultCore || Blocks.coreShard; return b; }
 function leave(u, from, to){
-    let k = kindOf(u.type), me = u.isPlayer(); if(shut(to, from, k)){ stats.refused++; if(Time.time > told){ told = Time.time + 300; toast(to.name() + " is walled off on this side" + (k == "sea" ? " for boats" : "")); } return false; }
+    let k = kindOf(u.type), me = u.isPlayer(); if(shut(to, from, k)){ stats.refused++; say("wall" + id(to), 30, to.name() + " is walled off on this side" + (k == "sea" ? " for boats" : "")); return false; }
     let d = CG.pack(u), a = angleTo(to, from); stats.left++;
-    if(!me){ let key = KEY + id(to), l = CG.list(key); if(l.length > 400) return false; l.push({d: d, a: a}); CG.put(key, l); Fx.unitPickup.at(u); u.remove(); if(Time.time > told){ told = Time.time + 180; toast(u.type.localizedName + " left for " + to.name() + (to.hasBase() ? "" : "[lightgray] and waits there for you")); } return true; }
+    if(!me){ let key = KEY + id(to), l = CG.list(key); if(l.length > 400) return false; l.push({d: d, a: a}); CG.put(key, l); Fx.unitPickup.at(u); u.remove(); say("left" + id(to), 8, u.type.localizedName + " left for " + to.name() + (to.hasBase() ? "" : "[lightgray] and waits there for you")); return true; }
     let go = () => { arrive = {d: d, a: a, core: u.spawnedByCore, to: id(to), t: 0}; Vars.player.clearUnit(); if(u.isAdded()) u.remove(); if(!Vars.headless) Vars.ui.hudfrag.showToast(Icon.right, "On the way to " + to.name()); Vars.control.playSector(from, to); };
     if(to.hasBase()){ go(); return true; }
     let b = cost(), core = Vars.player.team().core(), need = b.requirements, ok = core != null, txt = ""; for(let i = 0; i < need.length; i++){ txt += need[i].item.emoji() + " " + need[i].amount + "  "; if(ok && !core.items.has(need[i].item, need[i].amount)) ok = false; } if(Vars.state.rules.infiniteResources) ok = true;
-    if(!ok){ stats.refused++; if(Time.time > told){ told = Time.time + 400; toast("You have no base in " + to.name() + ". Taking a " + b.localizedName + " with you costs " + txt); } return false; }
+    if(!ok){ stats.refused++; say("poor", 45, "You have no base in " + to.name() + ". Taking a " + b.localizedName + " with you costs " + txt); return false; }
     if(Time.time < asking) return false; let yes = () => { if(!Vars.state.rules.infiniteResources && core.isValid()) core.items.remove(need); go(); }; if(auto){ yes(); return true; } asking = Time.time + 600; Vars.ui.showCustomConfirm(to.name(), "You have no base there. Go on foot and set up a " + b.localizedName + "?\n" + txt, "Go", "Stay", run(yes), run(() => { OUT_[u.id] = -400; })); return false; }
 // ---------------------------------------------------------------- arriving
 function land(d, a, core){ let t = Vars.content.unit(d.t); if(t == null) return null; let p = spot(a, kindOf(t), Math.round(Math.max(10, Vars.world.width() * 0.13))); if(p == null) return null; let n = Groups.unit.size(); CG.unpack(d, Vars.state.rules.defaultTeam, p[0], p[1]); let got = null; Groups.unit.each(cons(u => { if(u.type == t && Math.abs(u.x - p[0]) < 1 && Math.abs(u.y - p[1]) < 1) got = u; })); if(got != null){ got.rotation = turn(a + 180); stats.came++; } return got; }
@@ -48,7 +50,7 @@ Events.on(EventType.WorldLoadEvent, () => { pend = null; tk = 0; for(let k in OU
 Events.run(Trigger.update, () => {
     if(!Vars.state.isGame() || Vars.state.isPaused() || Vars.net.active() || busy) return; let s = here(); if(s == null) return; if((sv += Time.delta) < 6) return; sv = 0; tk += 6; if(tk == 300 || tk % 7200 == 0) try{ survey(); }catch(e){ Log.err("[Synapse] edges: " + e); } here_();
     if(tk < 120) return; let l = [], tm = Vars.player.team(); Groups.unit.each(cons(u => { if(u.team == tm && u.type.bounded !== false && !u.dead && (u.isPlayer() || CG.canGo(u)) && wants(u)) l.push(u); else if(OUT_[u.id] !== undefined && OUT_[u.id] > 0) delete OUT_[u.id]; }));
-    for(let i = 0; i < l.length; i++){ let u = l[i], w = u.isPlayer() ? HOLD * 1.6 : HOLD; if((OUT_[u.id] = (OUT_[u.id] || 0) + 6) < w){ if(u.isPlayer() && OUT_[u.id] == 24){ let q = toward(s, dirOf(u)); if(q != null) toast("Keep going to travel to [accent]" + q.name()); } continue; }
+    for(let i = 0; i < l.length; i++){ let u = l[i], w = u.isPlayer() ? HOLD * 1.6 : HOLD; if((OUT_[u.id] = (OUT_[u.id] || 0) + 6) < w){ if(u.isPlayer() && OUT_[u.id] == 24){ let q = toward(s, dirOf(u)); if(q != null && Time.time >= asking) say("keep", 30, "Keep going to travel to [accent]" + q.name()); } continue; }
         delete OUT_[u.id]; let to = toward(s, dirOf(u)); if(to != null){ let me = u.isPlayer(); leave(u, s, to); if(me) break; } }
     live(s); });
 // ---------------------------------------------------------------- all sectors loaded. The engine has room for one map, so they take turns: the others are

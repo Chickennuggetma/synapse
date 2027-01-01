@@ -16,7 +16,7 @@ let type = null;
 Events.on(EventType.ContentInitEvent, () => { type = Vars.content.unit("synapse-purple-francis"); });
 function ensure(){
     try{
-        if(type == null || Vars.net.client() || !Vars.state.rules.waves) return;
+        if(type == null || Vars.net.client() || !Vars.state.rules.waves || !require("jokes").on()) return;
         let sp = Vars.state.rules.spawns, has = false;
         sp.each(cons(g => { if(g.type == type) has = true; }));
         if(has) return;
@@ -30,5 +30,6 @@ Events.on(EventType.WorldLoadEvent, () => ensure());
 Events.on(EventType.PlayEvent, () => ensure());
 let acc = 0;
 Events.run(Trigger.update, () => { if((acc += Time.delta) > 600){ acc = 0; if(Vars.state.isPlaying()) ensure(); } });
+require("jokes").onBack(ensure);
 module.exports = {scream: () => scream, ensure: ensure};
 })();

@@ -73,6 +73,7 @@ function init(api, cfg){
             t.sliderPref("synapse-spectator-zoom", 100, 20, 500, 10, i => i + "%"); t.checkPref("synapse-spectator-fit", true);       // v18.6
             t.sliderPref("synapse-zoomout", 4, 1, 20, 1, i => i + "x");   // v18.0
             require("sandcore").prefs(t);
+            t.checkPref("synapse-jokes", true, b => require("jokes").apply());         // v23.5
             t.checkPref("synapse-modwaves", true);
             t.checkPref("synapse-shockwaves", true);
             require("terrainview").prefs(t); require("sectors").prefs(t);

@@ -42,6 +42,18 @@ The neural brains are saved to `synapse/brain.json` in your Mindustry data folde
 
 # Changelog
 
+## v23.5 - first steps, nests, and a toy
+
+- **Four beginner sectors around Ground Zero:** Hungry Hollow, Leaky Creek, Rust Garden and Thin Ice. Small bases with copper walls, a gate and Duos fed by drills; now and then they send a tier 0 unit. From the second one on the front guns are Quartets, and the last two have a Volley on each side of the gate. Easy to take. Only peaceful animals live there. John Mindustry pays each of them a visit on wave 10 (his shots are weak there).
+- **Generators:** the Galvanic Cell burns 1 copper and 1 lead. The Dread line (Dread Dynamo to Apocalypse Engine) makes more power the more enemies are near, the Echo line (Echo Dynamo to Tectonic Engine) the more terrain walls are near.
+- **Comically large Mechanical drill:** 24 x 24 tiles, 999 copper, researched right after the Mechanical Drill. It goes up in one piece and pays back like any building.
+- **Animals:** Stingflies hatch in nests and defend them. New: the Dunefang, a sand snake with digging claws that lives in burrows on sand and comes out to bite. Gravehorns only appear on grass. Organic creatures killed near your units or buildings show up in the database.
+- **Dinghy:** nearly three times as fast, and it rams enemies every few seconds.
+- **Gulpo:** one in ten sings the metal version of his song.
+- **Jokes setting** (Settings > Synapse): switches the joke bosses, buildings and events off and on, also in the middle of a game. Gulpo stays.
+- Two more things that are not explained here.
+- The "Keep going to travel" message at the edge of a sector no longer piles up.
+
 ## v23.4.1 - the old unit sprites are back
 
 - The unit bodies redrawn in 23.4 are taken back: those units look as they did in 23.3. The thicker legs of the higher Crawlers and Novas stay, and so does everything else from 23.4.

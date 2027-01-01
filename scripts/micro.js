@@ -11,12 +11,19 @@ Events.on(EventType.ContentInitEvent, () => { N.forEach(n => { let t = Vars.cont
 Events.on(EventType.ClientLoadEvent, () => { ROTOR = Core.atlas.find("synapse-wren-rotor"); });
 Events.on(EventType.WorldLoadEvent, () => { S = {}; });
 
+const RUSH = Color.valueOf("a3c8ff"), play_ = (n, u, p) => { if(!Vars.headless) Vars.tree.loadSound(n).at(u.x, u.y, p, 0.35); };
+const bump = (u, s, x, y, a) => { s.run = 0; u.vel.trns(a + 180, 1.6); Fx.hitBulletBig.at((u.x + x) / 2, (u.y + y) / 2); Effect.shake(0.8, 5, x, y); play_("grapple-bite", u, 1.5); hit("bump"); };
 const FAST = {      // every tick
     stiletto(u, s){
         s.cd -= Time.delta;
         if(s.leap > 0){ s.leap -= Time.delta; let e = s.e; if(e != null && !e.dead && u.within(e, u.hitSize / 2 + e.hitSize / 2 + 5)){ s.leap = 0; if(server()) e.damage(24); Fx.hitBulletColor.at(e.x, e.y, u.rotation, Pal.accent); Sounds.shootDuo.at(u.x, u.y, 1.6, 0.4); hit("lunge"); } }
     },
     skitter(u, s){ s.cd -= Time.delta; },
+    dinghy(u, s){       // v23.5 (user): "a little charge where it can knock into an enemy and deal damage"
+        s.cd -= Time.delta; if(!(s.run > 0)) return; s.run -= Time.delta; if(u.vel.len() < 5.5) u.vel.trns(s.ra, 5.5); if(!Vars.headless && Math.random() < 0.6) Fx.hitBulletColor.at(u.x, u.y, u.rotation + 180, RUSH); if(!server()) return; let R = u.hitSize / 2 + 3, done = false;
+        Units.nearbyEnemies(u.team, u.x - 40, u.y - 40, 80, 80, cons(e => { if(done || e.dead || !e.isGrounded() || !u.within(e, R + e.hitSize / 2)) return; done = true; e.damage(34); let a = u.angleTo(e), p = Mathf.clamp(40 * u.mass() / Math.max(1, e.mass()), 0.5, 5); e.vel.add(Angles.trnsx(a, p), Angles.trnsy(a, p)); bump(u, s, e.x, e.y, a); }));
+        if(!done){ let b = Vars.world.buildWorld(u.x + Angles.trnsx(u.rotation, R + 3), u.y + Angles.trnsy(u.rotation, R + 3)); if(b != null && b.team != u.team && b.team != Team.derelict){ b.damage(u.team, 34); bump(u, s, b.x, b.y, u.rotation); } }
+    },
     midge(u, s){ s.cd -= Time.delta; let h = u.health; if(s.h != null && h < s.h - 0.5 && s.cd <= 0){ s.cd = 300; u.apply(StatusEffects.invincible, 30); Fx.smoke.at(u.x, u.y); hit("flicker"); } s.h = h; },
     twinkle(u, s){
         if(!s.used && server() && u.health < u.maxHealth * 0.5 && u.health > 0){
@@ -33,7 +40,8 @@ const SLOW = {      // every 12 ticks
     skitter(u, s){ if(s.cd > 0) return; let e = Units.closestTarget(u.team, u.x, u.y, 48, boolf(x => x.isGrounded()), boolf(b => true)); if(e != null && !u.within(e, 14)){ s.cd = 120; let a = u.angleTo(e); u.impulse(Angles.trnsx(a, u.mass() * 6), Angles.trnsy(a, u.mass() * 6)); Fx.landShock.at(u.x, u.y); hit("pounce"); } },
     nibbler(u, s){ let b = Vars.indexer.findTile(u.team, u.x, u.y, 64, boolf(x => x.block instanceof Drill)); if(b != null){ b.applyBoost(1.25, 30); hit("whet"); } },
     sprat(u, s){ s.m = (s.m || 0) + 12; if(s.m >= 360 && server() && Units.closestEnemy(u.team, u.x, u.y, 240, boolf(x => true)) != null){ s.m = 0; MINE.create(u, u.team, u.x, u.y, u.rotation + 180); hit("mine"); } },
-    dinghy(u, s){ if(u.vel.len() < 0.3) return; ally(u, 40, o => { if(o != u && o.isGrounded() && Angles.within(u.vel.angle() + 180, u.angleTo(o), 60)) { o.apply(SLIP, 30); hit("slip"); } }); },
+    dinghy(u, s){ if(s.cd <= 0 && server()){ let r = u.isPlayer() ? 70 : 90, e = Units.closestTarget(u.team, u.x, u.y, r, boolf(x => x.isGrounded()), boolf(b => true)); if(e != null && (!u.isPlayer() || Angles.within(u.rotation, u.angleTo(e), 40))){ s.cd = 200; s.run = 30; s.ra = u.angleTo(e); s.was = null; let a = u.angleTo(e); u.vel.trns(a, 6.4); u.rotation = a; play_("hover-fan-loop", u, 1.7); hit("charge"); } }
+        if(u.vel.len() < 0.3) return; ally(u, 40, o => { if(o != u && o.isGrounded() && Angles.within(u.vel.angle() + 180, u.angleTo(o), 60)) { o.apply(SLIP, 30); hit("slip"); } }); },
     wren(u, s){ s.c = (s.c || 0) + 12; if(s.c < 120 || !server()) return; let best = null, bd = 60; Groups.bullet.intersect(u.x - 60, u.y - 60, 120, 120, cons(b => { let d = u.dst(b); if(b.team != u.team && b.type.hittable && d < bd){ bd = d; best = b; } })); if(best != null){ s.c = 0; Fx.pointHit.at(best.x, best.y); Fx.pointBeam.at(u.x, u.y, 0, Pal.accent, best); best.remove(); hit("chaff"); } },
     matchstick(u, s){ if(u.health < u.maxHealth * 0.5){ u.apply(WIND, 30); hit("wind"); } },
     crib(u, s){}

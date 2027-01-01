@@ -4,12 +4,14 @@ let vis = require("vis");
 // It cannot be built; it is added to every map's waves on wave 1000, and can be spawned by commands.
 let kit = require("kit");
 let war = require("sparwar");
+// v23.5 (user): one Gulpo in ten sings the metal version instead (180 BPM, 280 beats). Which one he is stands in unit.flag (1 normal, 2 metal), so saves and other players know it.
+let metal = null; const METAL = {beat: 20, song: 5600, one: 0.1};
 const BEAT = 24, SONG = 768;          // ticks: 0.4 s per beat, 32 beats
 let swayG = new Vec2(), type = null, song = null, mouth = null, st = {}, tmp = new Vec2();
 
 Events.on(EventType.ContentInitEvent, () => { type = Vars.content.unit("synapse-gulpo"); });
 Events.on(EventType.ClientLoadEvent, () => {
-    try{ song = Vars.tree.loadSound("gulpo-song"); }catch(e){ song = null; }
+    try{ song = Vars.tree.loadSound("gulpo-song"); metal = Vars.tree.loadSound("gulpo-metal"); }catch(e){ song = null; }
     mouth = Core.atlas.find("synapse-gulpo-mouth");
 });
 
@@ -34,7 +36,7 @@ Events.on(EventType.WorldLoadEvent, () => { stopAll(); ensure(); });
 Events.on(EventType.PlayEvent, () => ensure());
 
 function stopAll(){ for(let k in st){ try{ if(st[k].sid >= 0) Core.audio.stop(st[k].sid); }catch(e){} } st = {}; }
-function phase(s){ return ((Time.time - s.start) % BEAT) / BEAT; }
+function phase(s){ return ((Time.time - s.start) % s.beat) / s.beat; }
 function mouthPos(u, out){ return out.trns(u.rotation, u.hitSize * 0.3).add(u.x, u.y).add(kit.sway(u, swayG)); }
 
 Events.run(Trigger.update, () => {
@@ -46,16 +48,19 @@ Events.run(Trigger.update, () => {
             if(u.type != type || u.dead) return;
             let k = u.id; seen[k] = true;
             let s = st[k];
-            if(s == null) s = st[k] = {start: Time.time, sid: -1, last: 0};
+            if(u.flag != 1 && u.flag != 2 && !Vars.net.client()) u.flag = Math.random() < METAL.one ? 2 : 1;
+            let m = u.flag == 2; if(s != null && s.metal != m){ if(s.sid >= 0) try{ Core.audio.stop(s.sid); }catch(e){} s = null; }
+            if(s == null) s = st[k] = {start: Time.time, sid: -1, last: 0, metal: m, beat: m ? METAL.beat : BEAT, len: m ? METAL.song : SONG, song: m ? metal : song};
+            if(!s.ok && !Vars.headless && s.song != null && s.song.getLength() > 0.1){ s.ok = true; if(s.sid < 0) s.start = Time.time; }       // v23.5: the song may still be loading when he arrives
             // restart the song (and the beat clock with it) at the end of every loop, so the bites stay on the beat
-            if(Time.time - s.start >= SONG){
-                s.start += SONG * Math.floor((Time.time - s.start) / SONG);
+            if(Time.time - s.start >= s.len){
+                s.start += s.len * Math.floor((Time.time - s.start) / s.len);
                 if(s.sid >= 0){ try{ Core.audio.stop(s.sid); }catch(e){} s.sid = -1; }
             }
-            if(!Vars.headless && song != null && Vars.state.isPlaying()){
+            if(!Vars.headless && s.song != null && Vars.state.isPlaying()){
                 let vol = 0, pan = 0;
-                try{ vol = song.calcVolume(u.x, u.y); pan = song.calcPan(u.x, u.y); }catch(e){ vol = 1; }
-                if(s.sid < 0 && Time.time - s.start < 6) s.sid = song.play(Math.max(vol, 0.001) * 1.2, 1, pan, false);
+                try{ vol = s.song.calcVolume(u.x, u.y); pan = s.song.calcPan(u.x, u.y); }catch(e){ vol = 1; }
+                if(s.sid < 0 && Time.time - s.start < 6) s.sid = s.song.play(Math.max(vol, 0.001) * 1.2, 1, pan, false);
                 else if(s.sid >= 0){ try{ Core.audio.set(s.sid, pan, vol * 1.2); }catch(e){} }
             }
             // a bite on every beat
@@ -95,4 +100,4 @@ Events.run(Trigger.draw, () => {
     }catch(e){ Draw.reset(); }
 });
 
-module.exports = {state: () => st};
+module.exports = {state: () => st, METAL: METAL};

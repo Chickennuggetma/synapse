@@ -1,0 +1,20 @@
+{
+  "name": "Nightmare Engine",
+  "size": 5,
+  "category": "power",
+  "research": "synapse-panic-engine",
+  "description": "A big wave is its worst dream and your best harvest. Counts enemies within 46 blocks: up to 5,400 power a second with 30 of them.",
+  "requirements": [
+    "copper/1000",
+    "lead/850",
+    "silicon/800",
+    "titanium/600",
+    "thorium/450",
+    "plastanium/200",
+    "surge-alloy/90"
+  ],
+  "powerProduction": 90.0,
+  "scaledHealth": 70,
+  "ambientSound": "loopHum",
+  "ambientSoundVolume": 0.06
+}

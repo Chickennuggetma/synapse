@@ -1,0 +1,7 @@
+{
+ "name": "Stingfly Nest",
+ "description": "A paper nest full of Stingflies. They hatch here, stay near it, and come for anybody who touches it. Burn it down and the swarm stops growing.",
+ "health": 900,
+ "requirements": [],
+ "category": "units"
+}

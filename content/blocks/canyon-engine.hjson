@@ -1,0 +1,19 @@
+{
+  "name": "Canyon Engine",
+  "size": 4,
+  "category": "power",
+  "research": "synapse-cavern-dynamo",
+  "description": "Put it where two cliffs nearly touch. Counts terrain walls within 11 blocks: up to 570 power a second with 160 tiles. Walls you build do not count.",
+  "requirements": [
+    "copper/420",
+    "lead/350",
+    "silicon/320",
+    "titanium/260",
+    "thorium/120",
+    "metaglass/90"
+  ],
+  "powerProduction": 9.5,
+  "scaledHealth": 70,
+  "ambientSound": "loopHum",
+  "ambientSoundVolume": 0.06
+}

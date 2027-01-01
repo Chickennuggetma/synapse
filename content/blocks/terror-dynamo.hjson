@@ -1,0 +1,18 @@
+{
+  "name": "Terror Dynamo",
+  "size": 3,
+  "category": "power",
+  "research": "synapse-dread-dynamo",
+  "description": "Its eye never leaves the nearest enemy. Counts enemies within 28 blocks: up to 720 power a second with 10 of them.",
+  "requirements": [
+    "copper/160",
+    "lead/130",
+    "graphite/90",
+    "silicon/110",
+    "titanium/80"
+  ],
+  "powerProduction": 12.0,
+  "scaledHealth": 70,
+  "ambientSound": "loopHum",
+  "ambientSoundVolume": 0.06
+}

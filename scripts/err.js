@@ -117,7 +117,7 @@ Core.app.addListener(extend(ApplicationListener, {
 // joke boss: wave 2048, every map
 let ensure = () => {
     try{
-        if(Vars.net.client() || !Vars.state.rules.waves) return;
+        if(Vars.net.client() || !Vars.state.rules.waves || !require("jokes").on()) return;
         let sp = Vars.state.rules.spawns, has = false;
         sp.each(cons(g => { if(g.type == errT) has = true; }));
         if(has) return;
@@ -127,5 +127,6 @@ let ensure = () => {
 };
 Events.on(EventType.WorldLoadEvent, ensure);
 Events.on(EventType.PlayEvent, ensure);
+require("jokes").onBack(ensure);
 module.exports = {type: errT};
 })();

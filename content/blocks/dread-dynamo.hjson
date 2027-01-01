@@ -1,0 +1,17 @@
+{
+  "name": "Dread Dynamo",
+  "size": 2,
+  "category": "power",
+  "research": "combustion-generator",
+  "description": "It is afraid, and it makes power from that. The more living enemies within 22 blocks, the more it makes: up to 180 a second with 5 of them. Alone it only hums. Pair it with a battery.",
+  "requirements": [
+    "copper/60",
+    "lead/50",
+    "graphite/30",
+    "silicon/25"
+  ],
+  "powerProduction": 3.0,
+  "scaledHealth": 70,
+  "ambientSound": "loopHum",
+  "ambientSoundVolume": 0.06
+}

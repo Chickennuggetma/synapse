@@ -73,6 +73,7 @@ FAMILIES.push(["impact-reactor", "synapse-blastanium-impact-reactor"]);   // v15
 FAMILIES.push(["shock-mine", "synapse-nuclear-shock-mine", "synapse-extinction-mine"]);   // v16.1
 require("vehicle-fam").forEach(f => FAMILIES.push(f));   // v16.1: sizes of the vehicle parts
 FAMILIES.push(["synapse-vehicle-home", "synapse-vehicle-home-2", "synapse-vehicle-home-3"]);     // v17.5: cores for vehicles
+FAMILIES.push(["synapse-dread-dynamo", "synapse-terror-dynamo", "synapse-panic-engine", "synapse-nightmare-engine", "synapse-apocalypse-engine"]); FAMILIES.push(["synapse-echo-dynamo", "synapse-cavern-dynamo", "synapse-canyon-engine", "synapse-bedrock-engine", "synapse-tectonic-engine"]);     // v23.5
 FAMILIES.push(["synapse-overclock-array", "synapse-overclock-nexus"]);   // v14.79
 FAMILIES.push(["scorch", "synapse-brazier", "synapse-pyre", "synapse-immolator", "synapse-conflagration", "synapse-gehenna"]);   // v14.32, v15.06
 // v15.06: the starting turrets' lines (turretlines.js); Spectre, Ripple and Lancer are tiers of the Duo, Hail and Arc

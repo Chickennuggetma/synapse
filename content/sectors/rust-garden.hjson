@@ -1,0 +1,19 @@
+{
+  "name": "Rust Garden",
+  "description": "A small mining town that has grown a proper wall. A Volley on each side of the gate reaches far down the road, Quartets and Duos do the rest. All of them live on two belts of copper. Cut a belt and that side goes quiet. Keep an eye out on wave 10: a gentleman will call.",
+  "details": "Destroy the enemy core to take the sector.",
+  "planet": "serpulo",
+  "sector": 175,
+  "difficulty": 2,
+  "addStartingItems": true,
+  "alwaysUnlocked": false,
+  "research": {
+    "parent": "synapse-leaky-creek",
+    "objectives": [
+      {
+        "type": "SectorComplete",
+        "preset": "synapse-leaky-creek"
+      }
+    ]
+  }
+}

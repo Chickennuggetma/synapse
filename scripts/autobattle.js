@@ -82,8 +82,8 @@ function fairOne(){
 function Set0(s){ let h = {}; this.twice = false; s.forEach(p => { if(h[p[0].n]) this.twice = true; h[p[0].n] = 1; }); }
 /** bosses need not be fair: against each other, against an army, or a joke boss against anybody at all */
 function bossOne(){
-    let jokes = BOSS.filter(e => JOKES.indexOf(e.n) >= 0 && fresh(e)), real = BOSS.filter(e => JOKES.indexOf(e.n) < 0 && fresh(e)), k = Math.random(), a = null, b = null, any = () => { let e = rnd(POOL.filter(fresh)); return [[e, int(1, CROWD[Math.min(e.tier, 13)] + 1)]]; };
-    if((k < 0.45 || real.length == 0) && jokes.length > 0){ a = rnd(jokes); let r = Math.random(); b = r < 0.6 ? any() : [[rnd(BOSS.filter(e => e != a)), 1]]; }
+    let jokes = BOSS.filter(e => JOKES.indexOf(e.n) >= 0 && fresh(e) && (e.n == "synapse-gulpo" || require("jokes").on())), real = BOSS.filter(e => JOKES.indexOf(e.n) < 0 && fresh(e)), k = Math.random(), a = null, b = null, any = () => { let e = rnd(POOL.filter(fresh)); return [[e, int(1, CROWD[Math.min(e.tier, 13)] + 1)]]; };
+    if((k < 0.45 || real.length == 0) && jokes.length > 0){ a = rnd(jokes); let r = Math.random(); b = r < 0.6 ? any() : [[rnd(BOSS.filter(e => e != a && (JOKES.indexOf(e.n) < 0 || e.n == "synapse-gulpo" || require("jokes").on()))), 1]]; }
     else if(real.length == 0) return fairOne();
     else{ a = rnd(real); if(k < 0.75){ let L = real.filter(e => e != a && dps(e, a) > 0 && dps(a, e) > 0); b = L.length ? [[rnd(L), 1]] : any(); } else b = any(); }
     let s = [[a, 1]]; return Math.random() < 0.5 ? {a: s, b: b, kind: "boss"} : {a: b, b: s, kind: "boss"};
