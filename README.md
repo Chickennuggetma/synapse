@@ -42,6 +42,10 @@ The neural brains are saved to `synapse/brain.json` in your Mindustry data folde
 
 # Changelog
 
+## v23.4.1 - the old unit sprites are back
+
+- The unit bodies redrawn in 23.4 are taken back: those units look as they did in 23.3. The thicker legs of the higher Crawlers and Novas stay, and so does everything else from 23.4.
+
 ## v23.4 - sharper sprites, smarter bases, prizes for sectors
 
 - **Sprites.** The bodies of 99 units are redrawn: every line except the Flares and the burrowers, which already had this look. Sharp outlines, pale edges, dark grooves with short struts, and lights as large connected shapes, modelled on how the game draws Reign, Corvus and Navanax.
