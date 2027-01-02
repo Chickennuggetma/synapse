@@ -52,6 +52,7 @@ const C = {OUT: $Color.valueOf("3f414c"), D2: $Color.valueOf("4a4b53"), D: $Colo
            P: $Color.valueOf("bf92f8"), FL: $Color.valueOf("8a2f3a"), FL2: $Color.valueOf("b8413f"), FL3: $Color.valueOf("e0737a")};
 const RANGE = 220;            // the types' range (how close the AI walks); every gun is stretched to reach past it
 const CULM_LV = 80, CULM_SEGS = 12;
+const BABY_LV = -8; let BABY = null;        // v23.9: the Baby Proteus starts eight levels below a hatched one: same genome, same growth, and it turns into the real thing at level 0
 let TYPES = {}, BYTYPE = {}, W = {}, PD = null, CULM = null, BROOD = [];
 const G = {}, S = {}, TRACK = {}, POP = [], SEGU = {}, BREED = {}, DXP = {}, GHOST = {};
 let CLOCK = 0;
@@ -62,6 +63,7 @@ const isSparTeam = t => t != null && t.id >= 13 && t.id <= 16;
 
 Events.on($EventType.ContentInitEvent, () => {
     for(let k in CH){ let t = $Vars.content.unit(CH[k]); if(t != null){ TYPES[k] = t; BYTYPE[t.name] = k; } }
+    BABY = $Vars.content.unit("synapse-proteus-baby"); if(BABY != null) BYTYPE[BABY.name] = "legs";
     let kt = $Vars.content.unit("synapse-proteus-kit");
     if(kt != null) kt.weapons.each(cons($f20));
     CULM = $Vars.content.unit("synapse-culmination");
@@ -103,7 +105,7 @@ function genome(u){
         let gid = (parseInt(tag("synapse-proteus-next") || "0") || 0) + 1;
         tags().put("synapse-proteus-next", "" + gid);
         u.flag = gid;
-        G[gid] = {v: 1, lv: 0, xp: 0, c: BYTYPE[u.type.name] || "legs", t: {}, w: [["gun", 0, 0]], pd: 0, sg: [], ns: 1, sp: 0, md: []};
+        G[gid] = {v: 1, lv: u.type == BABY ? BABY_LV : 0, xp: 0, c: BYTYPE[u.type.name] || "legs", t: {}, w: [["gun", 0, 0]], pd: 0, sg: [], ns: 1, sp: 0, md: []};
         store(gid);
         return G[gid];
     }
@@ -113,7 +115,7 @@ function store(gid){ $t3(gid); }
 function sync(){ $t4(); }
 
 // ------------------------------------------------------------------ derived stats
-const need = lv => 3 + 0.55 * lv;
+const need = lv => $Math.max(1.5, 3 + 0.55 * lv);
 const sizeOf = g => $Math.min(18, 1 + 0.055 * g.lv);
 function stats(g, c){
     let hp = 1100 * $Math.pow(1.15, g.lv), dmg = $Math.pow(1.11, g.lv), arm = 3 + 0.8 * g.lv, spd = 1 / (1 + 0.012 * g.lv), rel = 1, heal = 0, sh = 0;
@@ -331,7 +333,7 @@ function evolve(u, g){ return applyOpt(u, g, choose(u, g)); }
 function applyOpt(u, g, ch){
     if(ch == null) return u;
     g.lv++; g.v++;
-    if(g.lv % 10 == 0 && !(CHOOSER != null && CHOOSER.wants(u))){ let c = modChoices(g, 1); if(c.length > 0) g.md.push(c[0]); }   // the AI's weapon modifier
+    if(g.lv > 0 && g.lv % 10 == 0 && !(CHOOSER != null && CHOOSER.wants(u))){ let c = modChoices(g, 1); if(c.length > 0) g.md.push(c[0]); }   // the AI's weapon modifier
     if(ch.k == "trait") g.t[ch.a] = (g.t[ch.a] || 0) + 1;
     else if(ch.k == "weapon") g.w.push([ch.a, $Math.min(3, $Math.floor(g.lv / 10)), freePart(g)]);
     else if(ch.k == "upgrade") g.w[ch.a][1]++;
@@ -343,10 +345,11 @@ function applyOpt(u, g, ch){
     let nu = u;
     if(ch.k == "chassis"){ g.c = ch.a; g.cl = g.lv; store(gidOf(u)); nu = reborn(u, ch.a); }
     if(ch.k == "culm"){ culminate(u, g); return null; }
+    if(u.type == BABY && g.lv >= 0 && nu == u) nu = reborn(u, g.c);         // grown up
     sync();
     $Fx.upgradeCore.at(nu.x, nu.y, $Math.max(2, nu.hitSize / 8));
     $Fx.spawnShockwave.at(nu.x, nu.y, nu.hitSize * 2);
-    pop(nu, "Lv " + g.lv + ": " + ch.txt);
+    pop(nu, (g.lv < 0 ? "Growing up: " : g.lv == 0 && u.type == BABY ? "Grown up: " : "Lv " + g.lv + ": ") + ch.txt);
     if(!$Vars.headless) kit.sound("spar-evolve").at(nu.x, nu.y, $Math.max(0.6, 1.3 - g.lv * 0.01), 0.9);
     return nu;
 }
@@ -741,7 +744,8 @@ function $t1(){ try{ $b1(); }catch(e){ $Log.err("[Synapse] proteus plan: " + e);
 function $b1(){ if(TYPES.legs != null) Blocks.groundFactory.plans.add(new UnitFactory.UnitPlan(TYPES.legs, 60 * 40, ItemStack["with"]($Items.silicon, 40, $Items.lead, 30, $Items.titanium, 20))); }
 function $t2(){ try{ $b2(); }catch(e){} }
 function $b2(){ let ic = Core.atlas.find("synapse-proteus-icon");
-         if(ic.found()) for(let k in TYPES){ TYPES[k].uiIcon = ic; TYPES[k].fullIcon = ic; } }
+         if(ic.found()) for(let k in TYPES){ TYPES[k].uiIcon = ic; TYPES[k].fullIcon = ic; }
+         ic = Core.atlas.find("synapse-proteus-baby-icon"); if(ic.found() && BABY != null){ BABY.uiIcon = ic; BABY.fullIcon = ic; } }
 function $t3(gid){ try{ $b3(gid); }catch(e){} }
 function $b3(gid){ if(G[gid] != null) tags().put("synapse-proteus-" + gid, JSON.stringify(G[gid])); }
 function $t4(){ try{ $b4(); }catch(e){} }

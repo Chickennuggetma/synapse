@@ -1,6 +1,6 @@
 {
  "name": "Crib",
- "description": "The smallest walking factory. Buildings within 5 blocks work 15% faster and it slips a free item into one of them now and then. [accent]Locks onto a factory[] next to it: that one works 50% faster and gets back 15% of what it uses. Send it onto a factory, or drive it and press Shift.\n\nShoots down a bullet now and then, otherwise helpless on its own.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Ground Reconstructor.[]",
+ "description": "The smallest walking factory. It builds tier 0 units. Supplies the factories around it with [accent]1 point a second[], which they turn into whatever they are short of, like Multimetal and OmniMetal do. [accent]Locks onto a factory[]: that one works 50% faster, gets the same points once more and 15% of its items back. Send it onto a factory, or drive it and press Shift.\n\nShoots down bullets and missiles and has two small healing guns, one for buildings and one for units. Nothing against attackers: guard it.\n\n[lightgray]Tier 0. Built in the Micro Fabricator, upgraded to a tier 1 unit in the Basic Reconstructor.[]",
  "type": "mech",
  "health": 220,
  "armor": 1,
@@ -31,6 +31,52 @@
     "hitEffect": "pointHit",
     "maxRange": 60,
     "damage": 8
+   }
+  },
+  {
+   "name": "crib-mend",
+   "type": "RepairBeamWeapon",
+   "x": -2.9,
+   "y": 2.9,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 6,
+   "reload": 1,
+   "layerOffset": 0.0003,
+   "repairSpeed": 0.2,
+   "fractionRepairSpeed": 0,
+   "beamWidth": 0.28,
+   "laserColor": "84f491",
+   "healColor": "84f491",
+   "targetBuildings": true,
+   "targetUnits": false,
+   "shootY": 1.8,
+   "bullet": {
+    "type": "BulletType",
+    "maxRange": 60
+   }
+  },
+  {
+   "name": "crib-tend",
+   "type": "RepairBeamWeapon",
+   "x": 2.9,
+   "y": 2.9,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 6,
+   "reload": 1,
+   "layerOffset": 0.0003,
+   "repairSpeed": 0.2,
+   "fractionRepairSpeed": 0,
+   "beamWidth": 0.28,
+   "laserColor": "8fb4ff",
+   "healColor": "8fb4ff",
+   "targetBuildings": false,
+   "targetUnits": true,
+   "shootY": 1.8,
+   "bullet": {
+    "type": "BulletType",
+    "maxRange": 60
    }
   }
  ]

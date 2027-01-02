@@ -55,7 +55,7 @@ function wildMove(ai){
     }
     // hurt? passive creatures bolt away from whatever is near
     if(u.health < s.hp - 0.5 && !d[1]){
-        let e = Units.closestEnemy(u.team, u.x, u.y, 30 * 8, boolf($f6));
+        let e = Units.closestEnemy(u.team, u.x, u.y, 30 * 8, boolf($f7));
         let a = e != null ? $Angles.angle(e.x, e.y, u.x, u.y) : $Mathf.random(360);
         s.flee = 150; s.fx = u.x + $Angles.trnsx(a, 18 * 8); s.fy = u.y + $Angles.trnsy(a, 18 * 8);
     }
@@ -72,7 +72,7 @@ function wildMove(ai){
         if((s.look -= $Time.delta) <= 0){
             s.look = 30;
             let r = d[4] * 8;
-            s.prey = Units.closestTarget(u.team, u.x, u.y, r, boolf($c7(u)), boolf($f8));
+            s.prey = Units.closestTarget(u.team, u.x, u.y, r, boolf($c8(u)), boolf($f9));
             if(s.prey != null && $Mathf.dst(s.prey.x, s.prey.y, s.hx, s.hy) > r * 1.6) s.prey = null;   // too far from home: let it go
         }
         let p = s.prey;
@@ -107,16 +107,27 @@ require("kit").onDamageF("wild", {unitTeam: WILD.id}, e => {
 Events.on($EventType.UnitDestroyEvent, e => {
     return $t3(e);
 });
-Events.on($EventType.WorldLoadEvent, () => { lastHit = {}; timer = 0; });
+Events.on($EventType.WorldLoadEvent, () => { lastHit = {}; timer = 1080; });
 
 // v15.06: the engine kills every unit of an AI-only team on a captured campaign sector (UnitComp.update), so wildlife
 // spawned there died at once. No wildlife on captured sectors.
 function capturedSector(){ return $t4(); }
+// v23.9 (user): never more creatures on the map than this, whatever they come from; snakes have their own, lower limit
+const limit = () => $Mathf.clamp($Math.round($Vars.world.width() * $Vars.world.height() / 4500), 6, 32), SNAKES = 6;
+function count(){ let n = 0; for(let k in types) n += WILD.data().countType(types[k]); return n; }
+const room = type => count() < limit() && (type != types.dunefang || WILD.data().countType(type) < SNAKES);
+/** older saves can hold far more: the surplus goes, those furthest from the camera first */
+function thin(){
+    let all = [], snakes = 0; WILD.data().units.each(cons($c10(all)));
+    let c = $Vars.headless ? null : Core.camera.position; if(c != null) all.sort($c11(c));
+    let keep = 0, gone = 0, most = limit();
+    all.forEach(u => { let s = u.type == types.dunefang; if(keep >= most || s && snakes >= SNAKES){ $Fx.smokeCloud.at(u.x, u.y); u.remove(); gone++; } else { keep++; if(s) snakes++; } });
+    return gone;
+}
 function spawnGroup(){
     if(capturedSector()) return;
     let w = $Vars.world.width(), h = $Vars.world.height();
-    let cap = $Mathf.clamp($Math.round(w * h / 4500), 6, 32);
-    if(WILD.data().units.size >= cap) return;
+    if(count() >= limit()) return;
     // choose what appears
     // v23.5: only peaceful animals in the beginner sectors, a Thornmaw pack ate the small enemy base before the player got there
     let pool = [], total = 0, begin = $Vars.state.rules.tags.containsKey("synapse-john");
@@ -130,7 +141,7 @@ function spawnGroup(){
     for(let i = 0; i < pool.length; i++){ roll -= pool[i][1]; if(roll <= 0){ pick = pool[i][0]; break; } }
     if(pick == null) return;
     let d = DEF[pick], type = types[pick];
-    let nests = require("nests"), away = $f9;
+    let nests = require("nests"), away = $f12;
     if(pick == "stingfly" || pick == "dunefang"){ nests.settle(pick == "stingfly" ? nests.nest : nests.hole, away); return; }       // v23.5: they spawn from their nests
     for(let k = 0; k < (pick == "gravehorn" ? 300 : 40); k++){
         let tx = $Mathf.random(2, w - 3) | 0, ty = $Mathf.random(2, h - 3) | 0, t = $Vars.world.tile(tx, ty);
@@ -140,7 +151,7 @@ function spawnGroup(){
         $Vars.state.teams.present.each(cons(td => { td.cores.each(cons(c => { if($Mathf.dst(c.tileX(), c.tileY(), tx, ty) < 40) far = false; })); }));
         if(!far) continue;
         let n = $Mathf.random(d[2][0], d[2][1]) | 0;
-        for(let i = 0; i < n; i++){
+        for(let i = 0; i < n && count() < limit(); i++){
             let x = t.worldx() + $Mathf.range(16), y = t.worldy() + $Mathf.range(16);
             if(d[0] != "air" && !okFloor(d[0], $Vars.world.tileWorld(x, y), false)){ x = t.worldx(); y = t.worldy(); }
             let u = type.spawn(WILD, x, y);
@@ -156,22 +167,23 @@ Events.run(Trigger.update, () => {
     if((timer += $Time.delta) < 1200) return;
     timer = 0;
     $t5();
+    $t6();
 });
 
-module.exports = {spawnGroup: spawnGroup, capturedSector: capturedSector, team: WILD, isWild: isWild};
+module.exports = {limit: limit, count: count, room: room, thin: thin, SNAKES: SNAKES, spawnGroup: spawnGroup, capturedSector: capturedSector, team: WILD, isWild: isWild};
 function $t1(){ try{ $b1(); }catch(e){ $Log.err("[Synapse] wild init: " + e); } }
 function $b1(){
         for(let n in DEF){
             let t = $Vars.content.unit("synapse-wild-" + n);
             if(t == null) continue;
             types[n] = t; byType.put(t, DEF[n]);
-            t.controller = func($f10);
-            t.aiController = prov($f11);
+            t.controller = func($f13);
+            t.aiController = prov($f14);
         }
         // Hemocrystal ammo for the Duo and Ripple: graphite's shot recoloured, and it makes targets bleed
         let hemo = $Vars.content.item("synapse-hemocrystal"), bleed = $Vars.content.statusEffect("synapse-bleeding");
         if(hemo != null){
-            let mk = $c12(bleed, hemo);
+            let mk = $c15(bleed, hemo);
             mk(Blocks.duo, 1.1); mk(Blocks.ripple, 1.15);
         }
     }
@@ -189,26 +201,30 @@ function $b3(e){
         if(tid == null) return;
         let team = Team.get(tid), core = team.core() == null ? null : Geometry.findClosest(u.x, u.y, team.cores());
         if(core == null) return;
-        d[5].forEach($c13(core, u));
+        d[5].forEach($c16(core, u));
     }
 function $t4(){ try{ return $b4(); }catch(e){ return false; } }
 function $b4(){ return $Vars.state.isCampaign() && $Vars.state.getSector() != null && $Vars.state.getSector().isCaptured(); }
-function $t5(){ try{ $b5(); }catch(e){ $Log.err("[Synapse] wild spawn: " + e); } }
-function $b5(){ if(Core.settings.getBool("synapse-wildlife", true) && !$Vars.state.rules.tags.containsKey("synapse-calm") && !$Vars.state.rules.tags.containsKey("synapse-arena")) spawnGroup(); }
-function $f6(o){ return (true); }
-function $c7(u){ return o => o.team != WILD && !o.dead && (u.type.targetAir || !o.isFlying()); }
-function $f8(b){ return (b.team != WILD); }
-function $f9(x, y){ let ok = true; $Vars.state.teams.present.each(cons(td => { td.cores.each(cons(c => { if($Mathf.dst(c.tileX(), c.tileY(), x, y) < 40) ok = false; })); })); return ok; }
-function $f10(u){ return (makeAI()); }
-function $f11(){ return (makeAI()); }
-function $c12(bleed, hemo){ return (turret, mul) => {
+function $t5(){ try{ $b5(); }catch(e){ $Log.err("[Synapse] wild limit: " + e); } }
+function $b5(){ if(!$Vars.state.rules.tags.containsKey("synapse-calm") && !$Vars.state.rules.tags.containsKey("synapse-arena")) thin(); }
+function $t6(){ try{ $b6(); }catch(e){ $Log.err("[Synapse] wild spawn: " + e); } }
+function $b6(){ if(Core.settings.getBool("synapse-wildlife", true) && !$Vars.state.rules.tags.containsKey("synapse-calm") && !$Vars.state.rules.tags.containsKey("synapse-arena")) spawnGroup(); }
+function $f7(o){ return (true); }
+function $c8(u){ return o => o.team != WILD && !o.dead && (u.type.targetAir || !o.isFlying()); }
+function $f9(b){ return (b.team != WILD); }
+function $c10(all){ return u => { if(byType.get(u.type) != null && !u.dead) all.push(u); }; }
+function $c11(c){ return (a, b) => a.dst2(c) - b.dst2(c); }
+function $f12(x, y){ let ok = true; $Vars.state.teams.present.each(cons(td => { td.cores.each(cons(c => { if($Mathf.dst(c.tileX(), c.tileY(), x, y) < 40) ok = false; })); })); return ok; }
+function $f13(u){ return (makeAI()); }
+function $f14(){ return (makeAI()); }
+function $c15(bleed, hemo){ return (turret, mul) => {
                 let src = turret.ammoTypes.get(Items.graphite); if(src == null) return;
                 let b = src.copy();
                 b.damage *= mul; b.splashDamage *= mul; b.status = bleed; b.statusDuration = 240;
                 b.backColor = b.trailColor = b.hitColor = $Color.valueOf("bc2634"); b.frontColor = $Color.valueOf("ffa8a8");
                 turret.ammoTypes.put(hemo, b);
             }; }
-function $c13(core, u){ return l => {
+function $c16(core, u){ return l => {
             let it = $Vars.content.item(l[0]); if(it == null) return;
             let n = $Math.min(l[1], core.storageCapacity - core.items.get(it));
             if(n <= 0) return;

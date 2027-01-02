@@ -1,0 +1,52 @@
+{
+ "type": "legs",
+ "name": "Baby Proteus",
+ "speed": 0.66,
+ "health": 360,
+ "armor": 0,
+ "hitSize": 8,
+ "rotateSpeed": 3.4,
+ "range": 220,
+ "targetAir": true,
+ "itemCapacity": 0,
+ "outlineColor": "565666",
+ "engineSize": 0,
+ "canDrown": false,
+ "physics": false,
+ "useUnitCap": false,
+ "emitWalkEffect": false,
+ "weapons": [
+  {
+   "name": "proteus-w-gun-0",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 6,
+   "reload": 10,
+   "shootCone": 20,
+   "shootSound": "shootDuo-q17",
+   "bullet": {
+    "type": "BasicBulletType",
+    "damage": 16,
+    "speed": 4.5,
+    "lifetime": 38,
+    "width": 6,
+    "height": 8,
+    "frontColor": "ffd37f",
+    "backColor": "d06b53"
+   },
+   "shootSoundVolume": 0.36
+  }
+ ],
+ "description": "A Proteus, just hatched: tiny, with one gun. It learns from every fight and grows, and after eight steps it is a full Proteus, which never stops evolving.\n\n[lightgray]Tier 0. Built in the Micro Fabricator.[]",
+ "research": "synapse-micro-fabricator",
+ "legCount": 4,
+ "legLength": 8,
+ "legBaseOffset": 2,
+ "hovering": true,
+ "allowLegStep": true,
+ "legPhysicsLayer": true,
+ "legMoveSpace": 1.2,
+ "researchCostMultiplier": 0.2
+}

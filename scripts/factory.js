@@ -12,7 +12,7 @@ const vis = require("vis");    // v15.08 tools/visify.py
 //    Enemy walkers pick their own designs, build at half speed, and hang back from the fighting.
 //  * Choosing: select walkers (command mode) or control one, and a panel at the top of the screen shows what they
 //    build; "Choose" opens the list of every unit they can make, by tier.
-let data = require("factory-data");
+let data = require("factory-data"), CRIB = null;
 let fbrain = require("factorybrain");
 let W = new ObjectMap();          // UnitType -> walker spec
 let catalog = [];                  // [{type, tier, time, req: ItemStack[]}] sorted by tier
@@ -26,18 +26,22 @@ function reg(n){ return regs[n] || (regs[n] = Core.atlas.find(n)); }
 Events.on($EventType.ContentInitEvent, () => {
     for(let k in data.walkers){ let t = $Vars.content.unit(k); if(t != null) W.put(t, data.walkers[k]); }
     $t1();   // v14.6: Ascendant Cradle line
+    // v23.9 (user): the Crib builds the tier 0 units, at what the Micro Fabricator asks for them
+    $t2();
     for(let k in data.catalog){
         let t = $Vars.content.unit(k), c = data.catalog[k];
         if(t == null) continue;
-        let req = c.req.map($f7).filter($f8);
+        let req = c.req.map($f8).filter($f9);
         let e = {type: t, tier: c.tier, time: c.time, req: req};
         catalog.push(e); catOf.put(t, e);
     }
-    catalog.sort($f9);
+    catalog.sort($f10);
 });
 Events.on($EventType.WorldLoadEvent, () => { for(let k in legs) delete legs[k]; for(let k in prod) delete prod[k]; });
 
-function allowed(s){ return catalog.filter($c10(s)); }
+function allowed(s){ return catalog.filter($c11(s)); }      // what computer teams choose from
+/** v23.9 (user): only what you have researched, and nothing the map forbids */
+const open = t => t.unlockedNowHost() && !t.isBanned();
 function chosen(u){
     let id = $Math.round(u.flag) - 1;
     if(id < 0) return null;
@@ -45,7 +49,7 @@ function chosen(u){
     let s = W.get(u.type);
     if(t == null || s == null) return null;
     let e = catOf.get(t);
-    return e != null && e.tier <= s.maxTier ? e : null;
+    return e != null && e.tier <= s.maxTier && (isAI(u.team) || open(t)) ? e : null;
 }
 function isAI(team){ return ($Vars.net.active() || $Vars.headless || $Vars.player == null) ? team.data().players.isEmpty() && team != $Vars.state.rules.defaultTeam : team != $Vars.player.team(); }
 let v1 = new Vec2(), v2 = new Vec2();
@@ -54,7 +58,7 @@ function at(u, x, y, out){ return out.set($Angles.trnsx(u.rotation - 90, x, y), 
 // ------------------------------------------------------------------ production (server / single player)
 let acc = 0;
 Events.run($Trigger.update, () => {
-    return $t2();
+    return $t3();
 });
 
 // ------------------------------------------------------------------ v23.7: walls stop the walkers
@@ -63,9 +67,11 @@ Events.run($Trigger.update, () => {
 let SOLID = null, last = {};       // unit id -> {x, y} after the last frame
 Events.on($EventType.WorldLoadEvent, () => { last = {}; });
 Events.run($Trigger.update, () => {
-    return $t3();
+    return $t4();
 });
 function collide(u){
+    if(CRIB != null && u.type == CRIB) return;            // a mech: the engine stops it at walls
+    if(require("cribs").state(u) !== undefined){ last[u.id] = {x: u.x, y: u.y}; return; }       // v23.9: it sits on a factory
     if(u.dead || u.type.flying || ($Vars.net.client() && !u.isLocal())) return;
     let p = last[u.id];
     if(p == null){ last[u.id] = {x: u.x, y: u.y}; return; }
@@ -83,7 +89,7 @@ function refund(u, p){
     if(!p.paid) return;
     let s = W.get(u.type), e = catOf.get(p.type), core = u.closestCore();
     if(s == null || e == null || s.free || core == null) return;
-    e.req.forEach($c11(core));
+    e.req.forEach($c12(core));
 }
 
 function exit(u, type){
@@ -107,7 +113,7 @@ function exit(u, type){
 // and never thinner than a sixth of the leg's length (the redesigned bodies are much bigger)
 let DSM = null, AD = (() => { try{ return require("ascendant-data"); }catch(e){ return null; } })();
 function dsOf(u){
-    if(DSM == null){ DSM = new ObjectMap(); $t4(); }
+    if(DSM == null){ DSM = new ObjectMap(); $t5(); }
     let v = DSM.get(u.type); return v == null ? 1 : v;
 }
 function legW(u, s, lr){ return $Math.max($Math.min(lr.height * lr.scl() * dsOf(u), s.legLen * SPAN * 0.58 * 0.48), dsOf(u) > 1 || s.t > 10 ? s.legLen * 0.16 : 0); }
@@ -115,7 +121,7 @@ function legW(u, s, lr){ return $Math.max($Math.min(lr.height * lr.scl() * dsOf(
 const STEP = 14, SPAN = 1.35;
 const KX = [], KY = [];          // knees of the walker being drawn
 Events.run($Trigger.draw, () => {
-    return $t5();
+    return $t6();
 });
 function rest(u, s, lg, out){
     let len = $Math.sqrt(lg.x * lg.x + lg.y * lg.y) || 1;
@@ -131,7 +137,7 @@ function selectedWalkers(){
     let pu = $Vars.player.unit();
     if(pu != null && W.containsKey(pu.type)) out.push(pu);
     let sel = $Vars.control.input.selectedUnits;
-    if(sel != null) sel.each(cons($c12(out)));
+    if(sel != null) sel.each(cons($c13(out)));
     return out;
 }
 
@@ -151,11 +157,12 @@ function status(u){
 function chooser(ws){
     let s = W.get(ws[0].type);
     let maxT = 10; ws.forEach(u => { maxT = $Math.min(maxT, W.get(u.type).maxTier); });
-    let free = ws.every($f13);
+    let free = ws.every($f14);
     let dialog = new BaseDialog("Choose a unit to build");
     dialog.addCloseButton();
     dialog.cont.pane(cons(t => {
-        let shown = catalog.filter(e => e.tier <= maxT);
+        let shown = catalog.filter(e => e.tier <= maxT && open(e.type));
+        if(shown.length == 0){ t.add("[lightgray]You have not researched any unit it can build yet."); return; }
         let tier = -1, row = null, n = 0;
         shown.forEach(e => {
             if(e.tier != tier){
@@ -163,9 +170,9 @@ function chooser(ws){
                 t.add("[accent]Tier " + tier + (free ? "" : "[lightgray]  (paid from the core)")).left().padTop(8).colspan(1).row();
                 row = t.table().left().get(); n = 0; t.row();
             }
-            let b = row.button(new TextureRegionDrawable(e.type.uiIcon), Styles.clearNonei, 40, run($c14(ws, e, dialog))).size(54).pad(2).get();
-            let tip = e.type.localizedName + (free ? "" : "\n" + e.req.map($f15).join(", "));
-            b.addListener(new Tooltip(cons($c16(tip))));
+            let b = row.button(new TextureRegionDrawable(e.type.uiIcon), Styles.clearNonei, 40, run($c15(ws, e, dialog))).size(54).pad(2).get();
+            let tip = e.type.localizedName + (free ? "" : "\n" + e.req.map($f16).join(", "));
+            b.addListener(new Tooltip(cons($c17(tip))));
             if(++n % 10 == 0) row.row();
         });
     })).grow();
@@ -173,52 +180,61 @@ function chooser(ws){
 }
 
 Events.on($EventType.ClientLoadEvent, () => {
-    $t6();
+    $t7();
 });
 
 module.exports = {progress: () => prod, choose: ws => chooser(ws), legs: legs};
 function $t1(){ try{ $b1(); }catch(e){} }
 function $b1(){ let ad = require("ascendant-data").walkers; for(let k in ad){ let t = $Vars.content.unit(k); if(t != null) W.put(t, ad[k]); } }
-function $t2(){ try{ return $b2(); }catch(err){ $Log.err("[Synapse] factory: " + err); } }
+function $t2(){ try{ $b2(); }catch(e){ $Log.err("[Synapse] crib units: " + e); } }
 function $b2(){
+        CRIB = $Vars.content.unit("synapse-crib"); let fab = $Vars.content.block("synapse-micro-fabricator");
+        if(CRIB != null && fab != null){
+            W.put(CRIB, {t: 0, boss: false, maxTier: 0, free: false, timeMul: 1.6, legs: [], legLen: 1, reach: 0, bay: {w: 5, h: 5, y: 0}});
+            fab.plans.each(cons($f18));
+        }
+    }
+function $t3(){ try{ return $b3(); }catch(err){ $Log.err("[Synapse] factory: " + err); } }
+function $b3(){
         if(W.size == 0 || !$Vars.state.isPlaying() || $Vars.net.client()) return;
         if((acc += $Time.delta) < 5) return;
         let dt = acc; acc = 0;
-        vis.of("factory", $f17, $c18(dt));
+        vis.of("factory", $f19, $c20(dt));
     }
-function $t3(){ try{ return $b3(); }catch(err){ $Log.err("[Synapse] factory walls: " + err); } }
-function $b3(){
+function $t4(){ try{ return $b4(); }catch(err){ $Log.err("[Synapse] factory walls: " + err); } }
+function $b4(){
         if(W.size == 0 || !$Vars.state.isPlaying()) return;
-        vis.of("factory", $f19, collide);
+        vis.of("factory", $f21, collide);
     }
-function $t4(){ try{ $b4(); }catch(e){} }
-function $b4(){ let ad = AD.units; for(let k in ad){ let t = $Vars.content.unit(k); if(t != null) DSM.put(t, ad[k].ds || 1); } }
-function $t5(){ try{ return $b5(); }catch(err){ $Draw.reset(); } }
-function $b5(){
+function $t5(){ try{ $b5(); }catch(e){} }
+function $b5(){ let ad = AD.units; for(let k in ad){ let t = $Vars.content.unit(k); if(t != null) DSM.put(t, ad[k].ds || 1); } }
+function $t6(){ try{ return $b6(); }catch(err){ $Draw.reset(); } }
+function $b6(){
         if(W.size == 0) return;
         let paused = $Vars.state.isPaused();
-        vis.eachOf("factory", $f20, $c21(paused));
+        vis.eachOf("factory", $f22, $c23(paused));
         $Draw.reset();
     }
-function $t6(){ try{ $b6(); }catch(err){ $Log.err("[Synapse] factory ui: " + err); } }
-function $b6(){
-        $Vars.ui.hudGroup.fill(cons($f22));
+function $t7(){ try{ $b7(); }catch(err){ $Log.err("[Synapse] factory ui: " + err); } }
+function $b7(){
+        $Vars.ui.hudGroup.fill(cons($f24));
     }
-function $f7(r){ let it = $Vars.content.item(r[0]) || $Vars.content.item("synapse-" + r[0]); return it == null ? null : new ItemStack(it, r[1]); }
-function $f8(s){ return (s != null); }
-function $f9(a, b){ return (a.tier - b.tier || a.type.id - b.type.id); }
-function $c10(s){ return e => e.tier <= s.maxTier; }
-function $c11(core){ return st => core.items.add(st.item, st.amount); }
-function $c12(out){ return u => { if(u != null && !u.dead && W.containsKey(u.type) && out.indexOf(u) < 0) out.push(u); }; }
-function $f13(u){ return (W.get(u.type).free); }
-function $c14(ws, e, dialog){ return () => {
-                ws.forEach($c23(e));
+function $f8(r){ let it = $Vars.content.item(r[0]) || $Vars.content.item("synapse-" + r[0]); return it == null ? null : new ItemStack(it, r[1]); }
+function $f9(s){ return (s != null); }
+function $f10(a, b){ return (a.tier - b.tier || a.type.id - b.type.id); }
+function $c11(s){ return e => e.tier <= s.maxTier && (s.maxTier == 0 || e.tier > 0); }
+function $c12(core){ return st => core.items.add(st.item, st.amount); }
+function $c13(out){ return u => { if(u != null && !u.dead && W.containsKey(u.type) && out.indexOf(u) < 0) out.push(u); }; }
+function $f14(u){ return (W.get(u.type).free); }
+function $c15(ws, e, dialog){ return () => {
+                ws.forEach($c25(e));
                 dialog.hide();
             }; }
-function $f15(st){ return (st.amount + " " + st.item.localizedName); }
-function $c16(tip){ return tt => tt.background(Styles.black6).margin(6).add(tip); }
-function $f17(t){ return (W.get(t) != null); }
-function $c18(dt){ return u => {
+function $f16(st){ return (st.amount + " " + st.item.localizedName); }
+function $c17(tip){ return tt => tt.background(Styles.black6).margin(6).add(tip); }
+function $f18(p){ if(p.unit == CRIB || /proteus/.test(String(p.unit.name))) return; let e = {type: p.unit, tier: 0, time: p.time, req: p.requirements.slice()}; catalog.push(e); catOf.put(p.unit, e); }
+function $f19(t){ return (W.get(t) != null); }
+function $c20(dt){ return u => {
             let s = W.get(u.type);
             if(s == null || u.dead) return;
             let ai = isAI(u.team);
@@ -232,6 +248,7 @@ function $c18(dt){ return u => {
                 let w = last[u.id];
                 if(w != null){ if((w.n = (w.n || 0) - dt) <= 0){ w.n = 20; w.foe = Units.closestTarget(u.team, u.x, u.y, 28 * 8 + u.hitSize) != null; } if(w.foe) u.vel.setZero(); }
             }
+            if(ai && u.type == CRIB && $Vars.state.rules.tags.containsKey("synapse-john")) return;       // not in the beginner sectors
             let e = chosen(u);
             let p = prod[u.id];
             if(e == null){ if(p != null){ refund(u, p); delete prod[u.id]; } return; }
@@ -244,7 +261,7 @@ function $c18(dt){ return u => {
             }
             let need = e.time * s.timeMul * (ai ? 2 : 1);
             if(p.t < need){ p.t += dt * $Vars.state.rules.unitBuildSpeed(u.team); return; }
-            if(!Units.canCreate(u.team, e.type)){ p.wait = "cap"; return; }
+            if(!Units.canCreate(u.team, e.type) || ai && u.type == CRIB && u.team.data().units.size >= 120){ p.wait = "cap"; return; }
             let spot = exit(u, e.type);
             if(spot == null){ p.wait = e.type.naval ? "water" : "space"; return; }
             let nu = e.type.spawn(u.team, spot.x, spot.y);
@@ -254,19 +271,19 @@ function $c18(dt){ return u => {
             if(ai){ fbrain.born(u, nu); u.flag = 0; }               // enemy walkers think again after every unit
             delete prod[u.id];
         }; }
-function $f19(t){ return (W.get(t) != null); }
-function $f20(t){ return (W.get(t) != null); }
-function $c21(paused){ return u => {
+function $f21(t){ return (W.get(t) != null); }
+function $f22(t){ return (W.get(t) != null); }
+function $c23(paused){ return u => {
             let s = W.get(u.type);
             if(s == null || u.dead || !u.isAdded()) return;
             let L = legs[u.id];
             let span = s.legLen * SPAN, seg = span * 0.58;       // v23.7: rest point a full leg away, both halves just long enough to reach it
             if(L == null){
-                L = legs[u.id] = s.legs.map($c24(u, s));
+                L = legs[u.id] = s.legs.map($c26(u, s));
             }
             let lr = reg(u.type.name + "-leg"), fr = reg(u.type.name + "-foot");
             let groupMoving = [false, false];
-            L.forEach($c25(groupMoving));
+            L.forEach($c27(groupMoving));
             $Draw.z(Layer.groundUnit - 1 + $Mathf.clamp(u.hitSize / 4000, 0, 0.01));
             for(let i = 0; i < L.length; i++){
                 let f = L[i], lg = s.legs[i];
@@ -353,29 +370,29 @@ function $c21(paused){ return u => {
                 }
             }
         }; }
-function $f22(t){
+function $f24(t){
             t.top();
-            t.visibility = boolp($f26);
-            t.table(Styles.black6, cons($f27)).padTop(78);
+            t.visibility = boolp($f28);
+            t.table(Styles.black6, cons($f29)).padTop(78);
         }
-function $c23(e){ return u => { if(!u.dead) u.flag = e.type.id + 1; }; }
-function $c24(u, s){ return (lg, i) => { let r = rest(u, s, lg, v1); return {fx: r.x, fy: r.y, sx: r.x, sy: r.y, tx: r.x, ty: r.y, t: -1, g: i % 2 == (i < s.legs.length / 2 ? 0 : 1) ? 0 : 1}; }; }
-function $c25(groupMoving){ return f => { if(f.t >= 0) groupMoving[f.g] = true; }; }
-function $f26(){ return ($Vars.state.isGame() && selectedWalkers().length > 0); }
-function $f27(p){
+function $c25(e){ return u => { if(!u.dead) u.flag = e.type.id + 1; }; }
+function $c26(u, s){ return (lg, i) => { let r = rest(u, s, lg, v1); return {fx: r.x, fy: r.y, sx: r.x, sy: r.y, tx: r.x, ty: r.y, t: -1, g: i % 2 == (i < s.legs.length / 2 ? 0 : 1) ? 0 : 1}; }; }
+function $c27(groupMoving){ return f => { if(f.t >= 0) groupMoving[f.g] = true; }; }
+function $f28(){ return ($Vars.state.isGame() && selectedWalkers().length > 0); }
+function $f29(p){
                 p.margin(6);
-                p.image(prov($f28)).size(32).padRight(6);
-                p.label(prov($f29)).padRight(8);
-                p.button("Choose", Styles.flatBordert, run($f30)).size(120, 38);
-                p.button("Stop", Styles.flatBordert, run($f31)).size(90, 38).padLeft(4);
+                p.image(prov($f30)).size(32).padRight(6);
+                p.label(prov($f31)).padRight(8);
+                p.button("Choose", Styles.flatBordert, run($f32)).size(120, 38);
+                p.button("Stop", Styles.flatBordert, run($f33)).size(90, 38).padLeft(4);
             }
-function $f28(){ let ws = selectedWalkers(); let e = ws.length ? chosen(ws[0]) : null; return e != null ? e.type.uiIcon : Icon.units.getRegion(); }
-function $f29(){
+function $f30(){ let ws = selectedWalkers(); let e = ws.length ? chosen(ws[0]) : null; return e != null ? e.type.uiIcon : Icon.units.getRegion(); }
+function $f31(){
                     let ws = selectedWalkers(); if(ws.length == 0) return "";
                     let e = chosen(ws[0]);
                     return (ws.length > 1 ? ws.length + " walking factories: " : ws[0].type.localizedName + ": ") +
                         (e == null ? "[lightgray]nothing chosen" : e.type.localizedName + "  " + status(ws[0]));
                 }
-function $f30(){ let ws = selectedWalkers(); if(ws.length) chooser(ws); }
-function $f31(){ selectedWalkers().forEach($f32); }
-function $f32(u){ return (u.flag = 0); }
+function $f32(){ let ws = selectedWalkers(); if(ws.length) chooser(ws); }
+function $f33(){ selectedWalkers().forEach($f34); }
+function $f34(u){ return (u.flag = 0); }

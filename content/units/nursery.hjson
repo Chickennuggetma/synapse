@@ -2,7 +2,7 @@
  "type": "payload",
  "flying": false,
  "name": "Nursery",
- "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything. Its point defense shoots down bullets and missiles, nothing else.\n\n[lightgray]Slow and no guns against attackers: guard it.[]",
+ "description": "A walking factory of the Cradle line. It builds the units you have researched as it goes, makes the buildings around it [accent]work faster[] and loads turrets that run short. Supplies the factories around it with [accent]3 points a second[], which they turn into whatever they are short of, like Multimetal and OmniMetal do. [accent]Locks onto a factory[]: that one works 80% faster, gets the same points once more and 21% of its items back. Send it onto a factory, or drive it and press Shift.\n\n[lightgray]Shoots down bullets and missiles and has two small healing guns, one for buildings and one for units. Nothing against attackers: guard it.[]",
  "health": 1150,
  "armor": 3,
  "speed": 0.301,
@@ -51,6 +51,52 @@
     "hitEffect": "pointHit",
     "maxRange": 88,
     "damage": 18
+   }
+  },
+  {
+   "name": "nursery-mend",
+   "type": "RepairBeamWeapon",
+   "x": -11.1,
+   "y": 6.7,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 6,
+   "reload": 1,
+   "layerOffset": 0.0003,
+   "repairSpeed": 0.5,
+   "fractionRepairSpeed": 0,
+   "beamWidth": 0.48,
+   "laserColor": "84f491",
+   "healColor": "84f491",
+   "targetBuildings": true,
+   "targetUnits": false,
+   "shootY": 2.8,
+   "bullet": {
+    "type": "BulletType",
+    "maxRange": 88
+   }
+  },
+  {
+   "name": "nursery-tend",
+   "type": "RepairBeamWeapon",
+   "x": 11.1,
+   "y": 6.7,
+   "mirror": false,
+   "rotate": true,
+   "rotateSpeed": 6,
+   "reload": 1,
+   "layerOffset": 0.0003,
+   "repairSpeed": 0.5,
+   "fractionRepairSpeed": 0,
+   "beamWidth": 0.48,
+   "laserColor": "8fb4ff",
+   "healColor": "8fb4ff",
+   "targetBuildings": false,
+   "targetUnits": true,
+   "shootY": 2.8,
+   "bullet": {
+    "type": "BulletType",
+    "maxRange": 88
    }
   }
  ]

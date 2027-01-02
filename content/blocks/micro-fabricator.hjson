@@ -133,6 +133,15 @@
     "lead/8",
     "graphite/2"
    ]
+  },
+  {
+   "unit": "synapse-proteus-baby",
+   "time": 1500,
+   "requirements": [
+    "silicon/25",
+    "lead/25",
+    "graphite/10"
+   ]
   }
  ],
  "consumes": {

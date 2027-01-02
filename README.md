@@ -42,6 +42,15 @@ The neural brains are saved to `synapse/brain.json` in your Mindustry data folde
 
 # Changelog
 
+## v23.9 - walking suppliers
+
+- **The whole Cradle line locks onto factories**, Crib to Demiurge: 50% faster up to 200% faster, and 15% to 45% of the items come back.
+- **It supplies factories with points**, the system behind Multimetal and OmniMetal: 1 point a second from a Crib up to 75 from a Demiurge, shared by the factories around it that are short of something. The factory it is locked onto gets the same amount once more.
+- **Two small healing guns** on every one: the green one heals buildings, the blue one heals units. They aim by themselves.
+- **The Crib builds tier 0 units.** Fixed: walking factories could build units you had not researched yet.
+- **Baby Proteus** in the Micro Fabricator: tiny, one gun, learns and evolves like the big one and grows up into it. The Proteus could not be built any more since the Ground Factory became a reconstructor.
+- **Never more than 32 animals on a map**, fewer on small maps, and never more than 6 Dunefangs. Burrows no longer gain two extra snakes every time a save is loaded.
+
 ## v23.8 - the Crib locks on
 
 - **The Crib locks onto factories.** It climbs onto a factory of your team and holds on: the factory works 50% faster, and a crafter gets back 15% of the items it uses. One Crib per factory.
