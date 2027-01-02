@@ -42,6 +42,15 @@ The neural brains are saved to `synapse/brain.json` in your Mindustry data folde
 
 # Changelog
 
+## v23.7 - the Cradle line walks again
+
+- **Cradle line, Crib to Demiurge:** two and a half times the health and more armor. Every one shoots down bullets and missiles with point defense guns; they still have nothing against attackers, so guard them.
+- **Their legs are new.** Both halves were too long for where the feet stood, so the legs folded up and the knees flipped from side to side.
+- **They find their way on your team.** They used to walk straight into walls and get stuck there. Walls stop them now like any other ground unit, and they go round.
+- **Units look as far as they shoot**, plus two blocks. Small ones used to look up to four times as far. Giants keep their far sight.
+- Fewer searches: spore crawlers, entrenched Motes, shields and shots no longer look for enemies every single frame.
+- The game calls into the mod's scripts a handful of times per frame instead of some 300 times. That and the shorter sight save about 5% of the time per frame.
+
 ## v23.6 - smoother on phones
 
 - The mod needs about a third less time per frame on phones, and the short hitches during fights are smaller. Measured in one battle on a 440x440 sector.

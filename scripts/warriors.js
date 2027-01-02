@@ -73,14 +73,15 @@ function D(n){ return WD[n]; }
 function reg(n){ let r = RG[n]; return r != null && r.found() ? r : null; }
 function rw(r){ return r.width * r.scl(); }
 function rh(r){ return r.height * r.scl(); }
-function nearest(u, r, air){ return $Units.closestTarget(u.team, u.x, u.y, r, boolf($c9(air)), boolf($f10)); }
+const ALIVE = boolf(e => !e.dead), WALKS = boolf(e => !e.dead && !e.isFlying()), YES = boolf(b => true);
+function nearest(u, r, air){ return $Units.closestTarget(u.team, u.x, u.y, r, air ? ALIVE : WALKS, YES); }
 function push(u, e, a, k){ let p = $Mathf.clamp(k * u.mass() / (e.mass() + u.mass()), 0.2, k); e.vel.add($Angles.trnsx(a, p), $Angles.trnsy(a, p)); }
 function hurtUnits(u, x, y, r, pred, fn){
-    $Units.nearbyEnemies(u.team, x - r - 80, y - r - 80, r * 2 + 160, r * 2 + 160, cons($c11(pred, fn)));
+    $Units.nearbyEnemies(u.team, x - r - 80, y - r - 80, r * 2 + 160, r * 2 + 160, cons($c9(pred, fn)));
 }
 function hurtBuilds(u, x, y, r, pred, dmg){
     if(!server()) return;
-    $Vars.indexer.allBuildings(x, y, r, cons($c12(u, pred, dmg)));
+    $Vars.indexer.allBuildings(x, y, r, cons($c10(u, pred, dmg)));
 }
 function angDiff(a, b){ return $Angles.angleDist(a, b); }
 function wrap(d){ while(d > 180) d -= 360; while(d < -180) d += 360; return d; }
@@ -99,13 +100,13 @@ function workerAI(){ return extend(AIController, {updateMovement(){ try{ workerM
 Events.on($EventType.ContentInitEvent, () => {
     for(let n in KIT){ let t = $Vars.content.unit(P + n); if(t != null){ T[n] = t; ids[t.id] = n; UT.push(t); } }
     WHIPPED = $Vars.content.statusEffect(P + "whipped"); CHARRED = $Vars.content.statusEffect(P + "charred");
-    kit.onDamageF("warriors-laser", {bullet: $f13}, $f14);
+    kit.onDamageF("warriors-laser", {bullet: $f11}, $f12);
 });
 Events.on($EventType.ClientLoadEvent, () => {
     ["cinder-shield", "cinder-dagger", "ember-shield", "ember-scepter-top", "scoria-shield", "clinker-shield", "clinker-sword", "smelter-buckler",
      "smelter-whip", "furnace-spear", "crucible-spear", "crucible-tshield", "foundry-shield-l", "foundry-shield-r", "caldera-shield", "caldera-hammer",
      "caldera-rock", "vulcan-shield", "vulcan-sword", "vulcan-door-l", "vulcan-door-r", "forgehand-shield", "hearthguard-shield",
-     "arm-seg", "arm-joint", "arm-hand", "arm-seg-m", "arm-joint-m", "arm-hand-m", "arm-seg-l", "arm-joint-l", "arm-hand-l", "furnace-shell", "crucible-shell", "foundry-shell", "caldera-shell", "vulcan-shell"].forEach($f15);
+     "arm-seg", "arm-joint", "arm-hand", "arm-seg-m", "arm-joint-m", "arm-hand-m", "arm-seg-l", "arm-joint-l", "arm-hand-l", "furnace-shell", "crucible-shell", "foundry-shell", "caldera-shell", "vulcan-shell"].forEach($f13);
     $t3();
 });
 Events.on($EventType.WorldLoadEvent, () => { S = {}; MOM = {}; KIDS = {}; SHL = []; DEF = {}; FLARE = []; SPEARS = []; CANN = []; CH = {}; ROCKS = []; WAVES = []; });
@@ -123,7 +124,7 @@ function isLine(bt){
 function shieldsOf(u, n, s){
     let k = KIT[n];
     if(s.sh == null){
-        s.sh = (k.sh || []).map($f16);
+        s.sh = (k.sh || []).map($f14);
         if(k.fly != null) for(let i = 0; i < k.fly.n; i++) s.sh.push({c: {r: k.fly.r, fly: i, hp: k.fly.hp, regen: k.fly.regen, w: k.fly.w}, hp: k.fly.hp, br: 0, key: "f" + i});
     }
     return s.sh;
@@ -149,7 +150,7 @@ function armsOf(u, n){
     let k = KIT[n], d = D(n), hs = u.type.hitSize, arms = [];
     let sx = d.hx * 0.72, sy = d.hy;
     let held = {}; // side -> [key, along, off]
-    (k.sh || []).forEach($c17(held));
+    (k.sh || []).forEach($c15(held));
     let m = k.mel;
     if(m != null){
         if(m.both){ held[1] = ["w", -0.06, 0]; held[-1] = ["w", m.kind == "great" ? -0.14 : -0.30, 0]; }
@@ -187,13 +188,13 @@ function guard(u, n, s){
         if(sh.c.half && w.p < 0.5) continue;           // the Foundry's shield is open: no cover
         let gr = (w.a + 90) * $Math.PI / 180, gc = $Math.cos(gr) * w.h, gs = $Math.sin(gr) * w.h; SHL.push({x1: w.x + gc, y1: w.y + gs, x2: w.x - gc, y2: w.y - gs, team: u.team, u: u, sh: sh, w: w});
         let R = w.h + 16;
-        $Groups.bullet.intersect(w.x - R, w.y - R, R * 2, R * 2, cons($c18(u, w, sh)));
+        $Groups.bullet.intersect(w.x - R, w.y - R, R * 2, R * 2, cons($c16(u, w, sh)));
     }
     if(s.br > 0){
         s.br -= $Time.delta;
         let R = u.hitSize * 0.62;
         SHL.push({circle: true, x: u.x, y: u.y, r: R, team: u.team, u: u, sh: null});
-        $Groups.bullet.intersect(u.x - R - 10, u.y - R - 10, R * 2 + 20, R * 2 + 20, cons($c19(u, R)));
+        $Groups.bullet.intersect(u.x - R - 10, u.y - R - 10, R * 2 + 20, R * 2 + 20, cons($c17(u, R)));
     }
 }
 function laserHit(b, u){
@@ -214,7 +215,7 @@ function laserHit(b, u){
 }
 function clipLasers(){
     if(SHL.length == 0) return;
-    $Groups.bullet.each(cons($f20));
+    $Groups.bullet.each(cons($f18));
 }
 // the shell (Furnace .. Vulcan): the unit's shield points; breaks, then grows back
 function shell(u, n, s){
@@ -248,7 +249,7 @@ function decide(u, n, s){
     }
     if((s.ai -= $Time.delta) > 0) return; s.ai = 8;
     let k = KIT[n], mel = k.mel, reach = reachOf(u, mel);
-    let e = nearest(u, $Math.max(320, mel != null && mel.throwR != null ? mel.throwR : 0, mel != null && mel.range != null ? mel.range : 0, k.cannon != null ? k.cannon.range : 0, reach + 60), true);
+    let e = nearest(u, $Math.max(u.type.hitSize * 0.5 + 40, mel != null && mel.throwR != null ? mel.throwR : 0, mel != null && mel.range != null ? mel.range : 0, k.cannon != null ? k.cannon.range : 0, reach + 60), true);
     s.tgt = e;
     let near = e != null && u.within(e, reach + (e.hitSize || 8) * 0.5 + 4);
     let threat = threatened(u, 150 + u.hitSize) || (e != null && !near);
@@ -293,7 +294,7 @@ function melee(u, n, s){
         if(!inReach && dist <= m.throwR && s.cd2 <= 0){ if(!facing(u, dir, 30)) return; startAtk(u, s, "throw", 18 + (m.volley - 1) * 10, dir, {n: 0}); s.cd = 40; s.cd2 = m.throwCd; return; }
         if(!inReach && !pilot) return;
         if(!facing(u, dir, 25)) return;
-        let crowd = 0; hurtUnits(u, u.x, u.y, m.swing + u.hitSize * 0.5, $c21(u, m), e2 => crowd++);
+        let crowd = 0; hurtUnits(u, u.x, u.y, m.swing + u.hitSize * 0.5, $c19(u, m), e2 => crowd++);
         if(crowd >= 2){ startAtk(u, s, "spin", 30, dir); s.cd = m.cd * 1.6; }
         else{ startAtk(u, s, "stab", 16, dir); s.cd = m.cd; }
         return;
@@ -348,7 +349,7 @@ function stepSwords(u, n, s, m){
             let aa = u.rotation - 90 + a0 + da * (q + 1) / nq;   // sample the whole sweep since the last tick
             let hx = px + $Angles.trnsx(aa, grip), hy = py + $Angles.trnsy(aa, grip), tx = hx + $Angles.trnsx(aa, L), ty = hy + $Angles.trnsy(aa, L);
             let f = $Mathf.clamp($Math.abs(o.w) / wref, 0.3, 2.2);
-            hurtUnits(u, (hx + tx) / 2, (hy + ty) / 2, L / 2 + 20, $c22(o, hx, hy, tx, ty, hs), $c23(o, m, f, u, s, aa));
+            hurtUnits(u, (hx + tx) / 2, (hy + ty) / 2, L / 2 + 20, $c20(o, hx, hy, tx, ty, hs), $c21(o, m, f, u, s, aa));
             let b = $Vars.world.buildWorld(tx, ty);
             if(b != null && b.team != u.team && !o.hb[b.id] && server()){ o.hb[b.id] = 1; b.damage(u.team, m.dmg * 0.6 * f * dmgOf(u)); }
         }
@@ -377,8 +378,8 @@ function stepAtk(u, n, s, m){
         if(f0 < hit && f >= hit){
             let R = m.rad < 2 ? m.rad * hs : m.rad, fwd = m.reach < 2 ? hs * m.reach : hs * 0.5 + m.reach * 0.45;
             let p = loc(u, d.hx * m.arm * 0.3, fwd, v1), px = p.x, py = p.y;
-            hurtUnits(u, px, py, R, $c24(px, py, R), $c25(srv, m, dm, u, px, py));
-            hurtBuilds(u, px, py, R, $f26, m.dmg * 0.6 * dm);
+            hurtUnits(u, px, py, R, $c22(px, py, R), $c23(srv, m, dm, u, px, py));
+            hurtBuilds(u, px, py, R, $f24, m.dmg * 0.6 * dm);
             $Fx.bigShockwave.at(px, py); $Effect.shake(a.kind == "hammer" ? 10 : 2, 16, px, py);
             for(let i = 0; i < (a.kind == "hammer" ? 14 : 5); i++) $Fx.smokeCloud.at(px + $Mathf.range(R), py + $Mathf.range(R));
             if(a.kind == "hammer"){
@@ -399,7 +400,7 @@ function stepAtk(u, n, s, m){
         s.bash = $Mathf.slope(f);
         if(f < 0.6) u.vel.trns(u.rotation, 5.5);
         let p = loc(u, 0, hs * 0.62, v1), px = p.x, py = p.y;
-        hurtUnits(u, px, py, m.reach * 0.6, $c27(px, py, m), $c28(a, srv, m, dm, u));
+        hurtUnits(u, px, py, m.reach * 0.6, $c25(px, py, m), $c26(a, srv, m, dm, u));
         if(f >= 1) s.bash = 0;
     }else if(a.kind == "whip"){
         if(f0 < 0.7 && f >= 0.7){
@@ -411,8 +412,8 @@ function stepAtk(u, n, s, m){
                 if(al != null && !al.dead && WHIPPED != null){ al.apply(WHIPPED, 480); STATS.lash++; $Fx.hitBulletColor.at(al.x, al.y, a.dir, EMB); }
                 play("tether-lash", tx, ty, 1.5, 0.7);
             }else{
-                hurtUnits(u, (x0 + tx) / 2, (y0 + ty) / 2, L / 2 + 10, $c29(x0, y0, tx, ty), $c30(x0, y0, L, srv, m, dm, a));
-                hurtBuilds(u, tx, ty, 12, $f31, m.dmg * 0.5 * dm);
+                hurtUnits(u, (x0 + tx) / 2, (y0 + ty) / 2, L / 2 + 10, $c27(x0, y0, tx, ty), $c28(x0, y0, L, srv, m, dm, a));
+                hurtBuilds(u, tx, ty, 12, $f29, m.dmg * 0.5 * dm);
                 $Fx.hitBulletBig.at(tx, ty, a.dir, HOT); play("tether-lash", tx, ty, 1.2, 0.8);
             }
         }
@@ -420,12 +421,12 @@ function stepAtk(u, n, s, m){
         if(f0 < 0.5 && f >= 0.5){
             if(a.kind == "stab"){
                 let x0 = u.x, y0 = u.y, x1 = u.x + $Angles.trnsx(u.rotation, hs * 0.5 + m.reach), y1 = u.y + $Angles.trnsy(u.rotation, hs * 0.5 + m.reach);
-                hurtUnits(u, (x0 + x1) / 2, (y0 + y1) / 2, m.reach + hs * 0.5, $c32(x0, y0, x1, y1), $c33(srv, m, dm, u));
-                hurtBuilds(u, x1, y1, 16, $f34, m.dmg * 0.6 * dm);
+                hurtUnits(u, (x0 + x1) / 2, (y0 + y1) / 2, m.reach + hs * 0.5, $c30(x0, y0, x1, y1), $c31(srv, m, dm, u));
+                hurtBuilds(u, x1, y1, 16, $f32, m.dmg * 0.6 * dm);
                 play("harpoon-fire", x1, y1, 1.3, 0.5);
             }else{
                 let R = hs * 0.5 + m.swing;
-                hurtUnits(u, u.x, u.y, R, $c35(u, R), $c36(srv, m, dm, u));
+                hurtUnits(u, u.x, u.y, R, $c33(u, R), $c34(srv, m, dm, u));
                 play("javelin-grind", u.x, u.y, 0.8, 0.6);
             }
         }
@@ -464,7 +465,7 @@ function embed(u, n, s, m, o){
     }
     STATS.magma += cnt;
     let x1 = hx + $Angles.trnsx(aa, L), y1 = hy + $Angles.trnsy(aa, L);
-    hurtUnits(u, (hx + x1) / 2, (hy + y1) / 2, L / 2 + 20, $c37(hx, hy, x1, y1), $c38(m, u));
+    hurtUnits(u, (hx + x1) / 2, (hy + y1) / 2, L / 2 + 20, $c35(hx, hy, x1, y1), $c36(m, u));
     s.emb = {x: x1, y: y1, t: 0};
 }
 function updateProjectiles(){
@@ -485,7 +486,7 @@ function updateProjectiles(){
         if(w.t < 0) continue;
         if(w.t > w.life){ WAVES.splice(i, 1); continue; }
         let R = w.r * $Interp.pow2Out.apply(w.t / w.life);
-        $Units.nearbyEnemies(w.team, w.x - R - 40, w.y - R - 40, R * 2 + 80, R * 2 + 80, cons($c39(w, R, srv)));
+        $Units.nearbyEnemies(w.team, w.x - R - 40, w.y - R - 40, R * 2 + 80, R * 2 + 80, cons($c37(w, R, srv)));
     }
     for(let i = ROCKS.length - 1; i >= 0; i--){
         let r = ROCKS[i]; r.t += $Time.delta;
@@ -494,8 +495,8 @@ function updateProjectiles(){
         $Fx.titanExplosionLarge.at(r.x, r.y, 0, DUST); $Fx.bigShockwave.at(r.x, r.y); for(let k = 0; k < 4; k++) $Fx.breakProp.at(r.x + $Mathf.range(r.sz), r.y + $Mathf.range(r.sz), 0, DUST);
         $Effect.shake(3, 10, r.x, r.y); play("mortar-thump", r.x, r.y, 0.6, 0.9);
         let R = r.sz * 0.9;
-        $Units.nearbyEnemies(r.team, r.x - R - 40, r.y - R - 40, R * 2 + 80, R * 2 + 80, cons($c40(r, R, srv)));
-        if(srv) $Vars.indexer.allBuildings(r.x, r.y, R, cons($c41(r)));
+        $Units.nearbyEnemies(r.team, r.x - R - 40, r.y - R - 40, R * 2 + 80, R * 2 + 80, cons($c38(r, R, srv)));
+        if(srv) $Vars.indexer.allBuildings(r.x, r.y, R, cons($c39(r)));
         ROCKS.splice(i, 1);
     }
 }
@@ -531,8 +532,8 @@ function updateCannon(){
     let srv = server();
     for(let i = CANN.length - 1; i >= 0; i--){
         let o = CANN[i], step = 7 * $Time.delta, x0 = o.x, y0 = o.y, x1 = x0 + $Angles.trnsx(o.a, step), y1 = y0 + $Angles.trnsy(o.a, step);
-        $Units.nearbyEnemies(o.team, $Math.min(x0, x1) - 80, $Math.min(y0, y1) - 80, $Math.abs(x1 - x0) + 160, $Math.abs(y1 - y0) + 160, cons($c42(o, x0, y0, x1, y1, srv)));
-        World.raycastEachWorld(x0, y0, x1, y1, $c43(o, srv));
+        $Units.nearbyEnemies(o.team, $Math.min(x0, x1) - 80, $Math.min(y0, y1) - 80, $Math.abs(x1 - x0) + 160, $Math.abs(y1 - y0) + 160, cons($c40(o, x0, y0, x1, y1, srv)));
+        World.raycastEachWorld(x0, y0, x1, y1, $c41(o, srv));
         if($Mathf.chance(0.5)) $Fx.fire.at(x1 + $Mathf.range(o.w), y1 + $Mathf.range(o.w));
         o.x = x1; o.y = y1; o.d += step;
         if(o.d >= o.max){ $Fx.titanExplosionLarge.at(o.x, o.y, 0, LAVA); $Fx.bigShockwave.at(o.x, o.y); big("pyroclast-fire", 2000, o.x, o.y, 0.8, 1.2); CANN.splice(i, 1); }
@@ -542,7 +543,7 @@ function aura(u, n, s){
     let a = KIT[n].aura; if(a == null) return;
     if((s.au = (s.au || 0) - $Time.delta) > 0) return; s.au = 15;
     let srv = server();
-    hurtUnits(u, u.x, u.y, a.r, $c44(u, a), $c45(srv, a, u));
+    hurtUnits(u, u.x, u.y, a.r, $c42(u, a), $c43(srv, a, u));
 }
 function brace(u, n, s){
     let b = KIT[n].brace; if(b == null) return;
@@ -614,11 +615,11 @@ function chestOpen(u){ let s = S[u.id]; if(s == null || s.vf == null) return 0; 
 function guardMove(ai){
     let u = ai.unit, s = st(u), m = MOM[u.id] != null ? $Groups.unit.getByID(MOM[u.id]) : null, t = ai.target;
     if(m == null || m.dead){ s.guard = false; if(t != null){ ai.moveTo(t, u.type.range * 0.8); u.lookAt(t); } return; }
-    let l = kidsOf(m).filter($f46);
+    let l = kidsOf(m).filter($f44);
     let i = l.indexOf(u.id), n = $Math.max(1, l.length);
     let a = m.rotation + 360 * i / n, R = m.hitSize * 0.6 + 10 + u.hitSize * 0.7 + (n > 10 ? 14 : 0);
     let px = m.x + $Angles.trnsx(a, R), py = m.y + $Angles.trnsy(a, R);
-    let e = $Units.closestTarget(u.team, u.x, u.y, 300, boolf($f47), boolf($f48));
+    let e = $Units.closestTarget(u.team, u.x, u.y, 300, boolf($f45), boolf($f46));
     s.guard = e != null;
     let mel = KIT[ids[u.type.id]].mel;
     if(e != null && u.within(e, reachOf(u, mel) + 30) && m.within(e, R + 120)) ai.moveTo(e, 6);
@@ -635,7 +636,7 @@ function workerMove(ai){
     }
     let w = s.ward != null ? $Groups.unit.getByID(s.ward) : null;
     if(w == null || w.dead){ s.guard = false; return; }
-    let e = $Units.closestEnemy(u.team, w.x, w.y, 420, boolf($f49));
+    let e = $Units.closestEnemy(u.team, w.x, w.y, 420, boolf($f47));
     let a = e != null ? w.angleTo(e) : w.rotation + 90 + (u.id % 3) * 60;
     let px = w.x + $Angles.trnsx(a, w.hitSize * 0.5 + u.hitSize * 0.5 + 6), py = w.y + $Angles.trnsy(a, w.hitSize * 0.5 + u.hitSize * 0.5 + 6);
     ai.moveTo(v2.set(px, py), 1.5);
@@ -742,7 +743,7 @@ function updatePoses(u, n, s){
             let w = s.wp[ar.hold[0]];
             let along = ar.hold[1], off = ar.hold[2];
             let isShield = ar.hold[0].charAt(0) == "s";
-            let ext = isShield ? hs * (shs.find($c50(ar)) != null ? shs.find($c51(ar)).c.w : 1) : hs * (m != null ? m.L || 1 : 1);
+            let ext = isShield ? hs * (shs.find($c48(ar)) != null ? shs.find($c49(ar)).c.w : 1) : hs * (m != null ? m.L || 1 : 1);
             if(isShield){ hx = w.x + $Angles.trnsx(w.a + 90, ext * along) - $Angles.trnsx(w.a, hs * 0.06); hy = w.y + $Angles.trnsy(w.a + 90, ext * along) - $Angles.trnsy(w.a, hs * 0.06); ha = w.a; }
             else if(w.gx != null && along > -0.3){ hx = w.gx + $Angles.trnsx(w.a, ext * (along + 0.0) * 0.5); hy = w.gy + $Angles.trnsy(w.a, ext * (along + 0.0) * 0.5); ha = w.a; }
             else{ hx = w.x + $Angles.trnsx(w.a, ext * along); hy = w.y + $Angles.trnsy(w.a, ext * along); ha = w.a; }
@@ -1009,14 +1010,14 @@ function $t2(n, reach, x, y, p, v){ try{ $b2(n, reach, x, y, p, v); }catch(e){} 
 function $b2(n, reach, x, y, p, v){ kit.big(n, reach).at(x, y, p, v); }
 function $t3(){ try{ $b3(); }catch(e){ $Log.err("[Synapse] warriors button: " + e); } }
 function $b3(){
-        if($Vars.mobile) $Vars.ui.hudGroup.fill(cons($f52));
+        if($Vars.mobile) $Vars.ui.hudGroup.fill(cons($f50));
     }
 function $t4(){ try{ return $b4(); }catch(e){ return false; } }
 function $b4(){ return $Core.input.keyDown(Packages.mindustry.input.Binding.boost) && !$Core.scene.hasField(); }
 function $t5(){ try{ $b5(); }catch(e){ $Log.err("[Synapse] warriors: " + e); } }
 function $b5(){
         CLK += $Time.delta; SHL = []; frame++; let cm = $Core.camera; CAM = $Vars.headless || cm == null ? null : [cm.position.x, cm.position.y, cm.width / 2, cm.height / 2];
-        vis.ofTypes(UT, $f53);
+        vis.ofTypes(UT, $f51);
         clipLasers(); updateProjectiles(); updateCannon();
         for(let i = FLARE.length - 1; i >= 0; i--) if((FLARE[i].t += $Time.delta) > 14) FLARE.splice(i, 1);
         if($Math.random() < 0.02){ for(let k in DEF) if(CLK - DEF[k] > 60) delete DEF[k]; CLIP = {}; for(let k in CH) if(CH[k] < CLK) delete CH[k]; for(let k in S) if($Groups.unit.getByID(+k) == null) delete S[k]; }
@@ -1024,7 +1025,7 @@ function $b5(){
 function $t6(){ try{ $b6(); }catch(e){ $Draw.reset(); $Log.err("[Synapse] warriors draw: " + e); } }
 function $b6(){
         let cam = $Core.camera, cx = cam.position.x, cy = cam.position.y, hw = cam.width / 2 + 60, hh = cam.height / 2 + 60;
-        vis.ofTypes(UT, $c54(cx, hw, cy, hh));
+        vis.ofTypes(UT, $c52(cx, hw, cy, hh));
         drawFx();
         $Draw.reset();
     }
@@ -1052,20 +1053,18 @@ function $b7(u){
             if(s.emb != null && (s.emb.t += $Time.delta) > 90) s.emb = null;
         }
 function $f8(){ return (MechUnit.create()); }
-function $c9(air){ return e => !e.dead && (air || !e.isFlying()); }
-function $f10(b){ return (true); }
-function $c11(pred, fn){ return e => { if(!e.dead && pred(e)) fn(e); }; }
-function $c12(u, pred, dmg){ return b => { if(b.team != u.team && pred(b)) b.damage(u.team, dmg); }; }
-function $f13(bt){ return (isLine(bt)); }
-function $f14(e, b, u){ return (laserHit(b, u)); }
-function $f15(n){ return (RG[n] = $Core.atlas.find(P + n)); }
-function $f16(c, i){ return ({c: c, hp: c.hp, br: 0, key: "s" + i}); }
-function $c17(held){ return (c, i) => {
+function $c9(pred, fn){ return e => { if(!e.dead && pred(e)) fn(e); }; }
+function $c10(u, pred, dmg){ return b => { if(b.team != u.team && pred(b)) b.damage(u.team, dmg); }; }
+function $f11(bt){ return (isLine(bt)); }
+function $f12(e, b, u){ return (laserHit(b, u)); }
+function $f13(n){ return (RG[n] = $Core.atlas.find(P + n)); }
+function $f14(c, i){ return ({c: c, hp: c.hp, br: 0, key: "s" + i}); }
+function $c15(held){ return (c, i) => {
         if(c.arm != null) held[c.arm] = ["s" + i, 0, -1];
         else if(c.front){ held[1] = ["s" + i, -0.28, -1]; held[-1] = ["s" + i, 0.28, -1]; }
         else if(c.half) held[c.half] = ["s" + i, c.half * -0.25, -1];
     }; }
-function $c18(u, w, sh){ return b => {
+function $c16(u, w, sh){ return b => {
             if(b.team == u.team || DEF[b.id] != null && CLK - DEF[b.id] < 30) return;
             if(b.vel.len() < 0.3 || isLine(b.type)) return;
             let nx = $Angles.trnsx(w.a, 1), ny = $Angles.trnsy(w.a, 1), tx = -ny, ty = nx;
@@ -1074,14 +1073,14 @@ function $c18(u, w, sh){ return b => {
             if(dn < -3 || dn > 3 + $Math.abs(vn) * $Time.delta + b.hitSize * 0.5) return;
             deflect(u, b, w, sh);
         }; }
-function $c19(u, R){ return b => {
+function $c17(u, R){ return b => {
             if(b.team == u.team || DEF[b.id] != null && CLK - DEF[b.id] < 30 || b.vel.len() < 0.3 || isLine(b.type)) return;
             if(!b.within(u, R + b.hitSize * 0.5)) return;
             let a = $Angles.angle(u.x, u.y, b.x, b.y);
             if(b.vel.x * $Angles.trnsx(a, 1) + b.vel.y * $Angles.trnsy(a, 1) >= 0) return;
             deflect(u, b, {x: b.x, y: b.y, a: a, h: 1}, null);
         }; }
-function $f20(b){
+function $f18(b){
         if(b.time > 12 || CLIP[b.id] == b.time || !isLine(b.type) || b.fdata <= 0) return;
         if(LBT == null || !(b.type instanceof LBT)) return;
         let ex = b.x + $Angles.trnsx(b.rotation(), b.fdata), ey = b.y + $Angles.trnsy(b.rotation(), b.fdata), best = b.fdata;
@@ -1092,9 +1091,9 @@ function $f20(b){
         CLIP[b.id] = b.time;
         if(best < b.fdata){ b.fdata = best; if(FLARE.length < 60) FLARE.push({x: b.x + $Angles.trnsx(b.rotation(), best), y: b.y + $Angles.trnsy(b.rotation(), best), t: 0}); }
     }
-function $c21(u, m){ return e2 => !e2.isFlying() && e2.within(u, m.swing + u.hitSize * 0.5 + e2.hitSize * 0.5); }
-function $c22(o, hx, hy, tx, ty, hs){ return e => !e.isFlying() && !o.hit[e.id] && $Intersector.distanceSegmentPoint(hx, hy, tx, ty, e.x, e.y) < e.hitSize * 0.5 + hs * 0.05; }
-function $c23(o, m, f, u, s, aa){ return e => {
+function $c19(u, m){ return e2 => !e2.isFlying() && e2.within(u, m.swing + u.hitSize * 0.5 + e2.hitSize * 0.5); }
+function $c20(o, hx, hy, tx, ty, hs){ return e => !e.isFlying() && !o.hit[e.id] && $Intersector.distanceSegmentPoint(hx, hy, tx, ty, e.x, e.y) < e.hitSize * 0.5 + hs * 0.05; }
+function $c21(o, m, f, u, s, aa){ return e => {
                 o.hit[e.id] = 1;
                 if(server()) e.damage(m.dmg * f * dmgOf(u));
                 if(f > 1) STATS.fastHit++; else STATS.slowHit++;
@@ -1102,37 +1101,37 @@ function $c23(o, m, f, u, s, aa){ return e => {
                 push(u, e, u.angleTo(e), (m.kind == "great" ? 8 : 1.5) * f);
                 $Fx.hitBulletColor.at(e.x, e.y, aa, EMB); play("grapple-bite", e.x, e.y, m.kind == "great" ? 0.55 : 1.3, 0.3 + 0.2 * f);
             }; }
-function $c24(px, py, R){ return e => !e.isFlying() && e.within(px, py, R + e.hitSize * 0.5); }
-function $c25(srv, m, dm, u, px, py){ return e => {
+function $c22(px, py, R){ return e => !e.isFlying() && e.within(px, py, R + e.hitSize * 0.5); }
+function $c23(srv, m, dm, u, px, py){ return e => {
                 if(srv) e.damage(m.dmg * dm); push(u, e, $Angles.angle(px, py, e.x, e.y), m.kb);
             }; }
-function $f26(b){ return (true); }
-function $c27(px, py, m){ return e => !e.isFlying() && e.within(px, py, m.reach * 0.6 + e.hitSize * 0.5); }
-function $c28(a, srv, m, dm, u){ return e => {
+function $f24(b){ return (true); }
+function $c25(px, py, m){ return e => !e.isFlying() && e.within(px, py, m.reach * 0.6 + e.hitSize * 0.5); }
+function $c26(a, srv, m, dm, u){ return e => {
             if(a.hit[e.id]) return; a.hit[e.id] = 1;
             if(srv){ e.damage(m.dmg * dm); e.apply($StatusEffects.unmoving, m.stun); }
             push(u, e, u.rotation, m.kb); $Fx.hitBulletBig.at(e.x, e.y, u.rotation, EMB); play($Sounds.shieldHit, e.x, e.y, 0.7, 0.9);
         }; }
-function $c29(x0, y0, tx, ty){ return e => $Intersector.distanceSegmentPoint(x0, y0, tx, ty, e.x, e.y) < e.hitSize * 0.5 + 6; }
-function $c30(x0, y0, L, srv, m, dm, a){ return e => {
+function $c27(x0, y0, tx, ty){ return e => $Intersector.distanceSegmentPoint(x0, y0, tx, ty, e.x, e.y) < e.hitSize * 0.5 + 6; }
+function $c28(x0, y0, L, srv, m, dm, a){ return e => {
                     let along = $Mathf.dst(x0, y0, e.x, e.y) / $Math.max(1, L);
                     if(srv) e.damage((along > 0.75 ? m.dmg : m.near) * dm); $Fx.hitBulletColor.at(e.x, e.y, a.dir, along > 0.75 ? HOT : EMB);
                 }; }
-function $f31(b){ return (true); }
-function $c32(x0, y0, x1, y1){ return e => !e.isFlying() && $Intersector.distanceSegmentPoint(x0, y0, x1, y1, e.x, e.y) < e.hitSize * 0.5 + 8; }
-function $c33(srv, m, dm, u){ return e => {
+function $f29(b){ return (true); }
+function $c30(x0, y0, x1, y1){ return e => !e.isFlying() && $Intersector.distanceSegmentPoint(x0, y0, x1, y1, e.x, e.y) < e.hitSize * 0.5 + 8; }
+function $c31(srv, m, dm, u){ return e => {
                     if(srv) e.damage(m.dmg * dm); push(u, e, u.rotation, 2); $Fx.hitBulletBig.at(e.x, e.y, u.rotation, EMB);
                 }; }
-function $f34(b){ return (true); }
-function $c35(u, R){ return e => !e.isFlying() && e.within(u, R + e.hitSize * 0.5); }
-function $c36(srv, m, dm, u){ return e => {
+function $f32(b){ return (true); }
+function $c33(u, R){ return e => !e.isFlying() && e.within(u, R + e.hitSize * 0.5); }
+function $c34(srv, m, dm, u){ return e => {
                     if(srv) e.damage(m.swingDmg * dm); push(u, e, u.angleTo(e), m.kb); $Fx.hitBulletColor.at(e.x, e.y, u.angleTo(e), EMB);
                 }; }
-function $c37(hx, hy, x1, y1){ return e => !e.isFlying() && $Intersector.distanceSegmentPoint(hx, hy, x1, y1, e.x, e.y) < e.hitSize * 0.5 + 20; }
-function $c38(m, u){ return e => {
+function $c35(hx, hy, x1, y1){ return e => !e.isFlying() && $Intersector.distanceSegmentPoint(hx, hy, x1, y1, e.x, e.y) < e.hitSize * 0.5 + 20; }
+function $c36(m, u){ return e => {
         if(server()) e.damage(m.dmg * 0.3 * dmgOf(u)); e.apply($StatusEffects.melting, 300);
     }; }
-function $c39(w, R, srv){ return e => {
+function $c37(w, R, srv){ return e => {
             if(e.dead || e.isFlying() || w.hit[e.id]) return;
             let dd = e.dst(w.x, w.y); if($Math.abs(dd - R) > e.hitSize * 0.5 + 10) return;
             w.hit[e.id] = 1;
@@ -1140,35 +1139,35 @@ function $c39(w, R, srv){ return e => {
             let a = $Angles.angle(w.x, w.y, e.x, e.y), p = $Mathf.clamp(w.kb * 60 / $Math.sqrt($Math.max(1, e.mass())), 0.5, w.kb * 1.5);
             e.vel.add($Angles.trnsx(a, p), $Angles.trnsy(a, p));
         }; }
-function $c40(r, R, srv){ return e => { if(!e.dead && !e.isFlying() && e.within(r.x, r.y, R + e.hitSize * 0.5) && srv){ e.damage(r.dmg); e.apply($StatusEffects.unmoving, 30); } }; }
-function $c41(r){ return b => { if(b.team != r.team) b.damage(r.team, r.dmg * 0.6); }; }
-function $c42(o, x0, y0, x1, y1, srv){ return e => {
+function $c38(r, R, srv){ return e => { if(!e.dead && !e.isFlying() && e.within(r.x, r.y, R + e.hitSize * 0.5) && srv){ e.damage(r.dmg); e.apply($StatusEffects.unmoving, 30); } }; }
+function $c39(r){ return b => { if(b.team != r.team) b.damage(r.team, r.dmg * 0.6); }; }
+function $c40(o, x0, y0, x1, y1, srv){ return e => {
             if(e.dead || o.hit[e.id] || $Intersector.distanceSegmentPoint(x0, y0, x1, y1, e.x, e.y) > o.w + e.hitSize * 0.5) return;
             o.hit[e.id] = 1;
             if(srv){ e.damage(o.dmg); e.apply($StatusEffects.burning, 600); if(CHARRED != null) e.apply(CHARRED, 1500); }
             CH[e.id] = CLK + 1500;
             $Fx.titanExplosionLarge.at(e.x, e.y, 0, LAVA);
         }; }
-function $c43(o, srv){ return (tx, ty) => {
+function $c41(o, srv){ return (tx, ty) => {
             let b = $Vars.world.build(tx, ty);
             if(b != null && b.team != o.team && !o.hb[b.id]){ o.hb[b.id] = 1; if(srv) b.damage(o.team, o.dmg * 0.5); Fires.create(b.tile); }
             return false;
         }; }
-function $c44(u, a){ return e => e.within(u, a.r + e.hitSize * 0.5); }
-function $c45(srv, a, u){ return e => { if(srv) e.damage(a.dps / 4 * dmgOf(u)); e.apply($StatusEffects.burning, 90); }; }
-function $f46(id){ let k = $Groups.unit.getByID(id); return k != null && ids[k.type.id] != "forgehand"; }
+function $c42(u, a){ return e => e.within(u, a.r + e.hitSize * 0.5); }
+function $c43(srv, a, u){ return e => { if(srv) e.damage(a.dps / 4 * dmgOf(u)); e.apply($StatusEffects.burning, 90); }; }
+function $f44(id){ let k = $Groups.unit.getByID(id); return k != null && ids[k.type.id] != "forgehand"; }
+function $f45(o){ return (!o.dead); }
+function $f46(b){ return (false); }
 function $f47(o){ return (!o.dead); }
-function $f48(b){ return (false); }
-function $f49(o){ return (!o.dead); }
-function $c50(ar){ return x => x.key == ar.hold[0]; }
-function $c51(ar){ return x => x.key == ar.hold[0]; }
-function $f52(t){
+function $c48(ar){ return x => x.key == ar.hold[0]; }
+function $c49(ar){ return x => x.key == ar.hold[0]; }
+function $f50(t){
             t.bottom().right();
-            t.button("Block", Styles.togglet, run($f55)).size(120, 56).padBottom(262).padRight(8).checked(boolf($f56));
-            t.visibility = boolp($f57);
+            t.button("Block", Styles.togglet, run($f53)).size(120, 56).padBottom(262).padRight(8).checked(boolf($f54));
+            t.visibility = boolp($f55);
         }
-function $f53(u){ return $t7(u); }
-function $c54(cx, hw, cy, hh){ return u => {
+function $f51(u){ return $t7(u); }
+function $c52(cx, hw, cy, hh){ return u => {
             let n = ids[u.type.id]; if(n == null || u.dead) return;
             if($Math.abs(u.x - cx) > hw + u.hitSize * 2 || $Math.abs(u.y - cy) > hh + u.hitSize * 2) return;
             let s = S[u.id]; if(s == null) return;
@@ -1177,7 +1176,7 @@ function $c54(cx, hw, cy, hh){ return u => {
             if(s.br > 0){ $Draw.z(bodyZ(u) + 0.003); $Lines.stroke(3, HOT); $Draw.alpha(0.5 + 0.3 * $Mathf.absin(CLK, 3, 1)); $Lines.poly(u.x, u.y, 12, u.hitSize * 0.62, CLK); $Draw.color(); }
             let au = KIT[n].aura; if(au != null){ $Draw.z($Layer.groundUnit - 0.8); $Lines.stroke(2, LAVA); $Draw.alpha(0.25 + 0.1 * $Mathf.absin(CLK, 8, 1)); $Lines.dashCircle(u.x, u.y, au.r); $Draw.color(); }
         }; }
-function $f55(){ MBB = !MBB; }
-function $f56(b){ return (MBB); }
-function $f57(){ let u = $Vars.player.unit(); return u != null && !u.dead && ids[u.type.id] != null; }
+function $f53(){ MBB = !MBB; }
+function $f54(b){ return (MBB); }
+function $f55(){ let u = $Vars.player.unit(); return u != null && !u.dead && ids[u.type.id] != null; }
 })();

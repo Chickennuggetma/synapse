@@ -2,7 +2,7 @@
 // Knowledge is stored in <Mindustry data folder>/synapse/brain.json and shared by every save,
 // map and sector, so the enemy keeps getting better the more you play.
 
-const $synCore = Core, $synMath = Math, $synVars = Vars, $synLog = Log, $synTime = Time, $synUnits = Units, $synMathf = Mathf, $synEventType = EventType;
+const $synCore = Core, $synMath = Math, $synVars = Vars, $synLog = Log, $synTime = Time, $synEventType = EventType, $synUnits = Units, $synMathf = Mathf;
 let PROF = require("profiler");       // v14.2: wraps Events so Dev.prof can time every script handler
 let REQ0 = require;
 require = function(n){ let k = PROF.cur; PROF.cur = n; try{ return REQ0(n); }finally{ PROF.cur = k == "main" ? "main" : k; } };
@@ -346,36 +346,52 @@ let tmpAlly = {n: 0, hp: 0, cx: 0, cy: 0, hurt: 0};
 function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
 
 /** how far a brain sees. v19.5: 560 was measured from the middle of the unit, which for Oblivion ended just outside its own hull; giants see as far as farsight.js says */
+/** v23.7: what a unit looks for ends where its guns end, plus two blocks, so that it sees a target just before it can hit it. Before, small ones looked up to four times as far as they
+ *  could shoot and searched all of it. Giants keep their far sight. Workers have no guns to speak of and look out for danger as far as before. eyes() stays the yardstick of the senses, so that what the brains have learned keeps its meaning */
+function sight(unit, range, s){ if(s.domain == "builder" || require("farsight").see[unit.type.id] !== undefined) return eyes(unit, range); return $synMath.min(range + unit.hitSize / 2 + 16, 560); }
 function eyes(unit, range){ let far = require("farsight").see[unit.type.id]; return far !== undefined ? $synMath.max(far, 560) : $synMath.min($synMath.max(range * 2.5, 240), 560); }
+
+const ANY = boolf(b => !war.isProtected(b));
+// v23.7: where the enemy turrets of a team stand, in plain numbers, looked up once a second instead of turret by turret for every decision
+let tsets = {};
+Events.on($synEventType.WorldLoadEvent, () => { tsets = {}; });
+function turretsOf(team){
+    let t = tsets[team.id];
+    if(t !== undefined && $synTime.time < t.until && $synTime.time >= t.from) return t;
+    t = tsets[team.id] = {from: $synTime.time, until: $synTime.time + 60, x: [], y: [], h: [], b: []};
+    let l = $synVars.indexer.getEnemy(team, BlockFlag.turret);
+    for(let i = 0, n = l.size; i < n; i++){ let b = l.get(i); if(war.isProtected(b)) continue; t.b.push(b); t.x.push(b.x); t.y.push(b.y); t.h.push(b.block.size * 4); }
+    return t;
+}
 
 function sense(ai, unit, s){
     let range = $synMath.max(unit.range(), 8);
-    let radius = eyes(unit, range);
+    let radius = eyes(unit, range), see = sight(unit, range, s);
     let x = unit.x, y = unit.y, team = unit.team;
 
     // enemy units
     let e = tmpSense;
     e.n = 0; e.nearest = null; e.nearestD = 1e9; e.hp = 0; e.maxRange = 0; e.cx = 0; e.cy = 0;
-    $synUnits.nearbyEnemies(team, x, y, radius, $sync8(team, x, y, radius, e));
+    $synUnits.nearbyEnemies(team, x, y, see, $sync8(x, y, see, team, e));
 
     // allies
     let al = tmpAlly;
     al.n = 0; al.hp = 0; al.cx = 0; al.cy = 0; al.hurt = 0;
-    $synUnits.nearby(team, x, y, radius * 0.7, $sync9(unit, al));
+    $synUnits.nearby(team, x, y, $synMath.min(radius * 0.7, see * 1.5), $sync9(unit, al));
 
     // enemy turrets + nearest building
     let turrets = 0, turretD = 1e9, turret = null;
-    let tlist = $synVars.indexer.getEnemy(team, BlockFlag.turret);
-    for(let i = 0; i < tlist.size; i++){
-        let b = tlist.get(i);
-        if(war.isProtected(b)) continue;
-        let d = $synMathf.dst(x, y, b.x, b.y);
-        if(d < radius){
+    let tl = turretsOf(team), tx = tl.x, ty = tl.y, th = tl.h;
+    for(let i = 0, n = tx.length; i < n; i++){
+        let dx = tx[i] - x, dy = ty[i] - y, r = see + th[i];
+        if(dx > r || dx < -r || dy > r || dy < -r) continue;
+        let d = $synMath.sqrt(dx * dx + dy * dy);
+        if(d < r && tl.b[i].isValid()){
             turrets++;
-            if(d < turretD){ turretD = d; turret = b; }
+            if(d < turretD){ turretD = d; turret = tl.b[i]; }
         }
     }
-    let build = $synUnits.findEnemyTile(team, x, y, radius, $synf10);
+    let build = $synUnits.findEnemyTile(team, x, y, see, ANY);
     let buildD = build == null ? 1e9 : $synMathf.dst(x, y, build.x, build.y);
 
     let core = war.team() == null ? unit.closestEnemyCore() : closestCoreNotProtected(unit);
@@ -431,7 +447,7 @@ function sense(ai, unit, s){
     x0[k++] = col == null ? 0 : clamp01(col.pool() / 3000);
     let w = {walls: 0, sup: 0, mine: 0}, ore = 0;       // v23.6: in an object, so that the callback below doesn't slow down this whole function
     if(worker){
-        $synVars.indexer.eachBlock(team, x, y, 80, boolf($synf11), cons($sync12(w)));
+        $synVars.indexer.eachBlock(team, x, y, 80, boolf($synf10), cons($sync11(w)));
         for(let i = 0; i < 9; i++){ let t = $synVars.world.tile(unit.tileX() + (i % 3 - 1) * 2, unit.tileY() + ($synMath.floor(i / 3) - 1) * 2); if(t != null && t.overlay() != Blocks.air && t.overlay().itemDrop != null) ore++; }
     }
     x0[k++] = clamp01(w.walls / 10);
@@ -532,11 +548,11 @@ function setGoal(s, kind, t, x, y, secs, own){
 /** Runs once per decision: commits goals and carries out build actions. */
 function choose(unit, s, a){
     s.holdFire = false;
-    let range = $synMath.max(unit.range(), 8), radius = eyes(unit, range);
+    let range = $synMath.max(unit.range(), 8), radius = sight(unit, range, s);
     let g = s.goal, keep = goalValid(unit, g) && g.kind == a;
     switch(a){
-        case A.HUNT: if(!keep){ let t = goals.hunt(unit, radius * 1.6); setGoal(s, a, t, null, null, 15); } break;
-        case A.SNIPE: if(!keep){ let t = goals.snipe(unit, radius * 2); setGoal(s, a, t, null, null, 20); } break;
+        case A.HUNT: if(!keep){ let t = goals.hunt(unit, radius); setGoal(s, a, t, null, null, 15); } break;
+        case A.SNIPE: if(!keep){ let t = goals.snipe(unit, radius); setGoal(s, a, t, null, null, 20); } break;
         case A.SIEGE: if(!keep) setGoal(s, a, s.core, null, null, 60); break;
         case A.SEIZE: if(!keep){ let c = goals.seize(unit); if(c != null) setGoal(s, a, null, c.x, c.y, 45); else s.goal = null; } break;
         case A.GUARD: if(!keep){ let c = goals.guard(unit); setGoal(s, a, c, null, null, 30, true); } break;
@@ -811,7 +827,7 @@ let scanTimer = 0, saveTimer = 0;
 Events.run(Trigger.update, safe("update", () => {
     decisionsThisFrame = 0;
     if(broken || !$synVars.state.isGame() || $synVars.net.client()) return;
-    learnq.drain($synf13);
+    learnq.drain($synf12);
 
     scanTimer += $synTime.delta;
     if(scanTimer >= 10){
@@ -826,7 +842,7 @@ Events.run(Trigger.update, safe("update", () => {
         }
 
         if(enabled){
-            vis.all($synf14);
+            vis.all($synf13);
         }
     }
 
@@ -994,10 +1010,9 @@ function $sync7(col){ return (n, owner) => {
         sparIncomeT[col.colonyTeam] = (sparIncomeT[col.colonyTeam] || 0) + n;
         if(owner != null && owner.id !== undefined){ let ai = tracked[owner.id]; if(ai && ai.unit == owner) ai.syn.biomass = (ai.syn.biomass || 0) + n; }
     }; }
-function $sync8(team, x, y, radius, e){ return other => {
-        if(!other.isValid() || other.dead || !other.targetable(team) || war.isProtected(other)) return;
+function $sync8(x, y, see, team, e){ return other => {
         let d = $synMathf.dst(x, y, other.x, other.y);
-        if(d > radius) return;
+        if(d > see && d - other.hitSize / 2 > see || !other.isValid() || !other.targetable(team) || war.isProtected(other)) return;
         e.n++;
         e.hp += other.health + other.shield;
         e.cx += other.x; e.cy += other.y;
@@ -1012,15 +1027,14 @@ function $sync9(unit, al){ return other => {
         al.hp += other.health + other.shield;
         al.cx += other.x; al.cy += other.y;
     }; }
-function $synf10(b){ return (!war.isProtected(b)); }
-function $synf11(b){ return (true); }
-function $sync12(w){ return b => {
+function $synf10(b){ return (true); }
+function $sync11(w){ return b => {
             let n = b.block.name;
             w.mine++;
             if(n.indexOf("bastion") >= 0 || n.indexOf("carapace") >= 0 || n.indexOf("rampart") >= 0) w.walls++;
             else if(n.indexOf("mending") >= 0 || n.indexOf("war-gland") >= 0 || n.indexOf("nurture") >= 0) w.sup++;
         }; }
-function $synf13(e){ return (reportError("learn", e)); }
-function $synf14(u){
+function $synf12(e){ return (reportError("learn", e)); }
+function $synf13(u){
                 if(shouldControl(u)) claim(u);
             }

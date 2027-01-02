@@ -1,9 +1,9 @@
 {
  "name": "Crib",
- "description": "The smallest walking factory. Buildings within 5 blocks work 15% faster and it slips a free item into one of them now and then. Helpless on its own.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Ground Reconstructor.[]",
+ "description": "The smallest walking factory. Buildings within 5 blocks work 15% faster and it slips a free item into one of them now and then. Shoots down a bullet now and then, otherwise helpless on its own.\n\n[lightgray]Tier 1. Built in the Micro Fabricator, upgraded to a tier 2 unit in the Ground Reconstructor.[]",
  "type": "mech",
- "health": 90,
- "armor": 0,
+ "health": 220,
+ "armor": 1,
  "speed": 0.4,
  "hitSize": 9.5,
  "outlineColor": "565666",
@@ -12,5 +12,26 @@
  "outlineRadius": 2,
  "deathSound": "explosion-small",
  "softShadowScl": 0.45,
- "itemCapacity": 0
+ "itemCapacity": 0,
+ "weapons": [
+  {
+   "name": "crib-pd",
+   "type": "PointDefenseWeapon",
+   "x": 0,
+   "y": 0,
+   "mirror": false,
+   "noAttack": true,
+   "reload": 30,
+   "targetInterval": 8,
+   "targetSwitchInterval": 8,
+   "shootY": 2,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 60,
+    "damage": 8
+   }
+  }
+ ]
 }

@@ -51,9 +51,10 @@ let trackers = {};
 function features(u, s){
     let x = new Array(NIN).fill(0);
     let maxH = $Math.max(1, u.maxHealth), range = $Math.max(40, u.range()), R = $Math.max(range * 2.5, 260);
-    let e = $Units.closestEnemy(u.team, u.x, u.y, R, boolf($f8));
+    let see = $Math.min(R, u.range() + u.hitSize / 2 + 16);      // v23.7: looks as far as it shoots; R stays the yardstick of the senses
+    let e = $Units.closestEnemy(u.team, u.x, u.y, see, boolf($f8));
     let en = 0, ehp = 0;
-    $Units.nearbyEnemies(u.team, u.x, u.y, R, cons(o => { en++; ehp += o.health; }));
+    $Units.nearbyEnemies(u.team, u.x, u.y, see, cons(o => { en++; ehp += o.health; }));
     let b = $Units.findAllyTile(u.team, u.x, u.y, 1200, boolf($f9));
     let hot = hottest(u);
     let core = u.closestCore();

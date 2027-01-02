@@ -2,9 +2,9 @@
  "type": "payload",
  "flying": false,
  "name": "Progenitor",
- "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything.\n\n[lightgray]Weak, slow and unarmed: guard it.[]",
- "health": 320000,
- "armor": 15,
+ "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything. Its point defense shoots down bullets and missiles, nothing else.\n\n[lightgray]Slow and no guns against attackers: guard it.[]",
+ "health": 800000,
+ "armor": 23,
  "speed": 0.175,
  "hitSize": 136.8,
  "rotateSpeed": 1.316,
@@ -24,5 +24,76 @@
  "shadowElevation": 0.1,
  "groundLayer": 60,
  "deathSound": "explosion-medium",
- "range": 40
+ "range": 40,
+ "weapons": [
+  {
+   "name": "progenitor-pd",
+   "type": "PointDefenseWeapon",
+   "x": 61.5,
+   "y": 38.5,
+   "mirror": true,
+   "alternate": false,
+   "noAttack": true,
+   "layerOffset": 0.0002,
+   "rotateSpeed": 8,
+   "reload": 7,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "recoil": 3.4,
+   "shootY": 12,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 200,
+    "damage": 520
+   }
+  },
+  {
+   "name": "progenitor-pd",
+   "type": "PointDefenseWeapon",
+   "x": 62.5,
+   "y": -16.0,
+   "mirror": true,
+   "alternate": false,
+   "noAttack": true,
+   "layerOffset": 0.0002,
+   "rotateSpeed": 8,
+   "reload": 7,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "recoil": 3.4,
+   "shootY": 12,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 200,
+    "damage": 520
+   }
+  },
+  {
+   "name": "progenitor-pd",
+   "type": "PointDefenseWeapon",
+   "x": 40.0,
+   "y": -60.0,
+   "mirror": true,
+   "alternate": false,
+   "noAttack": true,
+   "layerOffset": 0.0002,
+   "rotateSpeed": 8,
+   "reload": 7,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "recoil": 3.4,
+   "shootY": 12,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 200,
+    "damage": 520
+   }
+  }
+ ]
 }

@@ -2,9 +2,9 @@
  "type": "payload",
  "flying": false,
  "name": "Cradle",
- "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything.\n\n[lightgray]Weak, slow and unarmed: guard it.[]",
- "health": 170,
- "armor": 1,
+ "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything. Its point defense shoots down bullets and missiles, nothing else.\n\n[lightgray]Slow and no guns against attackers: guard it.[]",
+ "health": 420,
+ "armor": 3,
  "speed": 0.315,
  "hitSize": 20.2,
  "rotateSpeed": 2.6,
@@ -33,5 +33,30 @@
   "time": 2400
  },
  "deathSound": "explosion-small",
- "range": 40
+ "range": 40,
+ "weapons": [
+  {
+   "name": "cradle-pd",
+   "type": "PointDefenseWeapon",
+   "x": 8.25,
+   "y": 2.0,
+   "mirror": true,
+   "alternate": false,
+   "noAttack": true,
+   "layerOffset": 0.0002,
+   "rotateSpeed": 8,
+   "reload": 20,
+   "targetInterval": 8,
+   "targetSwitchInterval": 8,
+   "recoil": 1.0,
+   "shootY": 2,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 72,
+    "damage": 12
+   }
+  }
+ ]
 }

@@ -2,9 +2,9 @@
  "type": "payload",
  "flying": false,
  "name": "Demiurge",
- "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything.\n\n[lightgray]Weak, slow and unarmed: guard it.[]",
- "health": 720000,
- "armor": 19,
+ "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything. Its point defense shoots down bullets and missiles, nothing else.\n\n[lightgray]Slow and no guns against attackers: guard it.[]",
+ "health": 1800000,
+ "armor": 28,
  "speed": 0.154,
  "hitSize": 165.6,
  "rotateSpeed": 1.198,
@@ -24,5 +24,76 @@
  "shadowElevation": 0.1,
  "groundLayer": 60,
  "deathSound": "explosion-medium",
- "range": 40
+ "range": 40,
+ "weapons": [
+  {
+   "name": "demiurge-pd",
+   "type": "PointDefenseWeapon",
+   "x": 75.0,
+   "y": 45.0,
+   "mirror": true,
+   "alternate": false,
+   "noAttack": true,
+   "layerOffset": 0.0002,
+   "rotateSpeed": 8,
+   "reload": 6,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "recoil": 3.6999999999999997,
+   "shootY": 12,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 225,
+    "damage": 950
+   }
+  },
+  {
+   "name": "demiurge-pd",
+   "type": "PointDefenseWeapon",
+   "x": 76.0,
+   "y": -1.0,
+   "mirror": true,
+   "alternate": false,
+   "noAttack": true,
+   "layerOffset": 0.0002,
+   "rotateSpeed": 8,
+   "reload": 6,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "recoil": 3.6999999999999997,
+   "shootY": 12,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 225,
+    "damage": 950
+   }
+  },
+  {
+   "name": "demiurge-pd",
+   "type": "PointDefenseWeapon",
+   "x": 75.0,
+   "y": -47.5,
+   "mirror": true,
+   "alternate": false,
+   "noAttack": true,
+   "layerOffset": 0.0002,
+   "rotateSpeed": 8,
+   "reload": 6,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "recoil": 3.6999999999999997,
+   "shootY": 12,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 225,
+    "damage": 950
+   }
+  }
+ ]
 }

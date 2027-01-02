@@ -105,7 +105,9 @@ function fly3(b){
     if(s.z < 3){ if(s.dig && s.z < -5){ b.time = b.lifetime; stats.ground++; } if(!s.dig){ s.z = 3; if(s.k < 0) s.k = 0; } }
     if(s.it != null){ let o = s.it; if(!o.isAdded() || o.id != s.iid) s.it = null; else{ let r = s.burst + o.type.hitSize / 2, qx = o.x - s.x, qy = o.y - s.y, f = l < 0.1 ? 0 : cl((qx * dx + qy * dy) / (l * l), 0, 1), ex = qx - dx * f, ey = qy - dy * f; if(ex * ex + ey * ey < r * r && $Math.abs(shell(o, 0) - s.z) < r + 8) stop(b, s, o); } }
     if(s.fuse && t != null && !s.lit){ if(s.f0 && b.fdata < 0) s.lit = true; else{ s.f0 = $Math.abs(zOf(t, 0) - s.z) < s.near; b.fdata = s.f0 ? 0 : -1; } }
-    if(b.isAdded()){ let r = s.hs / 2 + 1; cb = b; cs = s; $Units.nearbyEnemies(b.team, $Math.min(b.x, s.x) - r, $Math.min(b.y, s.y) - r, $Math.abs(dx) + r * 2, $Math.abs(dy) + r * 2, HIT); }
+    // v23.7: first asks, for the way of the next four frames at once, if anybody is there at all
+    if((s.fr = (s.fr || 0) - dt) <= 0){ let m = 30 + s.hs / 2 + l / $Math.max(0.1, dt) * 5; s.any = $Units.nearEnemy(b.team, b.x - m, b.y - m, m * 2, m * 2); s.fr = 4; }
+    if(s.any && b.isAdded()){ let r = s.hs / 2 + 1; cb = b; cs = s; $Units.nearbyEnemies(b.team, $Math.min(b.x, s.x) - r, $Math.min(b.y, s.y) - r, $Math.abs(dx) + r * 2, $Math.abs(dy) + r * 2, HIT); }
     s.x = b.x; s.y = b.y; b.hitSize = NAN; if(s.z > ROOF || !b.isAdded()){ b.lastX = INF; b.lastY = INF; }
 }
 const MOVE = new Packages.mindustry.entities.Mover({move: b => { let t0 = java.lang.System.nanoTime(); $t2(b, t0); }});

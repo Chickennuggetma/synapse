@@ -22,7 +22,7 @@ function spot(ang, kind, reach){ let e = edge(ang, 3), B = box(), w = B[2], h = 
 let job = null;
 function surveyStep(){
     let s = here(); if(s == null || job.id != id(s)){ job = null; return; } let B = job.B, w = B[2], h = B[3], n = 0;
-    while(n < 50){
+    while(n < 24){
         if(job.i >= SLOTS * 2){ $Core.settings.put(OPENK + job.id, JSON.stringify(job.o)); stats.surveys = (stats.surveys || 0) + 1; job = null; return; }
         let kind = job.i < SLOTS ? "land" : "sea", e = job.e || (job.e = edge((job.i % SLOTS) * 360 / SLOTS, 3)), m = $Math.max(1, job.r * 6), hit = false;
         for(let i = 0; i < m && !hit; i++){ let a = i * 360 / m, x = $Math.round(e[0] + $Mathf.cosDeg(a) * job.r), y = $Math.round(e[1] + $Mathf.sinDeg(a) * job.r), bx = x - B[0], by = y - B[1]; if(bx < 2 || by < 2 || bx > w - 3 || by > h - 3 || $Math.min(bx, by, w - bx, h - by) > 6) continue; if(fits($Vars.world.tile(x, y), kind)) hit = true; }

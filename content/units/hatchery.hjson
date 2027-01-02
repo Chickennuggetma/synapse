@@ -2,9 +2,9 @@
  "type": "payload",
  "flying": false,
  "name": "Hatchery",
- "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything.\n\n[lightgray]Weak, slow and unarmed: guard it.[]",
- "health": 60000,
- "armor": 8,
+ "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything. Its point defense shoots down bullets and missiles, nothing else.\n\n[lightgray]Slow and no guns against attackers: guard it.[]",
+ "health": 150000,
+ "armor": 14,
  "speed": 0.217,
  "hitSize": 92.2,
  "rotateSpeed": 1.611,
@@ -24,5 +24,53 @@
  "shadowElevation": 0.1,
  "groundLayer": 60,
  "deathSound": "explosion-medium",
- "range": 40
+ "range": 40,
+ "weapons": [
+  {
+   "name": "hatchery-pd",
+   "type": "PointDefenseWeapon",
+   "x": 45.0,
+   "y": 20.0,
+   "mirror": true,
+   "alternate": false,
+   "noAttack": true,
+   "layerOffset": 0.0002,
+   "rotateSpeed": 8,
+   "reload": 8,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "recoil": 2.8,
+   "shootY": 7,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 165,
+    "damage": 200
+   }
+  },
+  {
+   "name": "hatchery-pd",
+   "type": "PointDefenseWeapon",
+   "x": 45.0,
+   "y": -22.5,
+   "mirror": true,
+   "alternate": false,
+   "noAttack": true,
+   "layerOffset": 0.0002,
+   "rotateSpeed": 8,
+   "reload": 8,
+   "targetInterval": 5,
+   "targetSwitchInterval": 5,
+   "recoil": 2.8,
+   "shootY": 7,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 165,
+    "damage": 200
+   }
+  }
+ ]
 }

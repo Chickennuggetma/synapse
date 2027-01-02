@@ -177,8 +177,8 @@ function $c8(server){ return u => {                // v14.2: only the Spar, not 
             let s = stateOf(u, a);
             // what the eyes look at
             if((s.lookT -= $Time.delta) <= 0){
-                s.lookT = 20 + $Math.random() * 20;
-                s.lookAt = Units.closestTarget(u.team, u.x, u.y, $Math.max(240, u.hitSize * 4));
+                s.lookT = 30 + $Math.random() * 30;
+                s.lookAt = Units.closestTarget(u.team, u.x, u.y, $Math.max(u.type.maxRange, 60) + u.hitSize / 2 + 16);
                 if(s.lookAt == null && $Math.random() < 0.3) s.look = u.rotation + $Mathf.range(80);
             }
             if((s.blink -= $Time.delta) <= 0){ s.blinkT = 9; s.blink = 90 + $Math.random() * 300; }

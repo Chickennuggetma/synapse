@@ -56,7 +56,7 @@ function $f7(s){
             // v14.59: only allies clearly smaller than the support unit (never itself), and a unit keeps only its
             // strongest buff (buffs no longer stack; their numbers were cut to a quarter by tools/gen_v174.py)
             // v17.2: only while there is something to fight nearby, or for hurt allies: it used to tick on every small unit in range all the time
-            let lim = s.hitSize * 0.75, war = Units.closestTarget(s.team, s.x, s.y, a.r + 240, boolf($f10), boolf($f11)) != null, gave = false;
+            let lim = s.hitSize * 0.75, war = Units.closestTarget(s.team, s.x, s.y, a.r + 120) != null, gave = false;
             Units.nearby(s.team, s.x, s.y, a.r, cons(u => {
                 if(u == s || u.hitSize >= lim || !war && u.health > u.maxHealth * 0.98) return;
                 let best = -1;
@@ -76,6 +76,4 @@ function $c8(eff){ return (name, i) => {
             aura[t.id] = {fx: fx, r: (9 + (tier - 1) * 1.65) * 8, tier: tier};
         }; }
 function $f9(a){ if(a instanceof StatusFieldAbility) a.onShoot = true; }
-function $f10(x){ return (!x.dead); }
-function $f11(b){ return (true); }
 })();

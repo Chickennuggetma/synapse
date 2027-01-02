@@ -2,9 +2,9 @@
  "type": "payload",
  "flying": false,
  "name": "Atelier",
- "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything.\n\n[lightgray]Weak, slow and unarmed: guard it.[]",
- "health": 3600,
- "armor": 3,
+ "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything. Its point defense shoots down bullets and missiles, nothing else.\n\n[lightgray]Slow and no guns against attackers: guard it.[]",
+ "health": 9000,
+ "armor": 6,
  "speed": 0.273,
  "hitSize": 47.5,
  "rotateSpeed": 2.236,
@@ -28,5 +28,30 @@
   "previous": "workshop"
  },
  "deathSound": "explosion-small",
- "range": 40
+ "range": 40,
+ "weapons": [
+  {
+   "name": "atelier-pd",
+   "type": "PointDefenseWeapon",
+   "x": 21.5,
+   "y": 1.5,
+   "mirror": true,
+   "alternate": false,
+   "noAttack": true,
+   "layerOffset": 0.0002,
+   "rotateSpeed": 8,
+   "reload": 12,
+   "targetInterval": 8,
+   "targetSwitchInterval": 8,
+   "recoil": 1.9,
+   "shootY": 5,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 120,
+    "damage": 42
+   }
+  }
+ ]
 }

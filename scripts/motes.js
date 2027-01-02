@@ -29,7 +29,7 @@ Events.on($EventType.ContentInitEvent, () => {
     PL = c("plague"); CO = c("contagion"); PN = c("pandemic"); PX = c("pox"); HI = c("hirudo"); PM = c("plague-missile"); BF = c("blowfly"); MU = c("plaguegrub");
     CST = $Vars.content.statusEffect("synapse-contagion-rot");
     ENT = $Vars.content.statusEffect("synapse-entrenched");
-    // crawlers hunt: run straight at the nearest enemy within 900 (else follow the path to the enemy core); the
+    // crawlers hunt: run straight at the nearest enemy within 200 (else follow the path to the enemy core); the
     // sporeling's death charge fires itself once something is in reach
     let hunt = $f4;
     [SP, LE].forEach($c5(hunt));
@@ -247,14 +247,17 @@ function leechUpdate(u){
 // v14.85: Pestis is a bigger Blight (same eyes, lock-down and panel). Eye / panel spots come from moteeyes-data.js.
 // Anchored (fully locked): the central panel slides open and its leech laser fires (mount held otherwise), and
 // monoline.js builds faster and keeps more broods (anchored(u) below).
+const ALIVE = boolf(e => !e.dead), GROUNDED = boolf(e => !e.dead && e.isGrounded()), YES = boolf(b => true), own = u => $Math.max(u.type.maxRange, 80) + u.hitSize / 2 + 16;
+let PREY = {}; Events.on($EventType.WorldLoadEvent, () => { PREY = {}; });
 function broodUpdate(u){
     let s = S[u.id] || (S[u.id] = {lock: false, lt: 0, idle: 0, eyes: [], pan: 0});
     let local = u.isPlayer() && u == $Vars.player.unit() && !$Vars.headless;
     if(local && Core.input.keyTap(Binding.boost)) s.lock = !s.lock;
     else if(!u.isPlayer() && !$Vars.net.client()){
-        let foe = $Units.closestTarget(u.team, u.x, u.y, 480, boolf($f13), boolf($f14));
+        if((s.fn = (s.fn || 0) - $Time.delta) <= 0){ s.fn = 15; s.foe = $Units.closestTarget(u.team, u.x, u.y, own(u), ALIVE, YES); }
+        let foe = s.foe;
         if(foe != null){ s.lock = true; s.idle = 0; }
-        else if(s.lock){ s.idle += $Time.delta; if(s.idle > 240 && $Units.closestTarget(u.team, u.x, u.y, 700, boolf($f15), boolf($f16)) == null) s.lock = false; }
+        else if(s.lock){ s.idle += $Time.delta; if(s.idle > 240) s.lock = false; }
     }
     let was = s.lt;
     s.lt = $Mathf.approachDelta(s.lt, s.lock ? 1 : 0, 1 / 50);
@@ -272,7 +275,7 @@ function broodUpdate(u){
         let m = u.mounts[i];
         if(m.weapon.name.endsWith("-leech") && s.pan < 0.9) m.reload = $Math.max(m.reload, m.weapon.reload * 0.5);
     }
-    s.target = $Units.closestTarget(u.team, u.x, u.y, 600, boolf($f17), boolf($f18));
+    if((s.tn = (s.tn || 0) - $Time.delta) <= 0){ s.tn = 10; s.target = $Units.closestTarget(u.team, u.x, u.y, own(u), ALIVE, YES); }
     let ME = (EYED[u.type.name] || {}).mech_eyes || [];
     if(s.eyes.length != ME.length){ s.eyes = []; for(let i = 0; i < ME.length; i++) s.eyes.push({b: 0, next: 60 + $Math.random() * 240, px: 0, py: 0}); }
     for(let i = 0; i < s.eyes.length; i++){
@@ -399,7 +402,7 @@ function hazeAura(u){
     s.au = (s.au || 0) - $Time.delta;
     if(s.au > 0 || $Vars.net.client()) return;
     s.au = 30;
-    $Units.nearbyEnemies(u.team, u.x - AURA, u.y - AURA, AURA * 2, AURA * 2, $c19(u));
+    $Units.nearbyEnemies(u.team, u.x - AURA, u.y - AURA, AURA * 2, AURA * 2, $c13(u));
 }
 function drawAura(u){
     let s = S[u.id]; if(s == null) return;
@@ -445,10 +448,10 @@ function contagionUpdate(u){
     let r = u.hitSize * 0.62;
     // v22.1: roots of rot reach out to the three nearest enemies, drain them through their armor and mend the Contagion
     let near = []; s.root = near;
-    $Units.nearbyEnemies(u.team, u.x - 370, u.y - 370, 740, 740, $c20(u, near));
-    near.sort($c21(u)); if(near.length > 3) near.length = 3;
+    $Units.nearbyEnemies(u.team, u.x - 370, u.y - 370, 740, 740, $c14(u, near));
+    near.sort($c15(u)); if(near.length > 3) near.length = 3;
     for(let i = 0; i < near.length; i++){ let d = 8500 / $Math.sqrt(near.length); near[i].damagePierce(d); u.heal(d * 0.6); }
-    $Units.nearbyEnemies(u.team, u.x - r - 20, u.y - r - 20, (r + 20) * 2, (r + 20) * 2, $c22(u, r));
+    $Units.nearbyEnemies(u.team, u.x - r - 20, u.y - r - 20, (r + 20) * 2, (r + 20) * 2, $c16(u, r));
 }
 let spreadT = 0;
 function spreadUpdate(){
@@ -456,10 +459,10 @@ function spreadUpdate(){
     if((spreadT -= $Time.delta) > 0) return;
     spreadT = 20;
     let sick = [];
-    Groups.unit.each(cons($c23(sick)));
+    Groups.unit.each(cons($c17(sick)));
     for(let i = 0; i < sick.length && i < 300; i++){
         let a = sick[i], rr = a.hitSize / 2 + 10;
-        $Units.nearby(a.team, a.x - rr - 30, a.y - rr - 30, (rr + 30) * 2, (rr + 30) * 2, $c24(a, rr));
+        $Units.nearby(a.team, a.x - rr - 30, a.y - rr - 30, (rr + 30) * 2, (rr + 30) * 2, $c18(a, rr));
     }
 }
 function rootsDraw(u){
@@ -495,7 +498,7 @@ function biteUpdate(u){
     let s = S[u.id] || (S[u.id] = {}); s.bt = $Math.max(0, (s.bt || 0) - $Time.delta / 14); s.bc = (s.bc || 0) - $Time.delta;
     if(s.bc > 0 || $Vars.net.client()) return;
     let reach = u.hitSize * 0.55 + 10;
-    let t = $Units.closestEnemy(u.team, u.x, u.y, reach + 40, boolf($c25(u, reach)));
+    let t = $Units.closestEnemy(u.team, u.x, u.y, reach + 40, boolf($c19(u, reach)));
     if(t == null){ s.bc = 10; return; }
     s.bc = 45; s.bt = 1;
     t.damagePierce(BITE[u.type.name] || 600); t.apply($StatusEffects.corroded, 180);
@@ -527,7 +530,7 @@ function slamUpdate(u){
     let P = s.sl || (s.sl = {ph: 0, t: 0, cd: 240});
     if(P.ph == 0){
         P.cd -= $Time.delta; if(P.cd > 0 || $Vars.net.client()) return;
-        let tg = $Units.closestTarget(u.team, u.x, u.y, 460, boolf($f26), boolf($f27));
+        let tg = $Units.closestTarget(u.team, u.x, u.y, 460, boolf($f20), boolf($f21));
         if(tg == null){ P.cd = 60; return; }
         P.ph = 1; P.t = 0; P.tx = tg.x; P.ty = tg.y; P.side = $Mathf.randomSign();
         if(!$Vars.headless) kit.sound("tether-lash").at(u.x, u.y, 0.5, 1.0);
@@ -540,7 +543,7 @@ function slamUpdate(u){
         if(P.ph == 3){                                             // impact
             if(!$Vars.net.client()){
                 Damage.damage(u.team, P.tx, P.ty, SLAM.radius, SLAM.dmg, false, false, true);
-                $Units.nearbyEnemies(u.team, P.tx - SLAM.radius, P.ty - SLAM.radius, SLAM.radius * 2, SLAM.radius * 2, $c28(P));
+                $Units.nearbyEnemies(u.team, P.tx - SLAM.radius, P.ty - SLAM.radius, SLAM.radius * 2, SLAM.radius * 2, $c22(P));
             }
             $Fx.bigShockwave.at(P.tx, P.ty); $Fx.titanExplosion.at(P.tx, P.ty, 0, GLOW); Effect.shake(9, 30, P.tx, P.ty);
             $Fx.unitLand.at(P.tx, P.ty, 6, GR[2]);
@@ -597,13 +600,13 @@ module.exports = {S: S, ORBS: ORBS, CLOUDS: CLOUDS, anchored: anchored, EYED: EY
 function $t1(){ try{ return $b1(); }catch(e){ Log.err("[Synapse] motes: " + e); } }
 function $b1(){
         if($Vars.state.isPaused()) return;
-        vis.of("motes", $f29, $f30);
+        vis.of("motes", $f23, $f24);
         orbsUpdate(); cloudsUpdate(); spreadUpdate();
     }
 function $t2(){ try{ $b2(); }catch(e){ $Draw.reset(); Log.err("[Synapse] motes draw: " + e); } }
 function $b2(){
-        if(CST != null) vis.eachSick($f31);
-        vis.eachOf("motes-draw", $f32, $f33);
+        if(CST != null) vis.eachSick($f25);
+        vis.eachOf("motes-draw", $f26, $f27);
         if(ORBS.length > 0){
             $Draw.z($Layer.flyingUnit + 0.5);
             for(let i = 0; i < ORBS.length; i++){
@@ -628,15 +631,17 @@ function $b2(){
 function $f3(n){ return ($Vars.content.unit("synapse-" + n)); }
 function $f4(){ return (extend(AIController, {
         updateMovement(){
-            let u = this.unit;
-            let t = $Units.closestTarget(u.team, u.x, u.y, 900, boolf($c34(u)), boolf($f35));
-            if(t != null){ this.moveTo(t, 0); u.lookAt(t); }
+            let u = this.unit, q = PREY[u.id] || (PREY[u.id] = {t: null, n: 0});
+            // v23.7: 25 blocks instead of 112, and four looks a second instead of sixty
+            if((q.n -= $Time.delta) <= 0){ q.n = 15; q.t = $Units.closestTarget(u.team, u.x, u.y, 200, u.type.targetAir ? ALIVE : GROUNDED, YES); }
+            let t = q.t;
+            if(t != null && (t instanceof Unit ? t.isValid() : t.isAdded())){ this.moveTo(t, 0); u.lookAt(t); }
             else this.pathfind(Pathfinder.fieldCore);
         }
     })); }
-function $c5(hunt){ return t => { if(t != null){ t.controller = func($c36(hunt)); t.aiController = prov(hunt); } }; }
-function $f6(t){ if(t != null) t.weapons.each(cons($f37)); }
-function $f7(ORB){ return (kit.onHit(ORB, $f38)); }
+function $c5(hunt){ return t => { if(t != null){ t.controller = func($c28(hunt)); t.aiController = prov(hunt); } }; }
+function $f6(t){ if(t != null) t.weapons.each(cons($f29)); }
+function $f7(ORB){ return (kit.onHit(ORB, $f30)); }
 function $c8(tx, ty, sweep){ return e => {
                     if(e.dead || !e.within(tx, ty, 10 + e.hitSize / 2)) return;
                     e.damage(190); e.impulse(Tmp.v1.trns(sweep, 260 * $Math.max(1, e.mass() / 60)));
@@ -648,37 +653,31 @@ function $c11(C, ch, inf){ return e => {
                 if(ch != null) e.apply(ch, 240); if(inf != null) e.apply(inf, 240); e.apply($StatusEffects.sporeSlowed, 240);
             }; }
 function $f12(o){ return (!o.dead && o.isGrounded()); }
-function $f13(e){ return (!e.dead); }
-function $f14(b){ return (true); }
-function $f15(e){ return (!e.dead); }
-function $f16(b){ return (false); }
-function $f17(e){ return (!e.dead); }
-function $f18(b){ return (true); }
-function $c19(u){ return e => {
+function $c13(u){ return e => {
         if(e.dead || !e.within(u.x, u.y, AURA + e.hitSize / 2)) return;
         e.apply($StatusEffects.sapped, 75); e.apply($StatusEffects.corroded, 75); e.apply($StatusEffects.sporeSlowed, 75);
     }; }
-function $c20(u, near){ return e => { if(!e.dead && e.isGrounded() && e.within(u.x, u.y, 230 + u.hitSize / 2 + e.hitSize / 2)) near.push(e); }; }
-function $c21(u){ return (a, b) => a.dst2(u) - b.dst2(u); }
-function $c22(u, r){ return e => {
+function $c14(u, near){ return e => { if(!e.dead && e.isGrounded() && e.within(u.x, u.y, 230 + u.hitSize / 2 + e.hitSize / 2)) near.push(e); }; }
+function $c15(u){ return (a, b) => a.dst2(u) - b.dst2(u); }
+function $c16(u, r){ return e => {
         if(!e.dead && e.within(u.x, u.y, r + e.hitSize / 2 + 8)) e.apply(CST, 600);
     }; }
-function $c23(sick){ return u => { if(!u.dead && !MOTE_LINE[u.type.name] && u.hasEffect(CST)) sick.push(u); }; }
-function $c24(a, rr){ return o => {
+function $c17(sick){ return u => { if(!u.dead && !MOTE_LINE[u.type.name] && u.hasEffect(CST)) sick.push(u); }; }
+function $c18(a, rr){ return o => {
             if(a.getDuration(CST) < 60) return;       // v17.2: each hop is shorter, so it dies out (two units used to reinfect each other for ever)
             if(o == a || o.dead || MOTE_LINE[o.type.name] || o.hasEffect(CST)) return;
             if(o.within(a.x, a.y, rr + o.hitSize / 2)){ o.apply(CST, a.getDuration(CST) * 0.6); $Fx.sporeSlowed.at(o.x, o.y); }
         }; }
-function $c25(u, reach){ return e => !e.dead && $Angles.within(u.angleTo(e), u.rotation, 70) && e.within(u.x, u.y, reach + e.hitSize / 2); }
-function $f26(e){ return (!e.dead); }
-function $f27(b){ return (true); }
-function $c28(P){ return e => {
+function $c19(u, reach){ return e => !e.dead && $Angles.within(u.angleTo(e), u.rotation, 70) && e.within(u.x, u.y, reach + e.hitSize / 2); }
+function $f20(e){ return (!e.dead); }
+function $f21(b){ return (true); }
+function $c22(P){ return e => {
                     if(e.dead || !e.within(P.tx, P.ty, SLAM.radius + e.hitSize / 2) || !e.isGrounded()) return;
                     e.damagePierce(SLAM.direct); e.apply(CST || $StatusEffects.corroded, 600);
                     e.impulse(Tmp.v1.set(e.x - P.tx, e.y - P.ty).setLength(900 * $Math.max(1, e.mass() / 80)));
                 }; }
-function $f29(t){ return (t == WI || t == HZ || t == BL || t == PE || t == LE || t == CO || t == PX || t == HI || t == PN); }
-function $f30(u){
+function $f23(t){ return (t == WI || t == HZ || t == BL || t == PE || t == LE || t == CO || t == PX || t == HI || t == PN); }
+function $f24(u){
             if(u.dead) return;
             let t = u.type;
             if(t == WI) hoverLegs(u, 4);
@@ -689,9 +688,9 @@ function $f30(u){
             else if(t == PX || t == HI) biteUpdate(u);
             else if(t == PN) slamUpdate(u);
         }
-function $f31(u){ if(!u.dead && !u.inFogTo($Vars.player.team())) drawSick(u); }
-function $f32(t){ return (t == WI || t == HZ || t == BL || t == PE || t == LE || t == CO || t == PX || t == HI || t == PN || t == PL || EYED[t.name] != null); }
-function $f33(u){
+function $f25(u){ if(!u.dead && !u.inFogTo($Vars.player.team())) drawSick(u); }
+function $f26(t){ return (t == WI || t == HZ || t == BL || t == PE || t == LE || t == CO || t == PX || t == HI || t == PN || t == PL || EYED[t.name] != null); }
+function $f27(u){
             if(u.dead || u.inFogTo($Vars.player.team())) return;
             let t = u.type;
             smallEyes(u); thrusters(u);
@@ -713,11 +712,9 @@ function $f33(u){
                 }
             }
         }
-function $c34(u){ return e => !e.dead && (u.type.targetAir || e.isGrounded()); }
-function $f35(b){ return (true); }
-function $c36(hunt){ return u => hunt(); }
-function $f37(w){ if(w.name.endsWith("-orb") && ORBSET.indexOf(w.bullet) < 0) ORBSET.push(w.bullet); }
-function $f38(b, e){
+function $c28(hunt){ return u => hunt(); }
+function $f29(w){ if(w.name.endsWith("-orb") && ORBSET.indexOf(w.bullet) < 0) ORBSET.push(w.bullet); }
+function $f30(b, e){
         if(e == null || e.dead || b.owner == null || ORBS.length > 60) return;
         let a = $Angles.angle(e.x, e.y, b.x, b.y) - e.rotation;
         ORBS.push({o: b.owner, e: e, a: a, r: $Math.min(e.hitSize * 0.4, e.dst(b)), t: 360, k: 30});

@@ -13,9 +13,19 @@ function key(kind, ev){ let n = "" + ev; let k = n.lastIndexOf("$"); if(k >= 0) 
 function timed(id, f){
     return $c2(f, id);
 }
+// v23.7: the game calls into the scripts once per trigger and frame, not once per script: going from the game into a script costs a phone ten times as much as going from one script
+// function to the next, and there are some 300 of these handlers. They run in the order in which they were registered, as before.
+const lists = {};
+function go(l){ for(let i = 0; i < l.length; i++){ let h = l[i]; if(h.g === null || h.g.left > 0) h.f(); } }
+function add(ev, f, gate){
+    let k = "" + ev, l = lists[k]; if(l === undefined){ l = lists[k] = []; enter(ev, l); }
+    if(!off){ let id = where() + " " + key("run", ev) + " " + sig(f); if(stats[id] == null) stats[id] = {ns: 0, n: 0}; f = timed(id, f); }
+    l.push({f: f, g: gate});
+}
+function enter(ev, l){ J.run(ev, run($c3(l))); }
 let api = {
     on(ev, f){ if(off) return J.on(ev, cons(f)); let id = where() + " " + key("on", ev) + " " + sig(f); if(stats[id] == null) stats[id] = {ns: 0, n: 0}; return J.on(ev, cons(timed(id, f))); },
-    run(ev, f){ if(off) return J.run(ev, run(f)); let id = where() + " " + key("run", ev) + " " + sig(f); if(stats[id] == null) stats[id] = {ns: 0, n: 0}; return J.run(ev, run(timed(id, f))); },
+    run(ev, f){ add(ev, f, null); },
     fire(a, b){ return b === undefined ? J.fire(a) : J.fire(a, b); },
     remove(a, b){ return J.remove(a, b); }
 };
@@ -24,8 +34,8 @@ let api = {
 // ground, shots still in the air). Events.on is left alone. vis.js, which sorts the units by type, wakes them.
 const WAIT = 10800; let gates = [];
 function only(names){
-    let g = {names: names.map($f3), left: 600}; gates.push(g);
-    return {on: api.on, fire: api.fire, remove: api.remove, run(ev, f){ return api.run(ev, $c4(g, f)); }};
+    let g = {names: names.map($f4), left: 600}; gates.push(g);
+    return {on: api.on, fire: api.fire, remove: api.remove, run(ev, f){ add(ev, f, g); }};
 }
 let prof = {
     only: only,
@@ -61,8 +71,8 @@ function $c2(f, id){ return function(a){
         try{ return f(a); }
         finally{ let st = stats[id]; st.ns += Number(java.lang.System.nanoTime() - s); st.n++; }
     }; }
-function $f3(n){ return ("synapse-" + n); }
-function $c4(g, f){ return () => { if(g.left > 0) f(); }; }
+function $c3(l){ return () => go(l); }
+function $f4(n){ return ("synapse-" + n); }
 function $c5(name){ return g => g.names.indexOf(name) >= 0; }
 function $f6(x){ return ("" + ($Math.round(Number(x) * 1000) / 1000)); }
 function $f7(a, b){ return (b[1] - a[1]); }

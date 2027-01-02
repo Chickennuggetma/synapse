@@ -1,4 +1,4 @@
-const $EventType = EventType, $Vars = Vars, $Color = Color, $Layer = Layer, $Mathf = Mathf, $Angles = Angles, $Time = Time, $Fx = Fx, $Math = Math, $Draw = Draw, $Lines = Lines, $Fill = Fill, $Tmp = Tmp;
+const $EventType = EventType, $Vars = Vars, $Color = Color, $Layer = Layer, $Mathf = Mathf, $Time = Time, $Math = Math, $Angles = Angles, $Fx = Fx, $Draw = Draw, $Lines = Lines, $Fill = Fill, $Tmp = Tmp;
 const vis = require("vis");    // v15.08 tools/visify.py
 // v14.79: breakable armour on the tank line (gen_v189).
 //  * Juggernaut / Colossus / Warden / Tyrant: every ShieldArcAbility arc is drawn as an armour piece
@@ -30,7 +30,8 @@ function arcs(u){ let out = []; for(let i = 0; i < u.abilities.length; i++) if(u
 const BASH_T = 20, BASH_CD = 80, BASH_OUT = 26;
 function tyrant(u, s, ab){
     if(s.base == null) s.base = ab.radius;
-    let t = Units.closestTarget(u.team, u.x, u.y, 420, boolf($f8), boolf($f9));
+    if((s.ln = (s.ln || 0) - $Time.delta) <= 0){ s.ln = 8; s.near = Units.closestTarget(u.team, u.x, u.y, $Math.max(u.type.maxRange, 120) + u.hitSize / 2 + 16, boolf($f8), boolf($f9)); }
+    let t = s.near != null && !s.near.dead && s.near.isAdded() ? s.near : null;
     let want = t != null ? $Angles.angle(u.x, u.y, t.x, t.y) - u.rotation : 0;
     ab.angleOffset = $Angles.moveToward(ab.angleOffset, want, 3.2 * $Time.delta);
     s.cd = (s.cd || 0) - $Time.delta;

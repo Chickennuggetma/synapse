@@ -2,9 +2,9 @@
  "type": "payload",
  "flying": false,
  "name": "Manufactory",
- "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything.\n\n[lightgray]Weak, slow and unarmed: guard it.[]",
- "health": 9600,
- "armor": 4,
+ "description": "A walking factory of the Cradle line. It builds units as it goes, makes every building of its team around it [accent]work faster[], and [accent]makes items out of nothing[], dropping them into nearby factories and turrets that run short. No need to lock onto anything. Its point defense shoots down bullets and missiles, nothing else.\n\n[lightgray]Slow and no guns against attackers: guard it.[]",
+ "health": 24000,
+ "armor": 8,
  "speed": 0.252,
  "hitSize": 61.9,
  "rotateSpeed": 1.993,
@@ -28,5 +28,30 @@
   "previous": "atelier"
  },
  "deathSound": "explosion-medium",
- "range": 40
+ "range": 40,
+ "weapons": [
+  {
+   "name": "manufactory-pd",
+   "type": "PointDefenseWeapon",
+   "x": 27.5,
+   "y": 5.0,
+   "mirror": true,
+   "alternate": false,
+   "noAttack": true,
+   "layerOffset": 0.0002,
+   "rotateSpeed": 8,
+   "reload": 10,
+   "targetInterval": 8,
+   "targetSwitchInterval": 8,
+   "recoil": 2.2,
+   "shootY": 6,
+   "bullet": {
+    "type": "BulletType",
+    "shootEffect": "sparkShoot",
+    "hitEffect": "pointHit",
+    "maxRange": 140,
+    "damage": 70
+   }
+  }
+ ]
 }

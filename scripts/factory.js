@@ -1,4 +1,4 @@
-const $EventType = EventType, $Vars = Vars, $Math = Math, $Angles = Angles, $Mathf = Mathf, $Time = Time, $Draw = Draw, $Fx = Fx, $Lines = Lines;
+const $EventType = EventType, $Vars = Vars, $Math = Math, $Angles = Angles, $Trigger = Trigger, $Mathf = Mathf, $Log = Log, $Time = Time, $Draw = Draw, $Fx = Fx, $Lines = Lines;
 const vis = require("vis");    // v15.08 tools/visify.py
 // v9.12: walking unit factories (the Fabricator line, Cradle -> Demiurge, and the Worldforge boss).
 // Data from factory-data.js (tools/gen_v108.py).
@@ -29,15 +29,15 @@ Events.on($EventType.ContentInitEvent, () => {
     for(let k in data.catalog){
         let t = $Vars.content.unit(k), c = data.catalog[k];
         if(t == null) continue;
-        let req = c.req.map($f6).filter($f7);
+        let req = c.req.map($f7).filter($f8);
         let e = {type: t, tier: c.tier, time: c.time, req: req};
         catalog.push(e); catOf.put(t, e);
     }
-    catalog.sort($f8);
+    catalog.sort($f9);
 });
 Events.on($EventType.WorldLoadEvent, () => { for(let k in legs) delete legs[k]; for(let k in prod) delete prod[k]; });
 
-function allowed(s){ return catalog.filter($c9(s)); }
+function allowed(s){ return catalog.filter($c10(s)); }
 function chosen(u){
     let id = $Math.round(u.flag) - 1;
     if(id < 0) return null;
@@ -53,15 +53,37 @@ function at(u, x, y, out){ return out.set($Angles.trnsx(u.rotation - 90, x, y), 
 
 // ------------------------------------------------------------------ production (server / single player)
 let acc = 0;
-Events.run(Trigger.update, () => {
+Events.run($Trigger.update, () => {
     return $t2();
 });
+
+// ------------------------------------------------------------------ v23.7: walls stop the walkers
+// A payload unit has no ground collision in the engine: the walkers went straight into walls, and from inside a wall the
+// path finder knows no way out. So their own movement is done again here with the collision every other ground unit has.
+let SOLID = null, last = {};       // unit id -> {x, y} after the last frame
+Events.on($EventType.WorldLoadEvent, () => { last = {}; });
+Events.run($Trigger.update, () => {
+    return $t3();
+});
+function collide(u){
+    if(u.dead || u.type.flying || ($Vars.net.client() && !u.isLocal())) return;
+    let p = last[u.id];
+    if(p == null){ last[u.id] = {x: u.x, y: u.y}; return; }
+    let nx = u.x, ny = u.y, dx = nx - p.x, dy = ny - p.y;
+    if(dx == 0 && dy == 0) return;
+    if($Math.abs(dx) < 24 && $Math.abs(dy) < 24){      // more than that: it was set down somewhere, carried or teleported
+        if(SOLID == null) SOLID = UnitTypes.dagger.constructor.get().solidity();
+        u.x = p.x; u.y = p.y;
+        $Vars.collisions.move(u, dx, dy, SOLID);
+    }
+    p.x = u.x; p.y = u.y;
+}
 
 function refund(u, p){
     if(!p.paid) return;
     let s = W.get(u.type), e = catOf.get(p.type), core = u.closestCore();
     if(s == null || e == null || s.free || core == null) return;
-    e.req.forEach($c10(core));
+    e.req.forEach($c11(core));
 }
 
 function exit(u, type){
@@ -85,19 +107,21 @@ function exit(u, type){
 // and never thinner than a sixth of the leg's length (the redesigned bodies are much bigger)
 let DSM = null, AD = (() => { try{ return require("ascendant-data"); }catch(e){ return null; } })();
 function dsOf(u){
-    if(DSM == null){ DSM = new ObjectMap(); $t3(); }
+    if(DSM == null){ DSM = new ObjectMap(); $t4(); }
     let v = DSM.get(u.type); return v == null ? 1 : v;
 }
-function legW(u, s, lr){ return $Math.max(lr.height * lr.scl() * dsOf(u), dsOf(u) > 1 || s.t > 10 ? s.legLen * 0.16 : 0); }
+function legW(u, s, lr){ return $Math.max($Math.min(lr.height * lr.scl() * dsOf(u), s.legLen * SPAN * 0.58 * 0.48), dsOf(u) > 1 || s.t > 10 ? s.legLen * 0.16 : 0); }
 // ------------------------------------------------------------------ drawing: legs and the bay
-const STEP = 14;
-Events.run(Trigger.draw, () => {
-    return $t4();
+const STEP = 14, SPAN = 1.35;
+const KX = [], KY = [];          // knees of the walker being drawn
+Events.run($Trigger.draw, () => {
+    return $t5();
 });
 function rest(u, s, lg, out){
     let len = $Math.sqrt(lg.x * lg.x + lg.y * lg.y) || 1;
-    let ox = lg.x / len, oy = lg.y / len;
-    return at(u, lg.x + ox * s.legLen * 0.95, lg.y + oy * s.legLen * 0.5, out);
+    let ox = lg.x, oy = lg.y * 1.5;              // the front legs reach forward, the back legs backward
+    len = $Math.sqrt(ox * ox + oy * oy) || 1;
+    return at(u, lg.x + ox / len * s.legLen * SPAN, lg.y + oy / len * s.legLen * SPAN, out);
 }
 
 // ------------------------------------------------------------------ the chooser
@@ -107,7 +131,7 @@ function selectedWalkers(){
     let pu = $Vars.player.unit();
     if(pu != null && W.containsKey(pu.type)) out.push(pu);
     let sel = $Vars.control.input.selectedUnits;
-    if(sel != null) sel.each(cons($c11(out)));
+    if(sel != null) sel.each(cons($c12(out)));
     return out;
 }
 
@@ -127,7 +151,7 @@ function status(u){
 function chooser(ws){
     let s = W.get(ws[0].type);
     let maxT = 10; ws.forEach(u => { maxT = $Math.min(maxT, W.get(u.type).maxTier); });
-    let free = ws.every($f12);
+    let free = ws.every($f13);
     let dialog = new BaseDialog("Choose a unit to build");
     dialog.addCloseButton();
     dialog.cont.pane(cons(t => {
@@ -139,9 +163,9 @@ function chooser(ws){
                 t.add("[accent]Tier " + tier + (free ? "" : "[lightgray]  (paid from the core)")).left().padTop(8).colspan(1).row();
                 row = t.table().left().get(); n = 0; t.row();
             }
-            let b = row.button(new TextureRegionDrawable(e.type.uiIcon), Styles.clearNonei, 40, run($c13(ws, e, dialog))).size(54).pad(2).get();
-            let tip = e.type.localizedName + (free ? "" : "\n" + e.req.map($f14).join(", "));
-            b.addListener(new Tooltip(cons($c15(tip))));
+            let b = row.button(new TextureRegionDrawable(e.type.uiIcon), Styles.clearNonei, 40, run($c14(ws, e, dialog))).size(54).pad(2).get();
+            let tip = e.type.localizedName + (free ? "" : "\n" + e.req.map($f15).join(", "));
+            b.addListener(new Tooltip(cons($c16(tip))));
             if(++n % 10 == 0) row.row();
         });
     })).grow();
@@ -149,47 +173,52 @@ function chooser(ws){
 }
 
 Events.on($EventType.ClientLoadEvent, () => {
-    $t5();
+    $t6();
 });
 
 module.exports = {progress: () => prod, choose: ws => chooser(ws), legs: legs};
 function $t1(){ try{ $b1(); }catch(e){} }
 function $b1(){ let ad = require("ascendant-data").walkers; for(let k in ad){ let t = $Vars.content.unit(k); if(t != null) W.put(t, ad[k]); } }
-function $t2(){ try{ return $b2(); }catch(err){ Log.err("[Synapse] factory: " + err); } }
+function $t2(){ try{ return $b2(); }catch(err){ $Log.err("[Synapse] factory: " + err); } }
 function $b2(){
         if(W.size == 0 || !$Vars.state.isPlaying() || $Vars.net.client()) return;
         if((acc += $Time.delta) < 5) return;
         let dt = acc; acc = 0;
-        vis.of("factory", $f16, $c17(dt));
+        vis.of("factory", $f17, $c18(dt));
     }
-function $t3(){ try{ $b3(); }catch(e){} }
-function $b3(){ let ad = AD.units; for(let k in ad){ let t = $Vars.content.unit(k); if(t != null) DSM.put(t, ad[k].ds || 1); } }
-function $t4(){ try{ return $b4(); }catch(err){ $Draw.reset(); } }
-function $b4(){
+function $t3(){ try{ return $b3(); }catch(err){ $Log.err("[Synapse] factory walls: " + err); } }
+function $b3(){
+        if(W.size == 0 || !$Vars.state.isPlaying()) return;
+        vis.of("factory", $f19, collide);
+    }
+function $t4(){ try{ $b4(); }catch(e){} }
+function $b4(){ let ad = AD.units; for(let k in ad){ let t = $Vars.content.unit(k); if(t != null) DSM.put(t, ad[k].ds || 1); } }
+function $t5(){ try{ return $b5(); }catch(err){ $Draw.reset(); } }
+function $b5(){
         if(W.size == 0) return;
         let paused = $Vars.state.isPaused();
-        vis.eachOf("factory", $f18, $c19(paused));
+        vis.eachOf("factory", $f20, $c21(paused));
         $Draw.reset();
     }
-function $t5(){ try{ $b5(); }catch(err){ Log.err("[Synapse] factory ui: " + err); } }
-function $b5(){
-        $Vars.ui.hudGroup.fill(cons($f20));
+function $t6(){ try{ $b6(); }catch(err){ $Log.err("[Synapse] factory ui: " + err); } }
+function $b6(){
+        $Vars.ui.hudGroup.fill(cons($f22));
     }
-function $f6(r){ let it = $Vars.content.item(r[0]) || $Vars.content.item("synapse-" + r[0]); return it == null ? null : new ItemStack(it, r[1]); }
-function $f7(s){ return (s != null); }
-function $f8(a, b){ return (a.tier - b.tier || a.type.id - b.type.id); }
-function $c9(s){ return e => e.tier <= s.maxTier; }
-function $c10(core){ return st => core.items.add(st.item, st.amount); }
-function $c11(out){ return u => { if(u != null && !u.dead && W.containsKey(u.type) && out.indexOf(u) < 0) out.push(u); }; }
-function $f12(u){ return (W.get(u.type).free); }
-function $c13(ws, e, dialog){ return () => {
-                ws.forEach($c21(e));
+function $f7(r){ let it = $Vars.content.item(r[0]) || $Vars.content.item("synapse-" + r[0]); return it == null ? null : new ItemStack(it, r[1]); }
+function $f8(s){ return (s != null); }
+function $f9(a, b){ return (a.tier - b.tier || a.type.id - b.type.id); }
+function $c10(s){ return e => e.tier <= s.maxTier; }
+function $c11(core){ return st => core.items.add(st.item, st.amount); }
+function $c12(out){ return u => { if(u != null && !u.dead && W.containsKey(u.type) && out.indexOf(u) < 0) out.push(u); }; }
+function $f13(u){ return (W.get(u.type).free); }
+function $c14(ws, e, dialog){ return () => {
+                ws.forEach($c23(e));
                 dialog.hide();
             }; }
-function $f14(st){ return (st.amount + " " + st.item.localizedName); }
-function $c15(tip){ return tt => tt.background(Styles.black6).margin(6).add(tip); }
-function $f16(t){ return (W.get(t) != null); }
-function $c17(dt){ return u => {
+function $f15(st){ return (st.amount + " " + st.item.localizedName); }
+function $c16(tip){ return tt => tt.background(Styles.black6).margin(6).add(tip); }
+function $f17(t){ return (W.get(t) != null); }
+function $c18(dt){ return u => {
             let s = W.get(u.type);
             if(s == null || u.dead) return;
             let ai = isAI(u.team);
@@ -200,7 +229,8 @@ function $c17(dt){ return u => {
                     u.flag = pick.type.id + 1;
                 }
                 // hang back: stop when anything hostile is close
-                if(Units.closestTarget(u.team, u.x, u.y, 28 * 8 + u.hitSize, $f22, $f23) != null) u.vel.setZero();
+                let w = last[u.id];
+                if(w != null){ if((w.n = (w.n || 0) - dt) <= 0){ w.n = 20; w.foe = Units.closestTarget(u.team, u.x, u.y, 28 * 8 + u.hitSize) != null; } if(w.foe) u.vel.setZero(); }
             }
             let e = chosen(u);
             let p = prod[u.id];
@@ -224,12 +254,13 @@ function $c17(dt){ return u => {
             if(ai){ fbrain.born(u, nu); u.flag = 0; }               // enemy walkers think again after every unit
             delete prod[u.id];
         }; }
-function $f18(t){ return (W.get(t) != null); }
-function $c19(paused){ return u => {
+function $f19(t){ return (W.get(t) != null); }
+function $f20(t){ return (W.get(t) != null); }
+function $c21(paused){ return u => {
             let s = W.get(u.type);
             if(s == null || u.dead || !u.isAdded()) return;
             let L = legs[u.id];
-            let seg = s.legLen * 0.92;
+            let span = s.legLen * SPAN, seg = span * 0.58;       // v23.7: rest point a full leg away, both halves just long enough to reach it
             if(L == null){
                 L = legs[u.id] = s.legs.map($c24(u, s));
             }
@@ -272,22 +303,29 @@ function $c19(paused){ return u => {
                 let dx = f.fx - bx, dy = f.fy - by, d = $Math.max(0.01, $Math.sqrt(dx * dx + dy * dy));
                 if(d > reach){ f.fx = bx + dx / d * reach; f.fy = by + dy / d * reach; dx = f.fx - bx; dy = f.fy - by; d = reach; }
                 let h = $Math.sqrt($Math.max(0, seg * seg - d * d / 4)) + seg * 0.15 * lift;
-                let nx = -dy / d, ny = dx / d;
-                if(nx * (bx + dx / 2 - u.x) + ny * (by + dy / 2 - u.y) < 0){ nx = -nx; ny = -ny; }   // knees bend away from the body
+                // every knee always bends to the same side, forward on the front legs and backward on the others (it used to
+                // be worked out from where the foot stood, and flipped over while the legs pointed straight away from the body)
+                let side = (lg.x > 0 ? 1 : -1) * (lg.y >= 0 ? 1 : -1);
+                let nx = -dy / d * side, ny = dx / d * side;
                 let kx = bx + dx / 2 + nx * h, ky = by + dy / 2 + ny * h;
-                if(lr.found()){
-                    $Lines.stroke(legW(u, s, lr) * 1.15);
-                    $Draw.color(0.55, 0.56, 0.62, 1);
-                    $Lines.line(lr, bx, by, kx, ky, false);
-                    $Lines.stroke(legW(u, s, lr));
-                    $Draw.color();
-                    $Lines.line(lr, kx, ky, f.fx, f.fy, false);
-                }
+                KX[i] = kx; KY[i] = ky;
+                // foot and lower half first, the upper halves lie on top of them (below)
                 if(fr.found()){
                     let sc = 1 + lift * 0.25;
                     $Draw.rect(fr, f.fx, f.fy, fr.width * fr.scl() * sc * dsOf(u), fr.height * fr.scl() * sc * dsOf(u), u.rotation);
-                    $Draw.rect(fr, kx, ky, fr.width * fr.scl() * 0.6 * dsOf(u), fr.height * fr.scl() * 0.6 * dsOf(u), u.rotation);
                 }
+                if(lr.found()){
+                    $Lines.stroke(legW(u, s, lr) * 0.8);
+                    $Draw.color(0.8, 0.81, 0.87, 1);
+                    $Lines.line(lr, kx, ky, f.fx, f.fy, false);
+                    $Draw.color();
+                }
+            }
+            let lw = legW(u, s, lr);
+            for(let i = 0; i < L.length; i++){
+                let lg = s.legs[i], base = at(u, lg.x, lg.y, v1), bx = base.x, by = base.y;
+                if(lr.found()){ $Lines.stroke(lw); $Lines.line(lr, bx, by, KX[i], KY[i], false); }
+                if(fr.found()) $Draw.rect(fr, KX[i], KY[i], lw * 0.95, lw * 0.95, u.rotation);
             }
             // the unit taking shape in the bay
             let p = prod[u.id];
@@ -315,14 +353,12 @@ function $c19(paused){ return u => {
                 }
             }
         }; }
-function $f20(t){
+function $f22(t){
             t.top();
             t.visibility = boolp($f26);
             t.table(Styles.black6, cons($f27)).padTop(78);
         }
-function $c21(e){ return u => { if(!u.dead) u.flag = e.type.id + 1; }; }
-function $f22(e){ return (!e.dead); }
-function $f23(b){ return (true); }
+function $c23(e){ return u => { if(!u.dead) u.flag = e.type.id + 1; }; }
 function $c24(u, s){ return (lg, i) => { let r = rest(u, s, lg, v1); return {fx: r.x, fy: r.y, sx: r.x, sy: r.y, tx: r.x, ty: r.y, t: -1, g: i % 2 == (i < s.legs.length / 2 ? 0 : 1) ? 0 : 1}; }; }
 function $c25(groupMoving){ return f => { if(f.t >= 0) groupMoving[f.g] = true; }; }
 function $f26(){ return ($Vars.state.isGame() && selectedWalkers().length > 0); }
