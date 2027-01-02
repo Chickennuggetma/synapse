@@ -193,6 +193,7 @@ require("rogue");                    // v14.94: Evolution mode (play as Proteus,
 require("hoverline");                // v14.97: the hover line kit (dashes, blades, grenades, storm, tesla panels)
 require("warriors");                 // v14.98: the cinder line melee kit (shields, swords, guards, forges)
 require("latch");                    // v14.98: the cradle line locks onto buildings and overclocks them
+require("cribs");                    // v23.8: the Crib locks onto factories
 require("duranium");                 // v15.00: duranium / quadanium ammo, fixed-order centrifuges, quadanium walls regrow
 require("fortline");                 // v15.00: the Fortress line (lattice, entrenching, abilities per tier)
 require("tierone");                  // v16.0: ground / air / naval factories are reconstructors for tier 1 units

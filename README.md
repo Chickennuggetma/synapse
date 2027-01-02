@@ -42,6 +42,11 @@ The neural brains are saved to `synapse/brain.json` in your Mindustry data folde
 
 # Changelog
 
+## v23.8 - the Crib locks on
+
+- **The Crib locks onto factories.** It climbs onto a factory of your team and holds on: the factory works 50% faster, and a crafter gets back 15% of the items it uses. One Crib per factory.
+- Idle ones do it by themselves when a free factory is within six blocks. Send one onto a factory to choose it, or order it elsewhere to make it let go. Driving one: Shift, or the button "Lock on" on phones.
+
 ## v23.7 - the Cradle line walks again
 
 - **Cradle line, Crib to Demiurge:** two and a half times the health and more armor. Every one shoots down bullets and missiles with point defense guns; they still have nothing against attackers, so guard them.
